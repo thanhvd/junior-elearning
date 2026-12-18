@@ -70,7 +70,7 @@ export function buildRecord(d: Draft, content: Content, now: number): AttemptRec
     attemptId: d.attemptId,
     profileId: d.profileId,
     testId: d.testId,
-    contentVersion: d.contentVersion,
+    contentVersion: content.contentVersion, // the version scored, even for a draft started before an upgrade
     ...(d.parentAttemptId ? { parentAttemptId: d.parentAttemptId } : {}),
     startedAt: d.startedAt,
     submittedAt: now,

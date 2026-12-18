@@ -39,6 +39,10 @@ describe('submitted record', () => {
     expect(r.score.sections?.Science).toEqual({ correct: 2, total: 4 })
     expect(r).toMatchObject({ attemptId: swapped.attemptId, profileId: 'p1', contentVersion: c.contentVersion, startedAt: 0, submittedAt: 5 })
   })
+
+  it('records the content version it was scored with, even for a draft from an older version', () => {
+    expect(buildRecord({ ...swapped, contentVersion: '2026-12-19.2' }, c, 5).contentVersion).toBe(c.contentVersion)
+  })
 })
 
 describe('submitted record for the practice tests', () => {
