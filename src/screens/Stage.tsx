@@ -1,9 +1,12 @@
+import { useEffect } from 'react'
 import type { Content, Group } from '../content/types.ts'
+import { stopAudio } from '../audio.ts'
 import { progress, questionCount, type Action, type Draft } from '../session.ts'
 import { Icon } from '../ui/index.tsx'
 import { subjectName } from './Garden.tsx'
+import { Game } from './games.tsx'
 
-/** Stage shell. p1-interactions puts the game into the empty slot. */
+/** One stage: header, question switcher, the game, and the way on. */
 export function Stage(props: { content: Content; draft: Draft; act: (a: Action) => void; onGarden: () => void }) {
   const { content, draft, act } = props
   const index = content.groups.findIndex((g) => g.id === draft.stageId)
@@ -11,6 +14,7 @@ export function Stage(props: { content: Content; draft: Draft; act: (a: Action) 
   const q = draft.question
   const count = questionCount(g)
   const done = progress(g, draft.answers[g.id])
+  useEffect(() => stopAudio, [g.id, q]) // stop on question change, stage change and leaving the screen
 
   function next() {
     if (q < count - 1) return act({ type: 'go', stageId: g.id, question: q + 1 })
@@ -47,15 +51,8 @@ export function Stage(props: { content: Content; draft: Draft; act: (a: Action) 
         )}
       </div>
       <p>{g.instruction}</p>
-      <div className="work">
-        <div className="picture">
-          <img src={g.image.src} alt={g.image.alt} />
-        </div>
-        <div className="stack">
-          <div className="slot">The game goes here.</div>
-          {import.meta.env.DEV && location.search.includes('dev') && <DevTools g={g} q={q} act={act} />}
-        </div>
-      </div>
+      <Game key={g.id} g={g} draft={draft} act={act} />
+      {import.meta.env.DEV && location.search.includes('dev') && <DevTools g={g} q={q} act={act} />}
       <div className="between">
         <button type="button" className="ghost" onClick={props.onGarden}>
           <Icon name="home" /> Back to garden

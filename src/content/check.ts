@@ -13,7 +13,8 @@ export function checkContent(c: Content, fileExists: (src: string) => boolean): 
   }
   const spot = (where: string, s: Spot) => {
     unique(where, s.id)
-    if (!s.at.every((v) => v >= 0 && v <= 1)) fail(where, `"${s.id}" is outside the picture (${s.at})`)
+    for (const pt of [s.at, s.tag ?? s.at])
+      if (!pt.every((v) => v >= 0 && v <= 1)) fail(where, `"${s.id}" is outside the picture (${pt})`)
   }
 
   if (!c.contentVersion) fail(c.testId, 'missing contentVersion')

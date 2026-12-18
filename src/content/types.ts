@@ -35,6 +35,8 @@ export interface Spot {
   id: string
   label: string
   at: Point
+  /** Match only: where the name tag sits; the line runs from here to `at`. */
+  tag?: Point
 }
 
 export interface MatchGroup extends GroupBase {

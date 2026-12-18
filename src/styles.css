@@ -102,7 +102,42 @@ main { width: min(92%, 1120px); margin: 0 auto; padding: 12px 0 64px; }
 .num { padding: 0 12px; }
 .num[aria-current="step"] { outline: 3px solid var(--blue); }
 .num.done { background: #e2f6ec; }
-.slot { min-height: 160px; border: 2px dashed var(--border); border-radius: 20px; display: grid; place-items: center; color: var(--soft); padding: 16px; }
+.spell-picture { max-width: 320px; justify-self: center; }
+
+/* Picture board: targets are placed by %, so they follow the picture at any size or zoom */
+.frame { overflow: auto; border: 2px solid var(--border); border-radius: 20px; background: #fff; }
+.board { position: relative; width: calc(max(100%, var(--min)) * var(--zoom)); }
+.board img { display: block; width: 100%; height: auto; }
+.lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.spot, .mark { position: absolute; transform: translate(-50%, -50%); }
+.spot {
+  width: 48px; height: 48px; padding: 0; border-radius: 50%;
+  background: #ffffffcc; border: 3px solid var(--ink); font-size: 18px;
+}
+.spot.filled { border-color: #fff; box-shadow: 0 0 0 3px var(--ink); }
+.spot.pill { width: auto; min-width: 48px; padding: 0 14px; border-radius: 24px; background: #fff; white-space: nowrap; }
+.caption {
+  position: absolute; top: 100%; left: 50%; transform: translateX(-50%); margin-top: 4px;
+  background: var(--ink); color: #fff; font-size: 13px; padding: 1px 8px; border-radius: 10px; white-space: nowrap;
+}
+.mark.edge-left, .pill.edge-left { transform: translate(-12%, -50%); }
+.mark.edge-right, .pill.edge-right { transform: translate(-88%, -50%); }
+.edge-left .caption { left: 0; transform: none; }
+.edge-right .caption { left: auto; right: 0; transform: none; }
+.mark {
+  pointer-events: none; background: #04644e; color: #fff; font-size: 14px; line-height: 1;
+  padding: 6px 10px; border-radius: 12px; white-space: nowrap;
+}
+
+.listen { background: var(--blue); color: #fff; min-height: 60px; font-size: 20px; box-shadow: 0 5px 0 #1f3f8f; }
+.chips, .tiles { display: flex; flex-wrap: wrap; gap: 10px; }
+.chip { border: 2px solid var(--border); box-shadow: none; }
+.chip[aria-pressed="true"] { background: #e2f6ec; border-color: var(--green); outline: 3px solid var(--green); }
+.swatch { width: 22px; height: 22px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1px var(--ink); }
+.status { min-height: 1.45em; }
+.tile { width: 60px; height: 60px; padding: 0; font-size: 28px; border: 2px solid var(--border); }
+.tile.placed { background: #f0eaff; border-color: #8d75d9; }
+.tile.empty { border-style: dashed; opacity: 1; }
 
 dialog { border: 0; border-radius: 28px; padding: 28px; width: min(92vw, 520px); color: var(--ink); }
 dialog::backdrop { background: #183a5380; }

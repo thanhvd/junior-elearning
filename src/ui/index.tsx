@@ -1,5 +1,6 @@
 import { useEffect, useRef, type ReactNode } from 'react'
 import { AVATARS, type AvatarId } from '../profiles.ts'
+import { stopAudio } from '../audio.ts'
 import { avatarBg, avatarNames, avatarSvg, iconPaths, logoSvg } from './art.ts'
 
 export type IconName = keyof typeof iconPaths
@@ -60,6 +61,7 @@ export function Dialog({ title, onClose, children }: { title: string; onClose: (
   const ref = useRef<HTMLDialogElement>(null)
   useEffect(() => {
     // No close() on cleanup: it fires onClose, which StrictMode's re-run would turn into an instant close.
+    stopAudio()
     if (!ref.current!.open) ref.current!.showModal()
   }, [])
   return (

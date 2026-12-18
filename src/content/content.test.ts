@@ -44,6 +44,7 @@ describe('checkContent rejects broken data', () => {
   it('missing picture', () => expect(broken((c) => { c.groups[3].image.src = '/content/discovery-garden/nope.png' })).toMatch('label: missing file /content/discovery-garden/nope.png'))
   it('missing audio', () => expect(broken((c) => { c.groups[0].audio = { src: '/nope.mp3' } })).toMatch('missing file /nope.mp3'))
   it('spot outside the picture', () => expect(broken((c) => { group(c, 'match').people[0].at = [1.2, 0.5] })).toMatch('outside the picture'))
+  it('name tag outside the picture', () => expect(broken((c) => { group(c, 'match').people[1].tag = [0.5, -0.1] })).toMatch('"teacher" is outside the picture'))
   it('clip start after end', () => expect(broken((c) => { c.groups[0].items[2].clip = { start: 120, end: 100 } })).toMatch('M2-L1-03: clip start must be before end'))
   it('key points at a person who does not exist', () => expect(broken((c) => { group(c, 'match').key.Anna = 'ghost' })).toMatch('key person "ghost" does not exist'))
   it('key uses a colour that is not offered', () => expect(broken((c) => { group(c, 'colour').key['in-bag'] = 'red' })).toMatch('key colour "red"'))

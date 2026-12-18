@@ -3,6 +3,7 @@ import { discoveryGarden as content } from './content/index.ts'
 import { editProfile, type Profile } from './profiles.ts'
 import { applyAction, createDraft, draftKey, firstOpenQuestion, type Action, type Draft } from './session.ts'
 import { browserBackend, createStore } from './storage.ts'
+import { stopAudio } from './audio.ts'
 import { Avatar, Dialog, Icon, Logo, Notice } from './ui/index.tsx'
 import { Players, Welcome, ProfileForm } from './screens/Welcome.tsx'
 import { Garden } from './screens/Garden.tsx'
@@ -67,6 +68,7 @@ export function App() {
 
   function leavePlayer(to: Screen) {
     // Every confirmed change is already saved; drop this player's state from the screen.
+    stopAudio()
     setMenu(null)
     setPlayer(null)
     setDraft(null)

@@ -1,6 +1,6 @@
 {
   "testId": "discovery-garden",
-  "contentVersion": "2026-12-19.1",
+  "contentVersion": "2026-12-19.2",
   "groups": [
     {
       "id": "match",
@@ -13,12 +13,12 @@
       "audio": { "src": "/content/discovery-garden/track-07.mp3" },
       "names": ["Sue", "Anna", "Lucy", "Bill", "Dan", "Tom"],
       "people": [
-        { "id": "board-girl", "label": "Girl writing on the board", "at": [0.82, 0.56] },
-        { "id": "teacher", "label": "Teacher", "at": [0.55, 0.52] },
-        { "id": "hand-up-boy", "label": "Boy with his hand up", "at": [0.30, 0.82] },
-        { "id": "bag-girl", "label": "Girl looking in her bag", "at": [0.46, 0.73] },
-        { "id": "book-boy", "label": "Boy writing in his book", "at": [0.65, 0.77] },
-        { "id": "window-boy", "label": "Boy looking out of the window", "at": [0.13, 0.76] }
+        { "id": "board-girl", "label": "Girl writing on the board", "at": [0.82, 0.56], "tag": [0.815, 0.06] },
+        { "id": "teacher", "label": "Teacher", "at": [0.55, 0.52], "tag": [0.556, 0.06] },
+        { "id": "hand-up-boy", "label": "Boy with his hand up", "at": [0.30, 0.82], "tag": [0.285, 0.94] },
+        { "id": "bag-girl", "label": "Girl looking in her bag", "at": [0.46, 0.73], "tag": [0.424, 0.94] },
+        { "id": "book-boy", "label": "Boy writing in his book", "at": [0.65, 0.77], "tag": [0.659, 0.94] },
+        { "id": "window-boy", "label": "Boy looking out of the window", "at": [0.13, 0.76], "tag": [0.1025, 0.94] }
       ],
       "example": { "name": "Kim", "person": { "id": "kim", "label": "Girl coming into the classroom", "at": [0.665, 0.49] } },
       "key": { "Anna": "board-girl", "Lucy": "teacher", "Tom": "hand-up-boy", "Sue": "bag-girl", "Bill": "book-boy" },
