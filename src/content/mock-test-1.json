@@ -1,0 +1,429 @@
+{
+  "testId": "mock-test-1",
+  "title": "Mock Test 1",
+  "contentVersion": "2026-12-19.1",
+  "timeLimitMin": 40,
+  "soundCheck": "/content/sound-check.mp3",
+  "groups": [
+    {
+      "id": "M1.L1",
+      "type": "match",
+      "subject": "english",
+      "section": "Listening",
+      "title": "Listen and draw lines. There is one example.",
+      "instruction": "Listen. Tap a name. Then tap the right person.",
+      "source": {"doc": "M1", "where": "Part 1 · Task 1 · Task 1 audio"},
+      "image": {"src": "/content/mock-test-1/street.jpg", "alt": "A street with children playing."},
+      "audio": {"src": "/content/mock-test-1/task-1.mp3"},
+      "names": ["Alice", "Matt", "Dan", "Tom", "Bill", "Jill"],
+      "people": [
+        {"id": "red-dress-girl", "label": "Girl in a red dress", "at": [0.67, 0.55]},
+        {"id": "reading-girl", "label": "Girl reading a book", "at": [0.53, 0.61]},
+        {"id": "dog-boy", "label": "Boy beside the dog", "at": [0.42, 0.88]},
+        {"id": "skateboard-boy", "label": "Boy with a skateboard", "at": [0.73, 0.85]},
+        {"id": "black-hair-boy", "label": "Boy running with black hair", "at": [0.57, 0.33]},
+        {"id": "brown-hair-child", "label": "Child running with brown hair", "at": [0.4, 0.38]}
+      ],
+      "example": {"name": "Nick"},
+      "key": {"Alice": "red-dress-girl", "Jill": "reading-girl", "Tom": "dog-boy", "Dan": "skateboard-boy", "Matt": "black-hair-boy"},
+      "items": [
+        {"id": "M1.L1.01", "source": {"doc": "M1", "where": "Part 1 · Task 1", "question": "1"}, "ref": "Alice"},
+        {"id": "M1.L1.02", "source": {"doc": "M1", "where": "Part 1 · Task 1", "question": "2"}, "ref": "Jill"},
+        {"id": "M1.L1.03", "source": {"doc": "M1", "where": "Part 1 · Task 1", "question": "3"}, "ref": "Tom"},
+        {"id": "M1.L1.04", "source": {"doc": "M1", "where": "Part 1 · Task 1", "question": "4"}, "ref": "Dan"},
+        {"id": "M1.L1.05", "source": {"doc": "M1", "where": "Part 1 · Task 1", "question": "5"}, "ref": "Matt"}
+      ]
+    },
+    {
+      "id": "M1.L2",
+      "type": "colour",
+      "subject": "english",
+      "section": "Listening",
+      "title": "Listen and colour. There is one example.",
+      "instruction": "Listen. Pick a colour. Then tap the right thing.",
+      "source": {"doc": "M1", "where": "Part 1 · Task 2 · Task 2 audio"},
+      "image": {"src": "/content/mock-test-1/objects.jpg", "alt": "A star, a bag, a pencil, a ball, a book and a crown."},
+      "audio": {"src": "/content/mock-test-1/task-2.mp3"},
+      "colours": ["red", "blue", "green", "orange", "purple", "pink"],
+      "targets": [
+        {"id": "bag", "label": "Bag", "at": [0.5, 0.29]},
+        {"id": "pencil", "label": "Pencil", "at": [0.84, 0.23]},
+        {"id": "ball", "label": "Ball", "at": [0.15, 0.75]},
+        {"id": "book", "label": "Book", "at": [0.5, 0.77]},
+        {"id": "crown", "label": "Crown", "at": [0.84, 0.74]}
+      ],
+      "example": {"colour": "yellow"},
+      "key": {"bag": "red", "pencil": "green", "ball": "orange", "book": "purple", "crown": "pink"},
+      "items": [
+        {"id": "M1.L2.01", "source": {"doc": "M1", "where": "Part 1 · Task 2", "question": "1"}, "ref": "bag"},
+        {"id": "M1.L2.02", "source": {"doc": "M1", "where": "Part 1 · Task 2", "question": "2"}, "ref": "pencil"},
+        {"id": "M1.L2.03", "source": {"doc": "M1", "where": "Part 1 · Task 2", "question": "3"}, "ref": "ball"},
+        {"id": "M1.L2.04", "source": {"doc": "M1", "where": "Part 1 · Task 2", "question": "4"}, "ref": "book"},
+        {"id": "M1.L2.05", "source": {"doc": "M1", "where": "Part 1 · Task 2", "question": "5"}, "ref": "crown"}
+      ]
+    },
+    {
+      "id": "M1.R1",
+      "type": "choice",
+      "subject": "english",
+      "section": "Reading & Writing",
+      "title": "Look and circle the correct word.",
+      "instruction": "Tap the correct word.",
+      "source": {"doc": "M1", "where": "Part 2 · Task 1"},
+      "items": [
+        {
+          "id": "M1.R1.01",
+          "source": {"doc": "M1", "where": "Part 2 · Task 1", "question": "1"},
+          "image": "/content/mock-test-1/r1-1.png",
+          "options": ["a tractor", "a jet"],
+          "key": "a jet"
+        },
+        {
+          "id": "M1.R1.02",
+          "source": {"doc": "M1", "where": "Part 2 · Task 1", "question": "2"},
+          "image": "/content/mock-test-1/r1-2.png",
+          "options": ["a king", "a clown"],
+          "key": "a king"
+        },
+        {
+          "id": "M1.R1.03",
+          "source": {"doc": "M1", "where": "Part 2 · Task 1", "question": "3"},
+          "image": "/content/mock-test-1/r1-3.png",
+          "options": ["jeans", "shorts"],
+          "key": "shorts"
+        },
+        {
+          "id": "M1.R1.04",
+          "source": {"doc": "M1", "where": "Part 2 · Task 1", "question": "4"},
+          "image": "/content/mock-test-1/r1-4.png",
+          "options": ["a goat", "a hen"],
+          "key": "a goat"
+        },
+        {
+          "id": "M1.R1.05",
+          "source": {"doc": "M1", "where": "Part 2 · Task 1", "question": "5"},
+          "image": "/content/mock-test-1/r1-5.png",
+          "options": ["catch", "kick"],
+          "key": "catch"
+        },
+        {
+          "id": "M1.R1.06",
+          "source": {"doc": "M1", "where": "Part 2 · Task 1", "question": "6"},
+          "image": "/content/mock-test-1/r1-6.png",
+          "options": ["a rectangle", "a diamond"],
+          "key": "a diamond"
+        },
+        {
+          "id": "M1.R1.07",
+          "source": {"doc": "M1", "where": "Part 2 · Task 1", "question": "7"},
+          "image": "/content/mock-test-1/r1-7.png",
+          "options": ["cook", "pilot"],
+          "key": "cook"
+        },
+        {
+          "id": "M1.R1.08",
+          "source": {"doc": "M1", "where": "Part 2 · Task 1", "question": "8"},
+          "image": "/content/mock-test-1/r1-8.png",
+          "options": ["a hat", "a crown"],
+          "key": "a crown"
+        }
+      ]
+    },
+    {
+      "id": "M1.R2",
+      "type": "spell",
+      "subject": "english",
+      "section": "Reading & Writing",
+      "title": "Look at the pictures. Look at the letters. Write the words.",
+      "instruction": "Tap the letters to spell the word.",
+      "source": {"doc": "M1", "where": "Part 2 · Task 2"},
+      "join": "letters",
+      "example": "l b a l → ball",
+      "items": [
+        {
+          "id": "M1.R2.01",
+          "source": {"doc": "M1", "where": "Part 2 · Task 2", "question": "1"},
+          "image": "/content/mock-test-1/r2-1.png",
+          "tiles": [{"id": "t1", "text": "c"}, {"id": "t2", "text": "k"}, {"id": "t3", "text": "d"}, {"id": "t4", "text": "u"}],
+          "key": "duck"
+        },
+        {
+          "id": "M1.R2.02",
+          "source": {"doc": "M1", "where": "Part 2 · Task 2", "question": "2"},
+          "image": "/content/mock-test-1/r2-2.png",
+          "tiles": [
+            {"id": "t1", "text": "T"},
+            {"id": "t2", "text": "r"},
+            {"id": "t3", "text": "t"},
+            {"id": "t4", "text": "s"},
+            {"id": "t5", "text": "h"},
+            {"id": "t6", "text": "i"}
+          ],
+          "key": "T-shirt"
+        },
+        {
+          "id": "M1.R2.03",
+          "source": {"doc": "M1", "where": "Part 2 · Task 2", "question": "3"},
+          "image": "/content/mock-test-1/r2-3.png",
+          "tiles": [{"id": "t1", "text": "t"}, {"id": "t2", "text": "t"}, {"id": "t3", "text": "e"}, {"id": "t4", "text": "n"}],
+          "key": "tent"
+        },
+        {
+          "id": "M1.R2.04",
+          "source": {"doc": "M1", "where": "Part 2 · Task 2", "question": "4"},
+          "image": "/content/mock-test-1/r2-4.png",
+          "tiles": [
+            {"id": "t1", "text": "a"},
+            {"id": "t2", "text": "s"},
+            {"id": "t3", "text": "j"},
+            {"id": "t4", "text": "n"},
+            {"id": "t5", "text": "e"}
+          ],
+          "key": "jeans"
+        },
+        {
+          "id": "M1.R2.05",
+          "source": {"doc": "M1", "where": "Part 2 · Task 2", "question": "5"},
+          "image": "/content/mock-test-1/r2-5.png",
+          "tiles": [
+            {"id": "t1", "text": "l"},
+            {"id": "t2", "text": "t"},
+            {"id": "t3", "text": "p"},
+            {"id": "t4", "text": "o"},
+            {"id": "t5", "text": "i"}
+          ],
+          "key": "pilot"
+        }
+      ]
+    },
+    {
+      "id": "M1.R3",
+      "type": "choice",
+      "subject": "english",
+      "section": "Reading & Writing",
+      "title": "Read and put a tick (✓) or a cross (✗) in the box.",
+      "instruction": "Tap ✓ or ✗.",
+      "source": {"doc": "M1", "where": "Part 2 · Task 3"},
+      "options": ["✓", "✗"],
+      "items": [
+        {
+          "id": "M1.R3.01",
+          "source": {"doc": "M1", "where": "Part 2 · Task 3", "question": "1"},
+          "prompt": "The boy is kicking a ball.",
+          "image": "/content/mock-test-1/r3-1.png",
+          "key": "✓"
+        },
+        {
+          "id": "M1.R3.02",
+          "source": {"doc": "M1", "where": "Part 2 · Task 3", "question": "2"},
+          "prompt": "The man is wearing a red hat.",
+          "image": "/content/mock-test-1/r3-2.png",
+          "key": "✗"
+        },
+        {
+          "id": "M1.R3.03",
+          "source": {"doc": "M1", "where": "Part 2 · Task 3", "question": "3"},
+          "prompt": "The dog is under the bridge.",
+          "image": "/content/mock-test-1/r3-3.png",
+          "key": "✓"
+        },
+        {
+          "id": "M1.R3.04",
+          "source": {"doc": "M1", "where": "Part 2 · Task 3", "question": "4"},
+          "prompt": "The girl is wearing jeans.",
+          "image": "/content/mock-test-1/r3-4.png",
+          "key": "✗"
+        },
+        {
+          "id": "M1.R3.05",
+          "source": {"doc": "M1", "where": "Part 2 · Task 3", "question": "5"},
+          "prompt": "The boy is catching a ball.",
+          "image": "/content/mock-test-1/r1-5.png",
+          "key": "✓"
+        }
+      ]
+    },
+    {
+      "id": "M1.R4",
+      "type": "write",
+      "subject": "english",
+      "section": "Reading & Writing",
+      "title": "Write the missing letters in the blanks.",
+      "instruction": "Type only the missing letters.",
+      "source": {"doc": "M1", "where": "Part 2 · Task 4"},
+      "items": [
+        {
+          "id": "M1.R4.01",
+          "source": {"doc": "M1", "where": "Part 2 · Task 4", "question": "1"},
+          "image": "/content/mock-test-1/r4-1.png",
+          "mask": "b__ts",
+          "key": "boots"
+        },
+        {
+          "id": "M1.R4.02",
+          "source": {"doc": "M1", "where": "Part 2 · Task 4", "question": "2"},
+          "image": "/content/mock-test-1/r4-2.png",
+          "mask": "m_d",
+          "key": "mud"
+        },
+        {
+          "id": "M1.R4.03",
+          "source": {"doc": "M1", "where": "Part 2 · Task 4", "question": "3"},
+          "image": "/content/mock-test-1/r4-3.png",
+          "mask": "h_n",
+          "key": "hen"
+        },
+        {
+          "id": "M1.R4.04",
+          "source": {"doc": "M1", "where": "Part 2 · Task 4", "question": "4"},
+          "image": "/content/mock-test-1/r4-4.png",
+          "mask": "cl_w_",
+          "key": "clown"
+        },
+        {
+          "id": "M1.R4.05",
+          "source": {"doc": "M1", "where": "Part 2 · Task 4", "question": "5"},
+          "image": "/content/mock-test-1/r4-5.png",
+          "mask": "dr_s_",
+          "key": "dress"
+        }
+      ]
+    },
+    {
+      "id": "M1.R5",
+      "type": "spell",
+      "subject": "english",
+      "section": "Reading & Writing",
+      "title": "Put the words in order.",
+      "instruction": "Tap the words in the right order.",
+      "source": {"doc": "M1", "where": "Part 2 · Task 5"},
+      "join": "words",
+      "items": [
+        {
+          "id": "M1.R5.01",
+          "source": {"doc": "M1", "where": "Part 2 · Task 5", "question": "1"},
+          "tiles": [{"id": "t1", "text": "is"}, {"id": "t2", "text": "He"}, {"id": "t3", "text": "a ball."}, {"id": "t4", "text": "catching"}],
+          "key": "He is catching a ball."
+        },
+        {
+          "id": "M1.R5.02",
+          "source": {"doc": "M1", "where": "Part 2 · Task 5", "question": "2"},
+          "tiles": [{"id": "t1", "text": "on"}, {"id": "t2", "text": "The duck"}, {"id": "t3", "text": "the chair."}, {"id": "t4", "text": "is"}],
+          "key": "The duck is on the chair."
+        },
+        {
+          "id": "M1.R5.03",
+          "source": {"doc": "M1", "where": "Part 2 · Task 5", "question": "3"},
+          "tiles": [{"id": "t1", "text": "wearing"}, {"id": "t2", "text": "I"}, {"id": "t3", "text": "shorts."}, {"id": "t4", "text": "am"}],
+          "key": "I am wearing shorts."
+        },
+        {
+          "id": "M1.R5.04",
+          "source": {"doc": "M1", "where": "Part 2 · Task 5", "question": "4"},
+          "tiles": [{"id": "t1", "text": "throw"}, {"id": "t2", "text": "Can"}, {"id": "t3", "text": "a ball?"}, {"id": "t4", "text": "you"}],
+          "key": "Can you throw a ball?"
+        },
+        {
+          "id": "M1.R5.05",
+          "source": {"doc": "M1", "where": "Part 2 · Task 5", "question": "5"},
+          "tiles": [
+            {"id": "t1", "text": "is"},
+            {"id": "t2", "text": "she"},
+            {"id": "t3", "text": "What"},
+            {"id": "t4", "text": "wearing"},
+            {"id": "t5", "text": "?"}
+          ],
+          "key": "What is she wearing?"
+        }
+      ]
+    },
+    {
+      "id": "M1.R6",
+      "type": "choice",
+      "subject": "english",
+      "section": "Reading & Writing",
+      "title": "Match the questions and answers. There is one example.",
+      "instruction": "Tap the right answer.",
+      "source": {"doc": "M1", "where": "Part 2 · Task 6"},
+      "example": "What’s your name? → D. My name’s Lucy.",
+      "options": ["A. It’s a star.", "B. There are four.", "C. I’m making a puppet.", "E. It’s under the bridge.", "F. Yes, I can."],
+      "unique": true,
+      "items": [
+        {
+          "id": "M1.R6.01",
+          "source": {"doc": "M1", "where": "Part 2 · Task 6", "question": "1"},
+          "prompt": "What are you doing?",
+          "key": "C. I’m making a puppet."
+        },
+        {
+          "id": "M1.R6.02",
+          "source": {"doc": "M1", "where": "Part 2 · Task 6", "question": "2"},
+          "prompt": "Where is the goat?",
+          "key": "E. It’s under the bridge."
+        },
+        {
+          "id": "M1.R6.03",
+          "source": {"doc": "M1", "where": "Part 2 · Task 6", "question": "3"},
+          "prompt": "What shape is it?",
+          "key": "A. It’s a star."
+        },
+        {
+          "id": "M1.R6.04",
+          "source": {"doc": "M1", "where": "Part 2 · Task 6", "question": "4"},
+          "prompt": "Can you kick a ball?",
+          "key": "F. Yes, I can."
+        },
+        {
+          "id": "M1.R6.05",
+          "source": {"doc": "M1", "where": "Part 2 · Task 6", "question": "5"},
+          "prompt": "How many chairs are there?",
+          "key": "B. There are four."
+        }
+      ]
+    },
+    {
+      "id": "M1.R7",
+      "type": "choice",
+      "subject": "english",
+      "section": "Reading & Writing",
+      "title": "Look and read. Write YES or NO in the blanks.",
+      "instruction": "Look at the picture. Tap YES or NO.",
+      "source": {"doc": "M1", "where": "Part 2 · Task 7"},
+      "image": {"src": "/content/mock-test-1/beach.jpg", "alt": "A beach with children playing."},
+      "example": "There is a tent. → YES · There are three ducks in the water. → NO",
+      "options": ["YES", "NO"],
+      "items": [
+        {
+          "id": "M1.R7.01",
+          "source": {"doc": "M1", "where": "Part 2 · Task 7", "question": "1"},
+          "prompt": "There are two frogs in the water.",
+          "key": "NO"
+        },
+        {
+          "id": "M1.R7.02",
+          "source": {"doc": "M1", "where": "Part 2 · Task 7", "question": "2"},
+          "prompt": "The boy with green T-shirt is throwing a ball.",
+          "key": "NO"
+        },
+        {
+          "id": "M1.R7.03",
+          "source": {"doc": "M1", "where": "Part 2 · Task 7", "question": "3"},
+          "prompt": "The girl is wearing a purple skirt.",
+          "key": "YES"
+        },
+        {
+          "id": "M1.R7.04",
+          "source": {"doc": "M1", "where": "Part 2 · Task 7", "question": "4"},
+          "prompt": "There is a crown in front of the tent.",
+          "key": "YES"
+        },
+        {
+          "id": "M1.R7.05",
+          "source": {"doc": "M1", "where": "Part 2 · Task 7", "question": "5"},
+          "prompt": "The bag is in the water.",
+          "key": "NO"
+        }
+      ]
+    }
+  ]
+}

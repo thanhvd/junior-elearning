@@ -155,12 +155,24 @@ PHASE-2 §5.2 muốn giữ trạng thái này "cho câu mơ hồ sau này", như
 
 Khuyến nghị: **giữ chính sách hiện tại**. Site vẫn công khai tại junior-elearning.thanhvu.work với `noindex` + `robots.txt`; bundle chứa khóa của ba đề, tranh đã cắt và hai MP3 mới của Mock 1 (Mock 2 dùng hai track đã công bố từ Phase 1). Lý do: phụ huynh đã chấp nhận cùng loại nội dung (khóa, tranh, MP3 của Mock 2) ở Phase 1; thêm Mock 1 và Science không đổi bản chất rủi ro; giữ web tĩnh một URL. Bảo vệ: chỉ đóng gói tệp app dùng (kiểm tra tệp thừa ở D8), không đưa `docs/` lên host (spec `static-hosting` hiện có). Phương án mạnh hơn nếu phụ huynh đổi ý: basic auth ở nginx-proxy-manager (không đổi mã app). Phụ huynh review quyết định này cùng change.
 
+### D10. Quyết định khi triển khai
+
+- `example?: string` (dòng ví dụ bằng chữ) đặt ở `ChoiceGroup`, `WriteGroup`, `SpellGroup`, không ở `GroupBase`: TypeScript không cho `MatchGroup`/`ColourGroup` ghi đè bằng đối tượng `{ name, person? }`.
+- `title` chép đúng chữ in, kể cả "Listen and color." (Mock 2, chính tả Mỹ): luật "giữ nguyên câu của đề" thắng luật en-GB cho chữ in trên đề; `instruction` vẫn en-GB.
+- Kiểm tra thẻ dùng một hàm `spellOrder` (tìm thứ tự thẻ ghép ra `key`, cắt nhánh theo tiền tố) cho cả `letters` và `words`; cùng hàm dựng `keyAnswers` và nút Dev: fill. Giới hạn 7 thẻ/ý để kiểm tra luôn nhanh.
+- `keyAnswers` và `contentFiles` nằm trong `check.ts` (không thêm tệp); không vào bundle vì app không import.
+- `questionCount` = số ý cho mọi dạng trừ `label` (Discovery Garden Spell vẫn 1 câu), để `p2-test-play` không phải đổi lại.
+- Mã thẻ của ý mới là `t1…tn` theo thứ tự in trên đề, không lộ đáp án.
+- Nhãn cây Science theo thứ tự in trên đề (leaf, roots, flower, stem); ô và tranh chép từ Discovery Garden.
+- Test tệp thừa không bỏ qua tệp ẩn: `.DS_Store` trong `public/content/` cũng làm build dừng (nếu không sẽ bị đưa lên host).
+- `Game` trả `null` cho `choice`/`write` tới `p2-test-play`; ba đề chưa mở được từ giao diện.
+
 ## Risks / Trade-offs
 
 - [Tọa độ M1.L1/L2 lấy từ nguyên mẫu, chưa thử trên máy thật] → `minBoardWidth` và e2e vị trí ở `p2-test-play`; sửa JSON không đổi mã.
 - [Ảnh M1.R3.05 dùng lại tranh M1.R1.05 như nguyên mẫu] → khớp chữ "The boy is catching a ball." với tranh bé đang bắt bóng; ghi là điểm phụ huynh xác nhận khi review T02.
 - [Đổi hình dạng `spell`] → bản nháp kiểu cũ được nâng cấp khi đọc; bản ghi đã nộp chỉ đọc chữ dòng nên không bị ảnh hưởng. Có test cho cả hai.
-- [Đổi `subjects` → `sections`] → bản ghi Phase 1 đã lưu vẫn hiển thị nhờ fallback; e2e P17 vẫn chạy.
+- [Đổi `subjects` → `sections`] → bản ghi Phase 1 đã lưu vẫn hiển thị nhờ fallback; e2e P17 vẫn chạy (P17 dựng bản ghi bằng mã mới nên có `sections`; nhánh `subjects` chỉ được đọc bằng mắt, chưa có test tự động).
 - [Mẫu kiểm tra loa lấy từ nguyên mẫu, không rõ nguồn] → 2 giây, đã nằm trong nguyên mẫu phụ huynh review; nghe lại xác nhận không có đáp án là việc thủ công không chặn.
 - [Bundle tăng ≈ 7 MB (hai MP3 Mock 1 + tranh)] → `/content/` cache 7 ngày; chỉ tải khi mở đề.
 

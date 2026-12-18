@@ -1,5 +1,5 @@
 import { useState, useSyncExternalStore } from 'react'
-import type { Clip, ColourGroup, Group, LabelGroup, MapAnswer, MatchGroup, SpellAnswer, SpellGroup } from '../content/types.ts'
+import type { Clip, ColourGroup, Group, LabelGroup, MapAnswer, MatchGroup, Point, SpellAnswer, SpellGroup } from '../content/types.ts'
 import { audioState, playClip, stopAudio, subscribeAudio } from '../audio.ts'
 import { lettersByX } from '../board.ts'
 import type { Action, Draft } from '../session.ts'
@@ -28,6 +28,8 @@ export function Game({ g, draft, act }: GameProps<Group>) {
       return <Spell g={g} draft={draft} act={act} />
     case 'label':
       return <Label g={g} draft={draft} act={act} />
+    default:
+      return null // choice and write screens come with the practice tests
   }
 }
 
@@ -94,6 +96,7 @@ function Match({ g, draft, act }: GameProps<MatchGroup>) {
   const p = usePick('name')
   const letters = lettersByX(g.people.map((x) => x.at))
   const owner = (personId: string) => Object.keys(map).find((n) => map[n] === personId)
+  const ex = g.example.person
   const q = draft.question
 
   function tap(personId: string) {
@@ -127,8 +130,8 @@ function Match({ g, draft, act }: GameProps<MatchGroup>) {
             const x = g.people.find((y) => y.id === id)!
             return { at: x.tag ?? x.at, text: name }
           }),
-          // Sits just above the example person so it does not cover a neighbour.
-          { at: [g.example.person.at[0], g.example.person.at[1] - 0.1], text: `${g.example.name} · Example`, fill: '#5a6b7a' },
+          // Sits just above the example person so it does not cover a neighbour. No person: the example is printed.
+          ...(ex ? [{ at: [ex.at[0], ex.at[1] - 0.1] as Point, text: `${g.example.name} · Example`, fill: '#5a6b7a' }] : []),
         ]}
       />
       <div className="stack">
@@ -144,6 +147,7 @@ function Colour({ g, draft, act }: GameProps<ColourGroup>) {
   const map = (draft.answers[g.id] as MapAnswer | undefined) ?? {}
   const p = usePick('colour')
   const numbers = lettersByX(g.targets.map((t) => t.at)).map((l) => l.charCodeAt(0) - 64)
+  const ex = g.example.target
   const q = draft.question
 
   function tap(id: string) {
@@ -169,7 +173,7 @@ function Colour({ g, draft, act }: GameProps<ColourGroup>) {
           caption: map[t.id] && cap(map[t.id]),
           label: `Lorry ${numbers[i]}${map[t.id] ? `, ${cap(map[t.id])}` : ''}`,
         }))}
-        marks={[{ at: g.example.target.at, text: `${cap(g.example.colour)} · Example`, fill: `${PAINT[g.example.colour]}dd` }]}
+        marks={ex ? [{ at: ex.at, text: `${cap(g.example.colour)} · Example`, fill: `${PAINT[g.example.colour]}dd` }] : []}
       />
       <div className="stack">
         <ListenButton src={g.audio!.src} clip={g.items[q].clip!} n={q + 1} />
@@ -181,20 +185,22 @@ function Colour({ g, draft, act }: GameProps<ColourGroup>) {
 }
 
 function Spell({ g, draft, act }: GameProps<SpellGroup>) {
-  const placed = (draft.answers[g.id] as SpellAnswer | undefined) ?? []
-  const letter = (id: string) => g.tiles.find((t) => t.id === id)!.letter
+  const it = g.items[0] // Discovery Garden: one word
+  const placed = (draft.answers[g.id] as SpellAnswer | undefined)?.[it.id] ?? []
+  const text = (id: string) => it.tiles.find((t) => t.id === id)!.text
+  const tiles = { groupId: g.id, itemId: it.id }
   return (
     <div className="work">
       <div className="picture spell-picture">
-        <img src={g.image.src} alt={g.image.alt} />
+        <img src={g.image!.src} alt={g.image!.alt} />
       </div>
       <div className="stack">
         <div className="tiles" role="group" aria-label="Your word">
-          {Array.from({ length: g.key.length }, (_, i) =>
+          {Array.from({ length: it.tiles.length }, (_, i) =>
             placed[i] ? (
-              <button key={i} type="button" className="tile placed" aria-label={`Remove letter ${letter(placed[i])}`}
-                onClick={() => act({ type: 'remove-tile', groupId: g.id, index: i })}>
-                {letter(placed[i])}
+              <button key={i} type="button" className="tile placed" aria-label={`Remove letter ${text(placed[i])}`}
+                onClick={() => act({ type: 'remove-tile', ...tiles, index: i })}>
+                {text(placed[i])}
               </button>
             ) : (
               <button key={i} type="button" className="tile empty" aria-label={`Empty box ${i + 1}`} disabled />
@@ -202,14 +208,14 @@ function Spell({ g, draft, act }: GameProps<SpellGroup>) {
           )}
         </div>
         <div className="tiles" role="group" aria-label="Letters">
-          {g.tiles.map((t) => (
+          {it.tiles.map((t) => (
             <button key={t.id} type="button" className="tile" disabled={placed.includes(t.id)}
-              onClick={() => act({ type: 'place-tile', groupId: g.id, tileId: t.id })}>
-              {t.letter}
+              onClick={() => act({ type: 'place-tile', ...tiles, tileId: t.id })}>
+              {t.text}
             </button>
           ))}
         </div>
-        <button type="button" className="ghost" onClick={() => act({ type: 'reset-tiles', groupId: g.id })}>
+        <button type="button" className="ghost" onClick={() => act({ type: 'reset-tiles', ...tiles })}>
           <Icon name="undo" /> Start over
         </button>
       </div>

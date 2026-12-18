@@ -6,6 +6,7 @@ import { answered } from '../scoring.ts'
 import { Icon } from '../ui/index.tsx'
 import { subjectName } from './Garden.tsx'
 import { Game } from './games.tsx'
+import { spellOrder } from '../content/check.ts'
 
 /** One stage: header, question switcher, the game, and the way on. */
 export function Stage(props: { content: Content; draft: Draft; act: (a: Action) => void; onGarden: () => void }) {
@@ -70,15 +71,18 @@ export function Stage(props: { content: Content; draft: Draft; act: (a: Action) 
 function DevTools({ g, q, act }: { g: Group; q: number; act: (a: Action) => void }) {
   function fill() {
     if (g.type === 'spell') {
-      act({ type: 'reset-tiles', groupId: g.id })
-      for (const letter of g.key) act({ type: 'place-tile', groupId: g.id, tileId: g.tiles.find((t) => t.letter === letter)!.id })
+      const it = g.items[q]
+      act({ type: 'reset-tiles', groupId: g.id, itemId: it.id })
+      for (const tileId of spellOrder(it, g.join)!) act({ type: 'place-tile', groupId: g.id, itemId: it.id, tileId })
       return
     }
+    if (g.type === 'choice' || g.type === 'write') return
     const items = g.type === 'label' ? g.items : [g.items[q]]
     for (const it of items) act({ type: 'set', groupId: g.id, key: it.ref!, value: g.key[it.ref!] })
   }
   function clear() {
-    if (g.type === 'spell') return act({ type: 'reset-tiles', groupId: g.id })
+    if (g.type === 'spell') return act({ type: 'reset-tiles', groupId: g.id, itemId: g.items[q].id })
+    if (g.type === 'choice' || g.type === 'write') return
     const items = g.type === 'label' ? g.items : [g.items[q]]
     for (const it of items) act({ type: 'clear', groupId: g.id, key: it.ref! })
   }

@@ -1,7 +1,7 @@
 import { useEffect, useReducer, useRef, useState } from 'react'
 import { discoveryGarden as content } from './content/index.ts'
 import { editProfile, type Profile } from './profiles.ts'
-import { applyAction, createDraft, draftKey, firstOpenQuestion, type Action, type Draft } from './session.ts'
+import { applyAction, createDraft, draftKey, firstOpenQuestion, upgradeDraft, type Action, type Draft } from './session.ts'
 import { isSubmitted, listAttempts, saveAgain, submit, type AttemptRecord } from './attempts.ts'
 import { browserBackend, createStore } from './storage.ts'
 import { stopAudio } from './audio.ts'
@@ -50,7 +50,7 @@ export function App() {
   function enter(p: Profile) {
     const saved = store.read<Draft>(draftKey(p.profileId, content.testId))
     setPlayer(p)
-    setDraft(saved?.status === 'in-progress' && saved.answers && !isSubmitted(store, saved) ? saved : null)
+    setDraft(saved?.status === 'in-progress' && saved.answers && !isSubmitted(store, saved) ? upgradeDraft(saved, content) : null)
     setScreen('garden')
   }
 

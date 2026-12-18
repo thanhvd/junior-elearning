@@ -1,36 +1,43 @@
-import { existsSync } from 'node:fs'
+import { existsSync, readdirSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { discoveryGarden } from './index.ts'
-import { checkContent } from './check.ts'
-import type { Content } from './types.ts'
+import { discoveryGarden, mockTest1, mockTest2, scienceMiniTest, tests } from './index.ts'
+import { checkContent, contentFiles, keyAnswers } from './check.ts'
+import type { ChoiceGroup, Content, Group, GroupAnswer, MapAnswer, SpellAnswer, SpellGroup, WriteGroup } from './types.ts'
+import { score } from '../scoring.ts'
 
 const onDisk = (src: string) => existsSync(`public${src}`)
-const broken = (edit: (c: Content) => void) => {
-  const c: Content = structuredClone(discoveryGarden)
+const broken = (edit: (c: Content) => void, base: Content = discoveryGarden) => {
+  const c: Content = structuredClone(base)
   edit(c)
   return checkContent(c, onDisk).join('\n')
 }
-const group = <T extends Content['groups'][number]['type']>(c: Content, type: T) =>
-  c.groups.find((g) => g.type === type) as Extract<Content['groups'][number], { type: T }>
+const group = <T extends Group['type']>(c: Content, type: T) => c.groups.find((g) => g.type === type) as Extract<Group, { type: T }>
+const byId = <G extends Group = Group>(c: Content, id: string) => c.groups.find((g) => g.id === id) as G
+const keys = (c: Content, id: string) => byId<ChoiceGroup | WriteGroup | SpellGroup>(c, id).items.map((it) => it.key)
+const sizes = (c: Content) => c.groups.map((g) => g.items.length)
+const perSection = (c: Content) => {
+  const out: Record<string, number> = {}
+  for (const g of c.groups) out[g.section] = (out[g.section] ?? 0) + g.items.length
+  return out
+}
 
 describe('discovery-garden content', () => {
   it('passes every check', () => {
     expect(checkContent(discoveryGarden, onDisk)).toEqual([])
   })
 
-  it('has 4 groups in order with 15 items: 11 English, 4 Science', () => {
+  it('has the 4 game types in order with 15 items: 11 English, 4 Science', () => {
     const g = discoveryGarden.groups
     expect(g.map((x) => x.type)).toEqual(['match', 'colour', 'spell', 'label'])
-    expect(g.map((x) => x.items.length)).toEqual([5, 5, 1, 4])
-    const count = (s: string) => g.filter((x) => x.subject === s).reduce((n, x) => n + x.items.length, 0)
-    expect([count('english'), count('science')]).toEqual([11, 4])
+    expect(sizes(discoveryGarden)).toEqual([5, 5, 1, 4])
+    expect(perSection(discoveryGarden)).toEqual({ English: 11, Science: 4 })
   })
 
   it('matches the answer table in PHASE-1 §4', () => {
     const c = discoveryGarden
     expect(group(c, 'match').key).toEqual({ Anna: 'board-girl', Lucy: 'teacher', Tom: 'hand-up-boy', Sue: 'bag-girl', Bill: 'book-boy' })
     expect(group(c, 'colour').key).toEqual({ between: 'blue', 'behind-ball-boy': 'orange', 'front-jumping-girl': 'purple', 'in-bag': 'yellow', 'on-wall': 'pink' })
-    expect(group(c, 'spell').key).toBe('goat')
+    expect(group(c, 'spell').items[0].key).toBe('goat')
     expect(group(c, 'label').key).toEqual({ 'box-1': 'flower', 'box-2': 'leaf', 'box-3': 'stem', 'box-4': 'roots' })
     expect(group(c, 'match').names).toContain('Dan')
     expect(Object.keys(group(c, 'match').key)).not.toContain('Dan')
@@ -39,18 +46,207 @@ describe('discovery-garden content', () => {
 
 describe('checkContent rejects broken data', () => {
   it('missing contentVersion', () => expect(broken((c) => { c.contentVersion = '' })).toMatch('missing contentVersion'))
-  it('missing game type', () => expect(broken((c) => { c.groups = c.groups.filter((g) => g.type !== 'label') })).toMatch('missing game type "label"'))
   it('duplicate id', () => expect(broken((c) => { c.groups[1].items[0].id = 'M2-L1-01' })).toMatch('duplicate id "M2-L1-01"'))
-  it('missing picture', () => expect(broken((c) => { c.groups[3].image.src = '/content/discovery-garden/nope.png' })).toMatch('label: missing file /content/discovery-garden/nope.png'))
+  it('missing picture', () => expect(broken((c) => { c.groups[3].image!.src = '/content/discovery-garden/nope.png' })).toMatch('label: missing file /content/discovery-garden/nope.png'))
   it('missing audio', () => expect(broken((c) => { c.groups[0].audio = { src: '/nope.mp3' } })).toMatch('missing file /nope.mp3'))
+  it('missing item picture', () => expect(broken((c) => { byId<ChoiceGroup>(c, 'M1.R1').items[0].image = '/nope.png' }, mockTest1)).toMatch('M1.R1.01: missing file /nope.png'))
+  it('missing sound check', () => expect(broken((c) => { c.soundCheck = '/nope.mp3' }, mockTest1)).toMatch('mock-test-1: missing file /nope.mp3'))
   it('spot outside the picture', () => expect(broken((c) => { group(c, 'match').people[0].at = [1.2, 0.5] })).toMatch('outside the picture'))
   it('name tag outside the picture', () => expect(broken((c) => { group(c, 'match').people[1].tag = [0.5, -0.1] })).toMatch('"teacher" is outside the picture'))
   it('clip start after end', () => expect(broken((c) => { c.groups[0].items[2].clip = { start: 120, end: 100 } })).toMatch('M2-L1-03: clip start must be before end'))
   it('key points at a person who does not exist', () => expect(broken((c) => { group(c, 'match').key.Anna = 'ghost' })).toMatch('key person "ghost" does not exist'))
   it('key uses a colour that is not offered', () => expect(broken((c) => { group(c, 'colour').key['in-bag'] = 'red' })).toMatch('key colour "red"'))
   it('key uses a label that does not exist', () => expect(broken((c) => { group(c, 'label').key['box-1'] = 'petal' })).toMatch('key label "petal"'))
-  it('example is scored', () => expect(broken((c) => { const g = group(c, 'colour'); g.targets.push(g.example.target) })).toMatch('example must not be scored'))
+  it('example is scored', () => expect(broken((c) => { const g = group(c, 'colour'); g.targets.push(g.example.target!) })).toMatch('example must not be scored'))
+  it('printed example name is scored', () => expect(broken((c) => { byId<Extract<Group, { type: 'match' }>>(c, 'M1.L1').key.Nick = 'brown-hair-child' }, mockTest1)).toMatch('M1.L1: example must not be scored'))
   it('key entry with no item', () => expect(broken((c) => { group(c, 'label').items.pop() })).toMatch('key "box-4" must be scored by exactly one item (found 0)'))
   it('item with no key', () => expect(broken((c) => { group(c, 'match').items[0].ref = 'Dan' })).toMatch('item ref "Dan" has no key'))
-  it('tiles cannot spell the word', () => expect(broken((c) => { group(c, 'spell').tiles.pop() })).toMatch('tiles cannot spell "goat"'))
+  it('tiles cannot spell the word', () => expect(broken((c) => { group(c, 'spell').items[0].tiles.pop() })).toMatch('M2-RW2-02: tiles cannot make "goat"'))
+  it('tent with one t', () => expect(broken((c) => { byId<SpellGroup>(c, 'M1.R2').items[2].tiles.splice(1, 1) }, mockTest1)).toMatch('M1.R2: M1.R2.03: tiles cannot make "tent"'))
+  it('words that cannot make the sentence', () => expect(broken((c) => { byId<SpellGroup>(c, 'M1.R5').items[0].tiles[2].text = 'a ball' }, mockTest1)).toMatch('M1.R5.01: tiles cannot make "He is catching a ball."'))
+  it('key that is not an option', () => expect(broken((c) => { byId<ChoiceGroup>(c, 'M2.R3').items[2].key = 'X' }, mockTest2)).toMatch('M2.R3: M2.R3.03: key "X" is not an option'))
+  it('unique answers with two equal keys', () => expect(broken((c) => { const g = byId<ChoiceGroup>(c, 'M1.R6'); g.items[1].key = g.items[0].key }, mockTest1)).toMatch('M1.R6: two items share the key "C. I’m making a puppet."'))
+  it('mask that does not fit the key', () => expect(broken((c) => { byId<WriteGroup>(c, 'M1.R4').items[0].key = 'bats' }, mockTest1)).toMatch('M1.R4.01: mask "b__ts" does not fit key "bats"'))
+  it('material that is not in the word bank', () => expect(broken((c) => { byId<WriteGroup>(c, 'S.C1').items[0].key = 'plastic' }, scienceMiniTest)).toMatch('S.C1.01: key "plastic" is not in the word bank'))
+})
+
+/** Makes the given items wrong: another option, wrong letters, tiles reversed. */
+function spoil(c: Content, answers: Record<string, GroupAnswer>, itemIds: string[]) {
+  const out = structuredClone(answers)
+  for (const id of itemIds) {
+    const g = c.groups.find((x) => x.items.some((it) => it.id === id))!
+    const it = g.items.find((x) => x.id === id)!
+    const map = out[g.id] as MapAnswer
+    if (g.type === 'match') map[it.ref!] = g.people.find((p) => p.id !== g.key[it.ref!])!.id
+    else if (g.type === 'colour') map[it.ref!] = g.colours.find((x) => x !== g.key[it.ref!])!
+    else if (g.type === 'label') map[it.ref!] = g.labels.find((l) => l.id !== g.key[it.ref!])!.id
+    else if (g.type === 'choice') map[id] = (g.items.find((x) => x.id === id)!.options ?? g.options)!.find((o) => o !== map[id])!
+    else if (g.type === 'write') map[id] = map[id].replace(/./g, 'z')
+    else (out[g.id] as SpellAnswer)[id].reverse()
+  }
+  return out
+}
+/** The first n item ids of a section. */
+const first = (c: Content, section: string, n: number) => c.groups.filter((g) => g.section === section).flatMap((g) => g.items.map((it) => it.id)).slice(0, n)
+
+describe('mock-test-1 content', () => {
+  const c = mockTest1
+  it('passes every check', () => expect(checkContent(c, onDisk)).toEqual([]))
+
+  it('has 9 tasks, 48 items, in the order of the paper (T01, T13)', () => {
+    expect(c).toMatchObject({ title: 'Mock Test 1', timeLimitMin: 40, soundCheck: '/content/sound-check.mp3' })
+    expect(c.notAssessed).toBeUndefined()
+    expect(sizes(c)).toEqual([5, 5, 8, 5, 5, 5, 5, 5, 5])
+    expect(perSection(c)).toEqual({ Listening: 10, 'Reading & Writing': 38 })
+    expect(c.groups.map((g) => g.type)).toEqual(['match', 'colour', 'choice', 'spell', 'choice', 'write', 'spell', 'choice', 'choice'])
+    expect(c.groups.map((g) => g.id)).toEqual(['M1.L1', 'M1.L2', 'M1.R1', 'M1.R2', 'M1.R3', 'M1.R4', 'M1.R5', 'M1.R6', 'M1.R7'])
+    expect(byId<SpellGroup>(c, 'M1.R5').join).toBe('words')
+    expect(byId(c, 'M1.R7').image!.src).toBe('/content/mock-test-1/beach.jpg')
+    expect(byId(c, 'M1.R4').items[0].source).toEqual({ doc: 'M1', where: 'Part 2 · Task 4', question: '1' })
+  })
+
+  it('keeps each listening bundle whole', () => {
+    expect([byId(c, 'M1.L1').audio!.src, byId(c, 'M1.L1').image!.src]).toEqual(['/content/mock-test-1/task-1.mp3', '/content/mock-test-1/street.jpg'])
+    expect([byId(c, 'M1.L2').audio!.src, byId(c, 'M1.L2').image!.src]).toEqual(['/content/mock-test-1/task-2.mp3', '/content/mock-test-1/objects.jpg'])
+    expect(c.groups.flatMap((g) => g.items).some((it) => it.clip)).toBe(false)
+  })
+
+  it('matches the answer table in PHASE-2 §3.1', () => {
+    const m = group(c, 'match')
+    expect(m.items.map((it) => m.key[it.ref!])).toEqual(['red-dress-girl', 'reading-girl', 'dog-boy', 'skateboard-boy', 'black-hair-boy'])
+    expect(m.items.map((it) => it.ref)).toEqual(['Alice', 'Jill', 'Tom', 'Dan', 'Matt'])
+    expect(m.names).toContain('Bill')
+    expect(m.example).toEqual({ name: 'Nick' })
+    const col = group(c, 'colour')
+    expect(col.items.map((it) => col.key[it.ref!])).toEqual(['red', 'green', 'orange', 'purple', 'pink'])
+    expect(keys(c, 'M1.R1')).toEqual(['a jet', 'a king', 'shorts', 'a goat', 'catch', 'a diamond', 'cook', 'a crown'])
+    expect(keys(c, 'M1.R2')).toEqual(['duck', 'T-shirt', 'tent', 'jeans', 'pilot'])
+    expect(keys(c, 'M1.R3')).toEqual(['✓', '✗', '✓', '✗', '✓'])
+    expect(keys(c, 'M1.R4')).toEqual(['boots', 'mud', 'hen', 'clown', 'dress'])
+    expect(keys(c, 'M1.R5')).toEqual(['He is catching a ball.', 'The duck is on the chair.', 'I am wearing shorts.', 'Can you throw a ball?', 'What is she wearing?'])
+    expect(keys(c, 'M1.R6').map((k) => k[0])).toEqual(['C', 'E', 'A', 'F', 'B'])
+    expect(keys(c, 'M1.R7')).toEqual(['NO', 'NO', 'YES', 'YES', 'NO'])
+  })
+
+  it('keeps the words of the paper', () => {
+    const r5 = byId<SpellGroup>(c, 'M1.R5').items[0]
+    expect(r5.tiles.map((t) => t.text)).toEqual(['is', 'He', 'a ball.', 'catching'])
+    const r6 = byId<ChoiceGroup>(c, 'M1.R6')
+    expect(r6.example).toBe('What’s your name? → D. My name’s Lucy.')
+    expect(r6.options).not.toContain('D. My name’s Lucy.')
+    expect(r6.unique).toBe(true)
+  })
+
+  it('scores 48/48 from the key, 39/48 with 8 + 31 right, and 48 blanks when empty (§5.2)', () => {
+    expect(score(c, keyAnswers(c))).toMatchObject({ correct: 48, wrong: 0, blank: 0, total: 48 })
+    const s = score(c, spoil(c, keyAnswers(c), [...first(c, 'Listening', 2), ...first(c, 'Reading & Writing', 7)]))
+    expect(s).toMatchObject({ correct: 39, wrong: 9, blank: 0, total: 48 })
+    expect(s.sections).toEqual({ Listening: { correct: 8, total: 10 }, 'Reading & Writing': { correct: 31, total: 38 } })
+    expect(score(c, {})).toMatchObject({ correct: 0, wrong: 0, blank: 48 })
+  })
+})
+
+describe('mock-test-2 content', () => {
+  const c = mockTest2
+  it('passes every check', () => expect(checkContent(c, onDisk)).toEqual([]))
+
+  it('has 8 tasks, 43 items, in the order of the paper (T01, T11, T13)', () => {
+    expect(c).toMatchObject({ title: 'Mock Test 2', timeLimitMin: 40, soundCheck: '/content/sound-check.mp3', notAssessed: ['Speaking'] })
+    expect(sizes(c)).toEqual([5, 5, 8, 5, 5, 5, 5, 5])
+    expect(perSection(c)).toEqual({ Listening: 10, 'Reading & Writing': 33 })
+    expect(c.groups.map((g) => g.type)).toEqual(['match', 'colour', 'choice', 'spell', 'choice', 'write', 'choice', 'choice'])
+    expect(c.groups.some((g) => g.type === 'spell' && g.join === 'words')).toBe(false)
+    expect(byId(c, 'M2.R6').image!.src).toBe('/content/mock-test-2/farm.jpg')
+    expect(byId(c, 'M2.R3').items[2].id).toBe('M2.R3.03')
+  })
+
+  it('uses Track 07 with the classroom for task 1, not Track 10 (T03), and plays whole tracks', () => {
+    expect([byId(c, 'M2.L1').audio!.src, byId(c, 'M2.L1').image!.src]).toEqual(['/content/discovery-garden/track-07.mp3', '/content/discovery-garden/classroom.jpg'])
+    expect([byId(c, 'M2.L2').audio!.src, byId(c, 'M2.L2').image!.src]).toEqual(['/content/discovery-garden/track-10.mp3', '/content/discovery-garden/trucks.jpg'])
+    expect(c.groups.flatMap((g) => g.items).some((it) => it.clip)).toBe(false)
+    expect(group(c, 'match').example.person!.id).toBe('kim')
+    expect(group(c, 'colour').example).toMatchObject({ colour: 'red', target: { id: 'next-to-tree' } })
+  })
+
+  it('matches the answer table in PHASE-2 §3.2', () => {
+    const m = group(c, 'match')
+    expect(m.items.map((it) => [it.ref, m.key[it.ref!]])).toEqual([['Anna', 'board-girl'], ['Lucy', 'teacher'], ['Tom', 'hand-up-boy'], ['Sue', 'bag-girl'], ['Bill', 'book-boy']])
+    const col = group(c, 'colour')
+    expect(col.items.map((it) => col.key[it.ref!])).toEqual(['blue', 'orange', 'purple', 'yellow', 'pink'])
+    expect(keys(c, 'M2.R1')).toEqual(['a dress', 'a shirt', 'trousers', 'a hat', 'clown', 'princess', 'king', 'cook'])
+    expect(byId<ChoiceGroup>(c, 'M2.R1').items.map((it) => 'AB'[it.options!.indexOf(it.key)])).toEqual(['A', 'B', 'A', 'A', 'A', 'A', 'A', 'A'])
+    expect(keys(c, 'M2.R2')).toEqual(['cow', 'goat', 'skirt', 'crown', 'tractor'])
+    expect(keys(c, 'M2.R3')).toEqual(['✓', '✓', '✗', '✓', '✓'])
+    expect(keys(c, 'M2.R4')).toEqual(['feeding', 'picking', 'driving', 'egg', 'triangle'])
+    expect(keys(c, 'M2.R5')).toEqual(['She is picking strawberries.', 'It’s a blue rectangle.', 'There are four.', 'No, I’m not.', 'They are planting seeds.'])
+    expect(keys(c, 'M2.R6')).toEqual(['YES', 'YES', 'NO', 'NO', 'YES'])
+  })
+
+  it('keeps the example answer out of the options', () => {
+    const r5 = byId<ChoiceGroup>(c, 'M2.R5')
+    expect(r5.example).toBe('Are you planting seeds? → Yes, I am!')
+    expect(r5.options).not.toContain('Yes, I am!')
+  })
+
+  it('scores 43/43 from the key, 41/43 with 9 + 32 right, and 43 blanks when empty (§5.2)', () => {
+    expect(score(c, keyAnswers(c))).toMatchObject({ correct: 43, total: 43 })
+    const s = score(c, spoil(c, keyAnswers(c), [...first(c, 'Listening', 1), ...first(c, 'Reading & Writing', 1)]))
+    expect(s).toMatchObject({ correct: 41, wrong: 2, total: 43 })
+    expect(s.sections).toEqual({ Listening: { correct: 9, total: 10 }, 'Reading & Writing': { correct: 32, total: 33 } })
+    expect(score(c, {})).toMatchObject({ correct: 0, blank: 43 })
+  })
+})
+
+describe('science-mini-test content', () => {
+  const c = scienceMiniTest
+  it('passes every check', () => expect(checkContent(c, onDisk)).toEqual([]))
+
+  it('has 8 tasks, 30 items: Living things 9, Sound 11, Materials 10 (T01)', () => {
+    expect(c.title).toBe('Science Mini Test')
+    expect([c.timeLimitMin, c.soundCheck, c.notAssessed]).toEqual([undefined, undefined, undefined])
+    expect(sizes(c)).toEqual([3, 2, 4, 7, 4, 4, 4, 2])
+    expect(perSection(c)).toEqual({ 'Living things': 9, Sound: 11, Materials: 10 })
+    expect(c.groups.map((g) => g.type)).toEqual(['choice', 'choice', 'label', 'choice', 'choice', 'write', 'choice', 'write'])
+    expect(c.groups.map((g) => g.id)).toEqual(['S.A1', 'S.A2', 'S.A3', 'S.B1', 'S.B2', 'S.C1', 'S.C2', 'S.C3'])
+  })
+
+  it('matches the answer table in PHASE-2 §3.3', () => {
+    expect(keys(c, 'S.A1').map((k) => k[0])).toEqual(['L', 'N', 'L'])
+    expect(keys(c, 'S.A2').map((k) => k[0])).toEqual(['P', 'A'])
+    const plant = group(c, 'label')
+    expect(plant.items.map((it) => plant.key[it.ref!])).toEqual(['flower', 'leaf', 'stem', 'roots'])
+    expect(keys(c, 'S.B1')).toEqual(['Yes', 'No', 'Yes', 'No', 'Yes', 'No', 'Yes'])
+    expect(keys(c, 'S.B2')).toEqual(['Loud', 'Quiet', 'Loud', 'Quiet'])
+    expect(keys(c, 'S.C1')).toEqual(['wood', 'metal', 'fabric', 'glass'])
+    expect(byId<WriteGroup>(c, 'S.C1').bank).toEqual(['metal', 'glass', 'wood', 'fabric'])
+    expect(keys(c, 'S.C2')).toEqual(['hard', 'transparent', 'soft', 'waterproof'])
+    expect(keys(c, 'S.C3')).toEqual(['bent', 'twisted'])
+  })
+
+  it('shares the plant picture with Discovery Garden', () => {
+    expect(group(c, 'label').image).toEqual(group(discoveryGarden, 'label').image)
+    expect(group(c, 'label').slots).toEqual(group(discoveryGarden, 'label').slots)
+  })
+
+  it('scores 30/30 from the key, 24/30 with 8 + 9 + 7 right, and 30 blanks when empty (§5.2)', () => {
+    expect(score(c, keyAnswers(c))).toMatchObject({ correct: 30, total: 30 })
+    const s = score(c, spoil(c, keyAnswers(c), [...first(c, 'Living things', 1), ...first(c, 'Sound', 2), ...first(c, 'Materials', 3)]))
+    expect(s).toMatchObject({ correct: 24, wrong: 6, total: 30 })
+    expect(s.sections).toEqual({ 'Living things': { correct: 8, total: 9 }, Sound: { correct: 9, total: 11 }, Materials: { correct: 7, total: 10 } })
+    expect(score(c, {})).toMatchObject({ correct: 0, blank: 30 })
+  })
+})
+
+describe('content files', () => {
+  it('has 121 items in the three practice tests', () => {
+    expect(tests.slice(1).reduce((n, c) => n + c.groups.reduce((m, g) => m + g.items.length, 0), 0)).toBe(121)
+  })
+
+  it('ships only files some content uses', () => {
+    const used = new Set(tests.flatMap(contentFiles))
+    const all = readdirSync('public/content', { recursive: true, withFileTypes: true })
+      .filter((f) => f.isFile())
+      .map((f) => `${f.parentPath.slice('public'.length)}/${f.name}`)
+    expect(all.filter((f) => !used.has(f))).toEqual([])
+  })
 })

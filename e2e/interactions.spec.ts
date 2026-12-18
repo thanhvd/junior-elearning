@@ -207,7 +207,7 @@ test('Spell the Word: take out a middle letter and spell again (P10, P04)', asyn
   const tile = (l: string) => page.getByRole('group', { name: 'Letters' }).getByRole('button', { name: l, exact: true })
   for (const l of ['g', 'a', 'o']) await tile(l).click()
   await page.getByRole('button', { name: 'Remove letter a' }).click()
-  expect((await answers(page)).spell).toEqual(['tile-g', 'tile-o'])
+  expect((await answers(page)).spell).toEqual({ 'M2-RW2-02': ['tile-g', 'tile-o'] })
   await expect(tile('g')).toBeDisabled()
 
   await page.reload() // P04: half-spelt word survives a reload and is not counted
@@ -218,7 +218,7 @@ test('Spell the Word: take out a middle letter and spell again (P10, P04)', asyn
   await expect(page.getByRole('button', { name: 'Remove letter o' })).toBeVisible()
 
   for (const l of ['a', 't']) await tile(l).click()
-  expect((await answers(page)).spell).toEqual(['tile-g', 'tile-o', 'tile-a', 'tile-t'])
+  expect((await answers(page)).spell).toEqual({ 'M2-RW2-02': ['tile-g', 'tile-o', 'tile-a', 'tile-t'] })
   await page.getByRole('button', { name: 'Back to garden' }).click()
   await expect(page.getByRole('button', { name: /Spell the Word/ })).toContainText('1/1 done')
 

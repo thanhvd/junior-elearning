@@ -1,10 +1,11 @@
 import { describe, expect, it } from 'vitest'
-import { discoveryGarden as c } from './content/index.ts'
-import type { GroupAnswer } from './content/types.ts'
+import { discoveryGarden as c, mockTest1, mockTest2, scienceMiniTest } from './content/index.ts'
+import { keyAnswers } from './content/check.ts'
+import type { Content, GroupAnswer, SpellGroup } from './content/types.ts'
 import { applyAction, createDraft, type Action } from './session.ts'
-import { score } from './scoring.ts'
+import { joinTiles, score } from './scoring.ts'
 
-const tiles = (w: string) => [...w].map((l) => `tile-${l}`)
+const tiles = (w: string) => ({ 'M2-RW2-02': [...w].map((l) => `tile-${l}`) })
 const allRight: Record<string, GroupAnswer> = {
   match: { Anna: 'board-girl', Lucy: 'teacher', Tom: 'hand-up-boy', Sue: 'bag-girl', Bill: 'book-boy' },
   colour: { between: 'blue', 'behind-ball-boy': 'orange', 'front-jumping-girl': 'purple', 'in-bag': 'yellow', 'on-wall': 'pink' },
@@ -22,7 +23,7 @@ describe('scoring (P13)', () => {
   it('gives 15/15 when everything is right', () => {
     const s = score(c, allRight)
     expect(s).toMatchObject({ correct: 15, wrong: 0, blank: 0, total: 15 })
-    expect(s.subjects).toEqual({ english: { correct: 11, total: 11 }, science: { correct: 4, total: 4 } })
+    expect(s.sections).toEqual({ English: { correct: 11, total: 11 }, Science: { correct: 4, total: 4 } })
   })
 
   it('gives 0/15 with 15 blanks, not 15 wrong, when nothing is done', () => {
@@ -32,8 +33,8 @@ describe('scoring (P13)', () => {
   it('gives 7/15 with 8 blanks for the review script', () => {
     const s = score(c, reviewScript)
     expect(s).toMatchObject({ correct: 7, wrong: 0, blank: 8 })
-    expect(s.subjects.english).toEqual({ correct: 3, total: 11 })
-    expect(s.subjects.science).toEqual({ correct: 4, total: 4 })
+    expect(s.sections.English).toEqual({ correct: 3, total: 11 })
+    expect(s.sections.Science).toEqual({ correct: 4, total: 4 })
   })
 })
 
@@ -62,7 +63,7 @@ describe('scoring by game', () => {
 
   it('scores each plant box on its own (P11)', () => {
     const s = score(c, { label: { 'box-1': 'flower', 'box-2': 'stem', 'box-3': 'leaf', 'box-4': 'roots' } })
-    expect(s.subjects.science).toEqual({ correct: 2, total: 4 })
+    expect(s.sections.Science).toEqual({ correct: 2, total: 4 })
     expect(s.groups.label).toEqual(['correct', 'wrong', 'wrong', 'correct'])
   })
 
@@ -81,5 +82,55 @@ describe('scoring by game', () => {
     ]
     const play = (as: Action[]) => as.reduce((d, a, i) => applyAction(d, a, c, i), createDraft('p1', c, 0)).answers
     expect(score(c, play(messy))).toEqual(score(c, play(forward)))
+  })
+})
+
+describe('scoring the practice tests', () => {
+  const one = (content: Content, groupId: string, answer: GroupAnswer, i = 0) => score(content, { [groupId]: answer }).groups[groupId][i]
+
+  it('keeps the dash of T-shirt fixed, and two t tiles are the same (T09)', () => {
+    const r2 = mockTest1.groups.find((g) => g.id === 'M1.R2') as SpellGroup
+    const id = (item: number, text: string, nth = 0) => r2.items[item].tiles.filter((t) => t.text === text)[nth].id
+    const shirt = ['T', 's', 'h', 'i', 'r', 't'].map((l) => id(1, l))
+    expect(joinTiles(r2.items[1], shirt, 'letters')).toBe('T-shirt')
+    expect(one(mockTest1, 'M1.R2', { 'M1.R2.02': shirt }, 1)).toBe('correct')
+    const tent = (first: number) => [id(2, 't', first), id(2, 'e'), id(2, 'n'), id(2, 't', 1 - first)]
+    expect(one(mockTest1, 'M1.R2', { 'M1.R2.03': tent(0) }, 2)).toBe('correct')
+    expect(one(mockTest1, 'M1.R2', { 'M1.R2.03': tent(1) }, 2)).toBe('correct')
+  })
+
+  it('joins words with no space before the question mark (T11)', () => {
+    const r5 = mockTest1.groups.find((g) => g.id === 'M1.R5') as SpellGroup
+    const it = r5.items[4]
+    const order = ['What', 'is', 'she', 'wearing', '?'].map((w) => it.tiles.find((t) => t.text === w)!.id)
+    expect(joinTiles(it, order, 'words')).toBe('What is she wearing?')
+    expect(one(mockTest1, 'M1.R5', { 'M1.R5.05': order }, 4)).toBe('correct')
+    expect(one(mockTest1, 'M1.R5', { 'M1.R5.05': order.slice(0, 4) }, 4)).toBe('blank')
+  })
+
+  it('fills the missing letters into the mask (T10)', () => {
+    const boots = (raw: string) => one(mockTest1, 'M1.R4', { 'M1.R4.01': raw })
+    expect(boots('o')).toBe('blank')
+    expect(boots('oo')).toBe('correct')
+    expect(boots('oa')).toBe('wrong')
+  })
+
+  it('trims typed words and ignores case, but never fixes spelling', () => {
+    const chair = (raw: string) => one(scienceMiniTest, 'S.C1', { 'S.C1.01': raw })
+    expect(chair(' Wood ')).toBe('correct')
+    expect(chair('wod')).toBe('wrong')
+    expect(chair('  ')).toBe('blank')
+  })
+
+  it('scores the two M2.R3 keys the parent confirmed (T19)', () => {
+    const r3 = (a: string, b: string) => score(mockTest2, { 'M2.R3': { 'M2.R3.03': a, 'M2.R3.05': b } }).groups['M2.R3']
+    expect(r3('✗', '✓')).toEqual(['blank', 'blank', 'correct', 'blank', 'correct'])
+    expect(r3('✓', '✗')).toEqual(['blank', 'blank', 'wrong', 'blank', 'wrong'])
+  })
+
+  it('scores question–answer pairs one by one', () => {
+    const k = (keyAnswers(mockTest1)['M1.R6'] as Record<string, string>)
+    const s = score(mockTest1, { 'M1.R6': { ...k, 'M1.R6.04': k['M1.R6.05'], 'M1.R6.05': k['M1.R6.04'] } }).groups['M1.R6']
+    expect(s).toEqual(['correct', 'correct', 'correct', 'wrong', 'wrong'])
   })
 })

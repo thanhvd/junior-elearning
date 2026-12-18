@@ -1,0 +1,274 @@
+{
+  "testId": "science-mini-test",
+  "title": "Science Mini Test",
+  "contentVersion": "2026-12-19.1",
+  "groups": [
+    {
+      "id": "S.A1",
+      "type": "choice",
+      "subject": "science",
+      "section": "Living things",
+      "title": "Write L (living) or N (non-living).",
+      "instruction": "Tap L or N.",
+      "source": {"doc": "S", "where": "Page 17 · Mini Test A · Task 1"},
+      "options": ["L · Living", "N · Non-living"],
+      "items": [
+        {
+          "id": "S.A1.01",
+          "source": {"doc": "S", "where": "Page 17 · Mini Test A · Task 1", "question": "1"},
+          "image": "/content/science-mini-test/fish.jpg",
+          "key": "L · Living"
+        },
+        {
+          "id": "S.A1.02",
+          "source": {"doc": "S", "where": "Page 17 · Mini Test A · Task 1", "question": "2"},
+          "image": "/content/science-mini-test/rock.jpg",
+          "key": "N · Non-living"
+        },
+        {
+          "id": "S.A1.03",
+          "source": {"doc": "S", "where": "Page 17 · Mini Test A · Task 1", "question": "3"},
+          "image": "/content/science-mini-test/cat.jpg",
+          "key": "L · Living"
+        }
+      ]
+    },
+    {
+      "id": "S.A2",
+      "type": "choice",
+      "subject": "science",
+      "section": "Living things",
+      "title": "Write A (animal) or P (plant).",
+      "instruction": "Tap A or P.",
+      "source": {"doc": "S", "where": "Page 17 · Mini Test A · Task 2"},
+      "options": ["A · Animal", "P · Plant"],
+      "items": [
+        {
+          "id": "S.A2.01",
+          "source": {"doc": "S", "where": "Page 17 · Mini Test A · Task 2", "question": "4"},
+          "image": "/content/science-mini-test/tree.jpg",
+          "key": "P · Plant"
+        },
+        {
+          "id": "S.A2.02",
+          "source": {"doc": "S", "where": "Page 17 · Mini Test A · Task 2", "question": "5"},
+          "image": "/content/science-mini-test/lion.jpg",
+          "key": "A · Animal"
+        }
+      ]
+    },
+    {
+      "id": "S.A3",
+      "type": "label",
+      "subject": "science",
+      "section": "Living things",
+      "title": "Label the plant.",
+      "instruction": "Pick a word. Then tap the right box.",
+      "source": {"doc": "S", "where": "Page 17 · Mini Test A · Task 3"},
+      "image": {"src": "/content/discovery-garden/plant.png", "alt": "A plant with four numbered boxes."},
+      "labels": [{"id": "leaf", "word": "leaf"}, {"id": "roots", "word": "roots"}, {"id": "flower", "word": "flower"}, {"id": "stem", "word": "stem"}],
+      "slots": [
+        {"id": "box-1", "label": "Box 1", "at": [0.12, 0.135]},
+        {"id": "box-2", "label": "Box 2", "at": [0.88, 0.312]},
+        {"id": "box-3", "label": "Box 3", "at": [0.12, 0.577]},
+        {"id": "box-4", "label": "Box 4", "at": [0.88, 0.843]}
+      ],
+      "key": {"box-1": "flower", "box-2": "leaf", "box-3": "stem", "box-4": "roots"},
+      "items": [
+        {"id": "S.A3.01", "ref": "box-1", "source": {"doc": "S", "where": "Page 17 · Mini Test A · Task 3", "question": "1"}},
+        {"id": "S.A3.02", "ref": "box-2", "source": {"doc": "S", "where": "Page 17 · Mini Test A · Task 3", "question": "2"}},
+        {"id": "S.A3.03", "ref": "box-3", "source": {"doc": "S", "where": "Page 17 · Mini Test A · Task 3", "question": "3"}},
+        {"id": "S.A3.04", "ref": "box-4", "source": {"doc": "S", "where": "Page 17 · Mini Test A · Task 3", "question": "4"}}
+      ]
+    },
+    {
+      "id": "S.B1",
+      "type": "choice",
+      "subject": "science",
+      "section": "Sound",
+      "title": "Can it usually make a sound? Tick Yes or No.",
+      "instruction": "Tap Yes or No.",
+      "source": {"doc": "S", "where": "Page 18 · Mini Test B · Task 1"},
+      "options": ["Yes", "No"],
+      "items": [
+        {
+          "id": "S.B1.01",
+          "source": {"doc": "S", "where": "Page 18 · Mini Test B · Task 1", "question": "1"},
+          "image": "/content/science-mini-test/television.jpg",
+          "key": "Yes"
+        },
+        {
+          "id": "S.B1.02",
+          "source": {"doc": "S", "where": "Page 18 · Mini Test B · Task 1", "question": "2"},
+          "image": "/content/science-mini-test/chair.jpg",
+          "key": "No"
+        },
+        {
+          "id": "S.B1.03",
+          "source": {"doc": "S", "where": "Page 18 · Mini Test B · Task 1", "question": "3"},
+          "image": "/content/science-mini-test/bird.jpg",
+          "key": "Yes"
+        },
+        {
+          "id": "S.B1.04",
+          "source": {"doc": "S", "where": "Page 18 · Mini Test B · Task 1", "question": "4"},
+          "image": "/content/science-mini-test/water-bottle.jpg",
+          "key": "No"
+        },
+        {
+          "id": "S.B1.05",
+          "source": {"doc": "S", "where": "Page 18 · Mini Test B · Task 1", "question": "5"},
+          "image": "/content/science-mini-test/car.jpg",
+          "key": "Yes"
+        },
+        {
+          "id": "S.B1.06",
+          "source": {"doc": "S", "where": "Page 18 · Mini Test B · Task 1", "question": "6"},
+          "image": "/content/science-mini-test/rock.jpg",
+          "key": "No"
+        },
+        {
+          "id": "S.B1.07",
+          "source": {"doc": "S", "where": "Page 18 · Mini Test B · Task 1", "question": "7"},
+          "image": "/content/science-mini-test/phone.jpg",
+          "key": "Yes"
+        }
+      ]
+    },
+    {
+      "id": "S.B2",
+      "type": "choice",
+      "subject": "science",
+      "section": "Sound",
+      "title": "Circle Loud or Quiet.",
+      "instruction": "Tap Loud or Quiet.",
+      "source": {"doc": "S", "where": "Page 18 · Mini Test B · Task 2"},
+      "options": ["Loud", "Quiet"],
+      "items": [
+        {
+          "id": "S.B2.01",
+          "source": {"doc": "S", "where": "Page 18 · Mini Test B · Task 2", "question": "8"},
+          "prompt": "A fire engine siren",
+          "key": "Loud"
+        },
+        {
+          "id": "S.B2.02",
+          "source": {"doc": "S", "where": "Page 18 · Mini Test B · Task 2", "question": "9"},
+          "prompt": "A ticking clock",
+          "key": "Quiet"
+        },
+        {
+          "id": "S.B2.03",
+          "source": {"doc": "S", "where": "Page 18 · Mini Test B · Task 2", "question": "10"},
+          "prompt": "A balloon popping",
+          "key": "Loud"
+        },
+        {
+          "id": "S.B2.04",
+          "source": {"doc": "S", "where": "Page 18 · Mini Test B · Task 2", "question": "11"},
+          "prompt": "A quiet whisper",
+          "key": "Quiet"
+        }
+      ]
+    },
+    {
+      "id": "S.C1",
+      "type": "write",
+      "subject": "science",
+      "section": "Materials",
+      "title": "Write the material.",
+      "instruction": "Type the material.",
+      "source": {"doc": "S", "where": "Page 19 · Mini Test C · Task 1"},
+      "bank": ["metal", "glass", "wood", "fabric"],
+      "items": [
+        {
+          "id": "S.C1.01",
+          "source": {"doc": "S", "where": "Page 19 · Mini Test C · Task 1", "question": "1"},
+          "image": "/content/science-mini-test/chair.jpg",
+          "key": "wood"
+        },
+        {
+          "id": "S.C1.02",
+          "source": {"doc": "S", "where": "Page 19 · Mini Test C · Task 1", "question": "2"},
+          "image": "/content/science-mini-test/can.jpg",
+          "key": "metal"
+        },
+        {
+          "id": "S.C1.03",
+          "source": {"doc": "S", "where": "Page 19 · Mini Test C · Task 1", "question": "3"},
+          "image": "/content/science-mini-test/t-shirt.jpg",
+          "key": "fabric"
+        },
+        {
+          "id": "S.C1.04",
+          "source": {"doc": "S", "where": "Page 19 · Mini Test C · Task 1", "question": "4"},
+          "image": "/content/science-mini-test/cup.jpg",
+          "key": "glass"
+        }
+      ]
+    },
+    {
+      "id": "S.C2",
+      "type": "choice",
+      "subject": "science",
+      "section": "Materials",
+      "title": "Circle one correct property.",
+      "instruction": "Tap the correct word.",
+      "source": {"doc": "S", "where": "Page 19 · Mini Test C · Task 2"},
+      "items": [
+        {
+          "id": "S.C2.01",
+          "source": {"doc": "S", "where": "Page 19 · Mini Test C · Task 2", "question": "5"},
+          "image": "/content/science-mini-test/rock.jpg",
+          "options": ["hard", "soft"],
+          "key": "hard"
+        },
+        {
+          "id": "S.C2.02",
+          "source": {"doc": "S", "where": "Page 19 · Mini Test C · Task 2", "question": "6"},
+          "image": "/content/science-mini-test/cup.jpg",
+          "options": ["transparent", "dull"],
+          "key": "transparent"
+        },
+        {
+          "id": "S.C2.03",
+          "source": {"doc": "S", "where": "Page 19 · Mini Test C · Task 2", "question": "7"},
+          "image": "/content/science-mini-test/socks.jpg",
+          "options": ["soft", "hard"],
+          "key": "soft"
+        },
+        {
+          "id": "S.C2.04",
+          "source": {"doc": "S", "where": "Page 19 · Mini Test C · Task 2", "question": "8"},
+          "image": "/content/science-mini-test/plastic-bag.jpg",
+          "options": ["waterproof", "absorbent"],
+          "key": "waterproof"
+        }
+      ]
+    },
+    {
+      "id": "S.C3",
+      "type": "write",
+      "subject": "science",
+      "section": "Materials",
+      "title": "Write bent or twisted.",
+      "instruction": "Type bent or twisted.",
+      "source": {"doc": "S", "where": "Page 19 · Mini Test C · Task 3"},
+      "bank": ["bent", "twisted"],
+      "items": [
+        {
+          "id": "S.C3.01",
+          "source": {"doc": "S", "where": "Page 19 · Mini Test C · Task 3", "question": "9"},
+          "image": "/content/science-mini-test/bent.jpg",
+          "key": "bent"
+        },
+        {
+          "id": "S.C3.02",
+          "source": {"doc": "S", "where": "Page 19 · Mini Test C · Task 3", "question": "10"},
+          "image": "/content/science-mini-test/twisted.jpg",
+          "key": "twisted"
+        }
+      ]
+    }
+  ]
+}

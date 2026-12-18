@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { discoveryGarden as c } from './content/index.ts'
+import { discoveryGarden as c, mockTest1, scienceMiniTest } from './content/index.ts'
 import { attemptKey, buildRecord, isSubmitted, listAttempts, saveAgain, submit, type AttemptRecord } from './attempts.ts'
 import { fakeBackend } from './fake-backend.ts'
 import { applyAction, createDraft, draftKey, type Action, type Draft } from './session.ts'
@@ -36,8 +36,29 @@ describe('submitted record', () => {
     expect(rows('spell')[0]).toMatchObject({ given: null, answer: 'goat', status: 'blank' })
     expect(rows('label')[1]).toEqual({ label: 'Box 2', given: 'stem', answer: 'leaf', status: 'wrong' })
     expect(r.score).toMatchObject({ correct: 2, wrong: 3, blank: 10, total: 15 })
-    expect(r.score.subjects.science).toEqual({ correct: 2, total: 4 })
+    expect(r.score.sections?.Science).toEqual({ correct: 2, total: 4 })
     expect(r).toMatchObject({ attemptId: swapped.attemptId, profileId: 'p1', contentVersion: c.contentVersion, startedAt: 0, submittedAt: 5 })
+  })
+})
+
+describe('submitted record for the practice tests', () => {
+  it('keeps the text of choice, missing-letter, typed and tile rows', () => {
+    const d = applyAction(
+      applyAction(createDraft('p1', mockTest1, 0), { type: 'set', groupId: 'M1.R3', key: 'M1.R3.03', value: '✓' }, mockTest1, 1),
+      { type: 'type', groupId: 'M1.R4', itemId: 'M1.R4.01', text: 'oo' }, mockTest1, 2)
+    const r = buildRecord(d, mockTest1, 5)
+    const rows = (id: string) => r.groups.find((g) => g.id === id)!.rows
+    const shown = (row: { label: string; given: string | null }) => `${row.label} · ${row.given ?? 'Skipped'}`
+    expect(shown(rows('M1.R3')[2])).toBe('3. The dog is under the bridge. · ✓')
+    expect(rows('M1.R3')[2]).toMatchObject({ answer: '✓', status: 'correct' })
+    expect(rows('M1.R3')[1]).toMatchObject({ label: '2. The man is wearing a red hat.', given: null, answer: '✗', status: 'blank' })
+    expect(shown(rows('M1.R4')[0])).toBe('Question 1 · boots')
+    expect(rows('M1.R5')[0]).toMatchObject({ label: 'Question 1', given: null, answer: 'He is catching a ball.' })
+    expect(r.score).toMatchObject({ correct: 2, wrong: 0, blank: 46, total: 48 })
+    expect(r.score.sections).toEqual({ Listening: { correct: 0, total: 10 }, 'Reading & Writing': { correct: 2, total: 38 } })
+
+    const typed = buildRecord(applyAction(createDraft('p1', scienceMiniTest, 0), { type: 'type', groupId: 'S.C1', itemId: 'S.C1.01', text: ' Wood ' }, scienceMiniTest, 1), scienceMiniTest, 2)
+    expect(typed.groups.find((g) => g.id === 'S.C1')!.rows[0]).toEqual({ label: 'Question 1', given: ' Wood ', answer: 'wood', status: 'correct' })
   })
 })
 

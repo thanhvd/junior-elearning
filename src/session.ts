@@ -1,6 +1,6 @@
 import type { Content, Group, GroupAnswer, MapAnswer, SpellAnswer } from './content/types.ts'
 import { newId } from './profiles.ts'
-import { answered } from './scoring.ts'
+import { answered, blanks } from './scoring.ts'
 
 export interface Draft {
   attemptId: string
@@ -21,9 +21,10 @@ export interface Draft {
 export type Action =
   | { type: 'set'; groupId: string; key: string; value: string }
   | { type: 'clear'; groupId: string; key: string }
-  | { type: 'place-tile'; groupId: string; tileId: string }
-  | { type: 'remove-tile'; groupId: string; index: number }
-  | { type: 'reset-tiles'; groupId: string }
+  | { type: 'place-tile'; groupId: string; itemId: string; tileId: string }
+  | { type: 'remove-tile'; groupId: string; itemId: string; index: number }
+  | { type: 'reset-tiles'; groupId: string; itemId: string }
+  | { type: 'type'; groupId: string; itemId: string; text: string }
   | { type: 'go'; stageId: string; question: number }
 
 export const draftKey = (profileId: string, testId: string) => `${profileId}:draft:${testId}`
@@ -44,8 +45,19 @@ export function createDraft(profileId: string, content: Content, now = Date.now(
   }
 }
 
+/** Drafts saved before spell groups had several items kept one tile list for the group: it belongs to the first item. */
+export function upgradeDraft(d: Draft, content: Content): Draft {
+  let answers = d.answers
+  for (const g of content.groups)
+    if (g.type === 'spell' && Array.isArray(answers[g.id])) answers = { ...answers, [g.id]: { [g.items[0].id]: answers[g.id] as unknown as string[] } }
+  return answers === d.answers ? d : { ...d, answers, contentVersion: content.contentVersion }
+}
+
 const mapOf = (d: Draft, g: Group) => (d.answers[g.id] as MapAnswer | undefined) ?? {}
-const tilesOf = (d: Draft, g: Group) => (d.answers[g.id] as SpellAnswer | undefined) ?? []
+const without = (map: MapAnswer, key: string) => {
+  const { [key]: _, ...rest } = map
+  return rest
+}
 
 /** Pure. Returns the same draft object when the action is refused. */
 export function applyAction(d: Draft, a: Action, content: Content, now = Date.now()): Draft {
@@ -63,21 +75,34 @@ export function applyAction(d: Draft, a: Action, content: Content, now = Date.no
 
 function nextAnswer(g: Group, d: Draft, a: Action): GroupAnswer | null {
   if (g.type === 'spell') {
-    const tiles = tilesOf(d, g)
+    if (a.type !== 'place-tile' && a.type !== 'remove-tile' && a.type !== 'reset-tiles') return null
+    const item = g.items.find((it) => it.id === a.itemId)
+    if (!item) return null
+    const all = (d.answers[g.id] as SpellAnswer | undefined) ?? {}
+    const tiles = all[item.id] ?? []
+    let next: string[] | null = null
     if (a.type === 'place-tile') {
-      const ok = g.tiles.some((t) => t.id === a.tileId) && !tiles.includes(a.tileId) && tiles.length < g.key.length
-      return ok ? [...tiles, a.tileId] : null
-    }
-    if (a.type === 'remove-tile') return a.index in tiles ? tiles.filter((_, i) => i !== a.index) : null
-    if (a.type === 'reset-tiles') return []
-    return null
+      const ok = item.tiles.some((t) => t.id === a.tileId) && !tiles.includes(a.tileId) && tiles.length < item.tiles.length
+      next = ok ? [...tiles, a.tileId] : null
+    } else if (a.type === 'remove-tile') next = a.index in tiles ? tiles.filter((_, i) => i !== a.index) : null
+    else next = []
+    return next && { ...all, [item.id]: next }
+  }
+  const map = mapOf(d, g)
+  if (g.type === 'write') {
+    const item = a.type === 'type' && g.items.find((it) => it.id === a.itemId)
+    if (!item) return null
+    // With a mask, keep only letters a–z, lower case, one per blank. Without, keep what was typed.
+    const text = item.mask ? a.text.toLowerCase().replace(/[^a-z]/g, '').slice(0, blanks(item.mask)) : a.text.slice(0, 24)
+    if (text === '') return item.id in map ? without(map, item.id) : null
+    return { ...map, [item.id]: text }
   }
   if (a.type !== 'set' && a.type !== 'clear') return null
-  const map = mapOf(d, g)
-  if (a.type === 'clear') {
-    if (!(a.key in map)) return null
-    const { [a.key]: _, ...rest } = map
-    return rest
+  if (a.type === 'clear') return a.key in map ? without(map, a.key) : null
+  if (g.type === 'choice') {
+    const item = g.items.find((it) => it.id === a.key)
+    const taken = g.unique && Object.entries(map).some(([id, v]) => v === a.value && id !== a.key) // one answer per question
+    return item && (item.options ?? g.options)?.includes(a.value) && !taken ? { ...map, [a.key]: a.value } : null
   }
   const valid =
     g.type === 'match'
@@ -89,8 +114,8 @@ function nextAnswer(g: Group, d: Draft, a: Action): GroupAnswer | null {
   return valid ? { ...map, [a.key]: a.value } : null
 }
 
-/** How many questions the stage navigator shows. Label and spell are one screen each. */
-export const questionCount = (g: Group) => (g.type === 'match' || g.type === 'colour' ? g.items.length : 1)
+/** How many questions the stage navigator shows. Label is one screen; every other item is one question. */
+export const questionCount = (g: Group) => (g.type === 'label' ? 1 : g.items.length)
 
 /** Items with an answer, right or wrong, by the scoring rule for blank. */
 export const progress = (g: Group, answer: GroupAnswer | undefined) => answered(g, answer).filter(Boolean).length

@@ -90,8 +90,8 @@ export function Results(props: {
         </div>
         <div>
           <b>
-            {Object.entries(s.subjects)
-              .map(([sub, t]) => `${subjectName(sub)} ${t.correct}/${t.total}`)
+            {Object.entries(s.sections ?? s.subjects ?? {})
+              .map(([name, t]) => `${s.sections ? name : subjectName(name)} ${t.correct}/${t.total}`)
               .join(' · ')}
           </b>
           <p>

@@ -1,11 +1,13 @@
 {
   "testId": "discovery-garden",
-  "contentVersion": "2026-12-19.2",
+  "title": "Discovery Garden",
+  "contentVersion": "2026-12-19.3",
   "groups": [
     {
       "id": "match",
       "type": "match",
       "subject": "english",
+      "section": "English",
       "title": "Listen and Match",
       "instruction": "Listen. Tap a name. Then tap the right person.",
       "source": { "doc": "M2", "where": "Page 1 · Listening Task 1 · Track 07" },
@@ -34,6 +36,7 @@
       "id": "colour",
       "type": "colour",
       "subject": "english",
+      "section": "English",
       "title": "Listen and Colour",
       "instruction": "Pick a colour. Then tap the right lorry.",
       "source": { "doc": "M2", "where": "Page 1 · Listening Task 2 · Track 10 (recorded as Part 4)" },
@@ -62,25 +65,31 @@
       "id": "spell",
       "type": "spell",
       "subject": "english",
+      "section": "English",
       "title": "Spell the Word",
       "instruction": "Tap the letters to spell the animal’s name.",
       "source": { "doc": "M2", "where": "Page 2 · Task 2", "question": "2" },
       "image": { "src": "/content/discovery-garden/goat.jpg", "alt": "An animal to name." },
-      "tiles": [
-        { "id": "tile-t", "letter": "t" },
-        { "id": "tile-g", "letter": "g" },
-        { "id": "tile-o", "letter": "o" },
-        { "id": "tile-a", "letter": "a" }
-      ],
-      "key": "goat",
+      "join": "letters",
       "items": [
-        { "id": "M2-RW2-02", "source": { "doc": "M2", "where": "Page 2 · Task 2", "question": "2" } }
+        {
+          "id": "M2-RW2-02",
+          "source": { "doc": "M2", "where": "Page 2 · Task 2", "question": "2" },
+          "tiles": [
+            { "id": "tile-t", "text": "t" },
+            { "id": "tile-g", "text": "g" },
+            { "id": "tile-o", "text": "o" },
+            { "id": "tile-a", "text": "a" }
+          ],
+          "key": "goat"
+        }
       ]
     },
     {
       "id": "label",
       "type": "label",
       "subject": "science",
+      "section": "Science",
       "title": "Label the Plant",
       "instruction": "Pick a word. Then tap the right box.",
       "source": { "doc": "S", "where": "Page 17 · Mini Test A", "question": "3" },

@@ -1,6 +1,6 @@
 // Submitted attempts: one immutable record per attemptId, readable without the current content.
 import type { Content, Group, GroupAnswer, MapAnswer, SpellAnswer } from './content/types.ts'
-import { score, type Status, type Tally } from './scoring.ts'
+import { fillMask, joinTiles, score, type Status, type Tally } from './scoring.ts'
 import { draftKey, type Draft } from './session.ts'
 import { PREFIX, type Store } from './storage.ts'
 
@@ -21,7 +21,8 @@ export interface AttemptRecord {
   startedAt: number
   submittedAt: number
   answers: Record<string, GroupAnswer>
-  score: Tally & { wrong: number; blank: number; subjects: Record<string, Tally> }
+  /** `sections` since Phase 2; Phase 1 records have `subjects` (english / science) instead. */
+  score: Tally & { wrong: number; blank: number; sections?: Record<string, Tally>; subjects?: Record<string, Tally> }
   groups: { id: string; title: string; subject: string; rows: ReviewRow[] }[]
 }
 
@@ -30,12 +31,20 @@ const cap = (s: string) => s[0].toUpperCase() + s.slice(1)
 
 /** Text for each item, frozen at submit time. */
 function rows(g: Group, answer: GroupAnswer | undefined, statuses: Status[]): ReviewRow[] {
+  const row = (i: number, given: string | null, key: string, prompt?: string): ReviewRow => ({
+    label: prompt ? `${i + 1}. ${prompt}` : `Question ${i + 1}`,
+    given: statuses[i] === 'blank' ? null : given,
+    answer: key,
+    status: statuses[i],
+  })
   if (g.type === 'spell') {
-    const tiles = (answer as SpellAnswer | undefined) ?? []
-    const word = tiles.map((id) => g.tiles.find((t) => t.id === id)?.letter ?? '?').join('')
-    return [{ label: 'Question 1', given: statuses[0] === 'blank' ? null : word, answer: g.key, status: statuses[0] }]
+    const all = (answer as SpellAnswer | undefined) ?? {}
+    return g.items.map((it, i) => row(i, joinTiles(it, all[it.id] ?? [], g.join), it.key))
   }
   const map = (answer as MapAnswer | undefined) ?? {}
+  if (g.type === 'choice') return g.items.map((it, i) => row(i, map[it.id] ?? null, it.key, it.prompt))
+  if (g.type === 'write')
+    return g.items.map((it, i) => row(i, it.mask ? fillMask(it.mask, map[it.id] ?? '') : (map[it.id] ?? null), it.key, it.prompt))
   return g.items.map((it, i) => {
     const ref = it.ref!
     const given = map[ref]
