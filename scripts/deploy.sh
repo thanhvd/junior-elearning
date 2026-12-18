@@ -1,0 +1,80 @@
+#!/usr/bin/env bash
+# Build and publish Little Explorer to the static host (see deploy/README.md).
+#
+#   scripts/deploy.sh                 build, sync dist/ -> deploy/www/, start container
+#   scripts/deploy.sh --check [url]   check the live site (default: the container)
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+COMPOSE="$ROOT/deploy/docker-compose.yml"
+CONTAINER=little-explorer
+
+container_url() {
+  local ip
+  ip="$(docker inspect -f '{{range .NetworkSettings.Networks}}{{.IPAddress}} {{end}}' "$CONTAINER" | awk '{print $1}')"
+  [ -n "$ip" ] || { echo "Container $CONTAINER is not running." >&2; exit 1; }
+  echo "http://$ip"
+}
+
+check() {
+  local base="${1:-$(container_url)}" fails=0
+  base="${base%/}"
+  pass() { echo "PASS  $1"; }
+  fail() { echo "FAIL  $1"; fails=$((fails + 1)); }
+  status() { curl -s -o /dev/null -w '%{http_code}' "$@"; }
+  headers() { curl -s -D - -o /dev/null "$@" | tr -d '\r'; }
+
+  local h
+  h="$(headers "$base/")"
+  grep -q '^HTTP/[0-9.]* 200' <<<"$h" && pass "home page is 200" || fail "home page is 200"
+  grep -qi '^cache-control: no-cache' <<<"$h" && pass "home page is no-cache" || fail "home page is no-cache"
+  grep -qi '^x-robots-tag: noindex, nofollow' <<<"$h" && pass "home page has X-Robots-Tag" || fail "home page has X-Robots-Tag"
+
+  local js
+  js="$(curl -s "$base/" | grep -o '/assets/[^"]*\.js' | head -1)"
+  if [ -n "$js" ]; then
+    h="$(headers "$base$js")"
+    grep -qi '^cache-control:.*max-age=31536000.*immutable' <<<"$h" && pass "$js is immutable" || fail "$js is immutable"
+  else
+    fail "home page links a /assets/*.js file"
+  fi
+
+  local mp3="$base/content/discovery-garden/track-07.mp3"
+  h="$(headers -H 'Range: bytes=100000-' "$mp3")"
+  grep -q '^HTTP/[0-9.]* 206' <<<"$h" && pass "MP3 range request is 206" || fail "MP3 range request is 206"
+  grep -qi '^content-type: audio/mpeg' <<<"$h" && pass "MP3 is audio/mpeg" || fail "MP3 is audio/mpeg"
+  grep -qi '^x-robots-tag: noindex, nofollow' <<<"$h" && pass "content has X-Robots-Tag" || fail "content has X-Robots-Tag"
+
+  local robots
+  robots="$(curl -s "$base/robots.txt")"
+  grep -q '^User-agent: \*' <<<"$robots" && grep -q '^Disallow: /$' <<<"$robots" \
+    && pass "robots.txt disallows all" || fail "robots.txt disallows all"
+
+  local p
+  for p in /docs/PLAN.md /src/main.tsx /.git/config /no-such-page; do
+    [ "$(status "$base$p")" = 404 ] && pass "$p is 404" || fail "$p is 404"
+  done
+
+  if [[ "$base" == https://* ]]; then
+    local http="http://${base#https://}"
+    h="$(headers "$http/")"
+    grep -qE '^HTTP/[0-9.]* 30[18]' <<<"$h" && grep -qi '^location: https://' <<<"$h" \
+      && pass "http redirects to https" || fail "http redirects to https"
+  fi
+
+  echo
+  if [ "$fails" -eq 0 ]; then echo "All checks passed."; else echo "$fails check(s) failed."; exit 1; fi
+}
+
+if [ "${1:-}" = "--check" ]; then
+  check "${2:-}"
+  exit 0
+fi
+
+cd "$ROOT"
+npm run build
+mkdir -p deploy/www
+# New files land first; old ones are removed only at the end.
+rsync -a --delete-delay dist/ deploy/www/
+docker compose -f "$COMPOSE" up -d
+echo "Deployed. Run: scripts/deploy.sh --check"
