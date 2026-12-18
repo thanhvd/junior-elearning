@@ -1,0 +1,108 @@
+import { describe, expect, it } from 'vitest'
+import { discoveryGarden as c } from './content/index.ts'
+import { attemptKey, buildRecord, isSubmitted, listAttempts, saveAgain, submit, type AttemptRecord } from './attempts.ts'
+import { fakeBackend } from './fake-backend.ts'
+import { applyAction, createDraft, draftKey, type Action, type Draft } from './session.ts'
+import { createStore, PREFIX } from './storage.ts'
+
+const play = (actions: Action[], d = createDraft('p1', c, 0)) => actions.reduce((x, a) => applyAction(x, a, c, 1), d)
+const swapped = play([
+  { type: 'set', groupId: 'label', key: 'box-1', value: 'flower' },
+  { type: 'set', groupId: 'label', key: 'box-2', value: 'stem' },
+  { type: 'set', groupId: 'label', key: 'box-3', value: 'leaf' },
+  { type: 'set', groupId: 'label', key: 'box-4', value: 'roots' },
+])
+
+/** A device holding the draft, as the app leaves it after the last answer. */
+function device(d: Draft = swapped) {
+  const b = fakeBackend()
+  const store = createStore(b)
+  store.write(draftKey(d.profileId, d.testId), d)
+  return { b, store }
+}
+const onDevice = (b: ReturnType<typeof fakeBackend>, key: string) => {
+  const raw = b.data.get(PREFIX + key)
+  return raw ? JSON.parse(raw).data : null
+}
+const records = (b: ReturnType<typeof fakeBackend>) => [...b.data.keys()].filter((k) => k.includes(':attempt:'))
+
+describe('submitted record', () => {
+  it('keeps the text of every question, answer and key', () => {
+    const r = buildRecord(play([{ type: 'set', groupId: 'match', key: 'Anna', value: 'hand-up-boy' }], swapped), c, 5)
+    const rows = (id: string) => r.groups.find((g) => g.id === id)!.rows
+    expect(rows('match')[0]).toEqual({ label: 'Question 1', given: 'Anna · Boy with his hand up', answer: 'Anna · Girl writing on the board', status: 'wrong' })
+    expect(rows('match')[1]).toEqual({ label: 'Question 2', given: null, answer: 'Lucy · Teacher', status: 'blank' })
+    expect(rows('colour')[0]).toMatchObject({ given: null, answer: 'Blue · Lorry between the boy and the girl' })
+    expect(rows('spell')[0]).toMatchObject({ given: null, answer: 'goat', status: 'blank' })
+    expect(rows('label')[1]).toEqual({ label: 'Box 2', given: 'stem', answer: 'leaf', status: 'wrong' })
+    expect(r.score).toMatchObject({ correct: 2, wrong: 3, blank: 10, total: 15 })
+    expect(r.score.subjects.science).toEqual({ correct: 2, total: 4 })
+    expect(r).toMatchObject({ attemptId: swapped.attemptId, profileId: 'p1', contentVersion: c.contentVersion, startedAt: 0, submittedAt: 5 })
+  })
+})
+
+describe('submit', () => {
+  it('writes one record, then marks the draft submitted (P14)', () => {
+    const { b, store } = device()
+    const first = submit(store, swapped, c, 9)
+    expect(first).toMatchObject({ saved: true })
+    expect(submit(store, swapped, c, 10)).toBe('stale') // a second tap never makes a second record
+    expect(records(b)).toHaveLength(1)
+    expect(onDevice(b, attemptKey('p1', swapped.attemptId)).submittedAt).toBe(9)
+    expect(onDevice(b, draftKey('p1', c.testId))).toMatchObject({ status: 'submitted', submittedAt: 9 })
+  })
+
+  it('keeps the draft in progress when the record cannot be saved, and saves again later (P15)', () => {
+    const { b, store } = device()
+    b.fail = true
+    const res = submit(store, swapped, c, 9) as { record: AttemptRecord; saved: boolean }
+    expect(res.saved).toBe(false)
+    expect(records(b)).toHaveLength(0)
+    expect(onDevice(b, draftKey('p1', c.testId)).status).toBe('in-progress')
+    expect(listAttempts(store, 'p1')).toHaveLength(1) // still shown in this page
+
+    expect(saveAgain(store, res.record)).toBe(false)
+    b.fail = false
+    expect(saveAgain(store, res.record)).toBe(true)
+    expect(records(b)).toHaveLength(1)
+    expect(onDevice(b, draftKey('p1', c.testId)).status).toBe('submitted')
+  })
+
+  it('never writes over a record another tab saved (P16)', () => {
+    const { b, store } = device()
+    const tabA = createStore(b)
+    expect(submit(tabA, tabA.read<Draft>(draftKey('p1', c.testId))!, c, 9)).toMatchObject({ saved: true })
+    const before = b.data.get(PREFIX + attemptKey('p1', swapped.attemptId))
+    expect(submit(store, swapped, c, 20)).toBe('stale')
+    expect(store.status().stale).toBe(true)
+    expect(b.data.get(PREFIX + attemptKey('p1', swapped.attemptId))).toBe(before)
+    expect(records(b)).toHaveLength(1)
+  })
+
+  it('treats a draft as submitted when its record exists', () => {
+    const { b, store } = device()
+    store.write(attemptKey('p1', swapped.attemptId), buildRecord(swapped, c, 9)) // the draft write never happened
+    expect(onDevice(b, draftKey('p1', c.testId)).status).toBe('in-progress')
+    expect(isSubmitted(createStore(b), swapped)).toBe(true)
+    expect(isSubmitted(createStore(b), createDraft('p1', c, 0))).toBe(false)
+  })
+})
+
+describe('history', () => {
+  it('lists only this player’s rounds, newest first', () => {
+    const { store } = device()
+    const second = createDraft('p1', c, 0, swapped.attemptId)
+    store.write(attemptKey('p1', second.attemptId), buildRecord(second, c, 30))
+    store.write(attemptKey('p1', swapped.attemptId), buildRecord(swapped, c, 10))
+    const other = createDraft('p2', c, 0)
+    store.write(attemptKey('p2', other.attemptId), buildRecord(other, c, 40))
+    store.write(attemptKey('p1', 'forged'), { ...buildRecord(other, c, 50), attemptId: 'forged' }) // profileId p2 under p1
+    const list = listAttempts(store, 'p1')
+    expect(list.map((x) => [x.round, x.record.attemptId])).toEqual([
+      [2, second.attemptId],
+      [1, swapped.attemptId],
+    ])
+    expect(list[0].record.parentAttemptId).toBe(swapped.attemptId)
+    expect(listAttempts(store, 'p3')).toEqual([])
+  })
+})

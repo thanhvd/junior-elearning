@@ -149,6 +149,13 @@ test.describe('Listen and Match', () => {
     await spot(page, 'window-boy').click()
     expect((await answers(page)).match).toEqual({ Lucy: 'teacher', Dan: 'window-boy' })
     await expect(page.getByText(/correct|wrong|well done/i)).toHaveCount(0)
+    // Lucy is the name of question 2, and Dan belongs to no question
+    await expect(page.locator('.num.done')).toHaveCount(1)
+    await expect(page.getByRole('button', { name: 'Question 2, answered' })).toBeVisible()
+    await page.getByRole('button', { name: 'Back to garden' }).click()
+    await expect(page.getByRole('button', { name: /Listen and Match/ })).toContainText('1/5 done')
+    await page.getByRole('button', { name: /Listen and Match/ }).click()
+    await expect(page.getByRole('button', { name: 'Question 1' })).toHaveAttribute('aria-current', 'step')
   })
 
   test('a picked name is not saved (temporary choice)', async ({ page }) => {
@@ -182,9 +189,13 @@ test('Listen and Colour: pick a colour, tap a lorry, recolour, rub out, example 
   await spot(page, 'in-tree').click()
   expect((await answers(page)).colour).toEqual({ between: 'blue', 'in-bag': 'yellow', 'on-wall': 'pink', 'in-tree': 'green' })
 
+  await expect(page.locator('.num.done')).toHaveCount(3) // the lorry in the tree is not a question
   await page.getByRole('button', { name: 'Rubber' }).click()
   await spot(page, 'in-tree').click()
   expect((await answers(page)).colour).not.toHaveProperty('in-tree')
+  await expect(page.locator('.num.done')).toHaveCount(3)
+  await spot(page, 'in-bag').click()
+  await expect(page.locator('.num.done')).toHaveCount(2)
 
   await expect(spot(page, 'next-to-tree')).toHaveCount(0)
   await expect(page.locator('.mark', { hasText: 'Red · Example' })).toBeVisible()

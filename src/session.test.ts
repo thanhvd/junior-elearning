@@ -54,11 +54,18 @@ describe('session', () => {
     expect(run([{ type: 'set', groupId: 'match', key: 'Kim', value: 'teacher' }], d)).toBe(d)
   })
 
-  it('caps progress at the number of items, distractors included', () => {
-    const people = ['bag-girl', 'board-girl', 'teacher', 'book-boy', 'window-boy', 'hand-up-boy']
-    const d = run(['Sue', 'Anna', 'Lucy', 'Bill', 'Dan', 'Tom'].map((n, i): Action => ({ type: 'set', groupId: 'match', key: n, value: people[i] })))
-    expect(Object.keys(d.answers.match)).toHaveLength(6)
-    expect(progress(g('match'), d.answers.match)).toBe(5)
+  it('counts only answers that belong to a question: not Dan, not the lorry in the tree', () => {
+    const d = run([
+      { type: 'set', groupId: 'match', key: 'Dan', value: 'board-girl' },
+      { type: 'set', groupId: 'colour', key: 'in-tree', value: 'blue' },
+    ])
+    expect(progress(g('match'), d.answers.match)).toBe(0)
+    expect(progress(g('colour'), d.answers.colour)).toBe(0)
+  })
+
+  it('counts a wrong answer as done', () => {
+    const d = run([{ type: 'set', groupId: 'match', key: 'Anna', value: 'teacher' }])
+    expect(progress(g('match'), d.answers.match)).toBe(1)
   })
 
   it('clears an answer', () => {
@@ -75,6 +82,7 @@ describe('session', () => {
       { type: 'set', groupId: 'match', key: 'Lucy', value: 'teacher' },
     ])
     expect(firstOpenQuestion(g('match'), d)).toBe(2)
+    expect(firstOpenQuestion(g('match'), run([{ type: 'set', groupId: 'match', key: 'Lucy', value: 'teacher' }]))).toBe(0)
   })
 
   it('moves between stages and questions, within bounds', () => {

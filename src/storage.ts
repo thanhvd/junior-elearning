@@ -3,7 +3,7 @@
 
 export const PREFIX = 'hk1:v1:'
 
-export type Backend = Pick<Storage, 'getItem' | 'setItem'>
+export type Backend = Pick<Storage, 'getItem' | 'setItem' | 'key' | 'length'>
 export type WriteResult = 'ok' | 'stale' | 'failed'
 export interface StoreStatus {
   /** A write failed: work lives only in this page. */
@@ -127,9 +127,24 @@ export function createStore(backend: Backend | null, now: () => number = Date.no
     }
   }
 
+  /** Keys (without the prefix) that start with `prefix`, on the device or held in this page. */
+  function keys(prefix: string): string[] {
+    const found = new Set([...memory.keys()].filter((k) => k.startsWith(prefix)))
+    try {
+      for (let i = 0; backend && i < backend.length; i++) {
+        const k = backend.key(i)
+        if (k?.startsWith(PREFIX + prefix)) found.add(k.slice(PREFIX.length))
+      }
+    } catch {
+      /* listing blocked: what this page holds is all we know */
+    }
+    return [...found]
+  }
+
   return {
     read,
     write,
+    keys,
     externalChange,
     status: () => status,
     subscribe(l: () => void) {

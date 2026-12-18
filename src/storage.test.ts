@@ -1,20 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { createStore, PREFIX, type Backend } from './storage.ts'
+import { fakeBackend } from './fake-backend.ts'
 
-/** Fake localStorage. `fail` makes every setItem throw (blocked or full). */
-function fakeBackend(seed: Record<string, string> = {}) {
-  const data = new Map(Object.entries(seed))
-  const b = {
-    data,
-    fail: false,
-    getItem: (k: string) => data.get(k) ?? null,
-    setItem(k: string, v: string) {
-      if (b.fail) throw new DOMException('quota', 'QuotaExceededError')
-      data.set(k, v)
-    },
-  }
-  return b
-}
 const env = (rev: number, data: unknown) => JSON.stringify({ v: 1, rev, data })
 
 describe('storage', () => {
@@ -103,9 +90,19 @@ describe('storage', () => {
   it('only reads hk1:v1 keys, never the prototype ones', () => {
     const b = fakeBackend({ 'littleExplorer:p1:v1:profiles': '[{"name":"Mây"}]' })
     const reads: string[] = []
-    const spy: Backend = { getItem: (k) => (reads.push(k), b.getItem(k)), setItem: b.setItem }
+    const spy: Backend = { getItem: (k) => (reads.push(k), b.getItem(k)), setItem: b.setItem, key: b.key, length: 0 }
     const s = createStore(spy)
     expect(s.read('profiles')).toBeNull()
     expect(reads.every((k) => k.startsWith(PREFIX))).toBe(true)
+  })
+
+  it('lists keys on the device and keys held only in this page', () => {
+    const b = fakeBackend({ [PREFIX + 'p1:attempt:a']: env(1, 'a'), [PREFIX + 'p2:attempt:x']: env(1, 'x'), 'p1:attempt:raw': 'other app' })
+    const s = createStore(b)
+    b.fail = true
+    expect(s.write('p1:attempt:b', 'b')).toBe('failed')
+    expect(s.keys('p1:attempt:').sort()).toEqual(['p1:attempt:a', 'p1:attempt:b'])
+    b.listFails = true
+    expect(s.keys('p1:attempt:')).toEqual(['p1:attempt:b'])
   })
 })

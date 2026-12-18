@@ -10,7 +10,7 @@ Tương ứng task 1.8–1.9 trong `docs/PHASE-1.md` (ước lượng 7–10 gi�
 
 - Hàm chấm điểm thuần: đầu vào là câu trả lời và đáp án đã lưu; đầu ra là đúng / sai / trống theo từng ý, English x/11, Science x/4, tổng x/15. Không phụ thuộc DOM, thứ tự mở chặng, số lần bấm, thời gian hay phần thưởng. Ví dụ không tính điểm. Trống được đếm riêng với sai. Nối tên chấm theo cặp; tô màu phải đúng cả xe lẫn màu; xếp chữ phải đủ chuỗi `goat`.
 - Màn 08 Check your answers: số đã điền từng chặng, tổng còn thiếu, lối quay lại từng chặng, nút **Finish**. Không lộ đáp án, điền đủ không tự nộp.
-- Nộp một lần: khóa nút, ghi trạng thái đã nộp + kết quả + bản chụp đáp án và mô tả câu tại thời điểm nộp vào một bản ghi `…:attempt:{attemptId}` trước khi cập nhật chỉ mục. Ghi lỗi thì giữ bản dở, báo rõ, cho thử lại, không báo thành công giả. Tab khác không thể nộp trùng hay ghi đè lượt đã nộp.
+- Nộp một lần: khóa nút, ghi trạng thái đã nộp + kết quả + bản chụp đáp án và mô tả câu tại thời điểm nộp vào một bản ghi `…:attempt:{attemptId}` trước khi đánh dấu bản nháp là đã nộp. Lịch sử đọc thẳng từ các bản ghi này, không có chỉ mục riêng phải giữ khớp. Ghi lỗi thì giữ bản dở, báo rõ, cho thử lại, không báo thành công giả. Tab khác không thể nộp trùng hay ghi đè lượt đã nộp.
 - Màn 09 Results: tổng, điểm từng môn, số cần luyện, số bỏ trống; mở từng chặng để so câu trả lời và đáp án. **Try again** tạo lượt mới có `attemptId` mới và `parentAttemptId` trỏ về lượt cũ.
 - Màn 10 My results: lượt mới nhất trước, ngày giờ en-GB, điểm, chi tiết; trạng thái trống có hướng dẫn về vườn. Chỉ đọc dữ liệu của hồ sơ đang chọn. Xem lượt cũ luôn dùng bản chụp lúc nộp, kể cả khi nội dung đã đổi phiên bản.
 - Kiểm thử: Vitest cho hàm chấm và các ca P13; Playwright cho luồng trọn vẹn ở bốn khung 360×800, 390×844, 768×1024, 1366×768; thử trên thiết bị thật và quan sát bé theo PHASE-1 §1.
@@ -23,7 +23,8 @@ Tương ứng task 1.8–1.9 trong `docs/PHASE-1.md` (ước lượng 7–10 gi�
 - `results-history`: màn kết quả, danh sách lượt, xem chi tiết từng câu theo bản chụp, tách theo hồ sơ.
 
 ### Modified Capabilities
-- (none) — đọc bản nháp qua `attempt-session` và ghi qua `device-storage` theo hợp đồng sẵn có.
+- `attempt-session`: tiến độ tính theo đúng quy tắc "trống" của hàm chấm (nối tên Dan hay tô xe trên cây không tính là đã làm một câu), bộ chuyển câu đánh dấu đúng câu đã làm, nút chính ở Garden thành **Review my answers** khi đủ 15 ý.
+- `interactions/colour`: kịch bản xóa màu nói rõ chỉ xe của câu hỏi mới làm giảm tiến độ.
 
 ## Impact
 

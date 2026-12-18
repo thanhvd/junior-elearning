@@ -1,7 +1,8 @@
 import { useEffect } from 'react'
 import type { Content, Group } from '../content/types.ts'
 import { stopAudio } from '../audio.ts'
-import { progress, questionCount, type Action, type Draft } from '../session.ts'
+import { questionCount, type Action, type Draft } from '../session.ts'
+import { answered } from '../scoring.ts'
 import { Icon } from '../ui/index.tsx'
 import { subjectName } from './Garden.tsx'
 import { Game } from './games.tsx'
@@ -13,7 +14,7 @@ export function Stage(props: { content: Content; draft: Draft; act: (a: Action) 
   const g = content.groups[index]
   const q = draft.question
   const count = questionCount(g)
-  const done = progress(g, draft.answers[g.id])
+  const done = answered(g, draft.answers[g.id])
   useEffect(() => stopAudio, [g.id, q]) // stop on question change, stage change and leaving the screen
 
   function next() {
@@ -38,13 +39,13 @@ export function Stage(props: { content: Content; draft: Draft; act: (a: Action) 
               <button
                 key={i}
                 type="button"
-                className={'num' + (i < done ? ' done' : '')}
+                className={'num' + (done[i] ? ' done' : '')}
                 aria-current={i === q ? 'step' : undefined}
-                aria-label={`Question ${i + 1}${i < done ? ', answered' : ''}`}
+                aria-label={`Question ${i + 1}${done[i] ? ', answered' : ''}`}
                 onClick={() => act({ type: 'go', stageId: g.id, question: i })}
               >
                 {i + 1}
-                {i < done && <Icon name="check" />}
+                {done[i] && <Icon name="check" />}
               </button>
             ))}
           </nav>

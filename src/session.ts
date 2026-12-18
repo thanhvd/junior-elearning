@@ -1,5 +1,6 @@
 import type { Content, Group, GroupAnswer, MapAnswer, SpellAnswer } from './content/types.ts'
 import { newId } from './profiles.ts'
+import { answered } from './scoring.ts'
 
 export interface Draft {
   attemptId: string
@@ -9,6 +10,9 @@ export interface Draft {
   status: 'in-progress' | 'submitted'
   startedAt: number
   updatedAt: number
+  submittedAt?: number
+  /** Set by "Try again": the round this one retries. */
+  parentAttemptId?: string
   stageId: string
   question: number
   answers: Record<string, GroupAnswer>
@@ -24,9 +28,10 @@ export type Action =
 
 export const draftKey = (profileId: string, testId: string) => `${profileId}:draft:${testId}`
 
-export function createDraft(profileId: string, content: Content, now = Date.now()): Draft {
+export function createDraft(profileId: string, content: Content, now = Date.now(), parentAttemptId?: string): Draft {
   return {
     attemptId: newId(),
+    ...(parentAttemptId ? { parentAttemptId } : {}),
     profileId,
     testId: content.testId,
     contentVersion: content.contentVersion,
@@ -87,12 +92,8 @@ function nextAnswer(g: Group, d: Draft, a: Action): GroupAnswer | null {
 /** How many questions the stage navigator shows. Label and spell are one screen each. */
 export const questionCount = (g: Group) => (g.type === 'match' || g.type === 'colour' ? g.items.length : 1)
 
-/** Items with an answer, right or wrong. Map groups: placed answers capped at item count; spell: all slots filled. */
-export function progress(g: Group, answer: GroupAnswer | undefined): number {
-  if (!answer) return 0
-  if (g.type === 'spell') return (answer as SpellAnswer).length === g.key.length ? 1 : 0
-  return Math.min(Object.keys(answer as MapAnswer).length, g.items.length)
-}
+/** Items with an answer, right or wrong, by the scoring rule for blank. */
+export const progress = (g: Group, answer: GroupAnswer | undefined) => answered(g, answer).filter(Boolean).length
 
 export const totalItems = (c: Content) => c.groups.reduce((n, g) => n + g.items.length, 0)
 export const totalProgress = (c: Content, d: Draft | null) =>
@@ -100,6 +101,7 @@ export const totalProgress = (c: Content, d: Draft | null) =>
 
 /** Where a stage card opens: the first question without an answer, else the first. */
 export function firstOpenQuestion(g: Group, d: Draft): number {
-  const done = progress(g, d.answers[g.id])
-  return done < questionCount(g) ? done : 0
+  if (questionCount(g) === 1) return 0
+  const open = answered(g, d.answers[g.id]).indexOf(false)
+  return open < 0 ? 0 : open
 }

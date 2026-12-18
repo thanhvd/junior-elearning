@@ -2,16 +2,18 @@ import { useEffect, useReducer, useRef, useState } from 'react'
 import { discoveryGarden as content } from './content/index.ts'
 import { editProfile, type Profile } from './profiles.ts'
 import { applyAction, createDraft, draftKey, firstOpenQuestion, type Action, type Draft } from './session.ts'
+import { isSubmitted, listAttempts, saveAgain, submit, type AttemptRecord } from './attempts.ts'
 import { browserBackend, createStore } from './storage.ts'
 import { stopAudio } from './audio.ts'
 import { Avatar, Dialog, Icon, Logo, Notice } from './ui/index.tsx'
 import { Players, Welcome, ProfileForm } from './screens/Welcome.tsx'
 import { Garden } from './screens/Garden.tsx'
 import { Stage } from './screens/Stage.tsx'
+import { CheckAnswers, History, Results } from './screens/Results.tsx'
 
 const store = createStore(browserBackend())
-type Screen = 'welcome' | 'players' | 'garden' | 'stage'
-type Menu = null | 'player' | 'edit' | 'parents'
+type Screen = 'welcome' | 'players' | 'garden' | 'stage' | 'results' | 'history'
+type Menu = null | 'player' | 'edit' | 'parents' | 'check'
 
 export function App() {
   const [profiles, setProfiles] = useState<Profile[]>(() => store.read<Profile[]>('profiles') ?? [])
@@ -24,6 +26,10 @@ export function App() {
     setDraftState(d)
   }
   const [menu, setMenu] = useState<Menu>(null)
+  const [viewing, setViewing] = useState<{ record: AttemptRecord; round: number } | null>(null)
+  /** A submitted round that only lives in this page because the device refused to save it. */
+  const [unsaved, setUnsaved] = useState<AttemptRecord | null>(null)
+  const finishing = useRef(false)
   const [effects, setEffects] = useState(true)
   const [, rerender] = useReducer((n: number) => n + 1, 0)
   const status = store.status()
@@ -44,7 +50,7 @@ export function App() {
   function enter(p: Profile) {
     const saved = store.read<Draft>(draftKey(p.profileId, content.testId))
     setPlayer(p)
-    setDraft(saved?.status === 'in-progress' && saved.answers ? saved : null)
+    setDraft(saved?.status === 'in-progress' && saved.answers && !isSubmitted(store, saved) ? saved : null)
     setScreen('garden')
   }
 
@@ -56,7 +62,13 @@ export function App() {
   }
   const act = (a: Action) => draftRef.current && commit(applyAction(draftRef.current, a, content))
 
+  /** Before a new draft can overwrite the old one on the device, try once more to save the unsaved round. */
+  function retryUnsaved() {
+    if (unsaved && saveAgain(store, unsaved)) setUnsaved(null)
+  }
+
   function openStage(stageId?: string) {
+    if (!draftRef.current) retryUnsaved()
     let d = draftRef.current ?? createDraft(player!.profileId, content)
     if (stageId) {
       const g = content.groups.find((x) => x.id === stageId)!
@@ -66,12 +78,39 @@ export function App() {
     setScreen('stage')
   }
 
+  function finish() {
+    const d = draftRef.current
+    if (!d || finishing.current) return
+    finishing.current = true
+    const res = submit(store, d, content)
+    finishing.current = false
+    setMenu(null)
+    if (res === 'stale') return // the out-of-date notice is showing
+    setUnsaved(res.saved ? null : res.record)
+    setDraft(null)
+    showRound(res.record.attemptId)
+  }
+
+  function showRound(attemptId: string) {
+    const found = listAttempts(store, player!.profileId).find((x) => x.record.attemptId === attemptId)
+    if (!found) return
+    setViewing(found)
+    setScreen('results')
+  }
+
+  function tryAgain() {
+    retryUnsaved()
+    commit(createDraft(player!.profileId, content, Date.now(), viewing!.record.attemptId))
+    setScreen('stage')
+  }
+
   function leavePlayer(to: Screen) {
     // Every confirmed change is already saved; drop this player's state from the screen.
     stopAudio()
     setMenu(null)
     setPlayer(null)
     setDraft(null)
+    setViewing(null)
     setScreen(to)
   }
 
@@ -133,12 +172,57 @@ export function App() {
           />
         )}
         {screen === 'players' && <Players profiles={profiles} onEnter={enter} onAdd={() => setScreen('welcome')} />}
-        {screen === 'garden' && player && <Garden player={player} content={content} draft={draft} onOpen={openStage} />}
+        {screen === 'garden' && player && (
+          <Garden
+            player={player}
+            content={content}
+            draft={draft}
+            onOpen={openStage}
+            onReview={() => setMenu('check')}
+            onHistory={() => setScreen('history')}
+          />
+        )}
         {screen === 'stage' && player && draft && (
           <Stage content={content} draft={draft} act={act} onGarden={() => setScreen('garden')} />
         )}
+        {screen === 'results' && player && viewing && (
+          <Results
+            record={viewing.record}
+            round={viewing.round}
+            unsaved={unsaved?.attemptId === viewing.record.attemptId}
+            hasDraft={!!draft}
+            onSaveAgain={retryUnsaved}
+            onHistory={() => setScreen('history')}
+            onHome={() => setScreen('garden')}
+            onMain={() => (draft ? openStage() : tryAgain())}
+          />
+        )}
+        {screen === 'history' && player && (
+          <History
+            list={listAttempts(store, player.profileId)}
+            onOpen={(i) => {
+              setViewing(listAttempts(store, player.profileId)[i])
+              setScreen('results')
+            }}
+            onHome={() => setScreen('garden')}
+          />
+        )}
       </main>
 
+      {menu === 'check' && player && draft && (
+        <Dialog title="Check your answers" onClose={() => setMenu(null)}>
+          <CheckAnswers
+            content={content}
+            draft={draft}
+            onOpen={(id) => {
+              setMenu(null)
+              openStage(id)
+            }}
+            onFinish={finish}
+            onBack={() => setMenu(null)}
+          />
+        </Dialog>
+      )}
       {menu === 'player' && player && (
         <Dialog title={player.displayName} onClose={() => setMenu(null)}>
           <button type="button" className="person" onClick={() => leavePlayer('players')}>
