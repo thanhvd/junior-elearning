@@ -1,0 +1,142 @@
+// Device storage for hk1:v1:* keys. Never deletes data; never overwrites a newer
+// revision written by another tab; keeps working in memory when the browser refuses to save.
+
+export const PREFIX = 'hk1:v1:'
+
+export type Backend = Pick<Storage, 'getItem' | 'setItem'>
+export type WriteResult = 'ok' | 'stale' | 'failed'
+export interface StoreStatus {
+  /** A write failed: work lives only in this page. */
+  ephemeral: boolean
+  /** Another tab changed data this page uses: reload before editing. */
+  stale: boolean
+  /** Keys whose saved data could not be read and was moved aside. */
+  quarantined: string[]
+}
+
+interface Envelope<T> {
+  v: 1
+  rev: number
+  data: T
+}
+
+export function browserBackend(): Backend | null {
+  try {
+    return window.localStorage
+  } catch {
+    return null // blocked by browser settings
+  }
+}
+
+export function createStore(backend: Backend | null, now: () => number = Date.now) {
+  const memory = new Map<string, Envelope<unknown>>()
+  /** Revision on the device as of this page's last successful read or write. */
+  const persisted = new Map<string, number>()
+  /** Keys that must never be written to the device (moving them aside failed). */
+  const locked = new Set<string>()
+  const status: StoreStatus = { ephemeral: !backend, stale: false, quarantined: [] }
+  const listeners = new Set<() => void>()
+  const changed = () => listeners.forEach((l) => l())
+
+  function load(key: string): { env: Envelope<unknown> | null; raw: string | null } | 'error' {
+    if (!backend) return 'error'
+    let raw: string | null
+    try {
+      raw = backend.getItem(PREFIX + key)
+    } catch {
+      return 'error'
+    }
+    if (raw === null) return { env: null, raw }
+    try {
+      const env = JSON.parse(raw) as Envelope<unknown>
+      if (env?.v === 1 && Number.isInteger(env.rev) && 'data' in env) return { env, raw }
+    } catch {
+      /* fall through */
+    }
+    return { env: null, raw } // unreadable or unsupported version
+  }
+
+  function quarantine(key: string, raw: string) {
+    try {
+      backend!.setItem(`${PREFIX}quarantine:${key}:${now()}`, raw)
+    } catch {
+      locked.add(key) // could not keep a copy, so never write over the original
+    }
+    status.quarantined.push(key)
+    changed()
+  }
+
+  function read<T>(key: string): T | null {
+    const held = memory.get(key)
+    if (held) return held.data as T
+    const got = load(key)
+    if (got === 'error') {
+      if (!status.ephemeral) {
+        status.ephemeral = true
+        changed()
+      }
+      return null
+    }
+    if (!got.env) {
+      if (got.raw !== null) quarantine(key, got.raw)
+      persisted.set(key, 0)
+      return null
+    }
+    memory.set(key, got.env)
+    persisted.set(key, got.env.rev)
+    return got.env.data as T
+  }
+
+  function write(key: string, data: unknown): WriteResult {
+    if (status.stale) return 'stale'
+    if (!memory.has(key) && !persisted.has(key)) read(key)
+    const got = locked.has(key) ? 'error' : load(key)
+    if (got !== 'error') {
+      const onDevice = got.env?.rev ?? 0
+      if (onDevice !== (persisted.get(key) ?? 0)) {
+        status.stale = true
+        changed()
+        return 'stale'
+      }
+    }
+    const env: Envelope<unknown> = { v: 1, rev: (memory.get(key)?.rev ?? persisted.get(key) ?? 0) + 1, data }
+    memory.set(key, env)
+    if (got !== 'error') {
+      try {
+        backend!.setItem(PREFIX + key, JSON.stringify(env))
+        persisted.set(key, env.rev)
+        return 'ok'
+      } catch {
+        /* quota or blocked */
+      }
+    }
+    if (!status.ephemeral) {
+      status.ephemeral = true
+      changed()
+    }
+    return 'failed'
+  }
+
+  /** Call with the key of every window 'storage' event. */
+  function externalChange(fullKey: string | null) {
+    if (fullKey === null) return // another tab cleared storage: nothing of ours is overwritten
+    if (!fullKey.startsWith(PREFIX)) return
+    if (persisted.has(fullKey.slice(PREFIX.length)) && !status.stale) {
+      status.stale = true
+      changed()
+    }
+  }
+
+  return {
+    read,
+    write,
+    externalChange,
+    status: () => status,
+    subscribe(l: () => void) {
+      listeners.add(l)
+      return () => void listeners.delete(l)
+    },
+  }
+}
+
+export type Store = ReturnType<typeof createStore>

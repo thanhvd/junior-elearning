@@ -1,0 +1,109 @@
+{
+  "testId": "discovery-garden",
+  "contentVersion": "2026-12-19.1",
+  "groups": [
+    {
+      "id": "match",
+      "type": "match",
+      "subject": "english",
+      "title": "Listen and Match",
+      "instruction": "Listen. Tap a name. Then tap the right person.",
+      "source": { "doc": "M2", "where": "Page 1 · Listening Task 1 · Track 07" },
+      "image": { "src": "/content/discovery-garden/classroom.jpg", "alt": "A classroom with a teacher and children." },
+      "audio": { "src": "/content/discovery-garden/track-07.mp3" },
+      "names": ["Sue", "Anna", "Lucy", "Bill", "Dan", "Tom"],
+      "people": [
+        { "id": "board-girl", "label": "Girl writing on the board", "at": [0.82, 0.56] },
+        { "id": "teacher", "label": "Teacher", "at": [0.55, 0.52] },
+        { "id": "hand-up-boy", "label": "Boy with his hand up", "at": [0.30, 0.82] },
+        { "id": "bag-girl", "label": "Girl looking in her bag", "at": [0.46, 0.73] },
+        { "id": "book-boy", "label": "Boy writing in his book", "at": [0.65, 0.77] },
+        { "id": "window-boy", "label": "Boy looking out of the window", "at": [0.13, 0.76] }
+      ],
+      "example": { "name": "Kim", "person": { "id": "kim", "label": "Girl coming into the classroom", "at": [0.665, 0.49] } },
+      "key": { "Anna": "board-girl", "Lucy": "teacher", "Tom": "hand-up-boy", "Sue": "bag-girl", "Bill": "book-boy" },
+      "items": [
+        { "id": "M2-L1-01", "ref": "Anna", "source": { "doc": "M2", "where": "Page 1 · Task 1", "question": "1" }, "clip": { "start": 62.6, "end": 76.2 } },
+        { "id": "M2-L1-02", "ref": "Lucy", "source": { "doc": "M2", "where": "Page 1 · Task 1", "question": "2" }, "clip": { "start": 79.9, "end": 99.2 } },
+        { "id": "M2-L1-03", "ref": "Tom", "source": { "doc": "M2", "where": "Page 1 · Task 1", "question": "3" }, "clip": { "start": 102.9, "end": 118 } },
+        { "id": "M2-L1-04", "ref": "Sue", "source": { "doc": "M2", "where": "Page 1 · Task 1", "question": "4" }, "clip": { "start": 121.5, "end": 138 } },
+        { "id": "M2-L1-05", "ref": "Bill", "source": { "doc": "M2", "where": "Page 1 · Task 1", "question": "5" }, "clip": { "start": 141.6, "end": 161.1 } }
+      ]
+    },
+    {
+      "id": "colour",
+      "type": "colour",
+      "subject": "english",
+      "title": "Listen and Colour",
+      "instruction": "Pick a colour. Then tap the right lorry.",
+      "source": { "doc": "M2", "where": "Page 1 · Listening Task 2 · Track 10 (recorded as Part 4)" },
+      "image": { "src": "/content/discovery-garden/trucks.jpg", "alt": "Children playing in a park with toy lorries." },
+      "audio": { "src": "/content/discovery-garden/track-10.mp3" },
+      "colours": ["purple", "yellow", "blue", "orange", "green", "pink"],
+      "targets": [
+        { "id": "between", "label": "Lorry between the boy and the girl", "at": [0.215, 0.765] },
+        { "id": "behind-ball-boy", "label": "Lorry behind the boy catching the ball", "at": [0.698, 0.944] },
+        { "id": "front-jumping-girl", "label": "Lorry in front of the girl jumping", "at": [0.888, 0.799] },
+        { "id": "in-bag", "label": "Lorry in the bag", "at": [0.543, 0.495] },
+        { "id": "on-wall", "label": "Lorry on the wall", "at": [0.615, 0.263] },
+        { "id": "in-tree", "label": "Lorry in the tree", "at": [0.866, 0.188] }
+      ],
+      "example": { "target": { "id": "next-to-tree", "label": "Lorry next to the tree", "at": [0.066, 0.535] }, "colour": "red" },
+      "key": { "between": "blue", "behind-ball-boy": "orange", "front-jumping-girl": "purple", "in-bag": "yellow", "on-wall": "pink" },
+      "items": [
+        { "id": "M2-L2-01", "ref": "between", "source": { "doc": "M2", "where": "Page 1 · Task 2", "question": "1" }, "clip": { "start": 44, "end": 66.9 } },
+        { "id": "M2-L2-02", "ref": "behind-ball-boy", "source": { "doc": "M2", "where": "Page 1 · Task 2", "question": "2" }, "clip": { "start": 80.8, "end": 97.5 } },
+        { "id": "M2-L2-03", "ref": "front-jumping-girl", "source": { "doc": "M2", "where": "Page 1 · Task 2", "question": "3" }, "clip": { "start": 111.5, "end": 133.8 } },
+        { "id": "M2-L2-04", "ref": "in-bag", "source": { "doc": "M2", "where": "Page 1 · Task 2", "question": "4" }, "clip": { "start": 147.7, "end": 178.8 } },
+        { "id": "M2-L2-05", "ref": "on-wall", "source": { "doc": "M2", "where": "Page 1 · Task 2", "question": "5" }, "clip": { "start": 192.6, "end": 211.8 } }
+      ]
+    },
+    {
+      "id": "spell",
+      "type": "spell",
+      "subject": "english",
+      "title": "Spell the Word",
+      "instruction": "Tap the letters to spell the animal’s name.",
+      "source": { "doc": "M2", "where": "Page 2 · Task 2", "question": "2" },
+      "image": { "src": "/content/discovery-garden/goat.jpg", "alt": "An animal to name." },
+      "tiles": [
+        { "id": "tile-t", "letter": "t" },
+        { "id": "tile-g", "letter": "g" },
+        { "id": "tile-o", "letter": "o" },
+        { "id": "tile-a", "letter": "a" }
+      ],
+      "key": "goat",
+      "items": [
+        { "id": "M2-RW2-02", "source": { "doc": "M2", "where": "Page 2 · Task 2", "question": "2" } }
+      ]
+    },
+    {
+      "id": "label",
+      "type": "label",
+      "subject": "science",
+      "title": "Label the Plant",
+      "instruction": "Pick a word. Then tap the right box.",
+      "source": { "doc": "S", "where": "Page 17 · Mini Test A", "question": "3" },
+      "image": { "src": "/content/discovery-garden/plant.png", "alt": "A plant with four numbered boxes." },
+      "labels": [
+        { "id": "roots", "word": "roots" },
+        { "id": "flower", "word": "flower" },
+        { "id": "stem", "word": "stem" },
+        { "id": "leaf", "word": "leaf" }
+      ],
+      "slots": [
+        { "id": "box-1", "label": "Box 1", "at": [0.12, 0.135] },
+        { "id": "box-2", "label": "Box 2", "at": [0.88, 0.312] },
+        { "id": "box-3", "label": "Box 3", "at": [0.12, 0.577] },
+        { "id": "box-4", "label": "Box 4", "at": [0.88, 0.843] }
+      ],
+      "key": { "box-1": "flower", "box-2": "leaf", "box-3": "stem", "box-4": "roots" },
+      "items": [
+        { "id": "S-A3-1", "ref": "box-1", "source": { "doc": "S", "where": "Page 17 · Mini Test A", "question": "3.1" } },
+        { "id": "S-A3-2", "ref": "box-2", "source": { "doc": "S", "where": "Page 17 · Mini Test A", "question": "3.2" } },
+        { "id": "S-A3-3", "ref": "box-3", "source": { "doc": "S", "where": "Page 17 · Mini Test A", "question": "3.3" } },
+        { "id": "S-A3-4", "ref": "box-4", "source": { "doc": "S", "where": "Page 17 · Mini Test A", "question": "3.4" } }
+      ]
+    }
+  ]
+}

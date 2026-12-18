@@ -1,0 +1,54 @@
+# Little Explorer — Grade 1 bilingual semester-1 revision web app
+
+Family-use static web app so a Grade 1 child can revise English, Speaking and Science for the term-1 exam (school year 2026–2027). Parents review results. No server, no accounts, no AI, no microphone.
+
+**Status:** planning + HTML prototypes only. No app code yet. Stack is decided but not scaffolded.
+
+## Where things are
+
+| Path | What it is |
+|---|---|
+| `docs/PLAN.md` | Master plan (Vietnamese). Source inventory, test matrices, game rules, scoring, storage keys, milestones, coverage appendix. Read first. |
+| `docs/PHASE-1..5.md` | Per-phase spec (Vietnamese): scope, screens, data contracts, task estimates, acceptance cases, exit criteria. |
+| `docs/PHASE-1..5.html` | Standalone clickable prototypes. 2–15 MB each (base64 images + audio embedded). **Never read whole** — grep or `sed -n` small ranges. |
+| `docs/*.pdf`, `docs/*.docx`, `docs/mock-test-*/` | Original source material (worksheets, mock tests, 4 MP3s). Contains answer keys. |
+| `openspec/` | OpenSpec (spec-driven). Use `/opsx:propose`, `/opsx:apply`, etc. for changes. `specs/` is empty so far. |
+
+Source codes used everywhere: **E** = English PDF, **P** = Speaking DOCX, **S** = Science booklet, **M1/M2** = mock tests, **M1-L1, M1-L2, M2-L1, M2-L2** = the 4 listening tracks (M2-L2 file is named "Part 4" but is Task 2).
+
+## Phases
+
+1. **Discovery Garden** — profiles, 4 interaction types (match, colour, spell, label), save/resume, submit, history. 15 items.
+2. **Practice Tests** — Mock 1 (48 items), Mock 2 (43), Science Mini Test (30) = 121. Timer, audio, per-section scoring.
+3. **Practice Garden** — topic practice + Speaking/Parent Check over full E, P, S banks (~633 cards).
+4. **Garden Quest** — reproducible 7-stage mixed test generator (73 auto-scored + 17 parent-rated = 90), review queue, rewards garden.
+5. **Family Ready** — Today screen, Parent Hub, backup/restore, device check, PWA/offline, release gate.
+
+## Planned stack
+
+React + TypeScript + Vite. Content as JSON validated by schema at build time. Picture + SVG hotspot overlay (coordinates as ratios of the image). HTML Audio for MP3. localStorage for profiles/attempts. Vitest for logic, Playwright for interaction. Static deploy to one stable URL.
+
+## Hard rules
+
+- **All UI text is English (en-GB)** — instructions, feedback, errors, parent views, alt text, aria labels. Short sentences for 6-year-olds. Keep original exam sentences verbatim. Planning docs stay Vietnamese.
+- **Build tests, games and lessons dynamically from source data.** Generate items from templates over the source banks (words, pictures, patterns, passages, tracks): e.g. one vocab entry → spell, missing letter, odd-one-out, vowel choice. Every answer must be derivable deterministically from the data and have exactly one valid key (or an accepted-answers list). Don't free-write new sentences/facts, and don't make picture-truth items (✓/✗, YES/NO) unless the picture's facts are in the data. Generated items are validated by schema + uniqueness checks. Missing item type → fail validation, never ship a test with a missing type.
+- **Original tests are fixed:** same pictures, order, groups, examples, audio. No hints, no feedback until submit. Examples score 0.
+- **Scoring is a pure function** — no DOM, no click order, no time, no rewards. Science out of 30; English shown as correct/total per Listening and Reading+Writing. Speaking for Mock 2 is "Not assessed", never 0. Blank ≠ wrong; count separately.
+- **Submitted attempts are immutable** and always re-viewed with their original `contentVersion`. Retries get a new `attemptId` (link via `parentAttemptId`/`sourceAttemptId`).
+- **Listening bundles stay whole:** one MP3 ↔ one scene ↔ its hotspots and example. Never split a pair.
+- Rewards never affect scores. No leaderboards, no lockouts, no penalties.
+- Touch targets ≥ 48 px, no precise drag required, keyboard usable, one instruction per screen.
+
+## Storage contract (production app)
+
+- `hk1:v1:profiles`, `hk1:v1:active`
+- `hk1:v1:{profileId}:attempt:{attemptId}`, `…:draft:{testId}`, `…:review:{reviewId}`, `…:progress` (progress must be rebuildable from attempts)
+- Profile id is random, never the name. Name match = NFC, trim, collapse spaces, case-insensitive, **keep diacritics** ("Minh Nguyệt").
+- Save after every confirmed action. Revision check for multi-tab. On write failure: warn, keep in memory, never silently delete history.
+- Never store images, audio, base64, recordings or the question bank in localStorage.
+- Prototypes use separate keys (`littleExplorer:p3:v1:…`, `littleExplorer:p4:v1:…`) — the app must not import them.
+
+## Privacy
+
+- Do not publish `docs/` source files, answer keys or raw MP3s to a public repo or host. Build only bundles the approved content.
+- Store only display name + avatar. No analytics, nothing sent off-device.
