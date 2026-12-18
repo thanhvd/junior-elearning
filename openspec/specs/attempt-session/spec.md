@@ -1,0 +1,76 @@
+# attempt-session Specification
+
+## Purpose
+
+Quản lý một lượt làm bài đang dở của mỗi hồ sơ: bắt đầu, di chuyển giữa chặng và câu, ghi câu trả lời đã xác nhận, tính tiến độ và mở lại đúng chỗ sau khi nghỉ, đổi hồ sơ hoặc tải lại trang.
+
+## Requirements
+
+### Requirement: Một bản nháp mỗi hồ sơ mỗi bài
+Mỗi hồ sơ SHALL có tối đa một lượt đang làm cho mỗi `testId`. Lượt MUST có `attemptId` ngẫu nhiên, `profileId`, `testId`, `contentVersion`, `status`, `startedAt`, `updatedAt`, `stageId`, vị trí câu và `revision`.
+
+#### Scenario: Bắt đầu lượt mới
+- **WHEN** Mây chưa có bản nháp và bấm "Start" ở Garden
+- **THEN** một lượt mới với trạng thái đang làm được lưu và chặng 1 câu 1 mở ra
+
+#### Scenario: Tải lại không tạo lượt mới
+- **WHEN** Mây đang có bản nháp và tải lại trang
+- **THEN** `attemptId` của bản nháp không đổi
+
+### Requirement: Màn Garden
+Garden SHALL hiển thị lời chào có tên, thanh tiến độ "x/15", nút chính và bốn thẻ chặng, mỗi thẻ có tên, môn và số ý đã làm. Nút chính MUST là "Start" khi chưa có bản nháp và "Continue" khi có.
+
+#### Scenario: Garden lần đầu
+- **WHEN** hồ sơ mới vào Garden
+- **THEN** tiến độ là 0/15, nút chính là "Start" và bốn thẻ đều ghi 0 ý đã làm
+
+#### Scenario: Continue mở đúng chỗ
+- **WHEN** Mây đã dừng ở chặng Spell the Word và bấm "Continue"
+- **THEN** chặng Spell the Word mở tại vị trí đã lưu
+
+#### Scenario: Thẻ chặng mở câu trống đầu tiên
+- **WHEN** Mây đã làm câu 1 và 2 của Listen and Match rồi chạm thẻ chặng này
+- **THEN** câu 3 của Listen and Match mở ra
+
+### Requirement: Khung màn chặng
+Mỗi màn chặng SHALL có tên chặng, môn, một câu hướng dẫn, bộ chuyển câu khi chặng có nhiều câu, nút sang câu tiếp và đường về Garden. Câu đã có câu trả lời MUST được đánh dấu bằng ký hiệu và chữ, không chỉ bằng màu.
+
+#### Scenario: Về Garden giữ bài
+- **WHEN** Mây đang ở câu 3 Listen and Match và bấm về Garden
+- **THEN** bản nháp được lưu và Garden hiển thị đúng tiến độ hiện tại
+
+### Requirement: Ghi sau mỗi thao tác đã xác nhận
+Hệ thống SHALL lưu bản nháp ngay sau mỗi thao tác đã xác nhận (đặt, đổi hoặc xóa một câu trả lời, đặt hoặc gỡ một thẻ chữ), khi đổi câu, đổi chặng, về Garden và trước khi đổi hồ sơ. Một lựa chọn tạm chưa đặt lên tranh, như chọn tên hoặc màu, MUST NOT được lưu.
+
+#### Scenario: Lựa chọn tạm không được lưu
+- **WHEN** bé chọn tên Anna nhưng chưa chạm người nào rồi tải lại trang
+- **THEN** bản nháp không có thay đổi nào từ lựa chọn đó
+
+#### Scenario: Câu trả lời đã đặt được giữ sau tải lại
+- **WHEN** bé nối Anna với một người rồi tải lại trang
+- **THEN** cặp nối đó vẫn còn trong bản nháp
+
+### Requirement: Hình dạng câu trả lời theo nhóm
+Câu trả lời SHALL được lưu theo nhóm: Listen and Match là ánh xạ tên → mã người, Listen and Colour là ánh xạ mã xe → màu, Spell the Word là danh sách mã thẻ theo thứ tự ô, Label the Plant là ánh xạ mã ô → mã nhãn. Mỗi người trong Listen and Match MUST gắn với tối đa một tên.
+
+#### Scenario: Thứ tự thẻ chữ được giữ
+- **WHEN** bé đặt thẻ g rồi thẻ o và tải lại
+- **THEN** bản nháp giữ đúng hai mã thẻ theo thứ tự g, o
+
+### Requirement: Tính tiến độ
+Tiến độ SHALL là số ý có câu trả lời, độc lập với đúng sai. Với nhóm ánh xạ, số ý đã làm là số câu trả lời đã đặt (không tính ví dụ) nhưng không vượt quá số ý của nhóm. Spell the Word chỉ tính 1 ý khi đủ 4 ô.
+
+#### Scenario: Xếp dở chưa tính (P04)
+- **WHEN** bé đặt g, o vào Spell the Word, tải lại và chọn lại hồ sơ
+- **THEN** hai thẻ g, o còn nguyên và tiến độ của chặng là 0/1
+
+#### Scenario: Tiến độ theo kịch bản review
+- **WHEN** bé làm câu 1 Listen and Match, câu 1 Listen and Colour, xếp đủ 4 chữ và gắn đủ 4 nhãn
+- **THEN** Garden hiển thị 7/15
+
+### Requirement: Chỉ sửa khi lượt đang làm
+Hệ thống SHALL chỉ cho ghi câu trả lời vào lượt có trạng thái đang làm. Lượt ở trạng thái khác MUST chỉ đọc.
+
+#### Scenario: Lượt không còn ở trạng thái đang làm
+- **WHEN** một thao tác ghi nhắm tới lượt không ở trạng thái đang làm
+- **THEN** thao tác bị từ chối và dữ liệu lượt không đổi
