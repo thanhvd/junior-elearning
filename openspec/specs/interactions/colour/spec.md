@@ -25,8 +25,12 @@ Chạm một xe đã tô bằng màu khác SHALL thay màu. Cầm "Rubber" rồi
 - **THEN** xe trong túi là yellow
 
 #### Scenario: Xóa màu
-- **WHEN** bé chạm "Rubber" rồi chạm một xe đã tô
-- **THEN** xe đó không còn màu và tiến độ của chặng giảm 1
+- **WHEN** xe trong túi đã tô, bé chạm "Rubber" rồi chạm xe đó
+- **THEN** xe trong túi không còn màu và tiến độ của chặng giảm 1
+
+#### Scenario: Xóa màu xe trên cây
+- **WHEN** xe trên cây đã tô, bé chạm "Rubber" rồi chạm xe đó
+- **THEN** xe trên cây không còn màu và tiến độ của chặng không đổi
 
 ### Requirement: Màu đang cầm được giữ
 Sau khi tô, màu đang cầm SHALL vẫn được giữ cho tới khi bé chọn màu khác, để chạm hai lần liên tiếp không xóa hay đổi gì.

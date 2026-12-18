@@ -18,7 +18,7 @@ Mỗi hồ sơ SHALL có tối đa một lượt đang làm cho mỗi `testId`. 
 - **THEN** `attemptId` của bản nháp không đổi
 
 ### Requirement: Màn Garden
-Garden SHALL hiển thị lời chào có tên, thanh tiến độ "x/15", nút chính và bốn thẻ chặng, mỗi thẻ có tên, môn và số ý đã làm. Nút chính MUST là "Start" khi chưa có bản nháp và "Continue" khi có.
+Garden SHALL hiển thị lời chào có tên, thanh tiến độ "x/15", nút chính và bốn thẻ chặng, mỗi thẻ có tên, môn và số ý đã làm. Nút chính MUST là "Start" khi chưa có bản nháp, "Continue" khi có bản nháp chưa đủ 15 ý, và "Review my answers" khi bản nháp đủ 15 ý. Khi bản nháp chưa đủ 15 ý, Garden MUST có thêm một nút "Review my answers" phụ.
 
 #### Scenario: Garden lần đầu
 - **WHEN** hồ sơ mới vào Garden
@@ -31,6 +31,14 @@ Garden SHALL hiển thị lời chào có tên, thanh tiến độ "x/15", nút 
 #### Scenario: Thẻ chặng mở câu trống đầu tiên
 - **WHEN** Mây đã làm câu 1 và 2 của Listen and Match rồi chạm thẻ chặng này
 - **THEN** câu 3 của Listen and Match mở ra
+
+#### Scenario: Câu trống nằm trước câu đã làm
+- **WHEN** Mây chỉ làm câu 2 của Listen and Match rồi chạm thẻ chặng này
+- **THEN** câu 1 của Listen and Match mở ra
+
+#### Scenario: Đủ 15 ý
+- **WHEN** bản nháp của Mây có đủ 15 ý
+- **THEN** nút chính là "Review my answers" và mở màn Check your answers
 
 ### Requirement: Khung màn chặng
 Mỗi màn chặng SHALL có tên chặng, môn, một câu hướng dẫn, bộ chuyển câu khi chặng có nhiều câu, nút sang câu tiếp và đường về Garden. Câu đã có câu trả lời MUST được đánh dấu bằng ký hiệu và chữ, không chỉ bằng màu.
@@ -58,7 +66,7 @@ Câu trả lời SHALL được lưu theo nhóm: Listen and Match là ánh xạ 
 - **THEN** bản nháp giữ đúng hai mã thẻ theo thứ tự g, o
 
 ### Requirement: Tính tiến độ
-Tiến độ SHALL là số ý có câu trả lời, độc lập với đúng sai. Với nhóm ánh xạ, số ý đã làm là số câu trả lời đã đặt (không tính ví dụ) nhưng không vượt quá số ý của nhóm. Spell the Word chỉ tính 1 ý khi đủ 4 ô.
+Tiến độ SHALL là số ý không trống theo đúng quy tắc trống của phần chấm điểm, độc lập với đúng sai. Câu trả lời không thuộc ý nào, như nối tên Dan hay tô xe trên cây, MUST NOT làm tăng tiến độ. Bộ chuyển câu MUST đánh dấu đã làm cho từng câu theo đúng ý của câu đó.
 
 #### Scenario: Xếp dở chưa tính (P04)
 - **WHEN** bé đặt g, o vào Spell the Word, tải lại và chọn lại hồ sơ
@@ -67,6 +75,14 @@ Tiến độ SHALL là số ý có câu trả lời, độc lập với đúng s
 #### Scenario: Tiến độ theo kịch bản review
 - **WHEN** bé làm câu 1 Listen and Match, câu 1 Listen and Colour, xếp đủ 4 chữ và gắn đủ 4 nhãn
 - **THEN** Garden hiển thị 7/15
+
+#### Scenario: Câu trả lời ngoài đáp án không tính
+- **WHEN** bé chỉ nối Dan với một người và chỉ tô xe trên cây
+- **THEN** Listen and Match và Listen and Colour đều là 0/5
+
+#### Scenario: Đánh dấu đúng câu đã làm
+- **WHEN** bé chỉ nối Lucy, tên của câu 2 Listen and Match
+- **THEN** bộ chuyển câu chỉ đánh dấu câu 2 là đã làm
 
 ### Requirement: Chỉ sửa khi lượt đang làm
 Hệ thống SHALL chỉ cho ghi câu trả lời vào lượt có trạng thái đang làm. Lượt ở trạng thái khác MUST chỉ đọc.
