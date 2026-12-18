@@ -1,0 +1,75 @@
+# static-hosting Specification
+
+## Purpose
+
+Phục vụ bản build tĩnh của app tại một URL HTTPS ổn định cho thiết bị gia đình, với chính sách cache, chặn lập chỉ mục và redeploy an toàn, mà không publish tài liệu nguồn.
+
+## Requirements
+
+### Requirement: URL ổn định qua HTTPS
+App SHALL được phục vụ tại `https://junior-elearning.thanhvu.work/` với chứng chỉ hợp lệ. Truy cập bằng `http://` MUST được chuyển hướng sang `https://`.
+
+#### Scenario: Mở trang chủ
+- **WHEN** thiết bị mở `https://junior-elearning.thanhvu.work/`
+- **THEN** trình duyệt nhận HTTP 200, chứng chỉ hợp lệ, và màn hình đầu của Little Explorer hiện ra
+
+#### Scenario: Gõ địa chỉ http
+- **WHEN** thiết bị mở `http://junior-elearning.thanhvu.work/`
+- **THEN** máy chủ trả chuyển hướng 301 hoặc 308 sang địa chỉ `https://` tương ứng
+
+### Requirement: Bản deploy mới có hiệu lực ngay
+Tài liệu HTML gốc (`/` và `/index.html`) MUST được trả với `Cache-Control: no-cache` để lần tải lại sau khi deploy luôn nhận bản mới.
+
+#### Scenario: Tải lại sau deploy
+- **WHEN** một bản build mới được deploy và thiết bị tải lại trang
+- **THEN** trang tham chiếu các asset có hash của bản build mới
+
+### Requirement: Asset có hash được cache lâu dài
+File trong `/assets/` (tên có hash nội dung) MUST được trả với `Cache-Control` có `max-age` ít nhất 1 năm và `immutable`.
+
+#### Scenario: Tải file JS
+- **WHEN** trình duyệt tải một file `/assets/*.js`
+- **THEN** phản hồi có `Cache-Control` chứa `immutable` và `max-age=31536000`
+
+### Requirement: Ảnh và âm thanh nội dung
+File trong `/content/` MUST được trả với `Content-Type` đúng (ảnh, `audio/mpeg`) và được cache. MP3 MUST hỗ trợ range request để nút "Listen" phát được đoạn giữa bài.
+
+#### Scenario: Phát đoạn giữa track
+- **WHEN** trình duyệt yêu cầu `/content/discovery-garden/track-07.mp3` với header `Range: bytes=100000-`
+- **THEN** máy chủ trả HTTP 206 với `Content-Type: audio/mpeg`
+
+### Requirement: Không cho máy tìm kiếm lập chỉ mục
+Mọi phản hồi MUST có header `X-Robots-Tag: noindex, nofollow`. `/robots.txt` MUST tồn tại và chặn mọi user-agent ở mọi đường dẫn.
+
+#### Scenario: Bot đọc robots.txt
+- **WHEN** gửi yêu cầu `GET /robots.txt`
+- **THEN** nhận HTTP 200 với nội dung gồm `User-agent: *` và `Disallow: /`
+
+#### Scenario: Header trên ảnh
+- **WHEN** gửi yêu cầu một file trong `/content/`
+- **THEN** phản hồi có `X-Robots-Tag: noindex, nofollow`
+
+### Requirement: Chỉ publish bản build
+Site MUST chỉ phục vụ những file do bản build tạo ra. Tài liệu nguồn (`docs/`, PDF, DOCX, các MP3 chưa được app dùng), mã nguồn, `.git` và file ẩn MUST NOT truy cập được.
+
+#### Scenario: Thử đường dẫn tài liệu nguồn
+- **WHEN** gửi yêu cầu `/docs/PLAN.md`, `/src/main.tsx` hoặc `/.git/config`
+- **THEN** máy chủ trả HTTP 404
+
+#### Scenario: Đường dẫn không tồn tại
+- **WHEN** gửi yêu cầu một đường dẫn không có trong bản build
+- **THEN** máy chủ trả HTTP 404, không trả `index.html`
+
+### Requirement: Build lỗi không làm hỏng site đang chạy
+Quy trình deploy MUST chạy test, kiểm tra kiểu và build trước; chỉ khi tất cả thành công mới thay nội dung đang phục vụ. Build hoặc test lỗi MUST để nguyên bản đang chạy.
+
+#### Scenario: Test đỏ
+- **WHEN** chạy lệnh deploy trong lúc có một test Vitest đang lỗi
+- **THEN** lệnh kết thúc với mã lỗi khác 0 và site vẫn phục vụ đúng bản trước đó
+
+### Requirement: Dữ liệu trên thiết bị được giữ qua các lần deploy
+Origin của site MUST giữ nguyên (cùng scheme, host, không cổng) giữa các lần deploy để profile và lịch sử trong localStorage vẫn còn.
+
+#### Scenario: Deploy bản mới
+- **WHEN** bé đã có profile và một bài đã nộp, rồi một bản build mới được deploy
+- **THEN** sau khi tải lại, profile và bài đã nộp vẫn hiện như trước
