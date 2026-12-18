@@ -1,0 +1,36 @@
+# Spec Delta
+
+## Purpose
+
+Cho bé trả lời các ý một lựa chọn (chọn từ, ✓/✗, YES/NO theo tranh, nối hỏi–đáp, L/N, A/P, Yes/No, Loud/Quiet, tính chất) bằng một lần chạm, với tranh hoặc câu của ý luôn hiện cùng phương án.
+
+## ADDED Requirements
+
+### Requirement: Một ý mỗi màn với tranh và phương án
+Mỗi ý SHALL hiện trên một màn: tranh của ý hoặc tranh chung của task, câu của ý (nếu có), và các phương án là nút chạm có chữ. Chạm một phương án MUST chọn nó và lưu ngay; phương án đang chọn MUST được đánh dấu bằng ký hiệu và trạng thái nhấn, không chỉ bằng màu. Ký hiệu ✓ và ✗ MUST có nhãn đọc màn hình "Tick" và "Cross".
+
+#### Scenario: Chọn ✗ ở M2.R3.03
+- **WHEN** bé mở câu 3 task ✓/✗ của Mock Test 2 và chạm ✗
+- **THEN** ✗ được đánh dấu đã chọn, bộ chuyển câu đánh dấu câu 3 đã làm và bản nháp lưu ✗ cho M2.R3.03
+
+#### Scenario: Tranh chung giữ nguyên trong cả task (T13)
+- **WHEN** bé đi từ câu 1 tới câu 5 task YES/NO của Mock Test 1
+- **THEN** mọi câu đều hiện tranh bãi biển, phóng to được, và không câu nào hiện tranh nông trại
+
+### Requirement: Đổi và xóa lựa chọn
+Chạm phương án khác SHALL thay lựa chọn. Nút "Clear" MUST xóa lựa chọn của ý đang mở và tiến độ giảm một ý. Đổi lựa chọn MUST NOT hiện đúng sai.
+
+#### Scenario: Đổi rồi xóa
+- **WHEN** bé chọn ✓, đổi sang ✗, rồi bấm "Clear"
+- **THEN** ý không còn lựa chọn và không có thông báo đúng sai nào
+
+### Requirement: Nối hỏi–đáp mỗi đáp án một lần
+Trong task nối hỏi–đáp, phương án đang dùng ở câu khác SHALL hiện "Used in question n". Chạm phương án đó MUST NOT đổi bản nháp; màn MUST báo "That answer is in question n." và có nút "Go to question n". Phương án của ví dụ MUST hiện trong dòng ví dụ và MUST NOT chọn được.
+
+#### Scenario: Đáp án đã dùng (T12)
+- **WHEN** ở M2.R5 bé đã chọn "There are four." cho câu 3, rồi ở câu 1 chạm "There are four."
+- **THEN** câu 1 không đổi, màn báo "That answer is in question 3." và nút "Go to question 3" mở câu 3
+
+#### Scenario: Ví dụ khóa
+- **WHEN** bé mở task nối hỏi–đáp của Mock Test 2
+- **THEN** dòng ví dụ là "Are you planting seeds? → Yes, I am!" và "Yes, I am!" không có trong các nút phương án
