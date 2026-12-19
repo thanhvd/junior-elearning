@@ -44,10 +44,12 @@ check() {
     fail "home page links a /assets/*.js file"
   fi
 
-  local mp3="$base/content/discovery-garden/track-07.mp3"
-  h="$(headers -H 'Range: bytes=100000-' "$mp3")"
-  grep -q '^HTTP/[0-9.]* 206' <<<"$h" && pass "MP3 range request is 206" || fail "MP3 range request is 206"
-  grep -qi '^content-type: audio/mpeg' <<<"$h" && pass "MP3 is audio/mpeg" || fail "MP3 is audio/mpeg"
+  local mp3
+  for mp3 in discovery-garden/track-07.mp3 mock-test-1/task-1.mp3; do
+    h="$(headers -H 'Range: bytes=100000-' "$base/content/$mp3")"
+    grep -q '^HTTP/[0-9.]* 206' <<<"$h" && grep -qi '^content-type: audio/mpeg' <<<"$h" \
+      && pass "$mp3 range request is 206 audio/mpeg" || fail "$mp3 range request is 206 audio/mpeg"
+  done
   grep -qi '^x-robots-tag: noindex, nofollow' <<<"$h" && pass "content has X-Robots-Tag" || fail "content has X-Robots-Tag"
 
   # Offline (PWA) files: never cached long, right types, shared headers.

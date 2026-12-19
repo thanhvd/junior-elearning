@@ -2,7 +2,7 @@
 // The service worker registers here; WebKit's Playwright support for service workers is limited, so iPad is manual (6.2).
 import { readFileSync, writeFileSync } from 'node:fs'
 import { expect, test, type Page } from '@playwright/test'
-import { newPlayer, openTests } from './helpers.ts'
+import { goHome, newPlayer, openDiscovery, openLearn, openQuest, openTests } from './helpers.ts'
 
 const gate = (page: Page) => page.getByRole('dialog', { name: 'A quick grown-up check' })
 const nav = (page: Page) => page.getByRole('navigation', { name: 'Parent Hub' })
@@ -245,6 +245,7 @@ test('plain http (no service worker, no Cache Storage, no crypto.subtle): the ap
 
 // p5-release-gate D1/D5: the build's Content-Security-Policy lets every main screen run, and blocks a script from elsewhere.
 test('CSP: the main screens raise no policy violation; a script from another origin is blocked and reported', async ({ page }) => {
+  test.setTimeout(120_000) // walks every screen
   await page.addInitScript(() => {
     ;(window as any).__csp = []
     document.addEventListener('securitypolicyviolation', (e) => (window as any).__csp.push(`${e.effectiveDirective} ${e.blockedURI}`))
@@ -268,8 +269,65 @@ test('CSP: the main screens raise no policy violation; a script from another ori
   await expect(page.getByRole('button', { name: 'Export all family data' })).toBeVisible()
   const [download] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Export all family data' }).click()])
   expect(download.suggestedFilename()).toMatch(/^little-explorer-family-/)
+  await page.locator('input[type="file"]').setInputFiles((await download.path())!) // restore preview, then Cancel
+  await page.getByRole('button', { name: 'Cancel', exact: true }).click()
   await nav(page).getByRole('button', { name: 'Device check' }).click()
   await expect(page.getByRole('heading', { name: 'Is this device ready?' })).toBeVisible()
+  await page.getByRole('button', { name: 'Play a test sound' }).click()
+  await expect.poll(async () => (await audio(page))?.src ?? '').toContain('sound-check')
+  await nav(page).getByRole('button', { name: 'Settings' }).click()
+  await page.getByRole('button', { name: 'Extra large', exact: true }).click()
+  await page.getByRole('button', { name: 'Reduce motion', exact: true }).click()
+  await page.getByRole('button', { name: 'Child home' }).click()
+  await expect(page.getByRole('heading', { name: 'Hello, Mây!' })).toBeVisible()
+  expect(await violations()).toEqual([])
+
+  // p5-release-gate verify: every other screen and game type under the policy (verify found none blocked).
+  await openDiscovery(page)
+  await page.getByRole('button', { name: 'Start', exact: true }).click()
+  for (const game of ['Listen and Colour', 'Spell the Word', 'Label the Plant']) {
+    await page.getByRole('button', { name: 'Home', exact: true }).click()
+    await page.getByRole('button', { name: new RegExp(game) }).click()
+    await expect.poll(() => page.locator('main img').first().evaluate((i: HTMLImageElement) => i.naturalWidth)).toBeGreaterThan(0)
+  }
+  await openLearn(page)
+  await page.getByRole('tab', { name: 'Speaking' }).click()
+  await page.locator('.practice-lesson').filter({ has: page.getByText('Animals', { exact: true }) }).click()
+  await page.locator('.round').filter({ hasText: 'Cards 1–6' }).click()
+  await page.getByRole('button', { name: 'Listen to the question' }).click() // device read-aloud
+  await openTests(page)
+  await card(page, 'Mock Test 2').click()
+  await ready(page).getByRole('button', { name: 'Test my sound' }).click()
+  await ready(page).getByRole('button', { name: 'Start test' }).click({ timeout: 20_000 })
+  await page.getByRole('button', { name: 'Play', exact: true }).click()
+  await expect.poll(async () => (await audio(page))?.src ?? '').toContain('track-07') // Mock 2 Task 1 = Track 07
+  await page.getByRole('button', { name: 'Pause', exact: true }).click()
+  await page.getByRole('button', { name: 'All tasks' }).click()
+  await expect(check(page)).toBeVisible() // Check your work
+  await page.keyboard.press('Escape')
+  await openQuest(page)
+  await page.getByRole('button', { name: 'Start quest' }).click()
+  await expect(page.locator('.node')).toHaveCount(7)
+  for (let k = 0; k < 7; k++) {
+    await page.locator('.node').nth(k).click()
+    await expect(page.locator('main .kicker').first()).toContainText('Garden Quest 1 · ')
+    await goHome(page)
+    await openQuest(page)
+  }
+  await page.getByRole('button', { name: /^My review list/ }).click()
+  await expect(page.getByRole('heading', { name: 'My review list' })).toBeVisible()
+  await goHome(page)
+  await page.getByRole('button', { name: 'See my garden', exact: true }).click()
+  await expect(page.getByRole('heading', { name: 'My garden' })).toBeVisible()
+  await goHome(page)
+  await page.getByRole('button', { name: 'For parents' }).click()
+  const [, x, y] = (await gate(page).getByText(/What is \d × \d\?/).innerText()).match(/(\d) × (\d)/)!
+  await gate(page).getByRole('textbox').fill(String(Number(x) * Number(y)))
+  await gate(page).getByRole('button', { name: 'Open Parent Hub' }).click()
+  for (const section of ['Overview', 'Results', 'Practice progress', 'Quest report', 'Review plan', 'About']) {
+    await nav(page).getByRole('button', { name: section }).click()
+    await expect(page.locator('main h2').first()).toBeVisible()
+  }
   await page.getByRole('button', { name: 'Child home' }).click()
   await expect(page.getByRole('heading', { name: 'Hello, Mây!' })).toBeVisible()
   expect(await violations()).toEqual([])

@@ -17,6 +17,7 @@
 | CSP trong `dist/index.html`: `script-src 'self'` (không inline, không nguồn ngoài), `worker-src 'self'`, `object-src 'none'`, `base-uri 'none'`; không script inline; `dist/sw.js` có | Pass |
 | `npx playwright test` (chromium, webkit, offline = bản build qua `vite preview`, có CSP) | Pass: 390 passed, 0 failed, 21 skipped (chromium 201, webkit 180 + 21 ca chỉ-Chromium bỏ qua có chủ ý, offline 9 gồm ca CSP) |
 | `openspec validate --all --strict` | Pass: 42/42 |
+| Quét CSP khi verify: cả bộ e2e chromium + webkit (402 ca) và `offline.spec` hai trình duyệt chạy trên bản build có CSP (`vite preview --port 4174`), nghe `securitypolicyviolation` + console | Pass: 0 vi phạm ở mọi màn và mọi dạng trò (design V1). Chạy lại `npm run release-check` sau sửa: Vitest 338/338, Playwright 390 passed, 0 failed, 21 skipped, không flaky |
 | `scripts/deploy.sh --check https://junior-elearning.thanhvu.work` sau deploy | Pass: 24/24 (gồm CSP), 19/12/2026 sau push `4636a2a`; site chạy build `a4a28448b30a`, trùng `dist/` local |
 
 ## 2. Ca kỹ thuật (PHASE-5 §12)
@@ -177,7 +178,7 @@ Theo mẫu 7 ngày ở mục 6. Nói mục tiêu ("Find your last game."), để
 |---|---|---|---|---|
 | PC-1 | Mock Test 1 "40 min", trả lời vài câu, đóng tab; mở lại sau hơn 40 phút: bài đã nộp một lần đúng lúc hết giờ, không sửa được | p2-exam-conditions 5.2 | | |
 | PC-2 | Chỉ bàn phím (Tab, Enter, Space, Escape): chọn hồ sơ → một lượt → Check your work → Finish → My results; luôn thấy viền focus | release-gate 4.3 | | |
-| PC-3 | Export JSON (Backup); in hoặc lưu PDF trang Quest report của Parent Hub bằng lệnh In của trình duyệt (⌘P): chữ đọc được | §8.1 Desktop | | |
+| PC-3 | Export JSON (Backup), rồi chọn chính tệp đó trong "Restore from a file" (xem trước, Cancel); in hoặc lưu PDF trang Quest report của Parent Hub bằng lệnh In của trình duyệt (⌘P): chữ đọc được | §8.1 Desktop | | |
 
 ### 5.7. Server / rollback (người phát triển) — 30–40 phút
 
@@ -186,7 +187,7 @@ Các lệnh đúng ở `deploy/README.md` → "Release" và "Stop and roll back"
 | # | Bước | Từ | Pass/Fail | Ghi chú |
 |---|---|---|---|---|
 | Srv-1 | Trước mỗi deploy: "Export all family data" trên từng thiết bị | release-gate 4.1 | | |
-| Srv-2 | Deploy (push `main` → tự deploy); `scripts/deploy.sh --check https://junior-elearning.thanhvu.work` mọi dòng PASS (gồm CSP, PWA). Trên thiết bị: tải lại → Device check "Version 1.0.0-rc.1" và đúng build; mở một bài dở, một kết quả, phát một bản nghe. Phần tự động: 24/24 PASS ngày 19/12/2026 (build `a4a28448b30a`) | release-gate 4.1 · p4-garden-report 4.1 · p3-progress-links 6.4 | | |
+| Srv-2 | Deploy (push `main` → tự deploy); `scripts/deploy.sh --check https://junior-elearning.thanhvu.work` mọi dòng PASS (gồm CSP, PWA). Trên thiết bị: tải lại → Device check "Version 1.0.0-rc.1" và đúng build; mở một bài dở, một kết quả, phát một bản nghe; Garden Quest → Start quest mở được chặng 1. Phần tự động: 24/24 PASS ngày 19/12/2026 (build `a4a28448b30a`) | release-gate 4.1 · p4-garden-report 4.1 · p3-progress-links 6.4 | | |
 | Srv-3 | Thiết bị thật: tạo hồ sơ thử, nộp một bài, nghe một đoạn MP3; sau một lần deploy mới và tải lại: hồ sơ và bài đã nộp còn, âm phát đúng đoạn | deploy-static-host 4.3 | | |
 | Srv-4 | Diễn tập rollback trên server: `git checkout --detach <commit-trước>` → `scripts/deploy.sh` → thiết bị (có mạng) Device check ghi build cũ, hồ sơ thử/bài dở/kết quả còn → `git checkout main` → `scripts/deploy.sh` → build mới, dữ liệu còn. Không xoá localStorage | release-gate 4.4 | | |
 | Srv-5 | Khi mục 3 đạt: đổi `package.json` sang `1.0.0`, push, kiểm lại Srv-2; ký mục 8; tạo tag `v1.0.0` trên commit đó | release-gate 4.5 | | |
@@ -196,8 +197,8 @@ Các lệnh đúng ở `deploy/README.md` → "Release" và "Stop and roll back"
 | Task gốc | Vì sao đã xong |
 |---|---|
 | p1-scoring-history 5.4 (ghi P01–P21) | Bảng đã có trong `archive/2026-12-19-p1-scoring-history/acceptance.md`; chỉ thiếu dấu tick |
-| p2-results-history 4.3 (liệt kê `dist/content`, deploy, `--check`, cập nhật CLAUDE.md) | `build-offline.mjs` chặn tệp thừa/thiếu, `release-check` so với `asset-manifest.json`, auto-deploy + `--check` mỗi push. Phần quyết định công bố: Doc-5 |
-| p4-garden-report 4.1, p3-progress-links 6.4 (deploy từ server, `noindex`, `robots.txt`) | Auto-deploy mỗi push `main`; `--check` kiểm `X-Robots-Tag`, `robots.txt`, 404 cho `docs/`. Lần chạy: mục 1 |
+| p2-results-history 4.3 (liệt kê `dist/content`, deploy, `--check`, `/content/mock-test-1/task-1.mp3` 200/206 `audio/mpeg`, `/docs/PLAN.md` 404, cập nhật CLAUDE.md) | `build-offline.mjs` chặn tệp thừa/thiếu, `release-check` so với `asset-manifest.json`, auto-deploy + `--check` mỗi push (`--check` kiểm Range 206 + `audio/mpeg` cho `mock-test-1/task-1.mp3` và `discovery-garden/track-07.mp3`, `/docs/PLAN.md` 404). Phần quyết định công bố: Doc-5 |
+| p3-progress-links 6.4 (deploy từ server, `noindex`, `robots.txt`); p4-garden-report 4.1 phần deploy | Auto-deploy mỗi push `main`; `--check` kiểm `X-Robots-Tag`, `robots.txt`, 404 cho `docs/`. Lần chạy: mục 1. Phần "Start quest chạy được" trên URL thật của p4-garden-report 4.1 không tự động trên site thật: vẫn thủ công ở Srv-2 |
 
 ## 6. Tuần thử gia đình
 

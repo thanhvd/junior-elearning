@@ -101,7 +101,7 @@ Phiên bản ở `package.json` (`__APP_VERSION__`, hiện ở Device check và 
 
 **Cách chuẩn (sửa trên `main`):** ở máy dev `git revert <commit-lỗi> && git pull --rebase origin main && git push origin main` → tự deploy lại. Chỉ quay về khi bản cũ đọc được dữ liệu hiện tại: hợp đồng là phong bì `{ v: 1, rev, data }`, tệp sao lưu `schemaVersion: 1` (kiểm trong `e2e/release.spec.ts` "rollback contract"). Nếu một bản sau đổi định dạng, đừng quay về; sửa tiến bằng bản tương thích.
 
-**Quay về tạm một commit cũ trên server** (diễn tập 4.4, hoặc khẩn cấp khi GitHub Actions không chạy). Không push trong lúc làm; khoá chung với `auto-deploy.sh`:
+**Quay về tạm một commit cũ trên server** (diễn tập 4.4, hoặc khẩn cấp khi GitHub Actions không chạy). Không push trong lúc làm; khoá chung với `auto-deploy.sh`. Chỉ chọn `<commit-tốt>` từ `4636a2a` (1.0.0-rc.1) trở đi: commit cũ hơn thiếu CSP, và trước `5ca9b80` service worker có thể kẹt ở bản cũ (không nhận bản mới khi về lại `main`).
 
 ```bash
 ssh thanhvd@15.235.167.42
@@ -119,7 +119,7 @@ scripts/deploy.sh && scripts/deploy.sh --check https://junior-elearning.thanhvu.
 exec 9>&-                                              # nhả khoá
 ```
 
-Bản cũ có `sw.js` với mã build khác, nên trình duyệt coi đó là bản "mới" và nhận ngay ở lần mở có mạng; dữ liệu localStorage không bị đụng. Nếu chỉ dừng ở bản cũ (chưa về `main`), lần push kế tiếp sẽ đưa site về `main`: phải revert lỗi trên `main` trước khi push.
+Bản cũ có `sw.js` với mã build khác, nên trình duyệt coi đó là bản "mới" và nhận ngay ở lần mở có mạng; dữ liệu localStorage không bị đụng. Nếu chỉ dừng ở bản cũ (chưa về `main`), lần push kế tiếp sẽ đưa site về `main`: phải revert lỗi trên `main` trước khi push. Một push đến lúc đang giữ khoá sẽ chờ tối đa 15 phút rồi bỏ (workflow đỏ, site không đổi): sau khi nhả khoá, chạy lại workflow Deploy (GitHub → Actions → Run workflow) hoặc `scripts/auto-deploy.sh` trên server.
 
 **Sau khi phục hồi** (trên hồ sơ thử, không phải của bé): chọn người → tiếp tục bài dở → nộp và mở phiếu → phát một bản nghe → Export this player rồi Restore tệp đó (ra một bản sao riêng). Gỡ service worker khẩn cấp: xem mục "Tệp offline" ở trên.
 

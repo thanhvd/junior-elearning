@@ -31,7 +31,7 @@ csp="$(grep -o 'http-equiv="Content-Security-Policy" content="[^"]*"' dist/index
 for d in "script-src 'self';" "worker-src 'self';" "object-src 'none';" "base-uri 'none';"; do
   grep -qF "$d" <<<"$csp" || fail "CSP lacks $d"
 done
-! grep -qE "script-src[^;]*('unsafe-inline'|'unsafe-eval'|https?:)" <<<"$csp" || fail "CSP lets inline or outside scripts run"
+! grep -qE "script-src[^;]*('unsafe-inline'|'unsafe-eval'|https?:|data:|blob:|\*)" <<<"$csp" || fail "CSP lets inline or outside scripts run"
 ! grep -qE '<script(\s+type="module")?\s*>' dist/index.html || fail "dist/index.html has an inline script (CSP would block it)"
 [ -f dist/sw.js ] || fail "dist/sw.js missing (worker-src 'self' serves it)"
 pass "CSP: scripts and the service worker from this origin only; inline SVG art needs no source"
