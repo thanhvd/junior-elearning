@@ -14,8 +14,12 @@ Hệ thống SHALL chỉ dùng các khóa `hk1:v1:profiles`, `hk1:v1:active`, `h
 - **THEN** bản nháp nằm ở `hk1:v1:{profileId}:draft:discovery-garden` và tên "Mây" không xuất hiện trong bất kỳ khóa nào
 
 #### Scenario: Không đọc dữ liệu nguyên mẫu
-- **WHEN** trình duyệt còn khóa `littleExplorer:p1:v1:*` từ nguyên mẫu
+- **WHEN** trình duyệt còn khóa `littleExplorer:p1:v1:*` hoặc `littleExplorer:p3:v1:*` từ nguyên mẫu
 - **THEN** ứng dụng không đọc, không nhập và không xóa các khóa đó
+
+#### Scenario: Bản nháp lượt luyện theo mã lượt
+- **WHEN** Mây đang làm lượt 2 của PW01
+- **THEN** bản nháp nằm ở `hk1:v1:{profileId}:draft:practice-PW01-r2`
 
 ### Requirement: Chỉ lưu dữ liệu gọn
 Hệ thống MUST NOT lưu tranh, âm thanh, chuỗi base64, bản ghi âm hay nội dung đề vào localStorage. Chỉ lưu tên hiển thị, avatar, trạng thái và câu trả lời.

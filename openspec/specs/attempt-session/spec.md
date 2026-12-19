@@ -18,7 +18,7 @@ Mỗi hồ sơ SHALL có tối đa một lượt đang làm cho mỗi `testId`. 
 - **THEN** `attemptId` của bản nháp không đổi
 
 ### Requirement: Màn Garden
-Garden SHALL hiển thị lời chào có tên, thanh tiến độ "x/15", nút chính và bốn thẻ chặng, mỗi thẻ có tên, môn và số ý đã làm. Nút chính MUST là "Start" khi chưa có bản nháp, "Continue" khi có bản nháp chưa đủ 15 ý, và "Review my answers" khi bản nháp đủ 15 ý. Khi bản nháp chưa đủ 15 ý, Garden MUST có thêm một nút "Review my answers" phụ. Garden MUST có khối "Practice tests" với ba thẻ Mock Test 1, Mock Test 2, Science Mini Test; mỗi thẻ ghi số câu và thời lượng ("40 min or no timer" hoặc "No timer"), hoặc "x/N answered" cùng "Continue" khi có bài dở.
+Garden SHALL hiển thị lời chào có tên, thanh tiến độ "x/15", nút chính và bốn thẻ chặng, mỗi thẻ có tên, môn và số ý đã làm. Nút chính MUST là "Start" khi chưa có bản nháp, "Continue" khi có bản nháp chưa đủ 15 ý, và "Review my answers" khi bản nháp đủ 15 ý. Khi bản nháp chưa đủ 15 ý, Garden MUST có thêm một nút "Review my answers" phụ. Garden MUST có khối "Practice tests" với ba thẻ Mock Test 1, Mock Test 2, Science Mini Test; mỗi thẻ ghi số câu và thời lượng ("40 min or no timer" hoặc "No timer"), hoặc "x/N answered" cùng "Continue" khi có bài dở. Garden MUST có khối "Practice Garden" với nút "Quick practice" mở màn Practice Garden, và khi hồ sơ có lượt luyện dở, thêm nút "Continue" mở lượt luyện dở có `updatedAt` mới nhất tại thẻ đã dừng.
 
 #### Scenario: Garden lần đầu
 - **WHEN** hồ sơ mới vào Garden
@@ -47,6 +47,14 @@ Garden SHALL hiển thị lời chào có tên, thanh tiến độ "x/15", nút 
 #### Scenario: Dở cả ba đề (T20)
 - **WHEN** Mây đã làm 3 ý Mock Test 1, 2 ý Mock Test 2 và 4 ý Science rồi về Garden
 - **THEN** ba thẻ ghi "3/48 answered", "2/43 answered", "4/30 answered", mỗi thẻ có "Continue" mở đúng chỗ đã dừng của đề đó
+
+#### Scenario: Lối vào Practice Garden
+- **WHEN** hồ sơ mới vào Garden và bấm "Quick practice"
+- **THEN** màn Practice Garden mở ở tab Speaking và khối Practice Garden không có nút "Continue"
+
+#### Scenario: Tiếp tục lượt luyện gần nhất
+- **WHEN** Mây có lượt dở của E8 (sửa lúc 9:00) và PW01 lượt 2 (sửa lúc 9:05) rồi bấm "Continue" ở khối Practice Garden
+- **THEN** PW01 lượt 2 mở tại thẻ đã dừng
 
 ### Requirement: Khung màn chặng
 Mỗi màn chặng SHALL có dòng đầu (Discovery Garden: "Game n of 4 · môn"; đề thi thử: "tên đề · phần · Task n" theo số task in trên đề), tiến độ của cả bài, tên chặng, một câu hướng dẫn, dòng ví dụ khi đề có, bộ chuyển câu khi chặng có nhiều câu, nút "Back", "All tasks", "Next" và "Home". Câu đã có câu trả lời MUST được đánh dấu bằng ký hiệu và chữ, không chỉ bằng màu. "Next" ở câu cuối của chặng là "Next task"; ở câu cuối của bài, nút MUST là "Check my work" và mở màn soát bài, không tự nộp. Màn MUST NOT hiện đúng sai, gợi ý hay bản dịch.
