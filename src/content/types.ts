@@ -270,7 +270,6 @@ export interface QuestSnapshot {
   }[]
 }
 
-/** What the quest generator picks from: the fixed tests and the Phase 3 lessons. */
 /** What a stage of a quest carries into its draft and record: the quest and this stage's part of the snapshot. */
 export interface QuestTag {
   questId: string
@@ -288,6 +287,7 @@ export interface QuestRound extends Content {
   quest: QuestTag
 }
 
+/** What the quest generator picks from: the fixed tests and the Phase 3 lessons. */
 export interface QuestBanks {
   tests: Content[]
   lessons: Lesson[]

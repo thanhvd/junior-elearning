@@ -289,7 +289,8 @@ export interface QuestStatus {
 
 /** Pure: everything about a quest is worked out from its records and drafts, nothing else is stored (D3). */
 export function questStatus(qd: QuestDraft, records: AttemptRecord[], drafts: Record<string, Draft>): QuestStatus {
-  const stages = qd.snapshot.stages.map(({ stage }) => ({
+  // Always the blueprint's 7 stops: a hand-edited snapshot missing a stage shows it as can't-open, never crashes the map.
+  const stages = questBlueprint.stages.map(({ stage }) => ({
     stage,
     label: stageLabel(stage),
     record: records.find((r) => r.mode === 'quest' && r.profileId === qd.profileId && r.quest?.questId === qd.questId && r.quest.stage === stage),

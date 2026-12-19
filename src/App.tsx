@@ -124,7 +124,7 @@ export function App() {
     }
     // Garden Quest: the snapshot, then the stage drafts of that quest only (design D1, D8).
     const qd = store.read<QuestDraft>(draftKey(p.profileId, QUEST_DRAFT))
-    const q = qd?.profileId === p.profileId && qd.snapshot ? qd : null
+    const q = qd?.profileId === p.profileId && Array.isArray(qd.snapshot?.stages) ? qd : null
     for (let k = 1; q && k <= 7; k++) {
       const saved = store.read<Draft>(draftKey(p.profileId, questTestId(k)))
       if (saved?.status === 'in-progress' && saved.quest?.questId === q.questId && saved.profileId === p.profileId && !isSubmitted(store, saved)) found[saved.testId] = saved

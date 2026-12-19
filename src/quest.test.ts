@@ -314,6 +314,16 @@ describe('playing a quest (p4-quest-play D1, D3)', () => {
     expect(questBroken(q)).toBe(false)
   })
 
+  it('a snapshot missing a stage still shows 7 stops; the missing one cannot open and the quest is broken (no lockout)', () => {
+    const cut = structuredClone(start())
+    cut.questId = 'cut'
+    cut.snapshot.stages.pop()
+    const s = questStatus(cut, [], {})
+    expect(s.stages.map((x) => x.stage)).toEqual([1, 2, 3, 4, 5, 6, 7])
+    expect(questStage(cut, 7)).toEqual({ error: ['no stage 7'] })
+    expect(questBroken(cut)).toBe(true)
+  })
+
   it('stages 6–7 are rated cards with the blueprint titles as headings and the Parent as default rater', () => {
     const q = start()
     const talk = questStage(q, 7) as QuestRound
