@@ -34,7 +34,7 @@ export function scienceTalk(round: PracticeRound): Lesson | undefined {
   const pc = TALK[round.lessonId]
   return pc && lessonRounds(lessonOf(round.lessonId)).at(-1)!.testId === round.testId ? lessonOf(pc) : undefined
 }
-const seedText = (n: number) => `${n} seed${n === 1 ? '' : 's'}`
+export const seedText = (n: number) => `${n} seed${n === 1 ? '' : 's'}`
 export const rangeText = ([a, b]: [number, number]) => `Cards ${a}–${b}`
 const cardsDone = (r: PracticeRound, d: Draft) => r.cards.filter((c) => outcome(c, d.practice!.log[c.id])).length
 const firstImage = (l: Lesson) => {
@@ -449,6 +449,8 @@ export function PracticeResults(props: {
   onMain: () => void
   onScienceTalk?: () => void
   seeded: boolean
+  /** Replaces "Back to map" when the result was opened from somewhere else. */
+  mainLabel?: string
 }) {
   const r = props.record
   const quest = r.quest
@@ -544,7 +546,7 @@ export function PracticeResults(props: {
           <Icon name="home" /> Home
         </button>
         <button type="button" className="action" onClick={props.onMain}>
-          {quest ? 'Back to map' : props.hasDraft ? 'Continue' : 'Play again'} <Icon name="arr" />
+          {props.mainLabel ?? (quest ? 'Back to map' : props.hasDraft ? 'Continue' : 'Play again')} <Icon name="arr" />
         </button>
       </div>
     </section>

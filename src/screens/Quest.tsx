@@ -31,10 +31,15 @@ export function QuestMap(props: {
   onHistory: () => void
   onHome: () => void
   onReview: () => void
+  onGarden: () => void
+  onReport: () => void
+  /** attemptIds of stage records that gave a seed (rewards.ts). */
+  seeded: Set<string>
 }) {
   const { quest, status: st } = props
   const next = st?.next !== undefined ? st.stages[st.next - 1] : undefined
   const canStart = !quest || st!.complete || props.broken
+  const noSeed = st ? st.stages.filter((s) => s.record && !props.seeded.has(s.record.attemptId)).map((s) => s.label) : []
   return (
     <section className="card stack">
       <div className="between">
@@ -49,6 +54,12 @@ export function QuestMap(props: {
           <button type="button" onClick={props.onHistory}>
             <Icon name="clock" /> My results
           </button>
+          <button type="button" onClick={props.onGarden}>
+            <Icon name="leaf" /> My garden
+          </button>
+          <button type="button" onClick={props.onReport}>
+            <Icon name="chart" /> Report
+          </button>
           <button type="button" className="ghost" onClick={props.onHome}>
             <Icon name="home" /> Garden
           </button>
@@ -57,6 +68,17 @@ export function QuestMap(props: {
       {props.error && (
         <p className="error" role="alert">
           We couldn’t make a new quest. Please ask a grown-up. <small>({props.error})</small>
+        </p>
+      )}
+      {quest && st?.complete && (
+        <p className={noSeed.length ? '' : 'sticker'}>
+          {noSeed.length ? (
+            `A sticker needs a seed in every stage. No seed this time: ${noSeed.join(', ')}.`
+          ) : (
+            <>
+              <Icon name="star" /> Sticker · Quest {quest.snapshot.questNo}
+            </>
+          )}
         </p>
       )}
       {quest && st && (

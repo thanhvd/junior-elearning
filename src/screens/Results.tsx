@@ -94,6 +94,10 @@ export function Results(props: {
   onOpen: (attemptId: string) => void
   onPractise: (lessonId: string) => void
   onPractiseSpeaking: () => void
+  /** A Garden Quest stage that gave a seed. */
+  seeded?: boolean
+  /** Replaces "Back to map" when the result was opened from somewhere else. */
+  mainLabel?: string
 }) {
   const { record: r } = props
   const s = r.score
@@ -107,6 +111,11 @@ export function Results(props: {
             {quest ? `Garden Quest ${quest.questNo} · ${r.title}` : `${isGame(r) ? '' : `${titleOf(r)} · `}Round ${props.round}`} · {when(r.submittedAt)}
           </p>
           <h2>{r.reason === 'time-up' ? 'Time’s up!' : s.correct === s.total ? 'Great job! You got them all right!' : 'Let’s check your answers!'}</h2>
+          {props.seeded && (
+            <p className="seeds">
+              <Icon name="leaf" /> +1 seed
+            </p>
+          )}
         </div>
         <button type="button" onClick={props.onHistory}>
           <Icon name="clock" /> My results
@@ -214,7 +223,7 @@ export function Results(props: {
           <Icon name="home" /> Home
         </button>
         <button type="button" className="action" onClick={props.onMain}>
-          {quest ? 'Back to map' : props.hasDraft ? 'Continue' : 'Try again'} <Icon name="arr" />
+          {props.mainLabel ?? (quest ? 'Back to map' : props.hasDraft ? 'Continue' : 'Try again')} <Icon name="arr" />
         </button>
       </div>
     </section>

@@ -124,6 +124,19 @@ export function buildQuest({ blueprint, banks, questNo, seed, seen, fileExists }
   return { blueprintId: blueprint.blueprintId, questNo, seed, contentVersion, stages }
 }
 
+/** Every id a quest can ask: every slot pool, Try It Out task and Speaking card of the blueprint ("Items asked: x of y"). */
+export function questPool(blueprint: QuestBlueprint = questBlueprint, banks: QuestBanks = questBanks): string[] {
+  return [...new Set(blueprint.stages.flatMap((st) => [
+    ...(st.slots ?? []).flatMap((sl) => {
+      const names = sl.fixed ? banks.tests.find((t) => t.testId === sl.fixed)!.groups.map((g) => g.id)
+        : [...(sl.bundle?.odd ?? []), ...(sl.bundle?.even ?? []), ...(sl.pick ? [sl.pick.odd, sl.pick.even] : []), ...(sl.from ?? [])]
+      return questSources(names, banks).items.map((x) => x.item.id)
+    }),
+    ...(st.tasks ?? []).map((t) => t.id),
+    ...(st.cards ?? []).flatMap((c) => c.parts.flatMap((p) => questSources(p, banks).cards.map((x) => x.id))),
+  ]))]
+}
+
 /** Joins the Speaking cards of one quest card: ids by '+', prompts by a space, examples and criteria by ' · ' (D7). */
 function joinOral(cards: OralCard[]): OralCard {
   if (cards.length === 1) return cards[0]

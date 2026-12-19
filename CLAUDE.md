@@ -2,7 +2,7 @@
 
 Family-use static web app so a Grade 1 child can revise English, Speaking and Science for the term-1 exam (school year 2026–2027). Parents review results. No server, no accounts, no AI, no microphone.
 
-**Status:** Phases 1–3 app code in `src/` (profiles, storage, games, three practice tests with timer and full-track audio, per-section results, history per test; Practice Garden: 624 cards, device read-aloud, progress rebuilt from attempts in `src/progress.ts`, test → practice links `testLinks`; Garden Quest: generator `src/quest.ts`, map `src/screens/Quest.tsx`, 7 stages played and finished one by one as `mode: 'quest'` records), static site — see `deploy/README.md`. Phase 4 review queue and garden/report, and Phase 5, are planning + HTML prototypes.
+**Status:** Phases 1–3 app code in `src/` (profiles, storage, games, three practice tests with timer and full-track audio, per-section results, history per test; Practice Garden: 624 cards, device read-aloud, progress rebuilt from attempts in `src/progress.ts`, test → practice links `testLinks`; Garden Quest: generator `src/quest.ts`, map `src/screens/Quest.tsx`, 7 stages played and finished one by one as `mode: 'quest'` records, My review list `src/review.ts`, seeds/flowers/stickers `src/rewards.ts` (My garden), parent Report `src/report.ts`), static site — see `deploy/README.md`. Phase 5 is planning + HTML prototype.
 
 ## Where things are
 
@@ -46,6 +46,7 @@ React + TypeScript + Vite. Content as JSON validated by schema at build time. Pi
 - `hk1:v1:{profileId}:attempt:{attemptId}`, `…:draft:{testId}`, `…:review:{reviewId}`, `…:progress` (progress must be rebuildable from attempts)
 - `…:review:{reviewId}` holds one Phase 4 review (a Check or parent rating in My review list): written once under a new random id, never overwritten; it never changes the source quest record. Review records count as item evidence.
 - Garden Quest: snapshot + seed at `…:draft:garden-quest` (saved before any stage opens), one draft per stage at `…:draft:quest-s{1..7}`; a quest replaced because it can't open is copied to `…:draft:garden-quest-{questId}` / `…:draft:quest-s{k}-{questId}`, never deleted.
+- `…:progress` is still unused: Practice progress, quest seeds/flowers/stickers and the Report are rebuilt from records every time, never stored.
 - Profile id is random, never the name. Name match = NFC, trim, collapse spaces, case-insensitive, **keep diacritics** ("Minh Nguyệt").
 - Save after every confirmed action. Revision check for multi-tab. On write failure: warn, keep in memory, never silently delete history.
 - Never store images, audio, base64, recordings or the question bank in localStorage.
@@ -54,5 +55,5 @@ React + TypeScript + Vite. Content as JSON validated by schema at build time. Pi
 ## Privacy
 
 - Never publish `docs/` source files (PDF, DOCX, mock-test folders, unused MP3s) to a public repo or host. Build only bundles the approved content.
-- The built app is hosted publicly at https://junior-elearning.thanhvu.work with `noindex` + `robots.txt` (parent's decision). Its bundle holds the answer keys and the pictures/MP3s the app uses. Re-check this decision whenever a phase adds content (re-checked for Phase 2's four tracks and Phase 3's ≈ 343 practice pictures + workbook keys, no new audio: kept public, `dist/content` holds only the files the content uses). Deploy: `deploy/README.md`, `scripts/deploy.sh`.
+- The built app is hosted publicly at https://junior-elearning.thanhvu.work with `noindex` + `robots.txt` (parent's decision). Its bundle holds the answer keys and the pictures/MP3s the app uses. Re-check this decision whenever a phase adds content (re-checked for Phase 2's four tracks and Phase 3's ≈ 343 practice pictures + workbook keys, no new audio; Phase 4 adds no pictures or MP3, only the quest blueprint JSON in the JS bundle: kept public, `dist/content` holds only the files the content uses). Deploy: `deploy/README.md`, `scripts/deploy.sh`.
 - Store only display name + avatar. No analytics, nothing sent off-device.

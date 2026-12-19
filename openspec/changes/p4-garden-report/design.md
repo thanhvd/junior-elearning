@@ -56,3 +56,15 @@ Phase 4 không thêm tranh hay MP3; `dist/` chỉ thêm JSON blueprint trong bun
 - [Báo cáo chậm khi nhiều bản ghi] → tính một lần khi mở màn; `ponytail:` ghi chú ở `questReport` nêu ngưỡng và cách thêm bộ đệm theo số bản ghi nếu đo thấy chậm.
 - [Số "Items asked" lớn dần chậm vì bể nhỏ lặp] → đây là số thật; không suy ra "All topics reviewed".
 - [Bé thấy sticker thiếu vì một chặng trắng] → bản đồ ghi chặng nào chưa có hạt, không khóa, không phạt.
+
+## Quyết định khi áp
+
+- Lối vào "My garden" có cả ở màn Garden chính (cạnh nút quest) và bản đồ, để hồ sơ mới mở được vườn trống với nút "Start quest" (spec) mà không cần tạo hành trình trước.
+- Màn My garden không có nút "Map" riêng: nút chính dùng cùng nhãn với Garden ("Start quest" / "Continue quest" / "New quest"); chạm luống khi không có hành trình đang làm mở kết quả gần nhất của chặng, nếu chưa có thì như nút chính.
+- "Items asked" lấy tổng bể từ hàm mới `questPool()` trong `src/quest.ts` (chuyển từ `quest.test.ts` ra, thêm 8 nhiệm vụ Try It Out); `quest.test.ts` dùng lại hàm này.
+- Tried / Mastered / To review dùng `questItems()` tách ra từ `reviewQueue` (`src/review.ts`), nên cùng nguồn, cùng khóa mục (thẻ ghép Speaking đếm là một mục) với My review list; "Items asked" tách thẻ ghép theo `+` để so với bể.
+- "Game types tried" lấy kiểu nhóm qua `questGroup` từ bản chụp trong bản ghi (không ghi thêm `type` vào bản ghi); thẻ Not assessed tính là "Rated cards" theo D2.
+- Hoạt ảnh mầm 500 ms chạy khi mở màn (không cần nhớ số cũ, vì không lưu gì); `prefers-reduced-motion` tắt mọi `animation` toàn trang (trước đây chỉ tắt `transition`; ngoài vườn chưa có hoạt ảnh nào khác).
+- F13: thêm một thông báo chung "We couldn’t open some saved work. It has been kept safe." khi có khóa bị cách ly ngoài danh sách người chơi (trước chỉ có thông báo cho `profiles`).
+- Khoảng trống UX: mở "See the quest result" từ My review list → nút chính của kết quả là "Back to my list" và quay về danh sách; từ Report và bản đồ vẫn "Back to map" (theo task 2.2).
+- Bản đồ khi xong hành trình mà thiếu hạt: ghi "A sticker needs a seed in every stage. No seed this time: …" (rủi ro trong design), không khóa, "New quest" vẫn bấm được.

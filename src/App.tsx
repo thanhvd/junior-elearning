@@ -9,7 +9,11 @@ import { browserBackend, createStore } from './storage.ts'
 import { stopAudio } from './audio.ts'
 import { Avatar, Dialog, Icon, Logo, Notice } from './ui/index.tsx'
 import { Players, Welcome, ProfileForm } from './screens/Welcome.tsx'
-import { Garden } from './screens/Garden.tsx'
+import { Garden, questLabel } from './screens/Garden.tsx'
+import { MyGarden } from './screens/MyGarden.tsx'
+import { Report } from './screens/Report.tsx'
+import { gardenOf } from './rewards.ts'
+import { questReport } from './report.ts'
 import { Stage } from './screens/Stage.tsx'
 import { CheckAnswers, History, Results } from './screens/Results.tsx'
 import { Ready } from './screens/Ready.tsx'
@@ -23,7 +27,7 @@ import type { ReviewRecord } from './evidence.ts'
 
 const store = createStore(browserBackend())
 const rounds = new Map(allRounds().map((r) => [r.testId, r]))
-type Screen = 'welcome' | 'players' | 'garden' | 'stage' | 'results' | 'history' | 'practice' | 'rounds' | 'play' | 'progress' | 'quest' | 'review'
+type Screen = 'welcome' | 'players' | 'garden' | 'stage' | 'results' | 'history' | 'practice' | 'rounds' | 'play' | 'progress' | 'quest' | 'review' | 'my-garden' | 'report'
 type Menu = null | 'player' | 'edit' | 'parents' | 'check'
 
 export function App() {
@@ -68,6 +72,8 @@ export function App() {
   /** A practice test waiting on Get ready; its round starts only at Start test. */
   const [ready, setReady] = useState<{ testId: string; parentAttemptId?: string } | null>(null)
   const [viewing, setViewing] = useState<{ record: AttemptRecord; round: number } | null>(null)
+  /** A quest result opened from My review list goes back there, not to the map. */
+  const [fromList, setFromList] = useState(false)
   /** A submitted round that only lives in this page because the device refused to save it. */
   const [unsaved, setUnsaved] = useState<AttemptRecord | null>(null)
   const finishing = useRef(false)
@@ -237,6 +243,16 @@ export function App() {
       .keys(`${player!.profileId}:review:`)
       .map((k) => store.read<ReviewRecord>(k))
       .filter((v): v is ReviewRecord => v?.profileId === player!.profileId && typeof v.at === 'number' && typeof v.itemId === 'string')
+  /** Seeds, flowers and stickers: worked out from records every time, never saved (D1). */
+  const garden = () => gardenOf(records(), reviews())
+  const openQuest = () => (!quest || questNow()!.complete ? startQuest() : setScreen('quest'))
+  /** A bed opens that stage of the open quest, else the latest result of the stage, else the map. */
+  function openBed(k: number) {
+    if (quest && !questNow()!.complete) return openQuestStage(k)
+    const last = records().filter((r) => r.mode === 'quest' && r.quest?.stage === k).sort((a, b) => b.submittedAt - a.submittedAt)[0]
+    if (last) return showRound(last.attemptId)
+    openQuest()
+  }
   function saveReview(r: ReviewRecord) {
     const key = reviewKey(r.profileId, r.reviewId)
     if (store.read(key)) return // ids are random: never write over a saved review
@@ -297,9 +313,10 @@ export function App() {
     showRound(res.record.attemptId)
   }
 
-  function showRound(attemptId: string) {
+  function showRound(attemptId: string, fromReview = false) {
     const found = listAttempts(store, player!.profileId).find((x) => x.record.attemptId === attemptId)
     if (!found) return
+    setFromList(fromReview)
     setViewing(found)
     setScreen('results')
   }
@@ -379,6 +396,7 @@ export function App() {
       )}
       {status.ephemeral && <Notice>This browser can’t save your work. Keep this page open. If you close or reload it, you’ll lose your changes.</Notice>}
       {quarantinedPlayers && <Notice>We couldn’t open the saved list of players. It has been kept safe.</Notice>}
+      {status.quarantined.some((k) => k !== 'profiles') && <Notice>We couldn’t open some saved work. It has been kept safe.</Notice>}
 
       <main className={screen}>
         {screen === 'welcome' && (
@@ -404,7 +422,8 @@ export function App() {
             onPractice={() => setScreen('practice')}
             onContinuePractice={continuePractice}
             quest={quest && (({ finished, complete }) => ({ finished, complete }))(questNow()!)}
-            onQuest={() => (!quest || questNow()!.complete ? startQuest() : setScreen('quest'))}
+            onQuest={openQuest}
+            onMyGarden={() => setScreen('my-garden')}
           />
         )}
         {screen === 'quest' && player && (
@@ -418,14 +437,21 @@ export function App() {
             onHistory={() => setScreen('history')}
             onHome={() => setScreen('garden')}
             onReview={() => setScreen('review')}
+            onGarden={() => setScreen('my-garden')}
+            onReport={() => setScreen('report')}
+            seeded={garden().seeded}
           />
         )}
+        {screen === 'my-garden' && player && (
+          <MyGarden garden={garden()} questLabel={questLabel(questNow())} onBed={openBed} onQuest={openQuest} onHome={() => setScreen('garden')} />
+        )}
+        {screen === 'report' && player && <Report report={questReport(records(), reviews(), Date.now())} onRow={showRound} onMap={() => setScreen('quest')} />}
         {screen === 'review' && player && (
           <ReviewList
             queue={reviewQueue(records(), reviews(), Date.now())}
             reviews={reviews()}
             onSave={saveReview}
-            onResult={showRound}
+            onResult={(id) => showRound(id, true)}
             onMap={() => setScreen('quest')}
             onPractice={() => setScreen('practice')}
           />
@@ -468,9 +494,10 @@ export function App() {
             onSaveAgain={retryUnsaved}
             onHistory={() => setScreen('history')}
             onHome={() => setScreen(viewing.record.quest ? 'garden' : 'practice')}
-            onMain={() => (viewing.record.quest ? setScreen('quest') : openRound(viewing.record.testId, viewing.record.attemptId))}
+            onMain={() => (viewing.record.quest ? setScreen(fromList ? 'review' : 'quest') : openRound(viewing.record.testId, viewing.record.attemptId))}
             onScienceTalk={talk && (() => openLesson(talk))}
-            seeded={progress().seededAttempts.has(viewing.record.attemptId)}
+            seeded={(viewing.record.quest ? garden().seeded : progress().seededAttempts).has(viewing.record.attemptId)}
+            mainLabel={viewing.record.quest && fromList ? 'Back to my list' : undefined}
           />
         )}
         {screen === 'results' && player && viewing && !viewing.record.cards && (
@@ -482,7 +509,9 @@ export function App() {
             onSaveAgain={retryUnsaved}
             onHistory={() => setScreen('history')}
             onHome={() => setScreen('garden')}
-            onMain={() => (viewing.record.quest ? setScreen('quest') : drafts[viewing.record.testId] ? openStage(viewing.record.testId) : tryAgain())}
+            onMain={() => (viewing.record.quest ? setScreen(fromList ? 'review' : 'quest') : drafts[viewing.record.testId] ? openStage(viewing.record.testId) : tryAgain())}
+            seeded={!!viewing.record.quest && garden().seeded.has(viewing.record.attemptId)}
+            mainLabel={viewing.record.quest && fromList ? 'Back to my list' : undefined}
             practised={listAttempts(store, player.profileId).filter((x) => x.record.sourceAttemptId === viewing.record.attemptId)}
             onOpen={showRound}
             onPractise={(id) => practiseFrom(lessons.find((l) => l.id === id))}
@@ -493,6 +522,7 @@ export function App() {
           <History
             list={listAttempts(store, player.profileId)}
             onOpen={(i) => {
+              setFromList(false)
               setViewing(listAttempts(store, player.profileId)[i])
               setScreen('results')
             }}

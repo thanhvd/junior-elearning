@@ -1,9 +1,9 @@
 import { existsSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { keyAnswers, questSources, spoil } from './content/check.ts'
+import { keyAnswers, spoil } from './content/check.ts'
 import type { ChoiceGroup, Content, OralCard, QuestBanks, QuestRound, QuestSnapshot } from './content/types.ts'
 import type { Seen } from './evidence.ts'
-import { buildQuest, newQuest, questBanks, questBlueprint, questBroken, QuestError, questStage, questStatus, stageContent, validateQuest, type QuestDraft } from './quest.ts'
+import { buildQuest, newQuest, questBanks, questBlueprint, questPool, questBroken, QuestError, questStage, questStatus, stageContent, validateQuest, type QuestDraft } from './quest.ts'
 import { buildRecord, type AttemptRecord } from './attempts.ts'
 import { score } from './scoring.ts'
 import { applyAction, createDraft } from './session.ts'
@@ -17,14 +17,7 @@ const contentOf = (s: QuestSnapshot, stage: number) => stageContent(s, stage, qu
 const cardsOf = (s: QuestSnapshot, stage: number) => (stageContent(s, stage, questBanks) as { cards: OralCard[] }).cards
 
 /** Every id a quest can ask, from every slot and card pool of the blueprint. */
-const pool = questBlueprint.stages.flatMap((st) => [
-  ...(st.slots ?? []).flatMap((sl) => {
-    const names = sl.fixed ? questBanks.tests.find((t) => t.testId === sl.fixed)!.groups.map((g) => g.id)
-      : [...(sl.bundle?.odd ?? []), ...(sl.bundle?.even ?? []), ...(sl.pick ? [sl.pick.odd, sl.pick.even] : []), ...(sl.from ?? [])]
-    return questSources(names, questBanks).items.map((x) => x.item.id)
-  }),
-  ...(st.cards ?? []).flatMap((c) => c.parts.flatMap((p) => questSources(p, questBanks).cards.map((x) => x.id))),
-])
+const pool = questPool().filter((id) => !id.startsWith('LAB-'))
 const tried = (weak: (id: string) => boolean = () => false, at: (i: number) => number = (i) => i + 1): Seen =>
   new Map(pool.map((id, i) => [id, { at: at(i), weak: weak(id) }]))
 const profiles: Record<string, Seen> = {

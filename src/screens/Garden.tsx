@@ -4,6 +4,7 @@ import { progress, totalItems, totalProgress, type Draft } from '../session.ts'
 import { Avatar, Icon, ProgressBar } from '../ui/index.tsx'
 
 const tints = ['#e5f3ff', '#fff0d7', '#f0eaff', '#e5f8e9']
+export const questLabel = (q: { complete: boolean } | null) => (!q ? 'Start quest' : q.complete ? 'New quest' : 'Continue quest')
 export const subjectName = (s: string) => (s === 'science' ? 'Science' : 'English')
 
 export function Garden(props: {
@@ -18,6 +19,7 @@ export function Garden(props: {
   /** The open (or last) Garden Quest; null before the first one. */
   quest: { finished: number; complete: boolean } | null
   onQuest: () => void
+  onMyGarden: () => void
 }) {
   const q = props.quest
   const { player, drafts } = props
@@ -68,9 +70,14 @@ export function Garden(props: {
       <h3>Garden Quest</h3>
       <div className="banner">
         <p>{q && !q.complete ? `${q.finished} of 7 stages finished` : 'Seven stages. Play them in any order.'}</p>
-        <button type="button" className="action" onClick={props.onQuest}>
-          {!q ? 'Start quest' : q.complete ? 'New quest' : 'Continue quest'} <Icon name="arr" />
-        </button>
+        <div className="row wrap">
+          <button type="button" onClick={props.onMyGarden}>
+            <Icon name="leaf" /> My garden
+          </button>
+          <button type="button" className="action" onClick={props.onQuest}>
+            {questLabel(q)} <Icon name="arr" />
+          </button>
+        </div>
       </div>
       <h3>Practice Garden</h3>
       <div className="banner">

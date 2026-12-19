@@ -33,9 +33,11 @@ export const REASON: Record<Tag, string> = {
 }
 const reviewTag = (v: ReviewRecord): Tag => (v.kind === 'card' ? (v.answer as Tag) : v.outcome === 'independent' ? 'right' : 'wrong')
 
-/** Only Garden Quest stage records count (D2); test and practice records are left out. Each item → one card, or none. */
-export function reviewQueue(records: AttemptRecord[], reviews: ReviewRecord[], now: number): Queue {
-  const items = new Map<string, { kind: QueueRow['kind']; source: AttemptRecord; order: number; events: (ItemEvent & { tag: Tag })[] }>()
+export type QuestItem = { kind: QueueRow['kind']; source: AttemptRecord; order: number; events: (ItemEvent & { tag: Tag })[] }
+
+/** Every item (row id or card id) of the quest stage records with its source record and all its results, oldest first. */
+export function questItems(records: AttemptRecord[], reviews: ReviewRecord[]): Map<string, QuestItem> {
+  const items = new Map<string, QuestItem>()
   const quest = records.filter((r) => r.mode === 'quest' && r.quest).sort((a, b) => a.submittedAt - b.submittedAt)
   for (const r of quest) {
     const list: [string, Result, Tag][] = r.cards
@@ -51,10 +53,15 @@ export function reviewQueue(records: AttemptRecord[], reviews: ReviewRecord[], n
     })
   }
   for (const v of reviews) items.get(v.itemId)?.events.push({ itemId: v.itemId, at: v.at, attemptId: v.reviewId, result: v.outcome, tag: reviewTag(v) })
+  for (const it of items.values()) it.events.sort((a, b) => a.at - b.at) // stable: a review saved in the same ms stays after its source
+  return items
+}
 
+/** Only Garden Quest stage records count (D2); test and practice records are left out. Each item → one card, or none. */
+export function reviewQueue(records: AttemptRecord[], reviews: ReviewRecord[], now: number): Queue {
   const queue: Queue = { 'try-again': [], 'memory-check': [], 'finish-later': [] }
-  for (const [itemId, it] of items) {
-    const events = it.events.sort((a, b) => a.at - b.at) // stable: a review saved in the same ms stays after its source
+  for (const [itemId, it] of questItems(records, reviews)) {
+    const events = it.events
     const s = schedule(events)
     const counted = events.filter((e) => e.result !== 'none')
     const previous = (counted.at(-1) ?? events.at(-1)!).tag
