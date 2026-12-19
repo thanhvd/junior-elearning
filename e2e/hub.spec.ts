@@ -241,7 +241,7 @@ test('3.3: Results day filter; Settings — Large stays after reload; Reduce mot
   await button(page, 'Reduce motion').click()
   await button(page, 'Parent Hub').click()
   await button(page, 'Back to Garden').click()
-  await button(page, 'My garden').click()
+  await button(page, 'See my garden').click()
   await expect(page.locator('.bed')).toHaveCount(7)
   const names = await page.locator('.beds, .beds *').evaluateAll((els) => els.map((el) => getComputedStyle(el).animationName))
   expect(names.every((n) => n === 'none')).toBe(true)

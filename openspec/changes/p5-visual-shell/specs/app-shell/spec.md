@@ -40,7 +40,7 @@ Sau khi chọn hồ sơ, Home SHALL mở ra với: thẻ "Today" ở đầu (kic
 - **THEN** Practice Garden mở ở tab Speaking, không có banner "Continue"
 
 ### Requirement: Thẻ My garden ở Home
-Thẻ "My garden" SHALL ghi số hạt, hoa và sticker bằng số và chữ ("Seeds", "Flowers", "Stickers"), cùng số như màn My garden; tiêu đề phụ MUST là "Ready to grow" khi cả ba bằng 0, ngược lại "Keep growing!". Thẻ MUST có nút mở màn My garden.
+Thẻ "My garden" SHALL ghi số hạt, hoa và sticker bằng số và chữ ("Seeds", "Flowers", "Stickers"), cùng số như màn My garden; tiêu đề phụ MUST là "Ready to grow" khi cả ba bằng 0, ngược lại "Keep growing!". Thẻ MUST có nút "See my garden" mở màn My garden (tên khác tiêu đề thẻ).
 
 #### Scenario: Sau một chặng có hạt
 - **WHEN** Mây đã chốt chặng Science và nhận 1 hạt rồi về Home

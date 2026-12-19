@@ -58,7 +58,7 @@ export function Home(props: {
             ))}
           </div>
           <button type="button" className="outline" onClick={props.onMyGarden}>
-            <Icon name="leaf" /> My garden
+            <Icon name="leaf" /> See my garden
           </button>
         </section>
       </div>

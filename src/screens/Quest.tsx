@@ -219,7 +219,7 @@ export function QuestMap(props: {
             <div className="between">
               <h3>My garden</h3>
               <button type="button" className="ghost" onClick={props.onGarden}>
-                <Icon name="leaf" /> My garden
+                <Icon name="leaf" /> See my garden
               </button>
             </div>
             <div className="gardenrow">

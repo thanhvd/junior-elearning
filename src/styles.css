@@ -477,6 +477,8 @@ main.p5 { width: min(94%, 1180px); padding: 18px 0 64px; font-size: 16px; }
 .p5 .toggle { border-radius: 24px; background: #eaf5fb; color: #385c76; font-size: .9rem; padding: 6px 14px; }
 .p5 .toggle[aria-pressed="true"] { background: var(--ink); color: #fff; }
 .p5 .garden-card { background: linear-gradient(#fff9dc, #fff); display: grid; align-content: space-between; gap: 16px; text-align: center; }
+/* A long Today plan stretches this card: keep art and numbers at the top, the button at the bottom */
+@media (min-width: 901px) { .p5 .garden-card { align-content: stretch; grid-template-rows: auto auto auto 1fr; } .p5 .garden-card > .outline { align-self: end; } }
 .garden-art { height: 142px; position: relative; overflow: hidden; border-radius: 22px; background: linear-gradient(#bdeaff 0 47%, #78cc79 47%); }
 .garden-art span { position: absolute; font-size: 3rem; bottom: 13px; line-height: 1.2; }
 .garden-art span:nth-child(1) { left: 14%; }
@@ -700,6 +702,12 @@ main.p5 { width: min(94%, 1180px); padding: 18px 0 64px; font-size: 16px; }
   .gardenrow .art { width: 32px; height: 32px; }
   .gardenrow small { width: 100%; }
 }
+/* Large / Extra large text zoom the page (1.15 / 1.3): switch the map to its phone layout at the same layout width,
+   and keep the stops at their normal on-screen size on phones so they never overlap (still ≥ 48 px) */
+@media (max-width: 909px) { [data-text="xlarge"] .node .stop-status { display: none; } [data-text="xlarge"] .stop-list { display: grid; gap: 2px; } }
+@media (max-width: 803px) { [data-text="large"] .node .stop-status { display: none; } [data-text="large"] .stop-list { display: grid; gap: 2px; } }
+@media (max-width: 507px) { [data-text="xlarge"] .node .coin { height: 38px; } [data-text="xlarge"] .node b { font-size: 9px; padding: 2px 5px; } [data-text="xlarge"] .node { gap: 4px; } }
+@media (max-width: 448px) { [data-text="large"] .node .coin { height: 42px; } [data-text="large"] .node b { font-size: 10px; padding: 2px 5px; } [data-text="large"] .node { gap: 4px; } }
 @media (max-width: 390px) {
   .landscard h3 { font-size: 17px; }
   .node b { font-size: 11px; }

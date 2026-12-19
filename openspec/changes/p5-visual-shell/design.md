@@ -40,7 +40,7 @@ Hàng `.next`: emoji theo loại bước (💬 nói, 📝 đề, 🗺️ quest, 
 `questMapSvg` (780×520, `preserveAspectRatio="none"`) làm nền một khung tỉ lệ 3:2; 7 nút `.node` đặt `left/top` theo `stagePositions` (%), `transform: translate(-50%,-50%)` như prototype. Nhãn điểm: tên + dòng trạng thái nhỏ (spec đòi trạng thái bằng chữ; prototype chỉ có tên — lệch có chủ đích). "Next": vòng `#ffac12` + nhãn nền `#163e65` + chữ "Next" trong tên truy cập và dòng trạng thái. Trên 390 px: bản đồ co theo chiều rộng, nhãn rút còn tên (trạng thái vẫn trong tên truy cập và hiện dưới bản đồ dạng danh sách ẩn khi ≥ 700 px) để giữ 48 px và không chồng nhau — kiểm bằng e2e.
 
 ### D9. "Report" của thẻ My garden trên bản đồ
-PHASE-4 đặt "Report" (màn tiến độ của bé) ở thẻ My garden. Trong app, Report là màn của phụ huynh (`parent-report`, về Parent Hub). → Vị trí đó là nút "My garden" mở màn My garden; Report vẫn mở từ Parent Hub. Lý do: không đổi spec `parent-report`; bé vẫn có lối tới vườn.
+PHASE-4 đặt "Report" (màn tiến độ của bé) ở thẻ My garden. Trong app, Report là màn của phụ huynh (`parent-report`, về Parent Hub). → Vị trí đó là nút "See my garden" mở màn My garden (tên khác tiêu đề thẻ "My garden"); Report vẫn mở từ Parent Hub. Lý do: không đổi spec `parent-report`; bé vẫn có lối tới vườn.
 
 ### D10. Bìa bài luyện là dữ liệu trình bày
 `src/content/practice/covers.json` `{ lessonId: "/content/practice/<tệp>" }` do `scripts/extract-phase3-assets.mjs` sinh từ `decks[].cover` của PHASE-3 (khớp bằng hash ảnh như script hiện tại; 50 ảnh đã có, ghi thêm `b24` → `s2d-cover.jpg`, `b28` → `s3a-cover.jpg`). `practice.ts` xuất `coverOf(lesson)` = bìa → tranh đầu tiên → `null` (icon: P1 avatar cáo, P2C ô màu, P2N "12", còn lại icon tab). `contentFiles` tính bìa là tệp dùng để kiểm tra tệp thừa vẫn qua. Lý do: bìa là lựa chọn thiết kế, không suy ra được từ dữ liệu; không chạm thẻ/đáp án.
@@ -62,6 +62,9 @@ Chữ trong spec giữ nguyên; kicker/tiêu đề trình bày theo prototype (a
 - "On my own"/"With a grown-up" của Today là hai pill `.toggle` `aria-pressed` (PHASE-5), giữ nhóm "Who is playing?".
 - Banner Discovery Garden ở Practice Garden là một nút cả banner (vùng chạm lớn, một hành động).
 - Trên điện thoại (≤699px) nhãn trạng thái dưới mỗi điểm bản đồ ẩn, thay bằng danh sách 7 chặng ngay dưới bản đồ (`aria-hidden`; tên nút điểm vẫn đọc đủ trạng thái) để nhãn không chồng nhau.
+- (verify) Nút mở My garden ở thẻ "My garden" (Home và bản đồ) tên "See my garden" để không trùng tiêu đề thẻ; Report vẫn chỉ ở Parent Hub.
+- (verify) Chữ Large/Extra large phóng cả trang (`zoom` 1.15/1.3): bản đồ chuyển sang bố cục điện thoại theo bề rộng bố cục (≤ 803/909 px), và trên điện thoại điểm bản đồ giữ cỡ hiển thị như chữ thường (coin ≥ 48 px) để không chồng nhau — e2e `shell.spec.ts` ở 360 px cho cả hai cỡ chữ. Ở 320 px với Extra large còn chạm nhẹ hai nhãn (ngoài khung hỗ trợ 360).
+- (verify) Thẻ "My garden" ở Home khi thẻ Today dài (kế hoạch nhiều bước): tranh và số ở trên, nút ở đáy, không giãn đều khoảng trống.
 - Tiến độ quest ở Home không còn dòng "n of 7 stages finished" (ô Garden Quest theo PHASE-5 chỉ có câu cố định); số chặng xong xem ở "n / 7 stages" trên bản đồ — e2e chuyển assertion sang đó.
 
 ## Risks / Trade-offs

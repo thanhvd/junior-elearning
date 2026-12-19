@@ -98,7 +98,7 @@ test.beforeEach(async ({ page }) => {
 
 test('1.2: seven empty beds; Science gives one seed that reloads never add to; a blank stage gives none; beds open stages', async ({ page }) => {
   await newPlayer(page)
-  await button(page, 'My garden').click()
+  await button(page, 'See my garden').click()
   await expect(page.locator('.bed')).toHaveCount(7)
   for (const b of await page.locator('.bed').all()) await expect(b).toContainText('0 seeds')
   await expect(page.getByText('0 flowers')).toBeVisible()
@@ -110,7 +110,7 @@ test('1.2: seven empty beds; Science gives one seed that reloads never add to; a
   await expect(page.locator('.score')).toHaveText('3/30')
   await expect(page.getByText('+1 seed')).toBeVisible()
   await button(page, 'Back to map').click()
-  await button(page, 'My garden').click()
+  await button(page, 'See my garden').click()
   await expect(bed(page, 'Science')).toContainText('1 seed')
 
   // Reload and open the result again three times: still one seed.
@@ -121,7 +121,7 @@ test('1.2: seven empty beds; Science gives one seed that reloads never add to; a
     await expect(page.getByText('+1 seed')).toBeVisible()
     await button(page, 'Back to map').click()
   }
-  await button(page, 'My garden').click()
+  await button(page, 'See my garden').click()
   await expect(bed(page, 'Science')).toContainText('1 seed')
   await expect(page.locator('.garden-sum')).toContainText('1 seed')
 
@@ -131,14 +131,14 @@ test('1.2: seven empty beds; Science gives one seed that reloads never add to; a
   await finishStage(page)
   await expect(page.getByText('+1 seed')).toHaveCount(0)
   await button(page, 'Back to map').click()
-  await button(page, 'My garden').click()
+  await button(page, 'See my garden').click()
   await expect(bed(page, 'Story Time')).toContainText('0 seeds')
 
   // A bed opens its stage: a finished one shows its result, an open one starts it.
   await bed(page, 'Science').click()
   await expect(page.locator('.score')).toHaveText('3/30')
   await button(page, 'Back to map').click()
-  await button(page, 'My garden').click()
+  await button(page, 'See my garden').click()
   await bed(page, 'Listening').click()
   await expect(page.locator('main .kicker').first()).toHaveText(/^Garden Quest 1 · Listening/)
 
@@ -148,7 +148,7 @@ test('1.2: seven empty beds; Science gives one seed that reloads never add to; a
 
   // Reduced motion: no animation in the beds; without it the sprouts pop once.
   await button(page, 'Map').click()
-  await button(page, 'My garden').click()
+  await button(page, 'See my garden').click()
   expect(await page.locator('.beds .ic').first().evaluate((el) => getComputedStyle(el).animationName)).toBe('sprout')
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.locator('.bed').first().hover()
@@ -227,7 +227,7 @@ test('6.1 sticker: seven stages each with an answer → Quest complete! with a s
   await button(page, 'Back to map').click()
   await expect(page.getByRole('heading', { name: 'Quest complete!' })).toBeVisible()
   await expect(page.locator('.sticker')).toHaveText('Sticker · Quest 1')
-  await button(page, 'My garden').click()
+  await button(page, 'See my garden').click()
   await expect(page.locator('.garden-sum')).toContainText('7 seeds')
   await expect(page.locator('.sticker')).toHaveText('Quest 1')
   await expect(button(page, 'New quest')).toBeVisible()
@@ -256,7 +256,7 @@ test('3.2 F13: a damaged quest draft is kept aside with a notice; the old stage 
   // The garden still counts the seed of the finished stage.
   await page.reload()
   await page.getByRole('button', { name: 'Mây' }).click()
-  await button(page, 'My garden').click()
+  await button(page, 'See my garden').click()
   await expect(bed(page, 'Science')).toContainText('1 seed')
 })
 
@@ -270,7 +270,7 @@ test('3.2 F13: a damaged stage record is kept aside once; garden and Report stil
   })
   await reenter(page)
   await expect(page.getByText('We couldn’t open some saved work. It has been kept safe.')).toBeVisible()
-  await button(page, 'My garden').click()
+  await button(page, 'See my garden').click()
   await button(page, 'Garden').click()
   await openHub(page)
   await button(page, 'Quest report').click()
@@ -291,7 +291,7 @@ test('3.1 F15: map, Listening, review list, garden and Report fit 360–1024 px;
     ['map', async () => {}, () => page.locator('.now .action')],
     ['listening', () => stop(page, 'Listening').click(), () => button(page, 'All tasks')],
     ['review', () => page.getByRole('button', { name: /^My review list/ }).click(), () => page.locator('.review-row .person').first()],
-    ['garden', () => button(page, 'My garden').click(), () => button(page, 'Continue quest')],
+    ['garden', () => button(page, 'See my garden').click(), () => button(page, 'Continue quest')],
     ['report', () => toReport(page), () => page.locator('.report-row').first()],
   ]
   for (const [width, height] of [[360, 740], [390, 844], [768, 1024], [1024, 768]]) {

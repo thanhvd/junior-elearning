@@ -59,7 +59,7 @@ test('2.2: a new player is ready to grow with three 0s; a quest stage with a see
 
   await expect(gardenCard(page)).toContainText('Keep growing!')
   await expect(gardenCard(page).locator('.stats b')).toHaveText(['1', '0', '0'])
-  await gardenCard(page).getByRole('button', { name: 'My garden' }).click()
+  await gardenCard(page).getByRole('button', { name: 'See my garden' }).click()
   await expect(page.locator('main .seeds').first()).toHaveText('1 seed')
 })
 
@@ -98,6 +98,22 @@ test('3.4: the quest map at 360×740 — seven stops of 48 px or more, none on t
   await expect(page.locator('.stop-list li')).toHaveCount(7)
   for (const li of await page.locator('.stop-list li').all()) await expect(li).toContainText('Not started')
 })
+
+for (const text of ['large', 'xlarge']) {
+  test(`3.4: the quest map at 360×740 with ${text} text — stops still 48 px or more and none on top of another`, async ({ page }) => {
+    await page.setViewportSize({ width: 360, height: 740 })
+    await page.evaluate((t) => localStorage.setItem('hk1:v1:settings', JSON.stringify({ v: 1, rev: 1, data: { text: t, motion: 'device', effects: true } })), text)
+    await page.reload()
+    await newPlayer(page)
+    await openQuest(page)
+    const boxes = await page.locator('.node').evaluateAll((els) => els.map((e) => e.getBoundingClientRect().toJSON() as DOMRect))
+    expect(boxes).toHaveLength(7)
+    for (const r of boxes) expect(Math.min(r.width, r.height)).toBeGreaterThanOrEqual(48)
+    const overlaps = boxes.flatMap((a, i) => boxes.slice(i + 1).filter((b) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom))
+    expect(overlaps).toEqual([])
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true)
+  })
+}
 
 test('4.1: "Home" goes back to the area — Today’s Find the picture → Practice Garden, Mock Test 2 → Practice Tests, a Discovery game → Discovery Garden', async ({ page }) => {
   await newPlayer(page)
