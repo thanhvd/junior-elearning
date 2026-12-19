@@ -23,8 +23,8 @@
 
 - [x] 4.1 Bấm "Run workflow" trên GitHub → lần chạy xanh, log có commit được deploy và "All checks passed."
 - [x] 4.2 Push một commit nhỏ vào `main` (vd. sửa tài liệu) → workflow tự chạy, xanh, `git -C ~/deploy/junior-elearning log -1` là commit đó, site vẫn qua `--check`
-- [ ] 4.3 Kiểm chứng lỗi không làm hỏng site: trên một commit tạm làm hỏng test, push vào `main` → lần chạy đỏ, log có tên test lỗi, trang chủ vẫn tham chiếu `/assets/*.js` cũ; revert + push → xanh lại
-- [ ] 4.4 Xoá `~/.ssh/junior-elearning-deploy` (private) khỏi server sau khi secret chạy được; kiểm chứng: chỉ còn file `.pub` và dòng `authorized_keys`, workflow chạy tay vẫn xanh
+- [x] 4.3 Kiểm chứng lỗi không làm hỏng site: trên một commit tạm làm hỏng test, push vào `main` → lần chạy đỏ, log có tên test lỗi, trang chủ vẫn tham chiếu `/assets/*.js` cũ; revert + push → xanh lại
+- [x] 4.4 Xoá `~/.ssh/junior-elearning-deploy` (private) khỏi server sau khi secret chạy được; kiểm chứng: chỉ còn file `.pub` và dòng `authorized_keys`, workflow chạy tay vẫn xanh
 
 ## Workflow follow-up
 
