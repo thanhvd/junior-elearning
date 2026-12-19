@@ -72,8 +72,10 @@ describe('feature flag', () => {
       expect(r.backends.at(-1)).toBe('wasm')
     }
     // Measured on the dev Mac only (synthetic voices): tablets and phones wait for the iPad bench (task 4.2).
-    expect(policy.devicePolicy['tablet-wasm'].auto).toBe(false)
-    expect(policy.devicePolicy['phone-wasm'].auto).toBe(false)
+    expect(policy.devicePolicy['tablet-wasm'].autoEligible).toBe(false)
+    expect(policy.devicePolicy['phone-wasm'].autoEligible).toBe(false)
+    // autoEligible is only the speed gate: with no calibrated cohort, no class gets an automatic verdict yet.
+    expect(policy.cohorts).toEqual([])
   })
 
   it('turns on with ?coach=1 only on the dev server', () => {
@@ -104,7 +106,7 @@ describe('feature flag', () => {
     expect(bad({ ...raw, devicePolicy: { ...dp, 'desktop-wasm': { ...rule, backends: [] } } })).toBe('devicePolicy.desktop-wasm')
     expect(bad({ ...raw, devicePolicy: { ...dp, 'desktop-wasm': { ...rule, backends: ['wasm', 'wasm'] } } })).toBe('devicePolicy.desktop-wasm')
     expect(bad({ ...raw, devicePolicy: { ...dp, 'desktop-wasm': { ...rule, backends: ['webnn'] } } })).toBe('devicePolicy.desktop-wasm')
-    expect(bad({ ...raw, devicePolicy: { ...dp, 'desktop-wasm': { ...rule, auto: 'yes' } } })).toBe('devicePolicy.desktop-wasm')
+    expect(bad({ ...raw, devicePolicy: { ...dp, 'desktop-wasm': { ...rule, autoEligible: 'yes' } } })).toBe('devicePolicy.desktop-wasm')
     expect(bad({ ...raw, devicePolicy: { ...dp, 'desktop-wasm': { ...rule, warmTimeoutMs: 0 } } })).toBe('devicePolicy.desktop-wasm')
     expect(bad({ ...raw, devicePolicy: { ...dp, 'desktop-wasm': { ...rule, maxDownloadMiB: 300 } } })).toBe('devicePolicy.desktop-wasm')
     expect(bad({ ...raw, devicePolicy: { ...dp, 'desktop-wasm': { ...rule, model: '' } } })).toBe('devicePolicy.desktop-wasm')

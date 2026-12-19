@@ -13,8 +13,8 @@
 //   node scripts/fetch-models.mjs --write-lock  dev only: download, hash and write size + sha256 into the lock (checked
 //                                               against the Hugging Face API: size of every file, SHA-256 of LFS files)
 import { createHash } from 'node:crypto'
-import { createReadStream, createWriteStream, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmdirSync, statSync, unlinkSync, writeFileSync } from 'node:fs'
-import { dirname, join, relative } from 'node:path'
+import { createReadStream, createWriteStream, existsSync, lstatSync, mkdirSync, readdirSync, readFileSync, renameSync, rmdirSync, statSync, unlinkSync, writeFileSync } from 'node:fs'
+import { dirname, join, relative, resolve, sep } from 'node:path'
 import { Readable } from 'node:stream'
 import { pipeline } from 'node:stream/promises'
 
@@ -34,7 +34,23 @@ const hashFile = (file) =>
     const h = createHash('sha256')
     createReadStream(file).on('data', (d) => h.update(d)).on('end', () => ok(h.digest('hex'))).on('error', ko)
   })
-const walk = (dir) => (existsSync(dir) ? readdirSync(dir).flatMap((n) => (statSync(join(dir, n)).isDirectory() ? walk(join(dir, n)) : [join(dir, n)])) : [])
+// lstat: a symlink inside public/models/ is removed as a link, never followed (nothing outside public/models/ is touched).
+const walk = (dir) => (existsSync(dir) ? readdirSync(dir).flatMap((n) => (lstatSync(join(dir, n)).isDirectory() ? walk(join(dir, n)) : [join(dir, n)])) : [])
+// Lock entries become paths: plain relative segments only (no '..', '.', absolute path or backslash), and inside public/models/.
+const SEGMENT = /^\w[\w.+-]*$/
+const safePath = (p, what) => {
+  if (typeof p !== 'string' || !p.split('/').every((s) => SEGMENT.test(s))) fail(`${what}: "${p}" is not a plain relative path`)
+  return p
+}
+const inside = (dest) => {
+  if (!resolve(dest).startsWith(resolve(OUT) + sep)) fail(`${dest} is outside ${OUT}`)
+  return dest
+}
+const checkEntry = (f, what) => {
+  safePath(f.path, what)
+  if (f.from !== undefined) safePath(f.from, `${what} from`)
+  if (!writeLock && !(Number.isInteger(f.size) && f.size > 0 && /^[0-9a-f]{64}$/.test(f.sha256))) fail(`${what}: needs a size and a SHA-256`)
+}
 
 const ortVersion = JSON.parse(readFileSync(join(ORT, 'package.json'), 'utf8')).version
 if (lock.runtime.version !== ortVersion) {
@@ -45,10 +61,18 @@ if (lock.runtime.version !== ortVersion) {
 // Every file the lock lists: where it goes, where it comes from.
 const jobs = []
 for (const m of lock.models) {
+  if (!/^[\w.-]+\/[\w.-]+$/.test(m.id) || m.id.split('/').some((s) => !SEGMENT.test(s))) fail(`model id "${m.id}" must be <org>/<name>`)
   if (!/^[0-9a-f]{40}$/.test(m.revision)) fail(`${m.id}: revision must be a 40-character commit SHA`)
-  for (const f of m.files) jobs.push({ f, dest: join(OUT, m.id, m.revision, f.path), from: f.from, url: f.from ? null : `${HF}/${m.id}/resolve/${m.revision}/${f.path}` })
+  for (const f of m.files) {
+    checkEntry(f, `${m.id} file`)
+    jobs.push({ f, dest: inside(join(OUT, m.id, m.revision, f.path)), from: f.from, url: f.from ? null : `${HF}/${m.id}/resolve/${m.revision}/${f.path}` })
+  }
 }
-for (const f of lock.runtime.files) jobs.push({ f, dest: join(OUT, 'ort', lock.runtime.version, f.path), from: f.from ?? join(ORT, 'dist', f.path), url: null })
+safePath(lock.runtime.version, 'runtime version')
+for (const f of lock.runtime.files) {
+  checkEntry(f, 'runtime file')
+  jobs.push({ f, dest: inside(join(OUT, 'ort', lock.runtime.version, f.path)), from: f.from ?? join(ORT, 'dist', f.path), url: null })
+}
 
 async function download(url, dest) {
   mkdirSync(dirname(dest), { recursive: true })
@@ -118,7 +142,7 @@ const wanted = new Set(jobs.map((j) => j.dest))
 let removed = 0
 for (const file of walk(OUT)) if (!wanted.has(file)) (unlinkSync(file), removed++)
 const prune = (dir) => {
-  for (const n of readdirSync(dir)) if (statSync(join(dir, n)).isDirectory()) prune(join(dir, n))
+  for (const n of readdirSync(dir)) if (lstatSync(join(dir, n)).isDirectory()) prune(join(dir, n))
   if (dir !== OUT && readdirSync(dir).length === 0) rmdirSync(dir)
 }
 if (existsSync(OUT)) prune(OUT)

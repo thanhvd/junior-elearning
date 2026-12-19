@@ -22,7 +22,7 @@ Trước khi áp: archive `p6-inventory-compat`. Change này không xây phần 
 
 - [x] 4.1 Chạy harness trên máy dev cho tiny/base × backend; viết `benchmark.md`: revision, byte thực (model + runtime), cold/warm (median, P95) cho audio 3–8 s, WER theo họ câu, tỉ lệ từ khoá đích, ảo giác trên im lặng/ồn, bộ nhớ nếu đo được, các mục §9 6.1 chưa đo được và lý do (false accept/reject → `p6-coverage-evaluation` 6.1, D6)
 - [ ] 4.2 **Thủ công:** mở `http://<máy-dev>:5173/bench/speaking.html` trên iPad của bé (Safari, cùng mạng; nếu micro/WASM cần HTTPS thì dùng bản deploy sau `p6-local-inference`) chạy tiny và base với fixture tổng hợp; ghi cold/warm, có crash/thiếu bộ nhớ không vào `benchmark.md`. Không dùng giọng bé ở bước này
-- [x] 4.3 `src/speaking/policy.json` `devicePolicy` v1 (D7) theo số đo: model nhỏ nhất đạt mục tiêu §11 (warm median ≤ 2 s, P95 ≤ 5 s) theo lớp thiết bị, lớp không đạt `auto: false`; `policyVersion: "p6-policy-1"`; test đọc `policy.json` hợp lệ
+- [x] 4.3 `src/speaking/policy.json` `devicePolicy` v1 (D7) theo số đo: model nhỏ nhất đạt mục tiêu §11 (warm median ≤ 2 s, P95 ≤ 5 s) theo lớp thiết bị, lớp không đạt `autoEligible: false`; `policyVersion: "p6-policy-1"`; test đọc `policy.json` hợp lệ
 - [x] 4.4 Thử tải khi mất mạng, xoá cache (`public/models/` xoá một tệp rồi build), xác nhận không có tệp âm thanh/thử nghiệm nào trong `dist` (`find dist -name '*.wav'` rỗng)
 
 ## 5. Kết thúc

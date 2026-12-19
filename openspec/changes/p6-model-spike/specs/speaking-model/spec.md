@@ -35,11 +35,15 @@ Tổng byte model nhẹ cộng runtime MUST ≤ 120 MiB và model đầy đủ c
 - **THEN** tổng byte mỗi gói nằm trong ngân sách
 
 ### Requirement: Chính sách thiết bị có phiên bản
-`src/speaking/policy.json` MUST có `policyVersion` và chính sách theo lớp thiết bị (model đề xuất, thứ tự backend, timeout); lớp chưa đạt mục tiêu benchmark MUST có tự chấm tắt nhưng vẫn cho thu, nghe lại và đánh giá của người lớn.
+`src/speaking/policy.json` MUST có `policyVersion` và chính sách theo lớp thiết bị (model đề xuất, thứ tự backend, timeout, `autoEligible`); lớp chưa đạt mục tiêu benchmark MUST có `autoEligible: false` (tự chấm tắt) nhưng vẫn cho thu, nghe lại và đánh giá của người lớn. `autoEligible: true` chỉ là điều kiện cần (lớp đạt tốc độ), không bao giờ đủ: phán định tự động MUST cần thêm rubric đã duyệt và một mục `cohorts` đã hiệu chỉnh (model + kiểu rubric + thiết bị).
 
 #### Scenario: Lớp thiết bị chưa đạt
-- **WHEN** một lớp thiết bị có `auto: false`
+- **WHEN** một lớp thiết bị có `autoEligible: false`
 - **THEN** Coach trên lớp đó không đưa ra phán định tự động
+
+#### Scenario: Lớp đạt tốc độ nhưng chưa có cohort
+- **WHEN** một lớp thiết bị có `autoEligible: true` và `cohorts` rỗng
+- **THEN** Coach trên lớp đó không đưa ra phán định tự động (Needs a check hoặc Parent check)
 
 ### Requirement: Model không thuộc app shell
 `asset-manifest.json` MUST liệt kê tệp dưới `/models/` trong nhóm `speaking` riêng, không trong `shell`, để service worker không tải trước model khi cài.

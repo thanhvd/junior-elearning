@@ -12,8 +12,13 @@ export interface DeviceRule {
   model: string
   /** Tried in this order; WebGPU only after a real inference starts (PHASE-6 §5.1). */
   backends: ('webgpu' | 'wasm')[]
-  /** false: no automatic verdict on this class (record, replay and the grown-up's rating still work). */
-  auto: boolean
+  /**
+   * The class met the speed target (PHASE-6 §11.1), so it MAY later get automatic verdicts. Necessary, never sufficient:
+   * an automatic verdict also needs an approved rubric and a calibrated `cohorts` entry (model + rubric kind + device), and
+   * `cohorts` is empty in p6-policy-1, so no class gets one yet. false: never an automatic verdict on this class (record,
+   * replay and the grown-up's rating still work).
+   */
+  autoEligible: boolean
   warmTimeoutMs: number
   maxDownloadMiB: number
 }
@@ -44,11 +49,11 @@ export function parsePolicy(x: unknown): CoachPolicy {
   for (const k of new Set([...DEVICE_CLASSES, ...Object.keys(dp)])) {
     const r = dp[k] as Record<string, unknown> | undefined
     const b = r?.backends
-    const ok = (DEVICE_CLASSES as readonly string[]).includes(k) && typeof r === 'object' && r !== null && isStr(r.model) && typeof r.auto === 'boolean'
+    const ok = (DEVICE_CLASSES as readonly string[]).includes(k) && typeof r === 'object' && r !== null && isStr(r.model) && typeof r.autoEligible === 'boolean'
       && Array.isArray(b) && b.length > 0 && new Set(b).size === b.length && b.every((x) => x === 'webgpu' || x === 'wasm')
       && Number.isInteger(r.warmTimeoutMs) && (r.warmTimeoutMs as number) >= 1000 && (r.warmTimeoutMs as number) <= 60000
       && typeof r.maxDownloadMiB === 'number' && r.maxDownloadMiB > 0 && r.maxDownloadMiB <= 250
-      && Object.keys(r).every((x) => ['model', 'backends', 'auto', 'warmTimeoutMs', 'maxDownloadMiB'].includes(x))
+      && Object.keys(r).every((x) => ['model', 'backends', 'autoEligible', 'warmTimeoutMs', 'maxDownloadMiB'].includes(x))
     if (!ok) throw new PolicyError(`devicePolicy.${k}`)
   }
   const extra = Object.keys(p).find((k) => !['enabled', 'policyVersion', 'cohorts', 'devicePolicy'].includes(k))

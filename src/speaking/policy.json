@@ -3,9 +3,9 @@
   "policyVersion": "p6-policy-1",
   "cohorts": [],
   "devicePolicy": {
-    "desktop-webgpu": { "model": "Xenova/whisper-tiny.en", "backends": ["webgpu", "wasm"], "auto": true, "warmTimeoutMs": 15000, "maxDownloadMiB": 120 },
-    "desktop-wasm": { "model": "Xenova/whisper-tiny.en", "backends": ["wasm"], "auto": true, "warmTimeoutMs": 15000, "maxDownloadMiB": 120 },
-    "tablet-wasm": { "model": "Xenova/whisper-tiny.en", "backends": ["wasm"], "auto": false, "warmTimeoutMs": 15000, "maxDownloadMiB": 120 },
-    "phone-wasm": { "model": "Xenova/whisper-tiny.en", "backends": ["wasm"], "auto": false, "warmTimeoutMs": 15000, "maxDownloadMiB": 120 }
+    "desktop-webgpu": { "model": "Xenova/whisper-tiny.en", "backends": ["webgpu", "wasm"], "autoEligible": true, "warmTimeoutMs": 15000, "maxDownloadMiB": 120 },
+    "desktop-wasm": { "model": "Xenova/whisper-tiny.en", "backends": ["wasm"], "autoEligible": true, "warmTimeoutMs": 15000, "maxDownloadMiB": 120 },
+    "tablet-wasm": { "model": "Xenova/whisper-tiny.en", "backends": ["wasm"], "autoEligible": false, "warmTimeoutMs": 15000, "maxDownloadMiB": 120 },
+    "phone-wasm": { "model": "Xenova/whisper-tiny.en", "backends": ["wasm"], "autoEligible": false, "warmTimeoutMs": 15000, "maxDownloadMiB": 120 }
   }
 }

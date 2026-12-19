@@ -99,16 +99,16 @@ Nhận xét:
 
 ## 5. Chính sách thiết bị v1 (`policyVersion: "p6-policy-1"`, task 4.3)
 
-Luật (D7): model **nhỏ nhất đạt** warm median ≤ 2 s và P95 ≤ 5 s trên lớp; lớp chưa đo/chưa đạt → `auto: false`.
+Luật (D7): model **nhỏ nhất đạt** warm median ≤ 2 s và P95 ≤ 5 s trên lớp; lớp chưa đo/chưa đạt → `autoEligible: false`.
 
-| Lớp | Model | Backend | auto | Căn cứ |
+| Lớp | Model | Backend | autoEligible | Căn cứ |
 |---|---|---|---|---|
 | `desktop-webgpu` | tiny.en | webgpu → wasm | true | tiny WebGPU 953 / 1154 ms; base WebGPU q8 2067 ms (không đạt median) |
 | `desktop-wasm` | tiny.en | wasm | true | tiny WASM 1141 / 1201 ms (Chromium), 1103 / 1163 ms (WebKit); base 2.46–2.51 s |
 | `tablet-wasm` | tiny.en | wasm | **false** | chưa đo trên iPad thật (task 4.2 thủ công) |
 | `phone-wasm` | tiny.en | wasm | **false** | không có thiết bị đo |
 
-`warmTimeoutMs: 15000` (§5.3), `maxDownloadMiB: 120` (gói nhẹ, ngân sách §2.3). `cohorts` vẫn rỗng: `auto: true` chỉ nói lớp đó đạt tốc độ; **chưa có phán định tự động nào** cho tới khi `p6-coverage-evaluation` hiệu chỉnh cohort model + rubric + thiết bị (và với tiny, độ chính xác từ đơn ở trên cho thấy nhiều họ sẽ ở lại `manual`/"Needs a check"). base vẫn có trong gói để phụ huynh chọn "full model" (§5.1) với độ trễ đo được ≈ 2–2.5 s.
+`warmTimeoutMs: 15000` (§5.3), `maxDownloadMiB: 120` (gói nhẹ, ngân sách §2.3). `cohorts` vẫn rỗng: `autoEligible: true` chỉ nói lớp đó đạt tốc độ (điều kiện cần, không đủ); **chưa có phán định tự động nào** cho tới khi `p6-coverage-evaluation` hiệu chỉnh cohort model + rubric + thiết bị (và với tiny, độ chính xác từ đơn ở trên cho thấy nhiều họ sẽ ở lại `manual`/"Needs a check"). base vẫn có trong gói để phụ huynh chọn "full model" (§5.1) với độ trễ đo được ≈ 2–2.5 s.
 
 ## 6. Kiểm gói và mạng (task 2.1, 4.4)
 
