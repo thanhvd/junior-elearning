@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Release gate, automated part (p5-release-gate). Manual checks: openspec/changes/p5-release-gate/acceptance.md.
+# Release gate, automated part (p5-release-gate). Manual checks: openspec/changes/archive/2026-12-19-p5-release-gate/acceptance.md.
 #
 #   npm run release-check                  gates + dist/ + CSP + OpenSpec
 #   npm run release-check -- --live [url]  also scripts/deploy.sh --check on the live site (default: the family URL)
@@ -47,4 +47,4 @@ if [ "${1:-}" = "--live" ]; then
   scripts/deploy.sh --check "${2:-https://junior-elearning.thanhvu.work}"
 fi
 
-printf '\nRelease check passed. Manual checks: openspec/changes/p5-release-gate/acceptance.md\n'
+printf '\nRelease check passed. Manual checks: openspec/changes/archive/2026-12-19-p5-release-gate/acceptance.md\n'

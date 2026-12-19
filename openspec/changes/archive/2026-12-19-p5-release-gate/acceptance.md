@@ -255,12 +255,12 @@ Các lệnh đúng ở `deploy/README.md` → "Release" và "Stop and roll back"
 
 19/12/2026, trên bản build có CSP (`npm run build && npx vite preview --port 4174`, `APP_URL=http://localhost:4174 npm run compare`): **50 màn × 2 khổ = 100 ảnh** "prototype | app" (1280×900 và 390×844 `-m`), không lỗi. Màn: toàn bộ `SCREENS` của `scripts/compare-screens.mjs` (welcome, players, home, home-header, home-sample, gate, discovery, các game, check-discovery, result-discovery, history, tests, tests-ready(-mini), test-m1-listening, test-m1-reading, test-mini, test-check, result-mini, practice…, quest…, review, my-garden, report, check-work, hub-overview/-results/-plan/-backup/-device/-settings).
 
-- **Chỗ lưu:** `openspec/changes/p5-release-gate/evidence/visual/*.png` (≈ 28 MB) trên máy dev, **không commit**: phần prototype dựng từ `docs/PHASE-N.html` (không vào git) và bộ ảnh nặng. Thư mục được gitignore (`openspec/changes/**/evidence/`).
+- **Chỗ lưu:** `openspec/changes/archive/2026-12-19-p5-release-gate/evidence/visual/*.png` (≈ 28 MB) trên máy dev, **không commit**: phần prototype dựng từ `docs/PHASE-N.html` (không vào git) và bộ ảnh nặng. Thư mục được gitignore (`openspec/changes/**/evidence/`).
 - **Dựng lại** (cần `docs/` cục bộ; :5173 và :4173 để yên):
   ```bash
   npm run build && npx vite preview --port 4174 --strictPort &
   APP_URL=http://localhost:4174 npm run compare        # cả hai khổ; thêm --probe để có computed styles
-  mkdir -p openspec/changes/p5-release-gate/evidence/visual && cp test-results/visual/*.png openspec/changes/p5-release-gate/evidence/visual/
+  mkdir -p openspec/changes/archive/2026-12-19-p5-release-gate/evidence/visual && cp test-results/visual/*.png openspec/changes/archive/2026-12-19-p5-release-gate/evidence/visual/
   kill %1
   ```
   Chạy sau `npx playwright test` (Playwright xoá `test-results/`).

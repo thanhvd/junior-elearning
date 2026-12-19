@@ -84,7 +84,7 @@ DNS A record của tên miền đã trỏ về `15.235.167.42`; cổng 80 phải
 
 ## Release (p5-release-gate, PHASE-5 §13.2)
 
-Phiên bản ở `package.json` (`__APP_VERSION__`, hiện ở Device check và trong tệp sao lưu). Ứng viên hiện tại: `1.0.0-rc.1`; `1.0.0` + tag git chỉ sau khi phụ huynh ký biên bản trong `openspec/changes/p5-release-gate/acceptance.md` (sửa sau phát hành: tăng patch). Không có staging riêng: bản build thật được kiểm bằng `vite preview` (Playwright project `offline`, có CSP) rồi lên thẳng URL gia đình (origin phải giữ nguyên để giữ dữ liệu trên thiết bị).
+Phiên bản ở `package.json` (`__APP_VERSION__`, hiện ở Device check và trong tệp sao lưu). Ứng viên hiện tại: `1.0.0-rc.1`; `1.0.0` + tag git chỉ sau khi phụ huynh ký biên bản trong `openspec/changes/archive/2026-12-19-p5-release-gate/acceptance.md` (sửa sau phát hành: tăng patch). Không có staging riêng: bản build thật được kiểm bằng `vite preview` (Playwright project `offline`, có CSP) rồi lên thẳng URL gia đình (origin phải giữ nguyên để giữ dữ liệu trên thiết bị).
 
 1. **Trên từng thiết bị:** Parent Hub → Backup → **Export all family data**; kiểm tệp có trong Files/Downloads.
 2. **Máy dev:** `npm run release-check` (= `npm run build` gồm Vitest + `tsc -b`; kiểm `dist/` không có `docs/`/PDF/DOCX, mọi tệp `dist/content` có trong `asset-manifest.json` và được nội dung dùng; CSP; `npx playwright test` chromium + webkit + offline; `openspec validate --all --strict`). Rà `acceptance.md`.
