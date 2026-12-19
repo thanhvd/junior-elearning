@@ -54,7 +54,9 @@ check() {
   grep -q '^HTTP/[0-9.]* 200' <<<"$h" && grep -qi '^cache-control: no-cache' <<<"$h" && pass "asset-manifest.json is 200 and no-cache" || fail "asset-manifest.json is 200 and no-cache"
   grep -qi '^content-type: application/json' <<<"$h" && pass "asset-manifest.json is application/json" || fail "asset-manifest.json is application/json"
   grep -qi '^x-robots-tag: noindex, nofollow' <<<"$h" && pass "asset-manifest.json has X-Robots-Tag" || fail "asset-manifest.json has X-Robots-Tag"
-  curl -s "$base/asset-manifest.json" | grep -q '"/content/mock-test-1/task-1.mp3"' \
+  local list
+  list="$(curl -s "$base/asset-manifest.json")" # not piped into grep -q: with pipefail, curl's SIGPIPE would fail the check
+  grep -q '"/content/mock-test-1/task-1.mp3"' <<<"$list" \
     && pass "asset-manifest.json lists the recordings" || fail "asset-manifest.json lists the recordings"
   h="$(headers "$base/manifest.webmanifest")"
   grep -q '^HTTP/[0-9.]* 200' <<<"$h" && grep -qi '^cache-control: no-cache' <<<"$h" && pass "manifest.webmanifest is 200 and no-cache" || fail "manifest.webmanifest is 200 and no-cache"
@@ -102,4 +104,9 @@ mkdir -p deploy/www
 # New files land first; old ones are removed only at the end.
 rsync -a --delete-delay dist/ deploy/www/
 docker compose -f "$COMPOSE" up -d
+# compose up does not notice a changed nginx config: git replaces the file, and a bind-mounted file keeps the old one
+# until the container starts again. Restart only when the config inside differs.
+for f in nginx.conf:/etc/nginx/conf.d/default.conf headers.conf:/etc/nginx/snippets/headers.conf; do
+  docker exec "$CONTAINER" cat "${f#*:}" | cmp -s - "deploy/${f%%:*}" || { docker restart "$CONTAINER" >/dev/null; echo "nginx config changed: restarted."; break; }
+done
 echo "Deployed. Run: scripts/deploy.sh --check"
