@@ -25,11 +25,15 @@ Mỗi chặng SHALL mở ra được thành danh sách từng câu, có câu tr�
 - **THEN** dòng "Question 2 · Skipped" có "Answer · Lucy · Teacher"
 
 ### Requirement: Lối đi tiếp từ kết quả
-Màn kết quả SHALL có nút về Garden. Nút chính MUST là "Continue" khi hồ sơ đang có bản nháp dở, mở bản nháp đó, và là "Try again" khi không có.
+Màn kết quả SHALL có nút về Garden. Nút chính MUST là "Continue" khi hồ sơ đang có bản nháp dở của cùng đề với lượt đang xem, mở bản nháp đó, và là "Try again" khi không có. "Try again" MUST tạo lượt mới của cùng đề với lượt đang xem.
 
 #### Scenario: Xem lượt cũ khi đang làm dở
 - **WHEN** Mây có bản nháp dở, mở một lượt cũ từ "My results"
 - **THEN** nút chính là "Continue" và bấm vào mở bản nháp dở ở vị trí đã lưu
+
+#### Scenario: Bài dở của đề khác không tính
+- **WHEN** Mây có bài dở Mock Test 2 và xem một lượt Science đã nộp
+- **THEN** nút chính là "Try again" và bấm vào mở lượt Science mới ở task 1, bài dở Mock Test 2 không đổi
 
 ### Requirement: Màn My results
 Garden SHALL có nút "My results". Màn này MUST liệt kê các lượt đã nộp, mới nhất trước, mỗi dòng có "Round N", ngày giờ và điểm "x/15". Chạm một dòng mở màn kết quả của lượt đó. Khi chưa có lượt nào, màn MUST hiện "No scores yet. Finish a round to see your score here." và đường về Garden.
