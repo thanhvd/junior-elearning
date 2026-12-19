@@ -6,6 +6,10 @@ import { practiceScore } from '../scoring.ts'
 import { Icon } from '../ui/index.tsx'
 import { subjectName } from './Garden.tsx'
 import { rangeText, tallyText } from './Practice.tsx'
+import { lessons, testLinks } from '../content/practice.ts'
+
+type Listed = { record: AttemptRecord; round: number }
+const lessonTitle = (id: string) => lessons.find((l) => l.id === id)?.title ?? id
 
 /** "19 Dec 2026, 14:05", built from two parts so every browser joins them the same way. */
 export const when = (ms: number) =>
@@ -84,6 +88,11 @@ export function Results(props: {
   onHistory: () => void
   onHome: () => void
   onMain: () => void
+  /** Finished practice rounds started from this round (same player). */
+  practised: Listed[]
+  onOpen: (attemptId: string) => void
+  onPractise: (lessonId: string) => void
+  onPractiseSpeaking: () => void
 }) {
   const { record: r } = props
   const s = r.score
@@ -140,6 +149,11 @@ export function Results(props: {
           </p>
         </div>
       </div>
+      {r.notAssessed?.includes('Speaking') && (
+        <button type="button" className="start" onClick={props.onPractiseSpeaking}>
+          Practise speaking <Icon name="arr" />
+        </button>
+      )}
       {!isGame(r) && (
         <p>
           {modeOf(r)} · Took {Math.ceil((r.submittedAt - r.startedAt) / 60000)} min
@@ -149,7 +163,8 @@ export function Results(props: {
       {r.audioIssue && <p className="error">There was a sound problem. This is not a standard test result.</p>}
       <div>
         {r.groups.map((g, gi) => (
-          <details key={g.id}>
+          <div key={g.id} className="task">
+          <details>
             <summary>
               {gi + 1}. {g.title}
               <b>
@@ -169,8 +184,29 @@ export function Results(props: {
               </div>
             ))}
           </details>
+          {g.rows.some((x) => x.status !== 'correct') && testLinks[g.id] && (
+            <button type="button" className="ghost start" aria-label={`Practise this skill: ${g.title}`} onClick={() => props.onPractise(testLinks[g.id][0])}>
+              Practise this skill <Icon name="arr" />
+            </button>
+          )}
+          </div>
         ))}
       </div>
+      {props.practised.length > 0 && (
+        <div className="stack">
+          <h3>Practice from this test</h3>
+          {props.practised.map(({ record, round }) => (
+            <button key={record.attemptId} type="button" className="person round" onClick={() => props.onOpen(record.attemptId)}>
+              <span>
+                {lessonTitle(record.lessonId!)} · Round {round}
+                <br />
+                <small>{tallyText(record.cards!)}</small>
+              </span>
+              <Icon name="arr" />
+            </button>
+          ))}
+        </div>
+      )}
       <div className="between">
         <button type="button" className="ghost" onClick={props.onHome}>
           <Icon name="home" /> Home
@@ -184,7 +220,13 @@ export function Results(props: {
 }
 
 /** Screen 10: this player's rounds of every test, newest first. */
-export function History(props: { list: { record: AttemptRecord; round: number }[]; onOpen: (i: number) => void; onHome: () => void }) {
+const FILTERS = ['All', 'Tests', 'Speaking', 'English', 'Science'] as const
+type Filter = (typeof FILTERS)[number]
+const area = (r: AttemptRecord) => lessons.find((l) => l.id === r.lessonId)?.area
+const shows = (f: Filter, r: AttemptRecord) => (f === 'All' ? true : f === 'Tests' ? !r.cards : !!r.cards && area(r) === f.toLowerCase())
+
+export function History(props: { list: Listed[]; onOpen: (i: number) => void; onHome: () => void }) {
+  const [filter, setFilter] = useState<Filter>('All')
   return (
     <section className="card stack">
       <div className="between">
@@ -194,8 +236,18 @@ export function History(props: { list: { record: AttemptRecord; round: number }[
         </button>
       </div>
       {props.list.length === 0 && <p>No scores yet. Finish a round to see your score here.</p>}
+      {props.list.length > 0 && (
+        <div className="filters" role="group" aria-label="Show">
+          {FILTERS.map((f) => (
+            <button key={f} type="button" className="chip" aria-pressed={filter === f} onClick={() => setFilter(f)}>
+              {f}
+            </button>
+          ))}
+        </div>
+      )}
+      {props.list.length > 0 && !props.list.some((x) => shows(filter, x.record)) && <p>Nothing here yet.</p>}
       {props.list.map(({ record, round }, i) =>
-        record.cards ? (
+        !shows(filter, record) ? null : record.cards ? (
           <button key={record.attemptId} type="button" className="person round" onClick={() => props.onOpen(i)}>
             <span>
               {titleOf(record)} · {rangeText(record.cardRange!)} · Round {round}

@@ -13,12 +13,13 @@ import { Garden } from './screens/Garden.tsx'
 import { Stage } from './screens/Stage.tsx'
 import { CheckAnswers, History, Results } from './screens/Results.tsx'
 import { Ready } from './screens/Ready.tsx'
-import { PracticeCard, PracticeGarden, PracticeResults, RoundPicker, scienceTalk } from './screens/Practice.tsx'
+import { PracticeCard, PracticeGarden, PracticeResults, ProgressScreen, RoundPicker, scienceTalk } from './screens/Practice.tsx'
+import { progressOf } from './progress.ts'
 
 const store = createStore(browserBackend())
 const rounds = new Map(allRounds().map((r) => [r.testId, r]))
 const contentOf = (id: string): Content => tests.find((t) => t.testId === id) ?? rounds.get(id)!
-type Screen = 'welcome' | 'players' | 'garden' | 'stage' | 'results' | 'history' | 'practice' | 'rounds' | 'play'
+type Screen = 'welcome' | 'players' | 'garden' | 'stage' | 'results' | 'history' | 'practice' | 'rounds' | 'play' | 'progress'
 type Menu = null | 'player' | 'edit' | 'parents' | 'check'
 
 export function App() {
@@ -55,10 +56,15 @@ export function App() {
   const [effects, setEffects] = useState(true)
   const [area, setArea] = useState<Lesson['area']>('speaking')
   const [lessonId, setLessonId] = useState<string | null>(null)
+  /** The test round a "Practise this skill" / "Practise speaking" came from; new practice rounds link to it (design D4). Page state only. */
+  const fromAttempt = useRef<string | null>(null)
   const [, rerender] = useReducer((n: number) => n + 1, 0)
   const status = store.status()
 
   useEffect(() => store.subscribe(rerender), [])
+  useEffect(() => {
+    if (screen === 'garden' || !player) fromAttempt.current = null
+  }, [screen, player])
   // The deadline is checked every second (which also redraws the clock), when the page shows again, and on entering a player.
   const expireLatest = useRef(expireDue)
   expireLatest.current = expireDue
@@ -171,7 +177,8 @@ export function App() {
     if (!current()) {
       retryUnsaved()
       const parent = parentAttemptId ?? listAttempts(store, player!.profileId).find((x) => x.record.testId === id)?.record.attemptId
-      commit(createDraft(player!.profileId, contentOf(id), Date.now(), parent))
+      const d = createDraft(player!.profileId, contentOf(id), Date.now(), parent)
+      commit(fromAttempt.current && d.practice ? { ...d, practice: { ...d.practice, sourceAttemptId: fromAttempt.current } } : d)
     }
     setScreen('play')
   }
@@ -186,6 +193,14 @@ export function App() {
     .sort((a, b) => b.updatedAt - a.updatedAt)[0]
   const continuePractice = latestPractice ? () => openRound(latestPractice.testId) : null
   const submitted = () => new Set(listAttempts(store, player!.profileId).map((x) => x.record.testId))
+  const progress = () => progressOf(listAttempts(store, player!.profileId).map((x) => x.record), lessons)
+  /** From a test's results: the practice that follows links back to that round. */
+  function practiseFrom(lesson?: Lesson) {
+    fromAttempt.current = viewing!.record.attemptId
+    if (lesson) return openLesson(lesson)
+    setArea('speaking')
+    setScreen('practice')
+  }
 
   function finish() {
     const d = current()
@@ -316,8 +331,11 @@ export function App() {
             onLesson={openLesson}
             onContinue={continuePractice}
             onHome={() => setScreen('garden')}
+            seeds={progress().seeds}
+            onProgress={() => setScreen('progress')}
           />
         )}
+        {screen === 'progress' && player && <ProgressScreen progress={progress()} onLesson={openLesson} onBack={() => setScreen('practice')} />}
         {screen === 'rounds' && player && lessonId && (
           <RoundPicker
             lesson={lessons.find((l) => l.id === lessonId)!}
@@ -344,6 +362,7 @@ export function App() {
             onHome={() => setScreen('practice')}
             onMain={() => openRound(viewing.record.testId, viewing.record.attemptId)}
             onScienceTalk={talk && (() => openLesson(talk))}
+            seeded={progress().seededAttempts.has(viewing.record.attemptId)}
           />
         )}
         {screen === 'results' && player && viewing && !viewing.record.cards && (
@@ -356,6 +375,10 @@ export function App() {
             onHistory={() => setScreen('history')}
             onHome={() => setScreen('garden')}
             onMain={() => (drafts[viewing.record.testId] ? openStage(viewing.record.testId) : tryAgain())}
+            practised={listAttempts(store, player.profileId).filter((x) => x.record.sourceAttemptId === viewing.record.attemptId)}
+            onOpen={showRound}
+            onPractise={(id) => practiseFrom(lessons.find((l) => l.id === id))}
+            onPractiseSpeaking={() => practiseFrom()}
           />
         )}
         {screen === 'history' && player && (

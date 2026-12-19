@@ -1289,5 +1289,479 @@
     "evidence": 9
    }
   ]
- }
+ },
+ "testWords": [
+  {
+   "term": "skateboard",
+   "from": "M1.L1"
+  },
+  {
+   "term": "beside",
+   "from": "M1.L1"
+  },
+  {
+   "term": "black hair",
+   "from": "M1.L1",
+   "entry": "PW05-24",
+   "lesson": "PW05"
+  },
+  {
+   "term": "brown hair",
+   "from": "M1.L1",
+   "entry": "PW05-24",
+   "lesson": "PW05"
+  },
+  {
+   "term": "reading a book",
+   "from": "M1.L1"
+  },
+  {
+   "term": "bag",
+   "from": "M1.L2",
+   "entry": "PW05-14",
+   "lesson": "PW05"
+  },
+  {
+   "term": "crown",
+   "from": "M1.L2",
+   "entry": "EV3-16",
+   "lesson": "EV3"
+  },
+  {
+   "term": "favourite hobby",
+   "from": "M1.L2",
+   "lesson": "PW11"
+  },
+  {
+   "term": "catching",
+   "from": "M1.R3",
+   "entry": "PW10-09",
+   "lesson": "PW10"
+  },
+  {
+   "term": "wearing",
+   "from": "M1.R7",
+   "entry": "P4-13",
+   "lesson": "P4"
+  },
+  {
+   "term": "in front of",
+   "from": "M1.R7",
+   "entry": "P5W-05",
+   "lesson": "P5W"
+  },
+  {
+   "term": "there is / there are",
+   "from": "M1.R7",
+   "entry": "P4-14",
+   "lesson": "P4"
+  },
+  {
+   "term": "frogs",
+   "from": "M1.R7",
+   "entry": "PW01-11",
+   "lesson": "PW01"
+  },
+  {
+   "term": "ducks",
+   "from": "M1.R7",
+   "entry": "PW01-08",
+   "lesson": "PW01"
+  },
+  {
+   "term": "throwing",
+   "from": "M1.R7",
+   "entry": "PW10-14",
+   "lesson": "PW10"
+  },
+  {
+   "term": "purple skirt",
+   "from": "M1.R7",
+   "entry": "PW05-10",
+   "lesson": "PW05"
+  },
+  {
+   "term": "tent",
+   "from": "M1.R7",
+   "entry": "EV4-06",
+   "lesson": "EV4"
+  },
+  {
+   "term": "T-shirt",
+   "from": "M1.R2",
+   "entry": "PW05-13",
+   "lesson": "PW05"
+  },
+  {
+   "term": "jeans",
+   "from": "M1.R2",
+   "entry": "PW05-06",
+   "lesson": "PW05"
+  },
+  {
+   "term": "duck",
+   "from": "M1.R2",
+   "entry": "PW01-08",
+   "lesson": "PW01"
+  },
+  {
+   "term": "boots",
+   "from": "M1.R4",
+   "entry": "EV4-10",
+   "lesson": "EV4"
+  },
+  {
+   "term": "mud",
+   "from": "M1.R4",
+   "entry": "EV2-22",
+   "lesson": "EV2"
+  },
+  {
+   "term": "hen",
+   "from": "M1.R4",
+   "entry": "EV2-15",
+   "lesson": "EV2"
+  },
+  {
+   "term": "clown",
+   "from": "M1.R4",
+   "entry": "EV2-06",
+   "lesson": "EV2"
+  },
+  {
+   "term": "How many chairs are there?",
+   "from": "M1.R6",
+   "entry": "P4-14",
+   "lesson": "P4"
+  },
+  {
+   "term": "What’s your name? / My name’s Lucy.",
+   "from": "M1.R6",
+   "entry": "P1-01",
+   "lesson": "P1"
+  },
+  {
+   "term": "It’s a star.",
+   "from": "M1.R6",
+   "entry": "EA-08",
+   "lesson": "EA"
+  },
+  {
+   "term": "I’m making a puppet.",
+   "from": "M1.R6",
+   "entry": "EA-06",
+   "lesson": "EA"
+  },
+  {
+   "term": "It’s under the bridge.",
+   "from": "M1.R6",
+   "entry": "EA-03",
+   "lesson": "EA"
+  },
+  {
+   "term": "board",
+   "from": "M2.L1",
+   "entry": "PW09-01",
+   "lesson": "PW09"
+  },
+  {
+   "term": "teacher",
+   "from": "M2.L1",
+   "entry": "PW09-15",
+   "lesson": "PW09"
+  },
+  {
+   "term": "glasses",
+   "from": "M2.L1",
+   "entry": "PW05-15",
+   "lesson": "PW05"
+  },
+  {
+   "term": "hand up",
+   "from": "M2.L1"
+  },
+  {
+   "term": "bag",
+   "from": "M2.L1",
+   "entry": "PW05-14",
+   "lesson": "PW05"
+  },
+  {
+   "term": "notebook",
+   "from": "M2.L1"
+  },
+  {
+   "term": "classroom",
+   "from": "M2.L1",
+   "entry": "PW09-16",
+   "lesson": "PW09"
+  },
+  {
+   "term": "writing numbers",
+   "from": "M2.L1"
+  },
+  {
+   "term": "smiling",
+   "from": "M2.L1"
+  },
+  {
+   "term": "looking in her bag",
+   "from": "M2.L1"
+  },
+  {
+   "term": "sitting next to",
+   "from": "M2.L1",
+   "entry": "P5W-04",
+   "lesson": "P5W"
+  },
+  {
+   "term": "lorry",
+   "from": "M2.L2"
+  },
+  {
+   "term": "helicopter",
+   "from": "M2.L2"
+  },
+  {
+   "term": "behind",
+   "from": "M2.L2",
+   "entry": "P5W-06",
+   "lesson": "P5W"
+  },
+  {
+   "term": "between",
+   "from": "M2.L2",
+   "entry": "P5W-07",
+   "lesson": "P5W"
+  },
+  {
+   "term": "in front of",
+   "from": "M2.L2",
+   "entry": "P5W-05",
+   "lesson": "P5W"
+  },
+  {
+   "term": "in",
+   "from": "M2.L2",
+   "entry": "P5W-02",
+   "lesson": "P5W"
+  },
+  {
+   "term": "on",
+   "from": "M2.L2",
+   "entry": "P5W-01",
+   "lesson": "P5W"
+  },
+  {
+   "term": "playground",
+   "from": "M2.L2"
+  },
+  {
+   "term": "jumping",
+   "from": "M2.L2",
+   "entry": "PW11-13",
+   "lesson": "PW11"
+  },
+  {
+   "term": "catching a ball",
+   "from": "M2.L2",
+   "entry": "PW10-09",
+   "lesson": "PW10"
+  },
+  {
+   "term": "sitting under a tree",
+   "from": "M2.L2"
+  },
+  {
+   "term": "wall",
+   "from": "M2.L2",
+   "entry": "PW04-22",
+   "lesson": "PW04"
+  },
+  {
+   "term": "picking strawberries",
+   "from": "M2.R3"
+  },
+  {
+   "term": "driving a tractor",
+   "from": "M2.R3",
+   "entry": "EV2-12",
+   "lesson": "EV2"
+  },
+  {
+   "term": "paper quilt",
+   "from": "M2.R3"
+  },
+  {
+   "term": "cutting green triangles",
+   "from": "M2.R3",
+   "entry": "EV4-01",
+   "lesson": "EV4"
+  },
+  {
+   "term": "making glasses for my puppet",
+   "from": "M2.R3",
+   "entry": "EA-06",
+   "lesson": "EA"
+  },
+  {
+   "term": "rectangles",
+   "from": "M2.R3",
+   "entry": "EV4-04",
+   "lesson": "EV4"
+  },
+  {
+   "term": "feeding",
+   "from": "M2.R4",
+   "entry": "EV4-14",
+   "lesson": "EV4"
+  },
+  {
+   "term": "egg",
+   "from": "M2.R4",
+   "entry": "PW08-04",
+   "lesson": "PW08"
+  },
+  {
+   "term": "planting seeds",
+   "from": "M2.R5"
+  },
+  {
+   "term": "How many red triangles…?",
+   "from": "M2.R5",
+   "lesson": "P2T"
+  },
+  {
+   "term": "There are four.",
+   "from": "M2.R5",
+   "entry": "P4-14",
+   "lesson": "P4"
+  },
+  {
+   "term": "pond",
+   "from": "M2.R6"
+  },
+  {
+   "term": "barn",
+   "from": "M2.R6"
+  },
+  {
+   "term": "carrying a lamb",
+   "from": "M2.R6",
+   "entry": "EV4-15",
+   "lesson": "EV4"
+  },
+  {
+   "term": "ducks swimming",
+   "from": "M2.R6",
+   "entry": "PW01-08",
+   "lesson": "PW01"
+  },
+  {
+   "term": "horse",
+   "from": "M2.R6",
+   "entry": "EV2-16",
+   "lesson": "EV2"
+  },
+  {
+   "term": "fish",
+   "from": "S.A1",
+   "lesson": "S1B"
+  },
+  {
+   "term": "cat",
+   "from": "S.A1",
+   "lesson": "S1B"
+  },
+  {
+   "term": "tree",
+   "from": "S.A2",
+   "lesson": "S1C"
+  },
+  {
+   "term": "lion",
+   "from": "S.A2",
+   "lesson": "S1C"
+  },
+  {
+   "term": "television",
+   "from": "S.B1",
+   "lesson": "S2B"
+  },
+  {
+   "term": "bird",
+   "from": "S.B1",
+   "lesson": "S2B"
+  },
+  {
+   "term": "car",
+   "from": "S.B1",
+   "lesson": "S2B"
+  },
+  {
+   "term": "water bottle",
+   "from": "S.B1",
+   "lesson": "S2B"
+  },
+  {
+   "term": "chair",
+   "from": "S.B1",
+   "lesson": "S2B"
+  },
+  {
+   "term": "fire engine siren",
+   "from": "S.B2",
+   "lesson": "S2D"
+  },
+  {
+   "term": "ticking clock",
+   "from": "S.B2",
+   "lesson": "S2D"
+  },
+  {
+   "term": "balloon popping",
+   "from": "S.B2",
+   "lesson": "S2D"
+  },
+  {
+   "term": "whisper",
+   "from": "S.B2",
+   "lesson": "S2D"
+  },
+  {
+   "term": "tin can",
+   "from": "S.C1",
+   "lesson": "S3B"
+  },
+  {
+   "term": "cotton T-shirt",
+   "from": "S.C1",
+   "lesson": "S3B"
+  },
+  {
+   "term": "plastic bag",
+   "from": "S.C2",
+   "lesson": "S3C"
+  },
+  {
+   "term": "socks",
+   "from": "S.C2",
+   "lesson": "S3C"
+  },
+  {
+   "term": "clear glass",
+   "from": "S.C2",
+   "lesson": "S3C"
+  },
+  {
+   "term": "bent",
+   "from": "S.C3",
+   "lesson": "S3F"
+  },
+  {
+   "term": "twisted",
+   "from": "S.C3",
+   "lesson": "S3F"
+  }
+ ]
 }

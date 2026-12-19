@@ -21,5 +21,6 @@ export const iconPaths = {
   "clock": "M12 2a10 10 0 1 0 .01 0M12 6v6l4 2",
   "plus": "M4 12h16M12 4v16",
   "play": "M6 3v18l15-9z",
-  "stop": "M6 5v14m12-14v14"
+  "stop": "M6 5v14m12-14v14",
+  "leaf": "M5 21C5 11 11 5 21 4c-1 10-7 16-16 17zm0 0 8-8"
 } as const

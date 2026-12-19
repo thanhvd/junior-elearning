@@ -8,6 +8,7 @@ import { itemStatus } from '../scoring.ts'
 import { outcome, type Action, type ClosedLog, type Draft, type Level, type OralLog, type Outcome } from '../session.ts'
 import { Icon, ZoomPicture } from '../ui/index.tsx'
 import { Game } from './games.tsx'
+import { sourceText, type Progress, type ProgressRow, type Ratio } from '../progress.ts'
 import { when } from './Results.tsx'
 
 type Area = Lesson['area']
@@ -33,6 +34,7 @@ export function scienceTalk(round: PracticeRound): Lesson | undefined {
   const pc = TALK[round.lessonId]
   return pc && lessonRounds(lessonOf(round.lessonId)).at(-1)!.testId === round.testId ? lessonOf(pc) : undefined
 }
+const seedText = (n: number) => `${n} seed${n === 1 ? '' : 's'}`
 export const rangeText = ([a, b]: [number, number]) => `Cards ${a}–${b}`
 const cardsDone = (r: PracticeRound, d: Draft) => r.cards.filter((c) => outcome(c, d.practice!.log[c.id])).length
 const firstImage = (l: Lesson) => {
@@ -58,6 +60,8 @@ export function PracticeGarden(props: {
   onLesson: (l: Lesson) => void
   onContinue: (() => void) | null
   onHome: () => void
+  seeds: number
+  onProgress: () => void
 }) {
   const topics = [...new Set(lessons.filter((l) => l.area === props.area).map((l) => l.topic))]
   const talk = useRef<HTMLHeadingElement>(null)
@@ -69,10 +73,20 @@ export function PracticeGarden(props: {
   return (
     <section className="card stack">
       <div className="between">
-        <h2>Practice Garden</h2>
-        <button type="button" className="ghost" onClick={props.onHome}>
-          <Icon name="home" /> Home
-        </button>
+        <div>
+          <h2>Practice Garden</h2>
+          <p className="seeds">
+            <Icon name="leaf" /> {seedText(props.seeds)}
+          </p>
+        </div>
+        <div className="row wrap">
+          <button type="button" onClick={props.onProgress}>
+            <Icon name="people" /> Progress
+          </button>
+          <button type="button" className="ghost" onClick={props.onHome}>
+            <Icon name="home" /> Home
+          </button>
+        </div>
       </div>
       {props.onContinue && (
         <div className="banner">
@@ -402,6 +416,7 @@ export function PracticeResults(props: {
   onHome: () => void
   onMain: () => void
   onScienceTalk?: () => void
+  seeded: boolean
 }) {
   const r = props.record
   const cards = r.cards!
@@ -425,6 +440,11 @@ export function PracticeResults(props: {
             {r.title} · {rangeText(r.cardRange!)} · Round {props.round} · {when(r.submittedAt)}
           </p>
           <h2>You finished the round!</h2>
+          {props.seeded && (
+            <p className="seeds">
+              <Icon name="leaf" /> +1 seed
+            </p>
+          )}
         </div>
         <button type="button" onClick={props.onHistory}>
           <Icon name="clock" /> My results
@@ -494,6 +514,66 @@ export function PracticeResults(props: {
           {props.hasDraft ? 'Continue' : 'Play again'} <Icon name="arr" />
         </button>
       </div>
+    </section>
+  )
+}
+
+const ratioText = (name: string, x: Ratio) => `${name} · ${x.total ? `${x.done}/${x.total}` : 'Not assessed'}`
+
+/** For grown-ups: what each area has seen, and the cards to practise with their reason, lesson and source. Never a score. */
+export function ProgressScreen(props: { progress: Progress; onLesson: (l: Lesson) => void; onBack: () => void }) {
+  const { areas, toPractise, notChecked } = props.progress
+  const list = (rows: ProgressRow[], empty: string) =>
+    rows.length === 0 ? (
+      <p>{empty}</p>
+    ) : (
+      rows.map((x) => {
+        const l = lessonOf(x.lessonId)
+        return (
+          <div key={x.cardId} className="progress-row">
+            <span>
+              {[x.cardId, LABEL[x.reason], l.title, x.source && sourceText(x.source)].filter(Boolean).join(' · ')}
+            </span>
+            <button type="button" aria-label={`Practise ${l.title} (${x.cardId})`} onClick={() => props.onLesson(l)}>
+              Practise
+            </button>
+          </div>
+        )
+      })
+    )
+  return (
+    <section className="card stack">
+      <div className="between">
+        <div>
+          <p className="kicker">For grown-ups</p>
+          <h2>Progress</h2>
+        </div>
+        <button type="button" className="ghost" onClick={props.onBack}>
+          <Icon name="back" /> Back
+        </button>
+      </div>
+      <div className="grid">
+        {AREAS.map(([a, name]) => {
+          const x = areas[a]
+          return (
+            <div key={a} className="progress-area stack">
+              <h3>{name}</h3>
+              <ul className="progress-list">
+                <li>{ratioText('Seen', x.seen)}</li>
+                <li>{ratioText('First try', x.firstTry)}</li>
+                <li>Corrected · {x.corrected}</li>
+                <li>{ratioText('On my own · Parent', x.ownParent)}</li>
+                <li>{ratioText('On my own · Self', x.ownSelf)}</li>
+              </ul>
+            </div>
+          )
+        })}
+      </div>
+      <h3>Cards to practise</h3>
+      {list(toPractise, 'Nothing to practise yet.')}
+      <h3>Not checked yet</h3>
+      {list(notChecked, 'Every card played so far has been checked.')}
+      <p>Counts come from finished rounds only.</p>
     </section>
   )
 }

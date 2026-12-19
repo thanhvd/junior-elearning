@@ -43,7 +43,10 @@ interface English {
   ex7: { example: { tiles: string[]; key: string }; items: { n: number; tiles: string[]; key: string }[] }
   ex8: { example: { sentence: string; key: string }; items: { n: number; sentence: string; key: string }[] }
   ex9: { title: string; passage: string[]; items: { n: number; sentence: string; key: string; evidence: number }[] }
+  /** Words and structures only in M1, M2 and the Science Mini Test (PHASE-3 §5.3): a bank entry and/or lesson, or neither = kept in the test. Never cards. */
+  testWords: TestWord[]
 }
+export interface TestWord { term: string; from: string; entry?: string; lesson?: string }
 interface ExItem { n: number; prompt?: string; row?: string; col?: number; image?: string; options?: string[]; key: string; ref?: string; fact?: string; where?: string; question?: string }
 interface Exercise { where: string; question?: string; title: string; mode: 'fact' | 'meaning' | 'ask'; fact?: string; ask?: string; ref?: string; multi?: boolean; options?: string[]; items: ExItem[] }
 interface Science {
@@ -335,6 +338,28 @@ sci('S3A', 'Materials', 'Science words', 'Say what the word means.', words(['U3A
 { const m = meta('S3G', 'Materials', 'Reuse and recycle', 'Choose the material.'); sci(m.id, m.topic, m.title, m.instruction, [...pick(m, 'S3G'), talkCard('S3G-05')]) }
 
 export { lessons }
+
+/**
+ * Test task → practice lessons by skill; the first is where "Practise this skill" goes (design D3).
+ * A judgement call per task: the parent reviews it. Editing it changes nothing else.
+ */
+export const testLinks: Record<string, string[]> = {
+  match: ['PW09', 'P4'], 'M2.L1': ['PW09', 'P4'],
+  colour: ['P5W', 'P2C'], 'M2.L2': ['P5W', 'P2C'],
+  spell: ['E2'], 'M1.R2': ['E2'], 'M2.R2': ['E2'],
+  label: ['S1D', 'PC1'], 'S.A3': ['S1D', 'PC1'],
+  'M1.L1': ['PW05', 'PW10', 'P4'],
+  'M1.L2': ['P2C', 'PW09'],
+  'M1.R1': ['EV2', 'EV1', 'EV3', 'EV4'], 'M2.R1': ['EV2', 'EV1', 'EV3', 'EV4'],
+  'M1.R3': ['E8', 'EA'], 'M2.R3': ['E8', 'EA'],
+  'M1.R4': ['E3'], 'M2.R4': ['E3'],
+  'M1.R5': ['E7'],
+  'M1.R6': ['E6', 'P4'], 'M2.R5': ['E6', 'P4'],
+  'M1.R7': ['E9', 'E5'], 'M2.R6': ['E9', 'E5'],
+  'S.A1': ['S1B', 'PC1'], 'S.A2': ['S1C', 'PC1'],
+  'S.B1': ['S2B', 'PC2'], 'S.B2': ['S2D', 'PC2'],
+  'S.C1': ['S3B', 'PC3'], 'S.C2': ['S3C', 'PC3'], 'S.C3': ['S3F', 'PC3'],
+}
 
 /** Every bank entry id: each must be used by at least one card. */
 export function bankIds(): string[] {

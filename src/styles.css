@@ -227,3 +227,12 @@ dialog:has(.big-picture) { width: min(96vw, 960px); }
 .starters { margin: 0; padding-left: 22px; color: var(--ink); }
 .grown-ups { display: grid; gap: 4px; background: #fffbea; border-radius: 14px; padding: 10px 16px; }
 .example.stack { gap: 10px; padding: 12px 14px; }
+
+/* Progress (for grown-ups) */
+.seeds { display: flex; align-items: center; gap: 6px; color: var(--green); font-weight: 800; }
+.progress-area { background: #f3f7fa; border-radius: 24px; padding: 16px 20px; }
+.progress-list { margin: 0; padding-left: 20px; display: grid; gap: 4px; }
+.progress-row { display: flex; align-items: center; gap: 12px; border: 2px solid var(--border); border-radius: 17px; padding: 8px 8px 8px 16px; min-height: 64px; }
+.progress-row > button { flex: none; margin-left: auto; }
+.filters { display: flex; flex-wrap: wrap; gap: 8px; }
+.task > details + button { margin-bottom: 8px; }

@@ -79,6 +79,18 @@ Bảng là quy ước theo kỹ năng của task (PHASE-3 §7 ví dụ: M2-L2 �
 - My results: hàng nút lọc (`aria-pressed`), lọc theo `mode === 'practice'` và khu vực của `lessonId`.
 - Kết quả đề: nút "Practise this skill" trên tiêu đề task khi task có dòng `wrong` hoặc `blank`; "Practise speaking" cạnh "Speaking · Not assessed"; khối "Practice from this test" khi có lượt luyện liên kết.
 
+### Quyết định khi áp (một dòng mỗi mục)
+
+- Mẫu số: "Seen" luôn trên tổng thẻ của khu vực (kể cả khi chưa có bản ghi); "First try" và "On my own" trên số thẻ đã Check/đã chấm, bằng 0 thì hiện "Not assessed" — cách hiểu câu "mọi mẫu số giữ tổng thẻ" của task 1.1.
+- "Seen" tính cả thẻ đóng đã Check một lần rồi Skip (`first` có trong `CardRow`); thẻ chỉ Skipped không tính.
+- "On my own" theo mức mới nhất của từng thẻ với từng người chấm (Self, Parent riêng).
+- Nguồn hiện dạng `doc / where / question`, ví dụ "P / 6 · Look, think and speak / B" (spec ví dụ "P/6/B" là dạng rút gọn).
+- Dòng "Not checked yet" cũng có nút "Practise" (cùng thành phần dòng, không thêm gì).
+- "Practise this skill" đặt ngay dưới khối task (không trong `<summary>` để không lồng nút trong phần tử bấm được); tên truy cập "Practise this skill: {task}". "Practise speaking" đặt dưới khối điểm.
+- `fromAttempt` là `useRef` (không phải state) để bài một lượt mở ngay trong cùng cú bấm vẫn nhận `sourceAttemptId`; xóa khi về Garden hoặc rời hồ sơ.
+- `testWords`: mục có `entry` luôn có `lesson`, và build kiểm thêm bài đó có thẻ dùng `entry`; mục Science chỉ trỏ `lesson` (không trỏ mục ngân hàng như loud/quiet để không ngầm đưa đáp án); bài "EM" của bản HTML không có trong app nên trỏ bài có thật hoặc giữ ngữ cảnh đề.
+- Bảng `testLinks` (D3) là phán đoán kỹ năng: **phụ huynh cần review** `src/content/practice.ts` → `testLinks`.
+
 ## Risks / Trade-offs
 
 - [Tính lại mỗi lần mở có thể chậm khi rất nhiều bản ghi] → vài trăm bản ghi là vài ms; ghi chú `ponytail:` trong `progress.ts` chỉ chỗ thêm bộ đệm.

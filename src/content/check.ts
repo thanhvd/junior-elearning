@@ -192,3 +192,34 @@ export function keyAnswers(c: Content): Record<string, GroupAnswer> {
   }
   return out
 }
+
+/**
+ * Test → practice links (design D3, D5): every task of every test has a lesson and every link exists; every test-only word
+ * names a real task, points at a real bank entry and/or a lesson that uses it, and appears once per task.
+ */
+export function checkLinks(
+  tests: Content[], lessons: Lesson[], links: Record<string, string[]>,
+  words: { term: string; from: string; entry?: string; lesson?: string }[], bankIds: string[],
+): string[] {
+  const errors: string[] = []
+  const tasks = new Set(tests.flatMap((t) => t.groups.map((g) => g.id)))
+  const lesson = (id: string) => lessons.find((l) => l.id === id)
+  const known = new Set(bankIds)
+  for (const t of tasks) if (!links[t]?.length) errors.push(`${t}: no practice lesson`)
+  for (const [t, ids] of Object.entries(links)) {
+    if (!tasks.has(t)) errors.push(`${t}: not a test task`)
+    for (const id of ids) if (!lesson(id)) errors.push(`${t}: no lesson ${id}`)
+  }
+  const seen = new Set<string>()
+  for (const w of words) {
+    const at = `"${w.term}" (${w.from})`
+    if (seen.has(`${w.term}|${w.from}`)) errors.push(`${at}: duplicate`)
+    seen.add(`${w.term}|${w.from}`)
+    if (!tasks.has(w.from)) errors.push(`${at}: no task ${w.from}`)
+    if (w.entry && !known.has(w.entry)) errors.push(`${at}: no bank entry ${w.entry}`)
+    if (w.lesson && !lesson(w.lesson)) errors.push(`${at}: no lesson ${w.lesson}`)
+    if (w.entry && w.lesson && lesson(w.lesson) && !lesson(w.lesson)!.cards.some((c) => c.bank.includes(w.entry!)))
+      errors.push(`${at}: lesson ${w.lesson} has no card for ${w.entry}`)
+  }
+  return errors
+}

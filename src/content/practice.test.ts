@@ -1,7 +1,8 @@
 import { existsSync } from 'node:fs'
 import { describe, expect, it, vi } from 'vitest'
-import { allRounds, bankIds, english, lessonRounds, lessons, pictureWords, practiceRound, roundsOf, science, speaking } from './practice.ts'
-import { checkPractice, checkContent, keyAnswers } from './check.ts'
+import { allRounds, bankIds, english, lessonRounds, lessons, pictureWords, practiceRound, roundsOf, science, speaking, testLinks, type TestWord } from './practice.ts'
+import { checkLinks, checkPractice, checkContent, keyAnswers } from './check.ts'
+import { tests } from './index.ts'
 import type { ChoiceGroup, ChoiceItem, ClosedCard, Lesson, OralCard, PracticeCard, SpellGroup, WriteGroup } from './types.ts'
 import { itemStatus, score } from '../scoring.ts'
 
@@ -322,5 +323,33 @@ describe('practice checks and source coverage (4.3)', () => {
   })
   it('names a write card whose mask does not fit (E3)', () => {
     expect(edit((l) => { ((find(l, 'E3-01') as ClosedCard).group as WriteGroup).items[0].mask = 't_o_w' })).toMatch('E3-01: mask "t_o_w" does not fit key "throw"')
+  })
+})
+
+describe('test → practice links (p3-progress-links 4.1, 5.1)', () => {
+  const links = (l = testLinks, w: TestWord[] = english.testWords) => checkLinks(tests, lessons, l, w, bankIds()).join('\n')
+
+  it('links every task of the four tests to real lessons, and every test-only word to a real entry, lesson and task', () => {
+    expect(links()).toBe('')
+    expect(testLinks['M2.L2'][0]).toBe('P5W')
+    expect(testLinks['S.A3'][0]).toBe('S1D')
+  })
+  it('names a task with no link', () => {
+    const { 'S.B2': _, ...rest } = testLinks
+    expect(links(rest)).toMatch('S.B2: no practice lesson')
+    expect(links({ ...testLinks, 'M1.R5': ['E99'] })).toMatch('M1.R5: no lesson E99')
+  })
+  it('keeps skateboard of M1.L1 in a real lesson or in the test', () => {
+    const w = english.testWords.find((x) => x.term === 'skateboard' && x.from === 'M1.L1')!
+    expect(w.entry === undefined || w.lesson !== undefined).toBe(true) // an entry always comes with the lesson that uses it
+    expect(links(testLinks, [w])).toBe('')
+  })
+  it('names a word that points at an entry that does not exist, a task that does not exist, or twice', () => {
+    expect(links(testLinks, [{ term: 'helicopter', from: 'M2.L2', entry: 'PW99-01', lesson: 'P5W' }])).toMatch('"helicopter" (M2.L2): no bank entry PW99-01')
+    expect(links(testLinks, [{ term: 'helicopter', from: 'M9.L2' }])).toMatch('"helicopter" (M9.L2): no task M9.L2')
+    expect(links(testLinks, [{ term: 'pond', from: 'M2.R6' }, { term: 'pond', from: 'M2.R6' }])).toMatch('"pond" (M2.R6): duplicate')
+  })
+  it('makes no new cards from the table', () => {
+    expect(lessons.flatMap((l) => l.cards)).toHaveLength(624)
   })
 })
