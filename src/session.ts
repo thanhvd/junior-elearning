@@ -1,6 +1,6 @@
-import type { Content, Group, GroupAnswer, MapAnswer, SpellAnswer } from './content/types.ts'
+import type { ChoiceGroup, Content, Group, GroupAnswer, MapAnswer, PracticeCard, PracticeRound, SpellAnswer } from './content/types.ts'
 import { newId } from './profiles.ts'
-import { answered, blanks } from './scoring.ts'
+import { answered, answerText, blanks, itemStatus, pickMany } from './scoring.ts'
 
 export interface Draft {
   attemptId: string
@@ -22,6 +22,31 @@ export interface Draft {
   deadlineAt?: number
   /** Full-track players, by groupId: where it stopped, whether it played to the end, how many times it failed. */
   audio?: Record<string, TrackState>
+  /** Practice Garden rounds only. Choices in progress stay in `answers`, so the game screens work unchanged. */
+  practice?: PracticeState
+}
+
+export type Rater = 'self' | 'parent'
+export type Level = 'own' | 'help' | 'practice' | 'not-assessed' | 'skipped'
+export type Outcome = 'first-try' | 'corrected' | 'answer-shown' | Level
+/** Closed card: at most two Checks, each with the answer as text and whether it was right. */
+export interface ClosedLog {
+  checks: { given: string; ok: boolean }[]
+  skipped?: true
+}
+export interface OralLog {
+  example?: true
+  level?: Level
+  rater?: Rater
+}
+export type CardLog = ClosedLog | OralLog
+export interface PracticeState {
+  /** Index of the open card in round.cards. */
+  card: number
+  rater: Rater
+  /** By card id. */
+  log: Record<string, CardLog>
+  sourceAttemptId?: string
 }
 
 export interface TrackState {
@@ -39,6 +64,13 @@ export type Action =
   | { type: 'type'; groupId: string; itemId: string; text: string }
   | { type: 'go'; stageId: string; question: number }
   | { type: 'audio'; groupId: string; at: number; done?: boolean; error?: boolean }
+  | { type: 'card'; index: number }
+  | { type: 'check'; cardId: string }
+  | { type: 'skip'; cardId: string }
+  | { type: 'example'; cardId: string }
+  | { type: 'rate'; cardId: string; level: Exclude<Level, 'skipped'> }
+  | { type: 'rater'; rater: Rater }
+  | { type: 'toggle'; groupId: string; key: string; value: string }
 
 export const draftKey = (profileId: string, testId: string) => `${profileId}:draft:${testId}`
 
@@ -54,10 +86,59 @@ export function createDraft(profileId: string, content: Content, now = Date.now(
     status: 'in-progress',
     startedAt: now,
     updatedAt: now,
-    stageId: content.groups[0].id,
+    stageId: content.groups[0]?.id ?? '', // a round of spoken cards has no groups
     question: 0,
     answers: {},
+    ...('cards' in content ? { practice: { card: 0, rater: 'self' as const, log: {} } } : {}),
   }
+}
+
+/** Pure. A closed card is done after a right Check, two Checks or Skip; a spoken card once it has a level. null = not done. */
+export function outcome(card: PracticeCard, log: CardLog | undefined): Outcome | null {
+  if (card.kind === 'oral') return (log as OralLog | undefined)?.level ?? null
+  const l = log as ClosedLog | undefined
+  if (!l) return null
+  if (l.skipped) return 'skipped'
+  if (l.checks[0]?.ok) return 'first-try'
+  if (l.checks[1]?.ok) return 'corrected'
+  return l.checks.length === 2 ? 'answer-shown' : null
+}
+
+const cardsOf = (content: Content) => (content as PracticeRound).cards ?? []
+const cardOf = (content: Content, id: string) => cardsOf(content).find((c) => c.id === id)
+
+/** Check, Skip, Example, Rate and moving between cards. Returns the same draft when refused. */
+function practiceAction(d: Draft, a: Action, content: Content, now: number): Draft {
+  const p = d.practice!
+  const put = (next: Partial<PracticeState>) => ({ ...d, practice: { ...p, ...next }, updatedAt: now })
+  if (a.type === 'card') return a.index === p.card || !(a.index in cardsOf(content)) ? d : put({ card: a.index })
+  if (a.type === 'rater') return a.rater === p.rater ? d : put({ rater: a.rater })
+  if (a.type !== 'check' && a.type !== 'skip' && a.type !== 'example' && a.type !== 'rate') return d
+  const card = cardOf(content, a.cardId)
+  const log = p.log[a.cardId]
+  if (!card || outcome(card, log)) return d
+  const putLog = (next: CardLog) => put({ log: { ...p.log, [card.id]: next } })
+  if (card.kind === 'oral') {
+    const l = (log ?? {}) as OralLog
+    if (a.type === 'example') return l.example ? d : putLog({ ...l, example: true })
+    if (a.type === 'rate') return putLog({ ...l, level: a.level, rater: p.rater })
+    if (a.type === 'skip') return putLog({ ...l, level: 'skipped' })
+    return d
+  }
+  const l = (log ?? { checks: [] }) as ClosedLog
+  if (a.type === 'skip') return putLog({ ...l, skipped: true })
+  if (a.type !== 'check') return d
+  const g = card.group
+  const answer = d.answers[g.id]
+  const status = itemStatus(g, g.items[0], answer)
+  if (status === 'blank') return d
+  return putLog({ ...l, checks: [...l.checks, { given: answerText(g, g.items[0], answer), ok: status === 'correct' }] })
+}
+
+/** A practice group belongs to one closed card; once that card is done, its answer is read-only. */
+const lockedGroup = (d: Draft, g: Group, content: Content) => {
+  const card = d.practice && cardOf(content, g.items[0].id)
+  return !!card && outcome(card, d.practice!.log[card.id]) !== null
 }
 
 /** Drafts saved before spell groups had several items kept one tile list for the group: it belongs to the first item. */
@@ -79,6 +160,8 @@ export const expired = (d: Draft, now = Date.now()) => d.deadlineAt !== undefine
 /** Pure. Returns the same draft object when the action is refused. */
 export function applyAction(d: Draft, a: Action, content: Content, now = Date.now()): Draft {
   if (d.status !== 'in-progress' || expired(d, now)) return d
+  if (a.type === 'card' || a.type === 'check' || a.type === 'skip' || a.type === 'example' || a.type === 'rate' || a.type === 'rater')
+    return d.practice ? practiceAction(d, a, content, now) : d
   if (a.type === 'audio') {
     if (!content.groups.some((g) => g.id === a.groupId && g.audio)) return d
     const was = d.audio?.[a.groupId]
@@ -87,13 +170,14 @@ export function applyAction(d: Draft, a: Action, content: Content, now = Date.no
     return { ...d, audio: { ...d.audio, [a.groupId]: track }, updatedAt: now }
   }
   if (a.type === 'go') {
+    if (d.practice) return d // practice rounds move with 'card'
     const g = content.groups.find((x) => x.id === a.stageId)
     if (!g || a.question < 0 || a.question >= questionCount(g)) return d
     return { ...d, stageId: a.stageId, question: a.question, updatedAt: now }
   }
   const g = content.groups.find((x) => x.id === a.groupId)
-  if (!g) return d
-  const answer = nextAnswer(g, d, a)
+  if (!g || lockedGroup(d, g, content)) return d
+  const answer = a.type === 'toggle' ? toggled(g, d, a) : nextAnswer(g, d, a)
   return answer ? { ...d, answers: { ...d.answers, [g.id]: answer }, updatedAt: now } : d
 }
 
@@ -136,6 +220,18 @@ function nextAnswer(g: Group, d: Draft, a: Action): GroupAnswer | null {
         ? g.targets.some((t) => t.id === a.key) && g.colours.includes(a.value) // the example is not a target, so it stays locked
         : g.slots.some((s) => s.id === a.key) && g.labels.some((l) => l.id === a.value)
   return valid ? { ...map, [a.key]: a.value } : null
+}
+
+/** Pick many: turns one option on or off and keeps the set as one string in option order. None left = no answer. */
+function toggled(g: Group, d: Draft, a: Extract<Action, { type: 'toggle' }>): GroupAnswer | null {
+  if (g.type !== 'choice' || !g.multi) return null
+  const item = (g as ChoiceGroup).items.find((it) => it.id === a.key)
+  const options = item && (item.options ?? g.options)
+  if (!options?.includes(a.value)) return null
+  const map = mapOf(d, g)
+  const on = map[a.key] ? map[a.key].split(' + ') : []
+  const next = pickMany(options, on.includes(a.value) ? on.filter((o) => o !== a.value) : [...on, a.value])
+  return next ? { ...map, [a.key]: next } : without(map, a.key)
 }
 
 /** How many questions the stage navigator shows. Label is one screen; every other item is one question. */

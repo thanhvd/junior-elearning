@@ -1,0 +1,408 @@
+// Practice Garden: lessons by area and topic, the rounds of a lesson, one card per screen, and the result of a round.
+import { useEffect, useRef, useState } from 'react'
+import type { AttemptRecord, CardRow } from '../attempts.ts'
+import { cardRange, lessonRounds, lessons } from '../content/practice.ts'
+import type { Lesson, OralCard, PracticeRound } from '../content/types.ts'
+import { itemStatus } from '../scoring.ts'
+import { outcome, type Action, type ClosedLog, type Draft, type Level, type OralLog, type Outcome } from '../session.ts'
+import { Icon } from '../ui/index.tsx'
+import { Game } from './games.tsx'
+import { when } from './Results.tsx'
+
+type Area = Lesson['area']
+const AREAS: [Area, string][] = [
+  ['speaking', 'Speaking'],
+  ['english', 'English'],
+  ['science', 'Science'],
+]
+export const LABEL: Record<Outcome, string> = {
+  'first-try': 'First try', corrected: 'Corrected', 'answer-shown': 'Answer shown',
+  own: 'On my own', help: 'With help', practice: 'Needs practice', 'not-assessed': 'Not assessed', skipped: 'Skipped',
+}
+const CLOSED: Outcome[] = ['first-try', 'corrected', 'answer-shown', 'skipped']
+const ORAL: Outcome[] = ['own', 'help', 'practice', 'not-assessed', 'skipped']
+const RATED: Outcome[] = ['own', 'help', 'practice']
+
+const lessonOf = (id: string) => lessons.find((l) => l.id === id)!
+export const rangeText = ([a, b]: [number, number]) => `Cards ${a}–${b}`
+const cardsDone = (r: PracticeRound, d: Draft) => r.cards.filter((c) => outcome(c, d.practice!.log[c.id])).length
+const firstImage = (l: Lesson) => {
+  for (const c of l.cards) {
+    const src = c.kind === 'oral' ? [c.image ?? []].flat()[0] : (c.group.items[0] as { image?: string }).image
+    if (src) return src
+  }
+}
+/** "4 first try · 1 corrected": the outcomes of a round, in the order of LABEL, without zeros. */
+export const tallyText = (cards: CardRow[]) =>
+  (Object.keys(LABEL) as Outcome[])
+    .map((o) => [cards.filter((c) => c.outcome === o).length, LABEL[o].toLowerCase()] as const)
+    .filter(([n]) => n)
+    .map(([n, label]) => `${n} ${label}`)
+    .join(' · ')
+
+/** Lessons of one area by topic. No lesson is ever locked. */
+export function PracticeGarden(props: {
+  drafts: Record<string, Draft>
+  submitted: Set<string>
+  area: Area
+  onArea: (a: Area) => void
+  onLesson: (l: Lesson) => void
+  onContinue: (() => void) | null
+  onHome: () => void
+}) {
+  const topics = [...new Set(lessons.filter((l) => l.area === props.area).map((l) => l.topic))]
+  return (
+    <section className="card stack">
+      <div className="between">
+        <h2>Practice Garden</h2>
+        <button type="button" className="ghost" onClick={props.onHome}>
+          <Icon name="home" /> Home
+        </button>
+      </div>
+      {props.onContinue && (
+        <div className="banner">
+          <b>You have a round to finish.</b>
+          <button type="button" className="action" onClick={props.onContinue}>
+            Continue <Icon name="arr" />
+          </button>
+        </div>
+      )}
+      <div className="tabs" role="tablist" aria-label="Practice areas">
+        {AREAS.map(([a, name]) => (
+          <button key={a} type="button" role="tab" aria-selected={a === props.area} onClick={() => props.onArea(a)}>
+            {name}
+          </button>
+        ))}
+      </div>
+      {topics.map((topic) => (
+        <div key={topic} className="stack">
+          <h3>{topic}</h3>
+          <div className="grid">
+            {lessons
+              .filter((l) => l.area === props.area && l.topic === topic)
+              .map((l) => {
+                const rounds = lessonRounds(l)
+                const open = rounds.filter((r) => props.drafts[r.testId]).sort((a, b) => props.drafts[b.testId].updatedAt - props.drafts[a.testId].updatedAt)[0]
+                const img = firstImage(l)
+                return (
+                  <button key={l.id} type="button" className="lesson practice-lesson" onClick={() => props.onLesson(l)}>
+                    {img ? (
+                      <img src={img} alt="" loading="lazy" />
+                    ) : (
+                      <span className="lesson-icon">
+                        <Icon name={l.area === 'speaking' ? 'sound' : 'edit'} />
+                      </span>
+                    )}
+                    <div>
+                      <b>{l.title}</b>
+                      <small>
+                        {l.cards.length} cards · {rounds.filter((r) => props.submitted.has(r.testId)).length}/{rounds.length} rounds done
+                      </small>
+                      {open && (
+                        <small>
+                          {cardsDone(open, props.drafts[open.testId])} of {open.cards.length} cards done
+                        </small>
+                      )}
+                    </div>
+                    {open ? <span className="go">Continue</span> : <Icon name="arr" />}
+                  </button>
+                )
+              })}
+          </div>
+        </div>
+      ))}
+    </section>
+  )
+}
+
+export function RoundPicker(props: { lesson: Lesson; drafts: Record<string, Draft>; submitted: Set<string>; onRound: (testId: string) => void; onBack: () => void }) {
+  return (
+    <section className="card stack">
+      <div className="between">
+        <div>
+          <p className="kicker">Practice Garden</p>
+          <h2>{props.lesson.title}</h2>
+        </div>
+        <button type="button" className="ghost" onClick={props.onBack}>
+          <Icon name="back" /> Back
+        </button>
+      </div>
+      <p>Pick a round.</p>
+      {lessonRounds(props.lesson).map((r) => {
+        const d = props.drafts[r.testId]
+        return (
+          <button key={r.testId} type="button" className="person round" onClick={() => props.onRound(r.testId)}>
+            <span>
+              {rangeText(cardRange(r))}
+              <br />
+              <small>{d ? `${cardsDone(r, d)} of ${r.cards.length} cards done` : props.submitted.has(r.testId) ? 'Done' : `${r.cards.length} cards`}</small>
+            </span>
+            <span className="go">{d ? 'Continue' : props.submitted.has(r.testId) ? 'Play again' : 'Start'}</span>
+          </button>
+        )
+      })}
+    </section>
+  )
+}
+
+/** One card: a closed card with Check (two tries) or a spoken card with an example and a rating. */
+export function PracticeCard(props: { round: PracticeRound; draft: Draft; act: (a: Action) => void; onHome: () => void; onFinish: () => void }) {
+  const { round, draft, act } = props
+  const p = draft.practice!
+  const i = p.card
+  const n = round.cards.length
+  const card = round.cards[i]
+  const log = p.log[card.id]
+  const out = outcome(card, log)
+  const all = round.cards.every((c) => outcome(c, p.log[c.id]))
+  const [busy, setBusy] = useState(false)
+  const head = useRef<HTMLHeadingElement>(null)
+  useEffect(() => head.current?.focus(), [i])
+
+  /** The next card; from the last card, the first one not done yet. */
+  function forward() {
+    if (i < n - 1) return act({ type: 'card', index: i + 1 })
+    const open = round.cards.findIndex((c) => !outcome(c, p.log[c.id]))
+    if (open >= 0) act({ type: 'card', index: open })
+  }
+  const skip = () => (act({ type: 'skip', cardId: card.id }), forward())
+
+  let body
+  let feedback: string[] = []
+  let check = null
+  if (card.kind === 'closed') {
+    const g = card.group
+    const it = g.items[0]
+    const prompt = 'prompt' in it && it.prompt
+    const checks = (log as ClosedLog | undefined)?.checks ?? []
+    const extra = card.explain === it.key ? [] : [card.explain]
+    if (out === 'first-try') feedback = ['Well done!', ...extra]
+    else if (out === 'corrected') feedback = ['You fixed it!', ...extra]
+    else if (out === 'answer-shown') feedback = [`The answer is ${it.key}.`, ...extra]
+    else if (out === 'skipped') feedback = ['Skipped.', `The answer is ${it.key}.`, ...extra]
+    else if (checks.length === 1) feedback = ['Not yet.', card.hint]
+    const blank = itemStatus(g, it, draft.answers[g.id]) === 'blank'
+    if (!out)
+      check = (
+        <button type="button" className="action" disabled={blank} onClick={() => act({ type: 'check', cardId: card.id })}>
+          Check <Icon name="check" />
+        </button>
+      )
+    body = (
+      <>
+        {!prompt && g.title !== g.instruction && <p className="prompt">{g.title}</p>}
+        {g.example && <p className="example">Example · {g.example}</p>}
+        <Game key={card.id} g={g} draft={{ ...draft, question: 0 }} act={act} locked={!!out} alt={`Picture for card ${i + 1}`} />
+      </>
+    )
+  } else body = <Spoken card={card} log={log as OralLog | undefined} n={i + 1} rater={p.rater} act={act} onRated={forward} />
+
+  return (
+    <section className="card stack">
+      <div className="between">
+        <p className="kicker">
+          {round.title} · Card {i + 1}/{n}
+        </p>
+        <button type="button" className="ghost" onClick={props.onHome}>
+          <Icon name="home" /> Home
+        </button>
+      </div>
+      <h2 ref={head} tabIndex={-1} className="card-head">
+        {card.kind === 'closed' ? card.group.instruction : lessonOf(round.lessonId).instruction}
+      </h2>
+      {body}
+      <div className="feedback" aria-live="polite">
+        {feedback.map((line, k) => (
+          <p key={k} className={k ? '' : 'feedback-head'}>
+            {line}
+          </p>
+        ))}
+      </div>
+      <div className="between">
+        <div className="row wrap">
+          {i > 0 && (
+            <button type="button" className="ghost" onClick={() => act({ type: 'card', index: i - 1 })}>
+              <Icon name="back" /> Back
+            </button>
+          )}
+          {!out && (
+            <button type="button" className="ghost" onClick={skip}>
+              Skip
+            </button>
+          )}
+        </div>
+        {check ??
+          (out &&
+            (all ? (
+              <button
+                type="button"
+                className="action"
+                disabled={busy}
+                onClick={() => {
+                  setBusy(true)
+                  props.onFinish()
+                }}
+              >
+                See my results <Icon name="arr" />
+              </button>
+            ) : (
+              <button type="button" className="action" onClick={forward}>
+                Next <Icon name="arr" />
+              </button>
+            )))}
+      </div>
+    </section>
+  )
+}
+
+/** A spoken card. The example stays out of the page until "Show an example" (or until the card is done). */
+function Spoken(props: { card: OralCard; log: OralLog | undefined; n: number; rater: 'self' | 'parent'; act: (a: Action) => void; onRated: () => void }) {
+  const { card, log, n, act } = props
+  const level = log?.level
+  const imgs = [card.image ?? []].flat()
+  const say = (
+    <div className="stack">
+      {card.big && <p className="big">{card.big}</p>}
+      {card.swatch && <div className="patch" role="img" aria-label="A colour patch" style={{ background: card.swatch }} />}
+      <p className="prompt">{card.prompt}</p>
+      {card.tip && <p>{card.tip}</p>}
+      {log?.example || level ? (
+        <p className="example">Example · {card.example}</p>
+      ) : (
+        <button type="button" className="start" onClick={() => act({ type: 'example', cardId: card.id })}>
+          Show an example
+        </button>
+      )}
+      <div className="row wrap" role="group" aria-label="Who is rating?">
+        <span>Rated by</span>
+        {(['self', 'parent'] as const).map((r) => (
+          <button key={r} type="button" className="chip" aria-pressed={props.rater === r} onClick={() => act({ type: 'rater', rater: r })}>
+            {r === 'self' ? 'Self' : 'Parent'}
+          </button>
+        ))}
+      </div>
+      <div className="choices levels" role="group" aria-label="How did it go?">
+        {(['own', 'help', 'practice', 'not-assessed'] as Exclude<Level, 'skipped'>[]).map((l) => (
+          <button key={l} type="button" className="chip choice" aria-pressed={level === l} disabled={!!level}
+            onClick={() => (act({ type: 'rate', cardId: card.id, level: l }), props.onRated())}>
+            {level === l && <Icon name="check" />}
+            {LABEL[l]}
+          </button>
+        ))}
+      </div>
+      {level === 'skipped' && <p>Skipped.</p>}
+    </div>
+  )
+  if (!imgs.length) return say
+  return (
+    <div className="work">
+      <div className="pictures">
+        {imgs.map((src, k) => (
+          <figure key={src} className="picture item-picture">
+            <img src={src} alt={imgs.length > 1 ? `Picture ${card.captions?.[k] ?? k + 1} for card ${n}` : `Picture for card ${n}`} />
+            {card.captions && <figcaption>{card.captions[k]}</figcaption>}
+          </figure>
+        ))}
+      </div>
+      {say}
+    </div>
+  )
+}
+
+/** Counts by outcome and every card as it was saved. Never a score. */
+export function PracticeResults(props: {
+  record: AttemptRecord
+  round: number
+  unsaved: boolean
+  hasDraft: boolean
+  onSaveAgain: () => void
+  onHistory: () => void
+  onHome: () => void
+  onMain: () => void
+}) {
+  const r = props.record
+  const cards = r.cards!
+  const closed = cards.filter((c) => c.kind === 'closed')
+  const oral = cards.filter((c) => c.kind === 'oral')
+  const rated = oral.filter((c) => RATED.includes(c.outcome)).length
+  const tally = (list: CardRow[], order: Outcome[]) => (
+    <ul className="tally">
+      {order.map((o) => (
+        <li key={o}>
+          <b>{list.filter((c) => c.outcome === o).length}</b> {LABEL[o]}
+        </li>
+      ))}
+    </ul>
+  )
+  return (
+    <section className="card stack">
+      <div className="between">
+        <div>
+          <p className="kicker">
+            {r.title} · {rangeText(r.cardRange!)} · Round {props.round} · {when(r.submittedAt)}
+          </p>
+          <h2>You finished the round!</h2>
+        </div>
+        <button type="button" onClick={props.onHistory}>
+          <Icon name="clock" /> My results
+        </button>
+      </div>
+      {props.unsaved && (
+        <div className="notice inline" role="alert">
+          Your round is not saved on this device yet.{' '}
+          <button type="button" onClick={props.onSaveAgain}>
+            Save again
+          </button>
+        </div>
+      )}
+      <div className="summary practice-summary">
+        {closed.length > 0 && tally(closed, CLOSED)}
+        {oral.length > 0 && (
+          <div className="stack">
+            {tally(oral, ORAL)}
+            <b>{rated ? `On my own ${oral.filter((c) => c.outcome === 'own').length}/${rated} rated` : 'Speaking · Not assessed'}</b>
+          </div>
+        )}
+      </div>
+      <details>
+        <summary>Review the cards</summary>
+        {cards.map((c, k) => (
+          <div key={c.id} className="answer">
+            {c.image && <img src={c.image} alt={`Picture for card ${k + 1}`} onError={(e) => (e.currentTarget.hidden = true)} />}
+            <div>
+              {k + 1}. {c.prompt}
+            </div>
+            {c.kind === 'closed' ? (
+              <>
+                <small>
+                  {c.first === undefined ? 'No answer' : `Your answer · ${c.first === c.final ? c.first : `${c.first} → ${c.final}`}`}
+                </small>
+                <small>Answer · {c.answer}</small>
+                {c.explain && c.explain !== c.answer && <small>{c.explain}</small>}
+              </>
+            ) : (
+              <small>Example · {c.answer}</small>
+            )}
+            <small>
+              <span>{LABEL[c.outcome]}</span>
+              {c.rater && (
+                <>
+                  {' · '}
+                  <span>Rated by {c.rater === 'parent' ? 'Parent' : 'Self'}</span>
+                </>
+              )}
+            </small>
+          </div>
+        ))}
+      </details>
+      <div className="between">
+        <button type="button" className="ghost" onClick={props.onHome}>
+          <Icon name="home" /> Home
+        </button>
+        <button type="button" className="action" onClick={props.onMain}>
+          {props.hasDraft ? 'Continue' : 'Play again'} <Icon name="arr" />
+        </button>
+      </div>
+    </section>
+  )
+}

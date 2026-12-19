@@ -109,3 +109,15 @@ Khi `contentVersion` của bản nháp khác ngân hàng hiện tại mà mọi 
 ## Migration Plan
 
 Không đổi khóa lưu trữ. `Draft.practice` và `AttemptRecord.cards`/`mode: 'practice'` là trường mới tùy chọn; bản nháp, bản ghi Phase 1–2 không đổi. Rollback: revert commit; bản nháp/bản ghi luyện tập đã lưu bị bản cũ bỏ qua (`practiceRound` không tồn tại → `contentOf` không tìm thấy; `listAttempts` vẫn liệt kê bản ghi nhưng màn kết quả cũ không đọc `cards` — chấp nhận).
+
+## Quyết định khi apply
+
+- Bản ghi lượt luyện lưu thêm `cardRange: [a, b]` (hàm `cardRange(round)` trong `practice.ts`) để My results và màn kết quả ghi "Cards a–b" mà không cần đọc danh mục hiện tại.
+- Người đánh giá là hai nút "Self" / "Parent" (`aria-pressed`) trong nhóm "Who is rating?", không phải một nút đảo chữ.
+- Thẻ đã xong: nút bị `disabled`, ô gõ `readOnly`; bảo đảm thật nằm ở `applyAction` (từ chối khi thẻ xong).
+- Thẻ đóng không có `prompt` hiện `group.title` (câu in trong sách) dưới câu hướng dẫn khi hai câu khác nhau (S2C, E1, E2 cần câu hỏi gốc).
+- Thẻ đóng bị Skip hiện "Skipped." + "The answer is …" + lời giải thích (thẻ đã có trạng thái, đúng D5); thẻ nói đã xong hiện câu mẫu.
+- `Game` nhận `alt` để tranh thẻ ghi "Picture for card n".
+- "Next" ở thẻ cuối nhảy tới thẻ đầu tiên chưa xong; "See my results" hiện ở bất kỳ thẻ nào khi mọi thẻ đã xong.
+- "Play again" ở màn chọn lượt gắn `parentAttemptId` với lượt đã chốt gần nhất của lượt đó; ở màn kết quả gắn với lượt đang xem. Nút Home của màn kết quả lượt luyện về Practice Garden.
+- Tên màn chơi thẻ trong `App` là `'play'` (không dùng `'card'` vì `<main className>` sẽ trùng lớp `.card`).

@@ -32,6 +32,14 @@ export function fillMask(mask: string, letters: string): string {
 /** Pick many: the picked options in option order, joined by ' + ', so one set is always one string. '' when none. */
 export const pickMany = (options: string[], picked: string[]) => options.filter((o) => picked.includes(o)).join(' + ')
 
+/** One spell, choice or write answer as text, as the record shows it: the word the tiles make, the filled pattern, the option. */
+export function answerText(g: Group, item: Item, answer: GroupAnswer | undefined): string {
+  if (g.type === 'spell') return joinTiles(item as SpellItem, (answer as SpellAnswer | undefined)?.[item.id] ?? [], g.join)
+  const v = (answer as MapAnswer | undefined)?.[item.id] ?? ''
+  const mask = g.type === 'write' ? (item as WriteItem).mask : undefined
+  return mask ? fillMask(mask, v) : v
+}
+
 export const blanks = (mask: string) => mask.split('_').length - 1
 
 export function itemStatus(g: Group, item: Item, answer: GroupAnswer | undefined): Status {

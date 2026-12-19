@@ -12,6 +12,9 @@ export function Garden(props: {
   onOpen: (testId: string, stageId?: string) => void
   onReview: () => void
   onHistory: () => void
+  onPractice: () => void
+  /** Opens the practice round touched last; null when there is none. */
+  onContinuePractice: (() => void) | null
 }) {
   const { player, drafts } = props
   const [content, ...practice] = tests
@@ -58,6 +61,20 @@ export function Garden(props: {
           Review my answers <Icon name="arr" />
         </button>
       )}
+      <h3>Practice Garden</h3>
+      <div className="banner">
+        <p>Practise words, sentences and science, one card at a time.</p>
+        <div className="row wrap">
+          {props.onContinuePractice && (
+            <button type="button" className="action" onClick={props.onContinuePractice}>
+              Continue <Icon name="arr" />
+            </button>
+          )}
+          <button type="button" className={props.onContinuePractice ? '' : 'action'} onClick={props.onPractice}>
+            Quick practice <Icon name="arr" />
+          </button>
+        </div>
+      </div>
       <h3>Practice tests</h3>
       <div className="grid">
         {practice.map((c, i) => {

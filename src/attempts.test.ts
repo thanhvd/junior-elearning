@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { discoveryGarden as c, mockTest1, mockTest2, scienceMiniTest } from './content/index.ts'
+import { practiceRound } from './content/practice.ts'
+import type { PracticeRound } from './content/types.ts'
 import { attemptKey, buildRecord, isSubmitted, listAttempts, saveAgain, submit, type AttemptRecord } from './attempts.ts'
 import { fakeBackend } from './fake-backend.ts'
 import { applyAction, createDraft, draftKey, type Action, type Draft } from './session.ts'
@@ -184,5 +186,52 @@ describe('history', () => {
       ['mock-test-1', 1, m1a.attemptId],
       ['discovery-garden', 1, old.attemptId],
     ])
+  })
+})
+
+describe('practice round record', () => {
+  const E8 = practiceRound('practice-E8-r1')!
+  const P6 = practiceRound('practice-P6-r1')!
+  const run = (round: PracticeRound, actions: Action[]) => actions.reduce((x, a) => applyAction(x, a, round, 1), createDraft('p1', round, 0))
+  const pick = (id: string, value: string): Action => ({ type: 'set', groupId: `g:${id}`, key: id, value })
+
+  it('keeps first and final answer, key and outcome of each closed card', () => {
+    const d = run(E8, [
+      pick('E8-01', 'is'), { type: 'check', cardId: 'E8-01' }, pick('E8-01', 'are'), { type: 'check', cardId: 'E8-01' },
+      ...['E8-02', 'E8-03', 'E8-04', 'E8-05'].map((cardId): Action => ({ type: 'skip', cardId })),
+    ])
+    const r = buildRecord(d, E8, 5)
+    expect(r).toMatchObject({ mode: 'practice', lessonId: 'E8', round: 1, cardRange: [1, 5], testId: 'practice-E8-r1', title: 'Is or are?' })
+    expect(r.cards![0]).toEqual({
+      id: 'E8-01', kind: 'closed', prompt: 'The children ___ playing.', first: 'is', final: 'are', answer: 'are', explain: 'The children are playing.', outcome: 'corrected',
+    })
+    expect(r.cards![1]).toMatchObject({ id: 'E8-02', outcome: 'skipped' })
+    expect(r.cards![1].first).toBeUndefined()
+    expect(buildRecord(createDraft('p1', practiceRound('practice-E8-r2')!, 0), practiceRound('practice-E8-r2')!, 5).cardRange).toEqual([6, 10])
+  })
+
+  it('keeps the model answer, level, rater and whether the example was opened', () => {
+    const d = run(P6, [{ type: 'rater', rater: 'parent' }, { type: 'example', cardId: 'P6-02' }, { type: 'rate', cardId: 'P6-02', level: 'help' }])
+    const row = buildRecord(d, P6, 5).cards!.find((x) => x.id === 'P6-02')!
+    expect(row).toEqual({
+      id: 'P6-02', kind: 'oral', prompt: 'Robot • arms', image: '/content/practice/p6-02.png', answer: 'It’s a robot. It’s got two arms.', outcome: 'help', rater: 'parent', example: true,
+    })
+  })
+
+  it('submits a round once per attemptId', () => {
+    const d = run(E8, ['E8-01', 'E8-02', 'E8-03', 'E8-04', 'E8-05'].map((cardId): Action => ({ type: 'skip', cardId })))
+    const { b, store } = device(d)
+    expect(submit(store, d, E8, 9)).toMatchObject({ saved: true })
+    expect(submit(store, d, E8, 10)).toBe('stale')
+    expect(records(b)).toHaveLength(1)
+    expect(onDevice(b, draftKey('p1', 'practice-E8-r1')).status).toBe('submitted')
+    expect(listAttempts(store, 'p1')[0]).toMatchObject({ round: 1, record: { mode: 'practice' } })
+  })
+
+  it('leaves Phase 1 and 2 records as they were', () => {
+    const r = buildRecord(swapped, c, 5)
+    expect(r.mode).toBe('untimed')
+    expect(r.cards).toBeUndefined()
+    expect(r.lessonId).toBeUndefined()
   })
 })

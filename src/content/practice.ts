@@ -381,3 +381,9 @@ export const allRounds = (list: Lesson[] = lessons): PracticeRound[] => list.fla
 export function practiceRound(testId: string): PracticeRound | null {
   return allRounds().find((r) => r.testId === testId) ?? null
 }
+
+/** Where a round sits in its lesson: [first, last] card number, counted from 1. */
+export function cardRange(round: PracticeRound): [number, number] {
+  const from = lessons.find((l) => l.id === round.lessonId)!.cards.findIndex((c) => c.id === round.cards[0].id) + 1
+  return [from, from + round.cards.length - 1]
+}

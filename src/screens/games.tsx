@@ -17,22 +17,26 @@ interface GameProps<G extends Group> {
   g: G
   draft: Draft
   act: (a: Action) => void
+  /** Practice cards once done: every control is off. */
+  locked?: boolean
+  /** Alt text of the item picture; default "Picture for question n". Never names the thing. */
+  alt?: string
 }
 
-export function Game({ g, draft, act }: GameProps<Group>) {
+export function Game({ g, draft, act, locked, alt }: GameProps<Group>) {
   switch (g.type) {
     case 'match':
       return <Match g={g} draft={draft} act={act} />
     case 'colour':
       return <Colour g={g} draft={draft} act={act} />
     case 'spell':
-      return <Spell g={g} draft={draft} act={act} />
+      return <Spell g={g} draft={draft} act={act} locked={locked} alt={alt} />
     case 'label':
       return <Label g={g} draft={draft} act={act} />
     case 'choice':
-      return <Choice key={draft.question} g={g} draft={draft} act={act} />
+      return <Choice key={draft.question} g={g} draft={draft} act={act} locked={locked} alt={alt} />
     case 'write':
-      return <Write key={draft.question} g={g} draft={draft} act={act} />
+      return <Write key={draft.question} g={g} draft={draft} act={act} locked={locked} alt={alt} />
   }
 }
 
@@ -280,7 +284,7 @@ function Colour({ g, draft, act }: GameProps<ColourGroup>) {
 const isLetter = (ch: string) => /\p{L}/u.test(ch)
 
 /** One item per screen. letters: non-letters of the key are fixed boxes. words: the sentence so far shows above the boxes. */
-function Spell({ g, draft, act }: GameProps<SpellGroup>) {
+function Spell({ g, draft, act, locked, alt }: GameProps<SpellGroup>) {
   const q = draft.question
   const it = g.items[q]
   const placed = (draft.answers[g.id] as SpellAnswer | undefined)?.[it.id] ?? []
@@ -290,7 +294,7 @@ function Spell({ g, draft, act }: GameProps<SpellGroup>) {
   const box = (i: number) =>
     placed[i] ? (
       <button key={i} type="button" className={'tile placed' + (words ? ' wide' : '')} aria-label={`Remove ${words ? '' : 'letter '}${text(placed[i])}`}
-        onClick={() => act({ type: 'remove-tile', ...tiles, index: i })}>
+        disabled={locked} onClick={() => act({ type: 'remove-tile', ...tiles, index: i })}>
         {text(placed[i])}
       </button>
     ) : (
@@ -298,7 +302,7 @@ function Spell({ g, draft, act }: GameProps<SpellGroup>) {
     )
   let n = 0 // letter boxes so far
   const row = words ? it.tiles.map((_, i) => box(i)) : [...it.key].map((ch, i) => (isLetter(ch) ? box(n++) : <span key={'f' + i} className="tile fixed">{ch}</span>))
-  const picture = it.image ? { src: it.image, alt: `Picture for question ${q + 1}` } : g.image
+  const picture = it.image ? { src: it.image, alt: alt ?? `Picture for question ${q + 1}` } : g.image
   return (
     <div className="work">
       {picture && (
@@ -313,29 +317,33 @@ function Spell({ g, draft, act }: GameProps<SpellGroup>) {
         </div>
         <div className="tiles" role="group" aria-label={words ? 'Words' : 'Letters'}>
           {it.tiles.map((t) => (
-            <button key={t.id} type="button" className={'tile' + (words ? ' wide' : '')} disabled={placed.includes(t.id)}
+            <button key={t.id} type="button" className={'tile' + (words ? ' wide' : '')} disabled={locked || placed.includes(t.id)}
               onClick={() => act({ type: 'place-tile', ...tiles, tileId: t.id })}>
               {t.text}
             </button>
           ))}
         </div>
-        <button type="button" className="ghost" onClick={() => act({ type: 'reset-tiles', ...tiles })}>
-          <Icon name="undo" /> Start over
-        </button>
+        {!locked && (
+          <button type="button" className="ghost" onClick={() => act({ type: 'reset-tiles', ...tiles })}>
+            <Icon name="undo" /> Start over
+          </button>
+        )}
       </div>
     </div>
   )
 }
 
-const itemPicture = (src: string | undefined, q: number) =>
+const itemPicture = (src: string | undefined, q: number, alt?: string) =>
   src && (
     <div className="picture item-picture">
-      <img src={src} alt={`Picture for question ${q + 1}`} />
+      <img src={src} alt={alt ?? `Picture for question ${q + 1}`} />
     </div>
   )
 
-/** One option per item. In a question–answer match, an option used elsewhere says where and is not taken. */
-function Choice({ g, draft, act }: GameProps<ChoiceGroup>) {
+const COUNT = ['', 'one', 'two', 'three', 'four', 'five']
+
+/** One option per item, or several (multi). In a question–answer match, an option used elsewhere says where and is not taken. */
+function Choice({ g, draft, act, locked, alt }: GameProps<ChoiceGroup>) {
   const map = (draft.answers[g.id] as MapAnswer | undefined) ?? {}
   const q = draft.question
   const it = g.items[q]
@@ -344,17 +352,29 @@ function Choice({ g, draft, act }: GameProps<ChoiceGroup>) {
   const name = (o: string) => (o === '✓' ? 'Tick' : o === '✗' ? 'Cross' : undefined)
   return (
     <div className="work">
-      {it.image ? itemPicture(it.image, q) : g.image && <PictureBoard image={g.image} targets={[]} onTap={() => {}} />}
+      {it.image ? itemPicture(it.image, q, alt) : g.image && <PictureBoard image={g.image} targets={[]} onTap={() => {}} />}
       <div className="stack">
+        {g.passage && (
+          <div className="passage">
+            {g.passage.map((line, i) => (
+              <p key={i}>{line}</p>
+            ))}
+          </div>
+        )}
         {it.prompt && <p className="prompt">{it.prompt}</p>}
+        {g.multi && <p>Choose {COUNT[it.key.split(' + ').length]}.</p>}
         <div className="choices" role="group" aria-label="Answers">
           {(it.options ?? g.options ?? []).map((o) => {
             const h = holder(o)
-            const on = map[it.id] === o
+            const on = g.multi ? (map[it.id]?.split(' + ') ?? []).includes(o) : map[it.id] === o
             return (
-              <button key={o} type="button" className="chip choice" aria-pressed={on}
+              <button key={o} type="button" className="chip choice" aria-pressed={on} disabled={locked}
                 aria-label={name(o) && `${name(o)}${h >= 0 ? `, used in question ${h + 1}` : ''}`}
-                onClick={() => (h >= 0 ? setTaken(h) : (setTaken(-1), act({ type: 'set', groupId: g.id, key: it.id, value: o })))}>
+                onClick={() =>
+                  g.multi
+                    ? act({ type: 'toggle', groupId: g.id, key: it.id, value: o })
+                    : h >= 0 ? setTaken(h) : (setTaken(-1), act({ type: 'set', groupId: g.id, key: it.id, value: o }))
+                }>
                 {on && <Icon name="check" />}
                 <span>
                   {o}
@@ -378,14 +398,14 @@ function Choice({ g, draft, act }: GameProps<ChoiceGroup>) {
 }
 
 /** Typed answers: only the missing letters of a pattern, or a word with a word bank to read (never to tap). */
-function Write({ g, draft, act }: GameProps<WriteGroup>) {
+function Write({ g, draft, act, locked, alt }: GameProps<WriteGroup>) {
   const map = (draft.answers[g.id] as MapAnswer | undefined) ?? {}
   const q = draft.question
   const it = g.items[q]
   const value = map[it.id] ?? ''
   return (
     <div className="work">
-      {itemPicture(it.image, q)}
+      {itemPicture(it.image, q, alt)}
       <div className="stack">
         {it.prompt && <p className="prompt">{it.prompt}</p>}
         {it.mask && <p className="mask">{[...fillMask(it.mask, value)].join(' ')}</p>}
@@ -405,6 +425,7 @@ function Write({ g, draft, act }: GameProps<WriteGroup>) {
           autoCorrect="off"
           autoComplete="off"
           spellCheck={false}
+          readOnly={locked}
           onChange={(e) => act({ type: 'type', groupId: g.id, itemId: it.id, text: e.currentTarget.value })}
           onFocus={(e) => e.currentTarget.scrollIntoView({ block: 'center' })}
         />

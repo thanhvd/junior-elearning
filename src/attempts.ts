@@ -1,7 +1,8 @@
 // Submitted attempts: one immutable record per attemptId, readable without the current content.
-import type { Content, Group, GroupAnswer, MapAnswer, SpellAnswer } from './content/types.ts'
-import { fillMask, joinTiles, score, type Status, type Tally } from './scoring.ts'
-import { draftKey, type Draft } from './session.ts'
+import type { Content, Group, GroupAnswer, MapAnswer, PracticeRound } from './content/types.ts'
+import { cardRange } from './content/practice.ts'
+import { answerText, score, type Status, type Tally } from './scoring.ts'
+import { draftKey, outcome, type ClosedLog, type Draft, type OralLog, type Outcome, type Rater } from './session.ts'
 import { PREFIX, type Store } from './storage.ts'
 
 export interface ReviewRow {
@@ -21,7 +22,7 @@ export interface AttemptRecord {
   startedAt: number
   submittedAt: number
   /** Since Phase 2. Older records have none: show them as no timer, finished. */
-  mode?: 'timed' | 'untimed'
+  mode?: 'timed' | 'untimed' | 'practice'
   deadlineAt?: number
   reason?: SubmitReason
   /** A full-track recording failed at least once in this round. */
@@ -34,6 +35,28 @@ export interface AttemptRecord {
   notAssessed?: string[]
   /** `section` and row `image` (a path, never picture data) since Phase 2. */
   groups: { id: string; title: string; subject: string; section?: string; rows: (ReviewRow & { image?: string })[] }[]
+  /** Practice Garden rounds (mode 'practice'): the lesson, the round, its card numbers in the lesson, and every card as it was. */
+  lessonId?: string
+  round?: number
+  cardRange?: [number, number]
+  sourceAttemptId?: string
+  cards?: CardRow[]
+}
+
+export interface CardRow {
+  id: string
+  kind: 'closed' | 'oral'
+  prompt: string
+  image?: string
+  /** Closed cards: the answer at the first and the last Check. */
+  first?: string
+  final?: string
+  /** The key, or the model answer of a spoken card. */
+  answer: string
+  explain?: string
+  outcome: Outcome
+  rater?: Rater
+  example?: boolean
 }
 
 export type SubmitReason = 'finished' | 'time-up'
@@ -49,14 +72,9 @@ function rows(g: Group, answer: GroupAnswer | undefined, statuses: Status[]): Re
     answer: key,
     status: statuses[i],
   })
-  if (g.type === 'spell') {
-    const all = (answer as SpellAnswer | undefined) ?? {}
-    return g.items.map((it, i) => row(i, joinTiles(it, all[it.id] ?? [], g.join), it.key))
-  }
+  if (g.type === 'spell') return g.items.map((it, i) => row(i, answerText(g, it, answer), it.key))
+  if (g.type === 'choice' || g.type === 'write') return g.items.map((it, i) => row(i, answerText(g, it, answer), it.key, it.prompt))
   const map = (answer as MapAnswer | undefined) ?? {}
-  if (g.type === 'choice') return g.items.map((it, i) => row(i, map[it.id] ?? null, it.key, it.prompt))
-  if (g.type === 'write')
-    return g.items.map((it, i) => row(i, it.mask ? fillMask(it.mask, map[it.id] ?? '') : (map[it.id] ?? null), it.key, it.prompt))
   return g.items.map((it, i) => {
     const ref = it.ref!
     const given = map[ref]
@@ -76,8 +94,28 @@ function rows(g: Group, answer: GroupAnswer | undefined, statuses: Status[]): Re
   })
 }
 
+/** Every card of a practice round, frozen at submit time. */
+function cardRows(d: Draft, round: PracticeRound): CardRow[] {
+  return round.cards.map((c) => {
+    const log = d.practice!.log[c.id]
+    const done = outcome(c, log) ?? 'skipped'
+    if (c.kind === 'oral') {
+      const l = (log ?? {}) as OralLog
+      const image = Array.isArray(c.image) ? c.image[0] : c.image
+      return { id: c.id, kind: 'oral', prompt: c.prompt, ...(image && { image }), answer: c.example, outcome: done, ...(l.rater && { rater: l.rater }), example: !!l.example }
+    }
+    const checks = (log as ClosedLog | undefined)?.checks ?? []
+    const it = c.group.items[0]
+    return {
+      id: c.id, kind: 'closed', prompt: ('prompt' in it && it.prompt) || c.group.title, ...(it.image && { image: it.image }),
+      ...(checks.length && { first: checks[0].given, final: checks[checks.length - 1].given }), answer: it.key, explain: c.explain, outcome: done,
+    }
+  })
+}
+
 export function buildRecord(d: Draft, content: Content, now: number, reason: SubmitReason = 'finished'): AttemptRecord {
   const { groups, ...totals } = score(content, d.answers)
+  const round = d.practice && 'cards' in content ? (content as PracticeRound) : null
   return {
     attemptId: d.attemptId,
     profileId: d.profileId,
@@ -86,7 +124,7 @@ export function buildRecord(d: Draft, content: Content, now: number, reason: Sub
     ...(d.parentAttemptId ? { parentAttemptId: d.parentAttemptId } : {}),
     startedAt: d.startedAt,
     submittedAt: reason === 'time-up' && d.deadlineAt !== undefined ? d.deadlineAt : now,
-    mode: d.mode ?? 'untimed',
+    mode: round ? 'practice' : (d.mode ?? 'untimed'),
     ...(d.deadlineAt !== undefined ? { deadlineAt: d.deadlineAt } : {}),
     reason,
     ...(Object.values(d.audio ?? {}).some((t) => t.errors) ? { audioIssue: true as const } : {}),
@@ -104,6 +142,13 @@ export function buildRecord(d: Draft, content: Content, now: number, reason: Sub
         return image ? { ...row, image } : row
       }),
     })),
+    ...(round && {
+      lessonId: round.lessonId,
+      round: round.round,
+      cardRange: cardRange(round),
+      ...(d.practice!.sourceAttemptId && { sourceAttemptId: d.practice!.sourceAttemptId }),
+      cards: cardRows(d, round),
+    }),
   }
 }
 

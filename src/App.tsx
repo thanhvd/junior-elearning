@@ -1,5 +1,7 @@
 import { useEffect, useReducer, useRef, useState } from 'react'
 import { discoveryGarden, tests } from './content/index.ts'
+import { allRounds, lessonRounds, lessons } from './content/practice.ts'
+import type { Content, Lesson } from './content/types.ts'
 import { editProfile, type Profile } from './profiles.ts'
 import { applyAction, createDraft, draftKey, expired, firstOpenQuestion, upgradeDraft, type Action, type Draft } from './session.ts'
 import { isSubmitted, listAttempts, saveAgain, submit, type AttemptRecord } from './attempts.ts'
@@ -11,10 +13,12 @@ import { Garden } from './screens/Garden.tsx'
 import { Stage } from './screens/Stage.tsx'
 import { CheckAnswers, History, Results } from './screens/Results.tsx'
 import { Ready } from './screens/Ready.tsx'
+import { PracticeCard, PracticeGarden, PracticeResults, RoundPicker } from './screens/Practice.tsx'
 
 const store = createStore(browserBackend())
-const contentOf = (id: string) => tests.find((t) => t.testId === id)!
-type Screen = 'welcome' | 'players' | 'garden' | 'stage' | 'results' | 'history'
+const rounds = new Map(allRounds().map((r) => [r.testId, r]))
+const contentOf = (id: string): Content => tests.find((t) => t.testId === id) ?? rounds.get(id)!
+type Screen = 'welcome' | 'players' | 'garden' | 'stage' | 'results' | 'history' | 'practice' | 'rounds' | 'play'
 type Menu = null | 'player' | 'edit' | 'parents' | 'check'
 
 export function App() {
@@ -49,6 +53,8 @@ export function App() {
   const [unsaved, setUnsaved] = useState<AttemptRecord | null>(null)
   const finishing = useRef(false)
   const [effects, setEffects] = useState(true)
+  const [area, setArea] = useState<Lesson['area']>('speaking')
+  const [lessonId, setLessonId] = useState<string | null>(null)
   const [, rerender] = useReducer((n: number) => n + 1, 0)
   const status = store.status()
 
@@ -87,6 +93,13 @@ export function App() {
     for (const c of tests) {
       const saved = store.read<Draft>(draftKey(p.profileId, c.testId))
       if (saved?.status === 'in-progress' && saved.answers && !isSubmitted(store, saved)) found[c.testId] = upgradeDraft(saved, c)
+    }
+    // Practice rounds: one draft per round. A draft whose cards are no longer in its round stays on the device, unopened (design D6).
+    for (const k of store.keys(`${p.profileId}:draft:practice-`)) {
+      const saved = store.read<Draft>(k)
+      const r = saved && rounds.get(saved.testId)
+      const fits = r && saved.practice && saved.practice.card < r.cards.length && Object.keys(saved.practice.log).every((id) => r.cards.some((c) => c.id === id))
+      if (fits && saved.status === 'in-progress' && saved.profileId === p.profileId && !isSubmitted(store, saved)) found[saved.testId] = saved
     }
     setPlayer(p)
     setDrafts(found)
@@ -151,6 +164,28 @@ export function App() {
     commit(d)
     setScreen('stage')
   }
+
+  /** Opens the round in progress (or starts one; a new round links to the given or the latest round before it). */
+  function openRound(id: string, parentAttemptId?: string) {
+    select(id)
+    if (!current()) {
+      retryUnsaved()
+      const parent = parentAttemptId ?? listAttempts(store, player!.profileId).find((x) => x.record.testId === id)?.record.attemptId
+      commit(createDraft(player!.profileId, contentOf(id), Date.now(), parent))
+    }
+    setScreen('play')
+  }
+  function openLesson(l: Lesson) {
+    const list = lessonRounds(l)
+    if (list.length === 1) return openRound(list[0].testId)
+    setLessonId(l.id)
+    setScreen('rounds')
+  }
+  const latestPractice = Object.values(drafts)
+    .filter((d) => d.practice)
+    .sort((a, b) => b.updatedAt - a.updatedAt)[0]
+  const continuePractice = latestPractice ? () => openRound(latestPractice.testId) : null
+  const submitted = () => new Set(listAttempts(store, player!.profileId).map((x) => x.record.testId))
 
   function finish() {
     const d = current()
@@ -266,12 +301,49 @@ export function App() {
               setMenu('check')
             }}
             onHistory={() => setScreen('history')}
+            onPractice={() => setScreen('practice')}
+            onContinuePractice={continuePractice}
           />
+        )}
+        {screen === 'practice' && player && (
+          <PracticeGarden
+            drafts={drafts}
+            submitted={submitted()}
+            area={area}
+            onArea={setArea}
+            onLesson={openLesson}
+            onContinue={continuePractice}
+            onHome={() => setScreen('garden')}
+          />
+        )}
+        {screen === 'rounds' && player && lessonId && (
+          <RoundPicker
+            lesson={lessons.find((l) => l.id === lessonId)!}
+            drafts={drafts}
+            submitted={submitted()}
+            onRound={(id) => openRound(id)}
+            onBack={() => setScreen('practice')}
+          />
+        )}
+        {screen === 'play' && player && draft?.practice && (
+          <PracticeCard round={rounds.get(testId)!} draft={draft} act={act} onHome={() => setScreen('practice')} onFinish={finish} />
         )}
         {screen === 'stage' && player && draft && (
           <Stage content={content} draft={draft} act={act} onGarden={() => setScreen('garden')} onCheck={() => setMenu('check')} />
         )}
-        {screen === 'results' && player && viewing && (
+        {screen === 'results' && player && viewing?.record.cards && (
+          <PracticeResults
+            record={viewing.record}
+            round={viewing.round}
+            unsaved={unsaved?.attemptId === viewing.record.attemptId}
+            hasDraft={!!drafts[viewing.record.testId]}
+            onSaveAgain={retryUnsaved}
+            onHistory={() => setScreen('history')}
+            onHome={() => setScreen('practice')}
+            onMain={() => openRound(viewing.record.testId, viewing.record.attemptId)}
+          />
+        )}
+        {screen === 'results' && player && viewing && !viewing.record.cards && (
           <Results
             record={viewing.record}
             round={viewing.round}

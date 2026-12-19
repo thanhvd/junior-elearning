@@ -180,6 +180,32 @@ dialog::backdrop { background: #183a5380; }
 /* Long task lists (Mock Test 1 has 9): Finish test stays on screen. Sticky offsets count from inside the dialog padding, so -28px puts it on the edge. */
 .dialog-foot { position: sticky; bottom: -28px; display: grid; gap: 12px; background: #fff; padding: 12px 0 28px; margin-bottom: -28px; }
 
+/* Practice Garden */
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+.tabs [role="tab"] { border: 2px solid var(--border); box-shadow: none; }
+.tabs [aria-selected="true"] { background: var(--green); border-color: var(--green); color: #fff; }
+.practice-lesson { --tint: #f3f7fa; gap: 14px; }
+.practice-lesson img, .lesson-icon { width: 64px; height: 64px; flex: none; border-radius: 14px; background: #fff; object-fit: contain; }
+.lesson-icon { display: grid; place-items: center; color: var(--green); }
+.card-head:focus { outline: none; }
+.card-head:focus-visible { outline: 4px solid var(--focus); outline-offset: 3px; }
+.passage { background: #fffbea; border-radius: 14px; padding: 12px 16px; display: grid; gap: 4px; }
+.passage p { color: var(--ink); font-size: 19px; }
+.feedback:empty { display: none; }
+.feedback { display: grid; gap: 4px; background: #f3f7fa; border-radius: 14px; padding: 12px 16px; }
+.feedback-head { font-size: 22px; color: var(--ink); }
+.chip:disabled[aria-pressed="true"] { opacity: 1; }
+.big { font-size: clamp(48px, 10vw, 80px); font-weight: 900; color: var(--ink); line-height: 1.1; }
+.patch { width: 160px; height: 120px; border-radius: 20px; border: 3px solid #fff; box-shadow: 0 0 0 2px var(--border); }
+.pictures { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; }
+.pictures figure { margin: 0; }
+.pictures figcaption { text-align: center; font-size: 20px; color: var(--ink); }
+.tally { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 18px; }
+.tally b { font-size: 24px; color: var(--green); }
+.practice-summary { align-items: flex-start; }
+.start { justify-self: start; }
+.levels { max-width: 560px; }
+
 @media (min-width: 900px) {
   .landing { grid-template-columns: 1.06fr 1fr; min-height: calc(100svh - 120px); }
   .grid { grid-template-columns: 1fr 1fr; }

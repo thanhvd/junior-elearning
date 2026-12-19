@@ -5,6 +5,7 @@ import { progress, totalItems, totalProgress, type Draft } from '../session.ts'
 import { practiceScore } from '../scoring.ts'
 import { Icon } from '../ui/index.tsx'
 import { subjectName } from './Garden.tsx'
+import { rangeText, tallyText } from './Practice.tsx'
 
 /** "19 Dec 2026, 14:05", built from two parts so every browser joins them the same way. */
 export const when = (ms: number) =>
@@ -193,21 +194,34 @@ export function History(props: { list: { record: AttemptRecord; round: number }[
         </button>
       </div>
       {props.list.length === 0 && <p>No scores yet. Finish a round to see your score here.</p>}
-      {props.list.map(({ record, round }, i) => (
-        <button key={record.attemptId} type="button" className="person round" onClick={() => props.onOpen(i)}>
-          <span>
-            {titleOf(record)} · Round {round}
-            <br />
-            <small>
-              {[when(record.submittedAt), !isGame(record) && modeOf(record), record.reason === 'time-up' && 'Time’s up'].filter(Boolean).join(' · ')}
-            </small>
-          </span>
-          <b>
-            {record.score.correct}/{record.score.total}
-          </b>
-          <Icon name="arr" />
-        </button>
-      ))}
+      {props.list.map(({ record, round }, i) =>
+        record.cards ? (
+          <button key={record.attemptId} type="button" className="person round" onClick={() => props.onOpen(i)}>
+            <span>
+              {titleOf(record)} · {rangeText(record.cardRange!)} · Round {round}
+              <br />
+              <small>{when(record.submittedAt)}</small>
+              <br />
+              <small>{tallyText(record.cards)}</small>
+            </span>
+            <Icon name="arr" />
+          </button>
+        ) : (
+          <button key={record.attemptId} type="button" className="person round" onClick={() => props.onOpen(i)}>
+            <span>
+              {titleOf(record)} · Round {round}
+              <br />
+              <small>
+                {[when(record.submittedAt), !isGame(record) && modeOf(record), record.reason === 'time-up' && 'Time’s up'].filter(Boolean).join(' · ')}
+              </small>
+            </span>
+            <b>
+              {record.score.correct}/{record.score.total}
+            </b>
+            <Icon name="arr" />
+          </button>
+        ),
+      )}
     </section>
   )
 }
