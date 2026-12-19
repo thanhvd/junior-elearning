@@ -71,6 +71,14 @@ Luồng fill (D1) trong `scripts/compare-screens.mjs` chạy được trên cả
 - YES/NO và tick/cross trên một tranh chung (Story Time, đề R&W) giữ câu + nút ở cột `.side` bên phải tranh trên màn rộng (PHASE-4 đặt dưới tranh): câu và nút nằm trong một khung nhìn, không phải cuộn; trên mobile xếp dưới tranh như prototype.
 - Hub Overview khi chưa có vòng nào: khối trống có 🌱 như PHASE-5 (không có nút "Add sample progress" vì app không tạo dữ liệu mẫu).
 
+### Khi verify (p5-visual-screens verify)
+
+- Listen and Colour bỏ vòng vàng `current`: app lưu màu theo đồ vật nên vòng chỉ có thể lấy từ `items[q].ref` (phía đáp án) — chỉ ra đồ vật của câu đang làm trước khi nộp. Prototype vẽ vòng ở chỗ bé đã đặt cho câu đó; Listen and Match giữ vòng vì nó nằm ở người bé đã gắn tên. e2e `interactions.spec.ts`.
+- `Dialog` trả focus về nút đã mở khi đóng bằng Escape/Close (nếu cha chưa đặt focus): trước đó Check your work mất focus về `body` ở cả Chromium và WebKit. e2e `exam.spec.ts`.
+- Chữ Extra large ở 360×740: lưới tên/từ `.options` dùng `auto-fill minmax(80px, 1fr)` (3 cột như PHASE-1, 2 cột khi chữ to) và không ngắt giữa từ; số câu trong Get ready không xuống dòng; thanh nghe cho thanh tiến độ xuống hàng thay vì tràn ra ngoài. e2e `theme.spec.ts`.
+- Nút Skip ở chân thẻ luyện: nâng/nhấn như PHASE-3 (bỏ `transform: none` và nền khi hover).
+- Giữ các quyết định khi áp còn lại: lệch đều có lý do (48 px, dữ liệu không có câu mở đầu, lưu sau mỗi hành động, chip thay `<select>` cho vùng chạm, spec giữ chữ).
+
 ## Risks / Trade-offs
 
 - [Hub thành một màn làm hỏng e2e đi qua "Parent Hub" back] → đổi locator sang thanh mục; kịch bản "không hỏi lại cổng" giữ assertion.

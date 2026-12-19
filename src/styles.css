@@ -378,6 +378,7 @@ html[data-motion="reduce"] button:hover, html[data-motion="reduce"] button:activ
 .ready { display: grid; gap: 4px; }
 .ready-parts { list-style: none; margin: 0; padding: 0; }
 .ready-parts li { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; font-size: 17px; }
+.ready-parts b { white-space: nowrap; }
 .modes { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
 .modes .chip { padding: 3px 12px; }
 .modes .ic { width: 21px; height: 21px; }
@@ -818,8 +819,8 @@ main.p5 { width: min(94%, 1180px); padding: 18px 0 64px; font-size: 16px; }
   .card.stage .help .ghost { padding: 0; }
   .work { grid-template-columns: 1fr; }
   .work > .side { grid-template-columns: 1fr; gap: 10px; }
-  .options { grid-template-columns: repeat(3, 1fr); }
-  .options .chip { font-size: 16px; }
+  .options { grid-template-columns: repeat(auto-fill, minmax(80px, 1fr)); } /* 3 across like PHASE-1; 2 with Extra large text */
+  .options .chip { font-size: 16px; overflow-wrap: normal; }
   .tools { justify-content: center; }
   .tools button { flex: none; padding: 0 15px; }
   .nums { gap: 6px; flex-wrap: nowrap; overflow-x: auto; max-width: 100%; padding: 4px 6px; margin: -4px -6px; }
@@ -841,7 +842,7 @@ main.p5 { width: min(94%, 1180px); padding: 18px 0 64px; font-size: 16px; }
   .chip.answerOpt { padding: 9px 13px; font-size: 18px; }
   .problem { padding: 14px 7px; gap: 12px; }
   .audiobox { gap: 6px; }
-  .player { min-width: 0; flex-basis: 100%; gap: 8px; }
+  .player { min-width: 0; flex-basis: 100%; gap: 8px; flex-wrap: wrap; } /* Extra large text: the bar goes under, never past the edge */
 }
 .work > .side .choices.group .answerOpt { width: 100%; }
 
@@ -942,8 +943,8 @@ dialog .checklist .round { min-height: 58px; }
   .card-count { display: none; }
   .card-foot > small { order: 3; width: 100%; text-align: center; }
 }
-.card-foot .flat { background: none; border-color: transparent; box-shadow: none; color: var(--green); }
-.card-foot .flat:hover { background: #eef8f3; transform: none; }
+.card-foot .flat { background: none; border-color: transparent; box-shadow: none; color: var(--green); padding: 0 10px; }
+.card-foot .flat:hover:enabled { background: none; } /* PHASE-3 Skip: lifts like other buttons, no surface */
 
 /* Practice round result + Progress (PHASE-3 round result, PHASE-4 p4-d-11) */
 .seeds.start { justify-self: start; display: inline-flex; }

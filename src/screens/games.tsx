@@ -287,7 +287,7 @@ function Colour({ g, draft, act }: GameProps<ColourGroup>) {
           id: t.id,
           at: t.at,
           box: noun === 'Lorry',
-          current: !!map[t.id] && t.id === g.items[q].ref,
+          // No `current` ring here: a colour answer is stored per thing, so the ring could only come from the key (items[q].ref).
           fill: map[t.id] && PAINT[map[t.id]],
           caption: map[t.id] && cap(map[t.id]),
           label: `${noun} ${numbers[i]}${map[t.id] ? `, ${cap(map[t.id])}` : ''}`,

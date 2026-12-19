@@ -643,7 +643,7 @@ try {
         await page.waitForTimeout(400)
         if (sc[side].scroll) await page.locator(sc[side].scroll).first().scrollIntoViewIfNeeded()
         shots.push(await page.screenshot(sc.clip ? { clip: { ...sc.clip, width } } : {}))
-        if (doProbe && !suffix) report[side] = await probe(page, sc.probe.map(([l, p, a, s]) => [l, side === 'proto' ? p : a, s]))
+        if (doProbe && !suffix) report[side] = await probe(page, (sc.probe ?? []).map(([l, p, a, s]) => [l, side === 'proto' ? p : a, s]))
         await ctx.close()
       }
       const h = sc.clip?.height ?? height
@@ -660,7 +660,7 @@ try {
     if (doProbe) {
       // Side by side per label and state, with "≠" where the values differ.
       const diff = {}
-      for (const [label] of sc.probe) {
+      for (const [label] of sc.probe ?? []) {
         for (const st of Object.keys(report.proto?.[label] ?? {})) {
           if (st === 'selector') continue
           const a = report.proto[label][st], b = report.app?.[label]?.[st]

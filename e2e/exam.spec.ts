@@ -143,6 +143,13 @@ test.describe('Get ready', () => {
     await expect(ready(page).getByRole('button', { name: 'Test my sound' })).toHaveCount(0)
     await ready(page).getByRole('button', { name: 'Start test' }).click()
     await expect(page.locator('.clock')).toHaveText('No timer')
+    // Keyboard: Check your work opens from All tasks and Escape puts focus back on it (not lost on the page).
+    await page.getByRole('button', { name: 'All tasks' }).focus()
+    await page.keyboard.press('Enter')
+    await expect(check(page)).toBeVisible()
+    await page.keyboard.press('Escape')
+    await expect(check(page)).toHaveCount(0)
+    await expect(page.getByRole('button', { name: 'All tasks' })).toBeFocused()
     await page.getByRole('button', { name: 'Home', exact: true }).click()
     await card(page, 'Science Mini Test').click()
     await expect(page.getByRole('button', { name: 'All tasks' })).toBeVisible()

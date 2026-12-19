@@ -68,21 +68,30 @@ export const Notice = ({ children }: { children: ReactNode }) => (
 /** Native <dialog>: Escape and the Close button both call onClose. `heading` shows other words than its name (e.g. the test's title on Get ready). */
 export function Dialog({ title, heading, kicker, onClose, children }: { title: string; heading?: string; kicker?: string; onClose: () => void; children: ReactNode }) {
   const ref = useRef<HTMLDialogElement>(null)
+  const opener = useRef<Element | null>(null)
   useEffect(() => {
     // No close() on cleanup: it fires onClose, which StrictMode's re-run would turn into an instant close.
+    opener.current ??= document.activeElement // before showModal moves focus in
     stopAudio()
     if (!ref.current!.open) ref.current!.showModal()
     ref.current!.querySelector<HTMLElement>('[data-autofocus]')?.focus() // React's autoFocus runs before showModal, which moves focus to Close
   }, [])
+  // Closed with Escape or Close: focus goes back to what opened it, unless the parent already put it somewhere.
+  const close = () => {
+    onClose()
+    setTimeout(() => {
+      if (document.activeElement === document.body && opener.current instanceof HTMLElement && opener.current.isConnected) opener.current.focus()
+    })
+  }
   return (
-    <dialog ref={ref} aria-label={title} onClose={onClose} onCancel={(e) => (e.preventDefault(), onClose())}>
+    <dialog ref={ref} aria-label={title} onClose={close} onCancel={(e) => (e.preventDefault(), close())}>
       <div className="stack">
         <div className="between">
           <div>
             {kicker && <p className="kicker">{kicker}</p>}
             <h2>{heading ?? title}</h2>
           </div>
-          <button type="button" className="square" aria-label="Close" onClick={onClose}>
+          <button type="button" className="square" aria-label="Close" onClick={close}>
             <Icon name="close" />
           </button>
         </div>

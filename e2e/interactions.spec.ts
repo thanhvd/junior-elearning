@@ -182,6 +182,8 @@ test('Listen and Colour: pick a colour, tap a lorry, recolour, rub out, example 
   await page.getByRole('button', { name: 'Blue' }).click()
   await spot(page, 'between').click()
   await expect(spot(page, 'between')).toContainText('Blue')
+  // Question 1 is about this lorry: no ring may show it (that would come from the key, a hint before submit).
+  await expect(page.locator('.spot.picked')).toHaveCount(0)
   await page.getByRole('button', { name: 'Orange' }).click()
   await spot(page, 'in-bag').click()
   await page.getByRole('button', { name: 'Yellow' }).click()

@@ -179,3 +179,26 @@ for (const [width, height] of [[390, 844], [360, 740]]) {
     }
   })
 }
+
+// p5-visual-screens verify: with Extra large text on a small phone, names, words and counts never break inside a word.
+test('Extra large text at 360×740: option chips and Get ready counts stay on one line', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 740 })
+  await page.evaluate(() => localStorage.setItem('hk1:v1:settings', JSON.stringify({ v: 1, rev: 1, data: { text: 'xlarge', motion: 'device', effects: true } })))
+  await page.reload()
+  await expect(page.locator('html')).toHaveAttribute('data-text', 'xlarge')
+  /** Texts laid out on more than one line (a word split across lines). */
+  const broken = (sel: string) =>
+    page.locator(sel).evaluateAll((els) =>
+      els.filter((e) => {
+        const r = document.createRange()
+        r.selectNodeContents(e)
+        return new Set([...r.getClientRects()].map((x) => Math.round(x.top))).size > 1
+      }).map((e) => e.textContent),
+    )
+  await listenAndMatch(page)
+  await button(page, 'Sue').click() // picked: the name and its tick
+  expect(await broken('.options .chip')).toEqual([])
+  await openTests(page)
+  await page.getByRole('button', { name: /Mock Test 1/ }).click()
+  expect(await broken('.ready-parts b')).toEqual([])
+})
