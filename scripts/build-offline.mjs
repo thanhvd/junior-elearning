@@ -1,5 +1,5 @@
 // Runs after `vite build` (p5-device-offline D1). No dependencies.
-// 1. Fails the build when a picture or MP3 the content uses is missing from dist/content.
+// 1. Fails the build when a picture or MP3 the content uses is missing from dist/content, or dist/content has one it doesn't use.
 // 2. Writes dist/asset-manifest.json: the build id and, for the app shell and every file under /content/, its path, size and SHA-256.
 // 3. Puts the build id into dist/sw.js and dist/index.html (in place of __BUILD__), so a new build means a new service worker.
 import { createHash } from 'node:crypto'
@@ -23,6 +23,13 @@ for (const f of walk('src').filter((f) => /\.(json|tsx?)$/.test(f) && !/\.test\.
 const missing = [...used].filter((u) => !existsSync(join(DIST, u))).sort()
 if (missing.length) {
   console.error(`build-offline: missing from ${DIST}/content:\n  ${missing.join('\n  ')}`)
+  process.exit(1)
+}
+
+// 1b. And the other way round (privacy, p5-release-gate): dist/content holds only files the content uses.
+const unused = walk(join(DIST, 'content')).map(url).filter((u) => !used.has(u)).sort()
+if (unused.length) {
+  console.error(`build-offline: in ${DIST}/content but not used by the content (remove from public/content):\n  ${unused.join('\n  ')}`)
   process.exit(1)
 }
 

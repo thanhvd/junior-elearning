@@ -82,13 +82,46 @@ Mở UI quản trị ở cổng 81 → **Hosts → Proxy Hosts → Add Proxy Hos
 
 DNS A record của tên miền đã trỏ về `15.235.167.42`; cổng 80 phải mở để Let's Encrypt xác minh.
 
-## Rollback
+## Release (p5-release-gate, PHASE-5 §13.2)
+
+Phiên bản ở `package.json` (`__APP_VERSION__`, hiện ở Device check và trong tệp sao lưu). Ứng viên hiện tại: `1.0.0-rc.1`; `1.0.0` + tag git chỉ sau khi phụ huynh ký biên bản trong `openspec/changes/p5-release-gate/acceptance.md` (sửa sau phát hành: tăng patch). Không có staging riêng: bản build thật được kiểm bằng `vite preview` (Playwright project `offline`, có CSP) rồi lên thẳng URL gia đình (origin phải giữ nguyên để giữ dữ liệu trên thiết bị).
+
+1. **Trên từng thiết bị:** Parent Hub → Backup → **Export all family data**; kiểm tệp có trong Files/Downloads.
+2. **Máy dev:** `npm run release-check` (= `npm run build` gồm Vitest + `tsc -b`; kiểm `dist/` không có `docs/`/PDF/DOCX, mọi tệp `dist/content` có trong `asset-manifest.json` và được nội dung dùng; CSP; `npx playwright test` chromium + webkit + offline; `openspec validate --all --strict`). Rà `acceptance.md`.
+3. **Đẩy lên:** `git pull --rebase origin main && git push origin main` → GitHub Actions tự deploy (server: `auto-deploy.sh` → `deploy.sh` → `--check` HTTPS).
+4. **Kiểm sau deploy (máy nào cũng được):** `npm run release-check -- --live` hoặc chỉ `scripts/deploy.sh --check https://junior-elearning.thanhvu.work` → mọi dòng PASS (gồm CSP, `sw.js`, `asset-manifest.json`). So build: `curl -s https://junior-elearning.thanhvu.work/asset-manifest.json | head -2` trùng `head -2 dist/asset-manifest.json`.
+5. **Trên thiết bị:** mở app khi có mạng (tải lại một lần); Device check → "Version … · Build …" đúng; mở một bài dở, một kết quả, phát một bản nghe.
+6. Ghi ngày, phiên bản, build, người kiểm vào `acceptance.md` (Biên bản quyết định).
+
+**Service worker nhận bản mới:** trang HTML luôn lấy mạng trước, nên lần mở có mạng kế tiếp chạy ngay trang của build mới; `sw.js` mới (mã build mới) cài shell của nó rồi tiếp quản (`skipWaiting` + `clients.claim`) khi chính trang build mới đó nhờ (`src/offline.ts` `adoptWorker`) — không chờ đóng tab, không tải lại một lượt đang làm ở tab cũ. Ngoại tuyến chạy shell đã lưu gần nhất.
+
+## Stop and roll back (PHASE-5 §13.3)
+
+**Dừng ngay khi:** sai khóa, trộn người chơi, mất lịch sử, hỏng nộp bài, lộ đáp án trước khi nộp, hoặc MP3 bắt buộc không phát. Ghi lại build gây lỗi (Device check, hoặc `curl -s https://junior-elearning.thanhvu.work/asset-manifest.json | head -2`). **Không bao giờ** xoá localStorage, Cache Storage hay khôi phục đè hồ sơ thật.
+
+**Cách chuẩn (sửa trên `main`):** ở máy dev `git revert <commit-lỗi> && git pull --rebase origin main && git push origin main` → tự deploy lại. Chỉ quay về khi bản cũ đọc được dữ liệu hiện tại: hợp đồng là phong bì `{ v: 1, rev, data }`, tệp sao lưu `schemaVersion: 1` (kiểm trong `e2e/release.spec.ts` "rollback contract"). Nếu một bản sau đổi định dạng, đừng quay về; sửa tiến bằng bản tương thích.
+
+**Quay về tạm một commit cũ trên server** (diễn tập 4.4, hoặc khẩn cấp khi GitHub Actions không chạy). Không push trong lúc làm; khoá chung với `auto-deploy.sh`:
 
 ```bash
-git revert <commit-lỗi> && git push   # ở máy dev; push vào main tự deploy lại
+ssh thanhvd@15.235.167.42
+cd ~/deploy/junior-elearning
+exec 9>~/deploy/.auto-deploy.lock && flock -w 900 9   # giữ khoá: không auto-deploy chen vào
+git log --oneline -5                                   # chọn <commit-tốt>
+git checkout --detach <commit-tốt>
+git diff --quiet HEAD@{1} HEAD -- package-lock.json || npm ci --no-audit --no-fund
+scripts/deploy.sh && scripts/deploy.sh --check https://junior-elearning.thanhvu.work
+curl -s https://junior-elearning.thanhvu.work/asset-manifest.json | head -2   # build id của bản cũ
+# trên thiết bị: mở lại khi có mạng → Device check ghi build cũ; hồ sơ, bài dở, kết quả còn
+git checkout main                                      # checkout sạch lại cho auto-deploy (ff-only)
+git diff --quiet HEAD@{1} HEAD -- package-lock.json || npm ci --no-audit --no-fund
+scripts/deploy.sh && scripts/deploy.sh --check https://junior-elearning.thanhvu.work   # bản mới trở lại
+exec 9>&-                                              # nhả khoá
 ```
 
-Không rollback bằng cách checkout commit cũ trong checkout deploy: lần push sau sẽ đưa site về `main` ngay, nên lỗi phải được sửa trên `main`. Origin (`https://junior-elearning.thanhvu.work`) giữ nguyên nên profile và lịch sử trong localStorage của thiết bị không bị ảnh hưởng.
+Bản cũ có `sw.js` với mã build khác, nên trình duyệt coi đó là bản "mới" và nhận ngay ở lần mở có mạng; dữ liệu localStorage không bị đụng. Nếu chỉ dừng ở bản cũ (chưa về `main`), lần push kế tiếp sẽ đưa site về `main`: phải revert lỗi trên `main` trước khi push.
+
+**Sau khi phục hồi** (trên hồ sơ thử, không phải của bé): chọn người → tiếp tục bài dở → nộp và mở phiếu → phát một bản nghe → Export this player rồi Restore tệp đó (ra một bản sao riêng). Gỡ service worker khẩn cấp: xem mục "Tệp offline" ở trên.
 
 ## Gỡ bỏ
 

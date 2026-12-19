@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { discoveryGarden as c, mockTest1, mockTest2, scienceMiniTest } from './content/index.ts'
-import { keyAnswers } from './content/check.ts'
+import { keyAnswers, spoil } from './content/check.ts'
 import type { ChoiceGroup, Content, GroupAnswer, SpellGroup } from './content/types.ts'
 import { applyAction, createDraft, type Action } from './session.ts'
 import { joinTiles, pickMany, practiceScore, score } from './scoring.ts'
@@ -167,4 +167,17 @@ describe('practice score out of 10', () => {
         expect(practiceScore(c, t)).toBe(`${Math.floor(tenths / 10)}.${tenths % 10}`)
       }
   })
+})
+
+// PHASE-5 D02 (p5-release-gate 2.2): every test all right, all wrong and all blank. Mock Test 2 has 43 self-scored items:
+// the two M2.R3 keys the parent confirmed in Phase 2 are scored, so there is no "2 to check".
+describe('D02: whole tests', () => {
+  for (const [c, total] of [[mockTest1, 48], [mockTest2, 43], [scienceMiniTest, 30]] as const)
+    it(`${c.testId}: ${total}/${total} all right, 0 with ${total} wrong, 0 with ${total} blanks`, () => {
+      const key = keyAnswers(c)
+      const ids = c.groups.flatMap((g) => g.items.map((it) => it.id))
+      expect(score(c, key)).toMatchObject({ correct: total, wrong: 0, blank: 0, total })
+      expect(score(c, spoil(c, key, ids))).toMatchObject({ correct: 0, wrong: total, blank: 0, total })
+      expect(score(c, {})).toMatchObject({ correct: 0, wrong: 0, blank: total, total })
+    })
 })

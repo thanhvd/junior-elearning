@@ -473,6 +473,8 @@ main.p5 { width: min(94%, 1180px); padding: 18px 0 64px; font-size: 16px; }
 .p5 .ghost { background: #fff; color: var(--green); border: 2px solid #fff; }
 .p5 .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .p5 .plan { display: grid; gap: 8px; }
+/* p5-release-gate U03: one column that may shrink, so Extra large at 360 px wraps inside the Today card instead of clipping. */
+.p5 .today, .p5 .plan, .p5 .steps { grid-template-columns: minmax(0, 1fr); }
 .step { width: 100%; justify-content: flex-start; text-align: left; background: #fff !important; border: 2px solid var(--line) !important; gap: 10px; }
 .step .step-icon { font-size: 1.4rem; line-height: 1; }
 .step .step-text { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

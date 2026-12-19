@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs'
 import { expect, test, type Download, type Page } from '@playwright/test'
 import { myResults, newPlayer, openDiscovery } from './helpers.ts'
 
+const VERSION: string = JSON.parse(readFileSync('package.json', 'utf8')).version
 const button = (page: Page, name: string) => page.getByRole('button', { name, exact: true })
 const gate = (page: Page) => page.getByRole('dialog', { name: 'A quick grown-up check' })
 const preview = (page: Page) => page.getByRole('region', { name: 'Backup preview' })
@@ -70,7 +71,7 @@ test('3.1: a new device has family export and restore; a player adds "Export thi
   expect(d.suggestedFilename()).toBe(`little-explorer-family-${day}.json`)
   const file = JSON.parse(await text(d))
   expect(file.checksum).toMatch(/^[0-9a-f]{64}$/)
-  expect(file).toMatchObject({ format: 'little-explorer-backup', schemaVersion: 1, scope: 'family' })
+  expect(file).toMatchObject({ format: 'little-explorer-backup', schemaVersion: 1, appVersion: VERSION, scope: 'family' })
   expect(file.profiles.map((p: { profile: { displayName: string } }) => p.profile.displayName)).toEqual(['Mây'])
   const one = await save(page, 'Export this player')
   expect(one.suggestedFilename()).toBe(`little-explorer-player-${day}.json`)

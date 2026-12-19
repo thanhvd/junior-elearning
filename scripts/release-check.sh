@@ -1,0 +1,50 @@
+#!/usr/bin/env bash
+# Release gate, automated part (p5-release-gate). Manual checks: openspec/changes/p5-release-gate/acceptance.md.
+#
+#   npm run release-check                  gates + dist/ + CSP + OpenSpec
+#   npm run release-check -- --live [url]  also scripts/deploy.sh --check on the live site (default: the family URL)
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+step() { printf '\n== %s\n' "$1"; }
+fail() { echo "FAIL  $1" >&2; exit 1; }
+pass() { echo "PASS  $1"; }
+
+step "npm run build = npm test (Vitest) + tsc -b + vite build + asset manifest (fails on missing or unused content)"
+npm run build
+
+step "dist/ holds only what the app uses"
+[ -z "$(find dist -name docs -o -iname '*.pdf' -o -iname '*.docx' -o -iname '*.doc')" ] || fail "dist/ has docs/, PDF or DOCX"
+pass "no docs/, PDF or DOCX"
+[ -z "$(find dist -iname '*.mp3' -not -path 'dist/content/*')" ] || fail "an MP3 outside dist/content"
+node -e '
+const fs = require("fs"), path = require("path")
+const walk = (d) => fs.readdirSync(d).flatMap((n) => (fs.statSync(path.join(d, n)).isDirectory() ? walk(path.join(d, n)) : [path.join(d, n)]))
+const files = walk("dist/content").map((f) => "/" + path.relative("dist", f).split(path.sep).join("/")).sort()
+const listed = JSON.parse(fs.readFileSync("dist/asset-manifest.json", "utf8")).content.map((e) => e.url).sort()
+if (JSON.stringify(files) !== JSON.stringify(listed)) { console.error("dist/content and asset-manifest.json differ"); process.exit(1) }
+console.log(`PASS  every dist/content file (${files.length}) is in asset-manifest.json and used by the content`)
+'
+
+step "Content-Security-Policy of the build"
+csp="$(grep -o 'http-equiv="Content-Security-Policy" content="[^"]*"' dist/index.html)" || fail "dist/index.html has no CSP meta"
+for d in "script-src 'self';" "worker-src 'self';" "object-src 'none';" "base-uri 'none';"; do
+  grep -qF "$d" <<<"$csp" || fail "CSP lacks $d"
+done
+! grep -qE "script-src[^;]*('unsafe-inline'|'unsafe-eval'|https?:)" <<<"$csp" || fail "CSP lets inline or outside scripts run"
+! grep -qE '<script(\s+type="module")?\s*>' dist/index.html || fail "dist/index.html has an inline script (CSP would block it)"
+[ -f dist/sw.js ] || fail "dist/sw.js missing (worker-src 'self' serves it)"
+pass "CSP: scripts and the service worker from this origin only; inline SVG art needs no source"
+
+step "Playwright: chromium, webkit, offline (production build under the CSP)"
+npx playwright test
+
+step "OpenSpec"
+openspec validate --all --strict
+
+if [ "${1:-}" = "--live" ]; then
+  step "Live site"
+  scripts/deploy.sh --check "${2:-https://junior-elearning.thanhvu.work}"
+fi
+
+printf '\nRelease check passed. Manual checks: openspec/changes/p5-release-gate/acceptance.md\n'

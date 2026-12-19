@@ -51,7 +51,7 @@ describe('export', () => {
   it('one player: only Mây, every record of hers, nothing of Nắng', async () => {
     const { s } = family()
     const f = await exportBackup(s, 'player', [MAY], T0)
-    expect(f).toMatchObject({ format: 'little-explorer-backup', schemaVersion: 1, appVersion: '0.1.0', exportedAt: '2026-12-19T04:00:00.000Z', scope: 'player' })
+    expect(f).toMatchObject({ format: 'little-explorer-backup', schemaVersion: 1, appVersion: __APP_VERSION__, exportedAt: '2026-12-19T04:00:00.000Z', scope: 'player' })
     expect(f.profiles.map((p) => p.profile.displayName)).toEqual(['Mây'])
     expect(Object.keys(f.profiles[0].records)).toEqual(['attempt:att-may-1', 'attempt:att-may-2', 'draft:mock-test-2', 'review:rev-may-1'])
     expect(f.profiles[0].records['attempt:att-may-1']).toEqual(attempt(MAY, 'att-may-1'))
@@ -85,7 +85,7 @@ describe('check', () => {
     const { s } = family()
     const plan = await ok(JSON.stringify(await exportBackup(s, 'family', [MAY, NANG], T0)))
     expect(plan.players.map((p) => [p.profile.displayName, p.copyOf])).toEqual([['Mây', undefined], ['Nắng', undefined]])
-    expect(plan).toMatchObject({ scope: 'family', exportedAt: '2026-12-19T04:00:00.000Z', appVersion: '0.1.0' })
+    expect(plan).toMatchObject({ scope: 'family', exportedAt: '2026-12-19T04:00:00.000Z', appVersion: __APP_VERSION__ })
   })
 
   it('a player already on this device becomes a copy with a new id', async () => {

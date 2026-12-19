@@ -30,8 +30,13 @@ check() {
   grep -qi '^cache-control: no-cache' <<<"$h" && pass "home page is no-cache" || fail "home page is no-cache"
   grep -qi '^x-robots-tag: noindex, nofollow' <<<"$h" && pass "home page has X-Robots-Tag" || fail "home page has X-Robots-Tag"
 
+  local home
+  home="$(curl -s "$base/")"
+  grep -q "http-equiv=\"Content-Security-Policy\" content=\"[^\"]*script-src 'self';" <<<"$home" \
+    && pass "home page has a Content-Security-Policy with script-src 'self'" || fail "home page has a Content-Security-Policy with script-src 'self'"
+
   local js
-  js="$(curl -s "$base/" | grep -o '/assets/[^"]*\.js' | head -1)"
+  js="$(grep -o '/assets/[^"]*\.js' <<<"$home" | head -1)"
   if [ -n "$js" ]; then
     h="$(headers "$base$js")"
     grep -qi '^cache-control:.*max-age=31536000.*immutable' <<<"$h" && pass "$js is immutable" || fail "$js is immutable"

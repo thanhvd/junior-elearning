@@ -99,14 +99,18 @@ test('a file whose hash does not match is not saved: Some files could not be sav
   expect(log).toContainEqual(expect.objectContaining({ code: 'offline-save', safe: '/content/mock-test-1/task-2.mp3' }))
 })
 
-test('the service worker leaves other origins alone and answers the app’s own files', async ({ page, context }) => {
-  await context.route('https://other.example/**', (r) => r.fulfill({ status: 200, body: 'hi', headers: { 'access-control-allow-origin': '*' } }))
-  const [other] = await Promise.all([page.waitForResponse('https://other.example/x'), page.evaluate(() => fetch('https://other.example/x').then((r) => r.text()))])
-  expect(other.fromServiceWorker()).toBe(false)
-  const [own] = await Promise.all([page.waitForResponse('**/manifest.webmanifest'), page.evaluate(() => fetch('/manifest.webmanifest').then((r) => r.json()))])
-  expect(own.fromServiceWorker()).toBe(true)
-  // Not saved for offline use yet: nothing is fetched or stored before a grown-up taps.
-  expect(await page.evaluate(() => caches.open('le-content').then((c) => c.keys()).then((k) => k.length))).toBe(0)
+// The page's CSP (connect-src 'self') already refuses other origins; bypass it here to see what the worker itself does.
+test.describe(() => {
+  test.use({ bypassCSP: true })
+  test('the service worker leaves other origins alone and answers the app’s own files', async ({ page, context }) => {
+    await context.route('https://other.example/**', (r) => r.fulfill({ status: 200, body: 'hi', headers: { 'access-control-allow-origin': '*' } }))
+    const [other] = await Promise.all([page.waitForResponse('https://other.example/x'), page.evaluate(() => fetch('https://other.example/x').then((r) => r.text()))])
+    expect(other.fromServiceWorker()).toBe(false)
+    const [own] = await Promise.all([page.waitForResponse('**/manifest.webmanifest'), page.evaluate(() => fetch('/manifest.webmanifest').then((r) => r.json()))])
+    expect(own.fromServiceWorker()).toBe(true)
+    // Not saved for offline use yet: nothing is fetched or stored before a grown-up taps.
+    expect(await page.evaluate(() => caches.open('le-content').then((c) => c.keys()).then((k) => k.length))).toBe(0)
+  })
 })
 
 test('an update never reloads a round in progress: a 40 min test keeps going and can be finished', async ({ page }) => {
@@ -238,3 +242,47 @@ test('plain http (no service worker, no Cache Storage, no crypto.subtle): the ap
   await expect(page.getByRole('heading', { name: 'Hello, Mây!' })).toBeVisible()
   expect(errors).toEqual([])
 })
+
+// p5-release-gate D1/D5: the build's Content-Security-Policy lets every main screen run, and blocks a script from elsewhere.
+test('CSP: the main screens raise no policy violation; a script from another origin is blocked and reported', async ({ page }) => {
+  await page.addInitScript(() => {
+    ;(window as any).__csp = []
+    document.addEventListener('securitypolicyviolation', (e) => (window as any).__csp.push(`${e.effectiveDirective} ${e.blockedURI}`))
+  })
+  const policyLogs: string[] = []
+  page.on('console', (m) => /Content.Security.Policy/i.test(m.text()) && policyLogs.push(m.text()))
+  await page.reload()
+  const violations = () => page.evaluate(() => (window as any).__csp as string[])
+  expect(await page.locator('meta[http-equiv="Content-Security-Policy"]').getAttribute('content')).toContain("script-src 'self'")
+
+  await newPlayer(page)
+  await expect(page.locator('svg').first()).toBeVisible() // the inline SVG art is drawn
+  await startMock1(page)
+  await page.getByRole('button', { name: 'Play', exact: true }).click()
+  await expect.poll(async () => (await audio(page))?.time ?? 0, { timeout: 15_000 }).toBeGreaterThan(0)
+  await page.getByRole('button', { name: 'Pause', exact: true }).click()
+  await expect.poll(() => page.locator('img[src*="street"]').first().evaluate((i: HTMLImageElement) => i.naturalWidth)).toBeGreaterThan(0)
+  await page.getByRole('button', { name: 'Home', exact: true }).click()
+  await openDeviceCheck(page)
+  await nav(page).getByRole('button', { name: 'Backup' }).click()
+  await expect(page.getByRole('button', { name: 'Export all family data' })).toBeVisible()
+  const [download] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Export all family data' }).click()])
+  expect(download.suggestedFilename()).toMatch(/^little-explorer-family-/)
+  await nav(page).getByRole('button', { name: 'Device check' }).click()
+  await expect(page.getByRole('heading', { name: 'Is this device ready?' })).toBeVisible()
+  await page.getByRole('button', { name: 'Child home' }).click()
+  await expect(page.getByRole('heading', { name: 'Hello, Mây!' })).toBeVisible()
+  expect(await violations()).toEqual([])
+  expect(policyLogs).toEqual([])
+
+  await routeExternal(page)
+  await page.evaluate(() => {
+    const s = document.createElement('script')
+    s.src = 'https://example.com/x.js'
+    document.head.append(s)
+  })
+  await expect.poll(violations).toContainEqual(expect.stringMatching(/^script-src(-elem)? https:\/\/example\.com\/x\.js/))
+  expect(await page.evaluate(() => (window as any).__ran)).toBeUndefined()
+})
+/** If the policy ever let the script through, it would run and set window.__ran (never fetched from the internet). */
+const routeExternal = (page: Page) => page.context().route('https://example.com/**', (r) => r.fulfill({ status: 200, contentType: 'text/javascript', body: 'window.__ran = 1' }))

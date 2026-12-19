@@ -1,7 +1,9 @@
 // p5-device-offline: Parent Hub · Device check (D6) and the technical log (D7). Runs on the dev server (no service worker).
+import { readFileSync } from 'node:fs'
 import { expect, test, type Page } from '@playwright/test'
 import { newPlayer } from './helpers.ts'
 
+const VERSION: string = JSON.parse(readFileSync('package.json', 'utf8')).version
 const gate = (page: Page) => page.getByRole('dialog', { name: 'A quick grown-up check' })
 const nav = (page: Page) => page.getByRole('navigation', { name: 'Parent Hub' })
 const row = (page: Page, name: string) => page.locator('.device-row').filter({ has: page.getByText(name, { exact: true }) })
@@ -22,7 +24,7 @@ test('from the welcome screen: Device check shows the checks, no one’s data, a
   await page.goto('/')
   await openDeviceCheck(page)
   await expect(page.getByText('Automatic checks help. Listening and touch still need a real person.')).toBeVisible()
-  await expect(row(page, 'App version')).toContainText(/Version \d+\.\d+\.\d+ · Build dev/)
+  await expect(row(page, 'App version')).toContainText(`Version ${VERSION} · Build dev`)
   await expect(row(page, 'Browser storage')).toContainText('A test value was written and removed.')
   await expect(row(page, 'Browser storage')).toContainText('Pass')
   await expect(row(page, 'Screen size')).toContainText('Pass')
