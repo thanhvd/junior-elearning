@@ -1,5 +1,6 @@
 import { useState, useSyncExternalStore } from 'react'
-import type { Clip, ColourGroup, Group, LabelGroup, MapAnswer, MatchGroup, Point, SpellAnswer, SpellGroup } from '../content/types.ts'
+import type { ChoiceGroup, Clip, ColourGroup, Group, LabelGroup, MapAnswer, MatchGroup, Point, SpellAnswer, SpellGroup, WriteGroup } from '../content/types.ts'
+import { blanks, fillMask, joinTiles } from '../scoring.ts'
 import { audioState, playClip, stopAudio, subscribeAudio } from '../audio.ts'
 import { lettersByX } from '../board.ts'
 import type { Action, Draft } from '../session.ts'
@@ -28,8 +29,10 @@ export function Game({ g, draft, act }: GameProps<Group>) {
       return <Spell g={g} draft={draft} act={act} />
     case 'label':
       return <Label g={g} draft={draft} act={act} />
-    default:
-      return null // choice and write screens come with the practice tests
+    case 'choice':
+      return <Choice key={draft.question} g={g} draft={draft} act={act} />
+    case 'write':
+      return <Write key={draft.question} g={g} draft={draft} act={act} />
   }
 }
 
@@ -58,6 +61,8 @@ function Options(props: {
   picked: string | null
   onPick: (id: string) => void
   status: string
+  /** The printed example, shown but never picked. */
+  locked?: string
 }) {
   const chip = (id: string, text: string, swatch?: string, used?: boolean) => (
     <button key={id} type="button" className="chip" aria-pressed={props.picked === id} onClick={() => props.onPick(id)}>
@@ -69,6 +74,11 @@ function Options(props: {
   return (
     <div className="stack">
       <div className="chips" role="group" aria-label={props.label}>
+        {props.locked && (
+          <button type="button" className="chip" disabled>
+            {props.locked}
+          </button>
+        )}
         {props.items.map((i) => chip(i.id, i.text, i.swatch, i.used))}
         {chip(RUBBER, 'Rubber')}
       </div>
@@ -135,9 +145,9 @@ function Match({ g, draft, act }: GameProps<MatchGroup>) {
         ]}
       />
       <div className="stack">
-        <ListenButton src={g.audio!.src} clip={g.items[q].clip!} n={q + 1} />
+        {g.items[q].clip && <ListenButton src={g.audio!.src} clip={g.items[q].clip} n={q + 1} />}
         <Options label="Names" picked={p.picked} status={p.status} onPick={(id) => p.pick(id, id)}
-          items={g.names.map((n) => ({ id: n, text: n, used: n in map }))} />
+          locked={ex ? undefined : `${g.example.name} · Example`} items={g.names.map((n) => ({ id: n, text: n, used: n in map }))} />
       </div>
     </div>
   )
@@ -149,16 +159,17 @@ function Colour({ g, draft, act }: GameProps<ColourGroup>) {
   const numbers = lettersByX(g.targets.map((t) => t.at)).map((l) => l.charCodeAt(0) - 64)
   const ex = g.example.target
   const q = draft.question
+  const noun = /lorry/i.test(g.instruction) ? 'Lorry' : 'Thing' // the target labels describe the answer, so number them
 
   function tap(id: string) {
     const n = numbers[g.targets.findIndex((t) => t.id === id)]
     if (!p.picked) return p.needPick()
     if (p.picked === RUBBER) {
       if (map[id]) act({ type: 'clear', groupId: g.id, key: id })
-      return p.setStatus(map[id] ? `Colour removed from lorry ${n}.` : `Lorry ${n} has no colour.`)
+      return p.setStatus(map[id] ? `Colour removed from ${noun.toLowerCase()} ${n}.` : `${noun} ${n} has no colour.`)
     }
     act({ type: 'set', groupId: g.id, key: id, value: p.picked })
-    p.setStatus(`Lorry ${n} is ${p.picked}.`)
+    p.setStatus(`${noun} ${n} is ${p.picked}.`)
   }
 
   return (
@@ -171,12 +182,13 @@ function Colour({ g, draft, act }: GameProps<ColourGroup>) {
           at: t.at,
           fill: map[t.id] && PAINT[map[t.id]],
           caption: map[t.id] && cap(map[t.id]),
-          label: `Lorry ${numbers[i]}${map[t.id] ? `, ${cap(map[t.id])}` : ''}`,
+          label: `${noun} ${numbers[i]}${map[t.id] ? `, ${cap(map[t.id])}` : ''}`,
         }))}
         marks={ex ? [{ at: ex.at, text: `${cap(g.example.colour)} · Example`, fill: `${PAINT[g.example.colour]}dd` }] : []}
       />
       <div className="stack">
-        <ListenButton src={g.audio!.src} clip={g.items[q].clip!} n={q + 1} />
+        {g.items[q].clip && <ListenButton src={g.audio!.src} clip={g.items[q].clip} n={q + 1} />}
+        {!ex && <p className="example">Example · {cap(g.example.colour)}</p>}
         <Options label="Colours" picked={p.picked} status={p.status} onPick={(id) => p.pick(id, cap(id))}
           items={g.colours.map((c) => ({ id: c, text: cap(c), swatch: PAINT[c] }))} />
       </div>
@@ -184,32 +196,43 @@ function Colour({ g, draft, act }: GameProps<ColourGroup>) {
   )
 }
 
+const isLetter = (ch: string) => /\p{L}/u.test(ch)
+
+/** One item per screen. letters: non-letters of the key are fixed boxes. words: the sentence so far shows above the boxes. */
 function Spell({ g, draft, act }: GameProps<SpellGroup>) {
-  const it = g.items[0] // Discovery Garden: one word
+  const q = draft.question
+  const it = g.items[q]
   const placed = (draft.answers[g.id] as SpellAnswer | undefined)?.[it.id] ?? []
   const text = (id: string) => it.tiles.find((t) => t.id === id)!.text
   const tiles = { groupId: g.id, itemId: it.id }
+  const words = g.join === 'words'
+  const box = (i: number) =>
+    placed[i] ? (
+      <button key={i} type="button" className={'tile placed' + (words ? ' wide' : '')} aria-label={`Remove ${words ? '' : 'letter '}${text(placed[i])}`}
+        onClick={() => act({ type: 'remove-tile', ...tiles, index: i })}>
+        {text(placed[i])}
+      </button>
+    ) : (
+      <button key={i} type="button" className={'tile empty' + (words ? ' wide' : '')} aria-label={`Empty box ${i + 1}`} disabled />
+    )
+  let n = 0 // letter boxes so far
+  const row = words ? it.tiles.map((_, i) => box(i)) : [...it.key].map((ch, i) => (isLetter(ch) ? box(n++) : <span key={'f' + i} className="tile fixed">{ch}</span>))
+  const picture = it.image ? { src: it.image, alt: `Picture for question ${q + 1}` } : g.image
   return (
     <div className="work">
-      <div className="picture spell-picture">
-        <img src={g.image!.src} alt={g.image!.alt} />
-      </div>
-      <div className="stack">
-        <div className="tiles" role="group" aria-label="Your word">
-          {Array.from({ length: it.tiles.length }, (_, i) =>
-            placed[i] ? (
-              <button key={i} type="button" className="tile placed" aria-label={`Remove letter ${text(placed[i])}`}
-                onClick={() => act({ type: 'remove-tile', ...tiles, index: i })}>
-                {text(placed[i])}
-              </button>
-            ) : (
-              <button key={i} type="button" className="tile empty" aria-label={`Empty box ${i + 1}`} disabled />
-            ),
-          )}
+      {picture && (
+        <div className="picture spell-picture">
+          <img src={picture.src} alt={picture.alt} />
         </div>
-        <div className="tiles" role="group" aria-label="Letters">
+      )}
+      <div className="stack">
+        {words && <p className="sentence">{joinTiles(it, placed, 'words') || '\u00a0'}</p>}
+        <div className="tiles" role="group" aria-label={words ? 'Your sentence' : 'Your word'}>
+          {row}
+        </div>
+        <div className="tiles" role="group" aria-label={words ? 'Words' : 'Letters'}>
           {it.tiles.map((t) => (
-            <button key={t.id} type="button" className="tile" disabled={placed.includes(t.id)}
+            <button key={t.id} type="button" className={'tile' + (words ? ' wide' : '')} disabled={placed.includes(t.id)}
               onClick={() => act({ type: 'place-tile', ...tiles, tileId: t.id })}>
               {t.text}
             </button>
@@ -218,6 +241,92 @@ function Spell({ g, draft, act }: GameProps<SpellGroup>) {
         <button type="button" className="ghost" onClick={() => act({ type: 'reset-tiles', ...tiles })}>
           <Icon name="undo" /> Start over
         </button>
+      </div>
+    </div>
+  )
+}
+
+const itemPicture = (src: string | undefined, q: number) =>
+  src && (
+    <div className="picture item-picture">
+      <img src={src} alt={`Picture for question ${q + 1}`} />
+    </div>
+  )
+
+/** One option per item. In a question–answer match, an option used elsewhere says where and is not taken. */
+function Choice({ g, draft, act }: GameProps<ChoiceGroup>) {
+  const map = (draft.answers[g.id] as MapAnswer | undefined) ?? {}
+  const q = draft.question
+  const it = g.items[q]
+  const [taken, setTaken] = useState(-1) // question index holding the option just tapped
+  const holder = (o: string) => (g.unique ? g.items.findIndex((x) => x.id !== it.id && map[x.id] === o) : -1)
+  const name = (o: string) => (o === '✓' ? 'Tick' : o === '✗' ? 'Cross' : undefined)
+  return (
+    <div className="work">
+      {it.image ? itemPicture(it.image, q) : g.image && <PictureBoard image={g.image} targets={[]} onTap={() => {}} />}
+      <div className="stack">
+        {it.prompt && <p className="prompt">{it.prompt}</p>}
+        <div className="choices" role="group" aria-label="Answers">
+          {(it.options ?? g.options ?? []).map((o) => {
+            const h = holder(o)
+            const on = map[it.id] === o
+            return (
+              <button key={o} type="button" className="chip choice" aria-pressed={on}
+                aria-label={name(o) && `${name(o)}${h >= 0 ? `, used in question ${h + 1}` : ''}`}
+                onClick={() => (h >= 0 ? setTaken(h) : (setTaken(-1), act({ type: 'set', groupId: g.id, key: it.id, value: o })))}>
+                {on && <Icon name="check" />}
+                <span>
+                  {o}
+                  {h >= 0 && <small>Used in question {h + 1}</small>}
+                </span>
+              </button>
+            )
+          })}
+        </div>
+        <p className="status" aria-live="polite">
+          {taken >= 0 && `That answer is in question ${taken + 1}.`}
+        </p>
+        {taken >= 0 && (
+          <button type="button" onClick={() => act({ type: 'go', stageId: g.id, question: taken })}>
+            Go to question {taken + 1} <Icon name="arr" />
+          </button>
+        )}
+      </div>
+    </div>
+  )
+}
+
+/** Typed answers: only the missing letters of a pattern, or a word with a word bank to read (never to tap). */
+function Write({ g, draft, act }: GameProps<WriteGroup>) {
+  const map = (draft.answers[g.id] as MapAnswer | undefined) ?? {}
+  const q = draft.question
+  const it = g.items[q]
+  const value = map[it.id] ?? ''
+  return (
+    <div className="work">
+      {itemPicture(it.image, q)}
+      <div className="stack">
+        {it.prompt && <p className="prompt">{it.prompt}</p>}
+        {it.mask && <p className="mask">{[...fillMask(it.mask, value)].join(' ')}</p>}
+        {!it.mask && g.bank && (
+          <div className="bank">
+            {g.bank.map((w) => (
+              <span key={w}>{w}</span>
+            ))}
+          </div>
+        )}
+        <input
+          className="answer-input"
+          aria-label={it.mask ? 'Missing letters' : 'Your word'}
+          maxLength={it.mask ? blanks(it.mask) : 24}
+          value={value}
+          autoCapitalize="off"
+          autoCorrect="off"
+          autoComplete="off"
+          spellCheck={false}
+          onChange={(e) => act({ type: 'type', groupId: g.id, itemId: it.id, text: e.currentTarget.value })}
+          onFocus={(e) => e.currentTarget.scrollIntoView({ block: 'center' })}
+        />
       </div>
     </div>
   )

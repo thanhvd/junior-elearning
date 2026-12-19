@@ -11,37 +11,52 @@ export const when = (ms: number) =>
   ', ' +
   new Date(ms).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })
 
-/** Screen 08, shown in a dialog. Reads the draft only; never shows right or wrong. */
+/** Screen 08, shown in a dialog: every task with its count, then a second step to finish. Never shows right or wrong. */
 export function CheckAnswers(props: { content: Content; draft: Draft; onOpen: (stageId: string) => void; onFinish: () => void; onBack: () => void }) {
   const { content, draft } = props
+  const [confirm, setConfirm] = useState(false)
   const [busy, setBusy] = useState(false)
-  const skipped = totalItems(content) - totalProgress(content, draft)
+  const left = totalItems(content) - totalProgress(content, draft)
+  if (confirm)
+    return (
+      <>
+        <h3>Finish test?</h3>
+        <p>
+          {left === 0 ? 'All questions answered.' : `${left} question${left === 1 ? '' : 's'} left.`} Once you finish, you can’t change your
+          answers.
+        </p>
+        <button
+          type="button"
+          className="action"
+          disabled={busy}
+          onClick={() => {
+            setBusy(true)
+            props.onFinish()
+          }}
+        >
+          Finish <Icon name="check" />
+        </button>
+        <button type="button" className="ghost" onClick={() => setConfirm(false)}>
+          Go back
+        </button>
+      </>
+    )
   return (
     <>
-      {content.groups.map((g) => (
+      {content.groups.map((g, i) => (
         <button key={g.id} type="button" className="person" onClick={() => props.onOpen(g.id)}>
-          <span>{g.title}</span>
+          <span>
+            {i + 1}. {g.title}
+          </span>
           <b>
             {progress(g, draft.answers[g.id])}/{g.items.length}
           </b>
           <Icon name="arr" />
         </button>
       ))}
-      <p>
-        {skipped === 0
-          ? 'Ready to see your score?'
-          : `You skipped ${skipped} question${skipped === 1 ? '' : 's'}. Tap a game to go back.`}
-      </p>
-      <button
-        type="button"
-        className="action"
-        disabled={busy}
-        onClick={() => {
-          setBusy(true)
-          props.onFinish()
-        }}
-      >
-        Finish <Icon name="check" />
+      <p>{left === 0 ? 'All done! Ready to finish?' : `${left} left. Tap a task to go back.`}</p>
+      <button type="button" className="action" onClick={() => setConfirm(true)}>
+        Finish test <Icon name="arr" />
       </button>
       <button type="button" className="ghost" onClick={props.onBack}>
         Back

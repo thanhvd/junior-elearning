@@ -1,4 +1,4 @@
-import type { Content } from '../content/types.ts'
+import { tests } from '../content/index.ts'
 import type { Profile } from '../profiles.ts'
 import { progress, totalItems, totalProgress, type Draft } from '../session.ts'
 import { Avatar, Icon, ProgressBar } from '../ui/index.tsx'
@@ -8,13 +8,14 @@ export const subjectName = (s: string) => (s === 'science' ? 'Science' : 'Englis
 
 export function Garden(props: {
   player: Profile
-  content: Content
-  draft: Draft | null
-  onOpen: (stageId?: string) => void
+  drafts: Record<string, Draft>
+  onOpen: (testId: string, stageId?: string) => void
   onReview: () => void
   onHistory: () => void
 }) {
-  const { player, content, draft } = props
+  const { player, drafts } = props
+  const [content, ...practice] = tests
+  const draft = drafts[content.testId] ?? null
   const done = totalProgress(content, draft)
   const all = done === totalItems(content)
   return (
@@ -31,7 +32,7 @@ export function Garden(props: {
       </div>
       <div className="banner">
         <ProgressBar label="My progress" done={done} total={totalItems(content)} />
-        <button type="button" className="action" onClick={() => (draft && all ? props.onReview() : props.onOpen())}>
+        <button type="button" className="action" onClick={() => (draft && all ? props.onReview() : props.onOpen(content.testId))}>
           {draft && all ? 'Review my answers' : draft ? 'Continue' : 'Start'} <Icon name="arr" />
         </button>
       </div>
@@ -39,7 +40,7 @@ export function Garden(props: {
         {content.groups.map((g, i) => {
           const n = draft ? progress(g, draft.answers[g.id]) : 0
           return (
-            <button key={g.id} type="button" className="lesson" style={{ ['--tint' as string]: tints[i] }} onClick={() => props.onOpen(g.id)}>
+            <button key={g.id} type="button" className="lesson" style={{ ['--tint' as string]: tints[i] }} onClick={() => props.onOpen(content.testId, g.id)}>
               <div>
                 <span className="kicker">Game {i + 1}</span>
                 <b>{g.title}</b>
@@ -57,6 +58,27 @@ export function Garden(props: {
           Review my answers <Icon name="arr" />
         </button>
       )}
+      <h3>Practice tests</h3>
+      <div className="grid">
+        {practice.map((c, i) => {
+          const d = drafts[c.testId]
+          const total = totalItems(c)
+          return (
+            <button key={c.testId} type="button" className="lesson" style={{ ['--tint' as string]: tints[i] }} onClick={() => props.onOpen(c.testId)}>
+              <div>
+                <span className="kicker">{subjectName(c.groups[0].subject)}</span>
+                <b>{c.title}</b>
+                <small>
+                  {d
+                    ? `${totalProgress(c, d)}/${total} answered`
+                    : `${total} questions · ${c.timeLimitMin ? `${c.timeLimitMin} min or no timer` : 'No timer'}`}
+                </small>
+              </div>
+              {d ? <span className="go">Continue</span> : <Icon name="arr" />}
+            </button>
+          )
+        })}
+      </div>
     </section>
   )
 }

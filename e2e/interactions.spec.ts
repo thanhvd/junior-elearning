@@ -11,7 +11,7 @@ async function start(page: Page, path = '/') {
   await page.getByRole('button', { name: 'Start' }).click()
 }
 async function openGame(page: Page, title: string) {
-  await page.getByRole('button', { name: 'Back to garden' }).click()
+  await page.getByRole('button', { name: 'Home' }).click()
   await page.getByRole('button', { name: new RegExp(title) }).click()
 }
 const answers = (page: Page) =>
@@ -152,7 +152,7 @@ test.describe('Listen and Match', () => {
     // Lucy is the name of question 2, and Dan belongs to no question
     await expect(page.locator('.num.done')).toHaveCount(1)
     await expect(page.getByRole('button', { name: 'Question 2, answered' })).toBeVisible()
-    await page.getByRole('button', { name: 'Back to garden' }).click()
+    await page.getByRole('button', { name: 'Home' }).click()
     await expect(page.getByRole('button', { name: /Listen and Match/ })).toContainText('1/5 done')
     await page.getByRole('button', { name: /Listen and Match/ }).click()
     await expect(page.getByRole('button', { name: 'Question 1' })).toHaveAttribute('aria-current', 'step')
@@ -219,12 +219,12 @@ test('Spell the Word: take out a middle letter and spell again (P10, P04)', asyn
 
   for (const l of ['a', 't']) await tile(l).click()
   expect((await answers(page)).spell).toEqual({ 'M2-RW2-02': ['tile-g', 'tile-o', 'tile-a', 'tile-t'] })
-  await page.getByRole('button', { name: 'Back to garden' }).click()
+  await page.getByRole('button', { name: 'Home' }).click()
   await expect(page.getByRole('button', { name: /Spell the Word/ })).toContainText('1/1 done')
 
   await page.getByRole('button', { name: /Spell the Word/ }).click()
   await page.getByRole('button', { name: 'Start over' }).click()
-  await page.getByRole('button', { name: 'Back to garden' }).click()
+  await page.getByRole('button', { name: 'Home' }).click()
   await expect(page.getByRole('button', { name: /Spell the Word/ })).toContainText('0/1 done')
 })
 
@@ -239,7 +239,7 @@ test('Label the Plant: pick a word, tap a box, swap and rub out (P11 actions)', 
   }
   await expect(spot(page, 'box-2')).toHaveText('2 · stem')
   await expect(page.getByText(/correct|wrong|well done/i)).toHaveCount(0)
-  await page.getByRole('button', { name: 'Back to garden' }).click()
+  await page.getByRole('button', { name: 'Home' }).click()
   await expect(page.getByRole('button', { name: /Label the Plant/ })).toContainText('4/4 done')
 
   await page.getByRole('button', { name: /Label the Plant/ }).click()
@@ -249,7 +249,7 @@ test('Label the Plant: pick a word, tap a box, swap and rub out (P11 actions)', 
   await page.getByRole('button', { name: 'Rubber' }).click()
   await spot(page, 'box-3').click()
   expect((await answers(page)).label).toEqual({ 'box-1': 'flower', 'box-2': 'leaf', 'box-4': 'roots' })
-  await page.getByRole('button', { name: 'Back to garden' }).click()
+  await page.getByRole('button', { name: 'Home' }).click()
   await expect(page.getByRole('button', { name: /Label the Plant/ })).toContainText('3/4 done')
 })
 
@@ -276,6 +276,6 @@ test('all 15 items can be done with taps alone, and a game works from the keyboa
     await expect(spot(page, box)).toBeFocused()
     await page.keyboard.press('Space')
   }
-  await page.getByRole('button', { name: 'Back to garden' }).click()
+  await page.getByRole('button', { name: 'Home' }).click()
   await expect(page.getByText('15/15')).toBeVisible()
 })

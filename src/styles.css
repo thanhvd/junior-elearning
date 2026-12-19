@@ -30,7 +30,7 @@ button {
   box-shadow: 0 4px 0 #24557219; touch-action: manipulation;
 }
 button:disabled { opacity: 0.48; cursor: default; }
-button:focus-visible, input:focus-visible { outline: 4px solid var(--focus); outline-offset: 3px; }
+button:focus-visible, input:focus-visible, .answer-input:focus { outline: 4px solid var(--focus); outline-offset: 3px; }
 .action { background: var(--green); color: #fff; min-height: 60px; font-size: 20px; box-shadow: 0 5px 0 #005d46; }
 .ghost { background: none; box-shadow: none; border: 2px solid var(--border); }
 .square { width: 50px; padding: 0; border-radius: 50%; }
@@ -138,6 +138,24 @@ main { width: min(92%, 1120px); margin: 0 auto; padding: 12px 0 64px; }
 .tile { width: 60px; height: 60px; padding: 0; font-size: 28px; border: 2px solid var(--border); }
 .tile.placed { background: #f0eaff; border-color: #8d75d9; }
 .tile.empty { border-style: dashed; opacity: 1; }
+.tile.wide { width: auto; min-width: 60px; padding: 0 16px; font-size: 22px; }
+.tile.fixed { display: inline-flex; align-items: center; justify-content: center; border: 0; color: var(--soft); width: 24px; }
+.sentence { font-size: 24px; color: var(--ink); min-height: 1.45em; }
+
+/* Practice tests */
+h3 { font-size: 22px; font-weight: 900; }
+.wrap { flex-wrap: wrap; }
+.go { background: var(--green); color: #fff; border-radius: 14px; padding: 6px 12px; font-size: 15px; }
+.example { background: #f3f7fa; border-radius: 14px; padding: 8px 14px; }
+.prompt { font-size: 22px; color: var(--ink); }
+.item-picture { padding: 8px; }
+.item-picture img { margin: 0 auto; max-height: 50vh; width: auto; max-width: 100%; }
+.choices { display: grid; gap: 10px; }
+.choice { justify-content: flex-start; text-align: left; min-height: 60px; font-size: 20px; }
+.choice small { display: block; color: var(--soft); font-size: 14px; }
+.mask { font-size: 34px; letter-spacing: 0.08em; color: var(--ink); font-family: ui-monospace, monospace; }
+.bank { display: flex; flex-wrap: wrap; gap: 8px 16px; padding: 10px 14px; border: 2px dashed var(--border); border-radius: 14px; font-size: 20px; }
+.answer-input { width: 100%; max-width: 360px; height: 60px; padding: 0 18px; font-size: 24px; border: 2px solid #d6e4ec; background: #f7fafc; border-radius: 17px; }
 
 /* Results */
 .push-end { margin-left: auto; white-space: nowrap; }

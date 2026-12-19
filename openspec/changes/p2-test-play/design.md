@@ -60,6 +60,15 @@ Thay thế: giữ một `draft` và đọc lại từ store khi đổi đề. Kh
 - Playwright `e2e/tests.spec.ts`: §2 bước 3–5 (không đồng hồ: Alice → người E (váy đỏ); tô cặp red; d, u; Home; tạo Nắng; Mây Continue; c, k; Finish → 3/48, 45 skipped), bước 6 (M2.R3 ✗/✓), bước 7 (Science nhãn cây 4/30); đi trọn Science 30/30 và Mock 1 48/48 chỉ bằng giao diện (khóa viết lại trong test); T09, T10, T11, T12, T13, T14, T15, T20; bố cục ở 360 × 800, 390 × 844, 768 × 1024, 1366 × 768 cho một ý mỗi dạng mới (không cuộn ngang, nút chính trong màn hình, ô nhập trong vùng nhìn thấy khi focus); T22 bằng bàn phím cho một ý choice và một ý write.
 - Sửa e2e Phase 1: bước nộp thêm "Finish test" → "Finish"; chữ "You skipped N questions…" thành "N left. Tap a task to go back."; "Back to garden" thành "Home"; Next ở câu cuối mở Check.
 
+### D7. Quyết định khi làm (apply)
+
+- Tranh tô màu không phải xe tải (M1.L2 đồ vật) đánh số "Thing n" (nhãn đích mô tả đáp án nên không dùng); chọn "Lorry" khi `instruction` có chữ lorry.
+- Ý điền chữ không lặp câu "Type only the missing letters." vì câu hướng dẫn của task (M1.R4, M2.R4) đã là câu đó: một câu hướng dẫn mỗi màn.
+- Dòng "x/N answered" hiện ở Stage cho cả bốn bộ, kể cả Discovery Garden.
+- Xếp câu: dòng câu đang ghép nằm trên hàng ô; hàng ô vẫn có từng thẻ để chạm gỡ.
+- Thẻ đề có nhãn "Continue" nằm trong nút thẻ (cả thẻ là một vùng chạm).
+- E2e đi trọn bài tự tính thứ tự chạm từ trường `key` của JSON, không gọi `keyAnswers`/`spellOrder` của ứng dụng.
+
 ## Risks / Trade-offs
 
 - [Garden dài trên điện thoại] → khối Practice tests nằm dưới, cuộn dọc; thẻ dùng lại lưới `.grid`. Phase 5 thiết kế lại màn chính.

@@ -1,5 +1,5 @@
 import { useEffect, useReducer, useRef, useState } from 'react'
-import { discoveryGarden as content } from './content/index.ts'
+import { tests } from './content/index.ts'
 import { editProfile, type Profile } from './profiles.ts'
 import { applyAction, createDraft, draftKey, firstOpenQuestion, upgradeDraft, type Action, type Draft } from './session.ts'
 import { isSubmitted, listAttempts, saveAgain, submit, type AttemptRecord } from './attempts.ts'
@@ -12,6 +12,7 @@ import { Stage } from './screens/Stage.tsx'
 import { CheckAnswers, History, Results } from './screens/Results.tsx'
 
 const store = createStore(browserBackend())
+const contentOf = (id: string) => tests.find((t) => t.testId === id)!
 type Screen = 'welcome' | 'players' | 'garden' | 'stage' | 'results' | 'history'
 type Menu = null | 'player' | 'edit' | 'parents' | 'check'
 
@@ -19,11 +20,25 @@ export function App() {
   const [profiles, setProfiles] = useState<Profile[]>(() => store.read<Profile[]>('profiles') ?? [])
   const [screen, setScreen] = useState<Screen>(profiles.length ? 'players' : 'welcome')
   const [player, setPlayer] = useState<Profile | null>(null)
-  const [draft, setDraftState] = useState<Draft | null>(null)
-  const draftRef = useRef<Draft | null>(null) // latest draft, so several actions in one event chain correctly
-  const setDraft = (d: Draft | null) => {
-    draftRef.current = d
-    setDraftState(d)
+  /** testId -> the round in progress. Refs hold the latest values, so several actions in one event chain correctly. */
+  const [drafts, setDraftsState] = useState<Record<string, Draft>>({})
+  const draftsRef = useRef(drafts)
+  const [testId, setTestIdState] = useState(tests[0].testId)
+  const testRef = useRef(testId)
+  const content = contentOf(testId)
+  const draft = drafts[testId] ?? null
+  const current = () => draftsRef.current[testRef.current] ?? null
+  const setDrafts = (all: Record<string, Draft>) => {
+    draftsRef.current = all
+    setDraftsState(all)
+  }
+  const putDraft = (id: string, d: Draft | null) => {
+    const { [id]: _, ...rest } = draftsRef.current
+    setDrafts(d ? { ...rest, [id]: d } : rest)
+  }
+  const select = (id: string) => {
+    testRef.current = id
+    setTestIdState(id)
   }
   const [menu, setMenu] = useState<Menu>(null)
   const [viewing, setViewing] = useState<{ record: AttemptRecord; round: number } | null>(null)
@@ -48,46 +63,56 @@ export function App() {
   }
 
   function enter(p: Profile) {
-    const saved = store.read<Draft>(draftKey(p.profileId, content.testId))
+    const found: Record<string, Draft> = {}
+    for (const c of tests) {
+      const saved = store.read<Draft>(draftKey(p.profileId, c.testId))
+      if (saved?.status === 'in-progress' && saved.answers && !isSubmitted(store, saved)) found[c.testId] = upgradeDraft(saved, c)
+    }
     setPlayer(p)
-    setDraft(saved?.status === 'in-progress' && saved.answers && !isSubmitted(store, saved) ? upgradeDraft(saved, content) : null)
+    setDrafts(found)
     setScreen('garden')
   }
 
   /** Saves every confirmed change straight away. */
   function commit(next: Draft) {
-    if (store.status().stale || next === draftRef.current) return
+    if (store.status().stale || next === draftsRef.current[next.testId]) return
     store.write(draftKey(next.profileId, next.testId), next)
-    setDraft(next)
+    putDraft(next.testId, next)
   }
-  const act = (a: Action) => draftRef.current && commit(applyAction(draftRef.current, a, content))
+  const act = (a: Action) => {
+    const d = current()
+    if (d) commit(applyAction(d, a, contentOf(d.testId)))
+  }
 
   /** Before a new draft can overwrite the old one on the device, try once more to save the unsaved round. */
   function retryUnsaved() {
     if (unsaved && saveAgain(store, unsaved)) setUnsaved(null)
   }
 
-  function openStage(stageId?: string) {
-    if (!draftRef.current) retryUnsaved()
-    let d = draftRef.current ?? createDraft(player!.profileId, content)
+  /** Opens the round in progress of this test (or starts one), at the saved place or at a stage. */
+  function openStage(id = testRef.current, stageId?: string) {
+    const c = contentOf(id)
+    select(id)
+    if (!current()) retryUnsaved()
+    let d = current() ?? createDraft(player!.profileId, c)
     if (stageId) {
-      const g = content.groups.find((x) => x.id === stageId)!
-      d = applyAction(d, { type: 'go', stageId, question: firstOpenQuestion(g, d) }, content)
+      const g = c.groups.find((x) => x.id === stageId)!
+      d = applyAction(d, { type: 'go', stageId, question: firstOpenQuestion(g, d) }, c)
     }
     commit(d)
     setScreen('stage')
   }
 
   function finish() {
-    const d = draftRef.current
+    const d = current()
     if (!d || finishing.current) return
     finishing.current = true
-    const res = submit(store, d, content)
+    const res = submit(store, d, contentOf(d.testId))
     finishing.current = false
     setMenu(null)
     if (res === 'stale') return // the out-of-date notice is showing
     setUnsaved(res.saved ? null : res.record)
-    setDraft(null)
+    putDraft(d.testId, null)
     showRound(res.record.attemptId)
   }
 
@@ -99,8 +124,10 @@ export function App() {
   }
 
   function tryAgain() {
+    const { testId: id, attemptId } = viewing!.record
     retryUnsaved()
-    commit(createDraft(player!.profileId, content, Date.now(), viewing!.record.attemptId))
+    select(id)
+    commit(createDraft(player!.profileId, contentOf(id), Date.now(), attemptId))
     setScreen('stage')
   }
 
@@ -109,7 +136,7 @@ export function App() {
     stopAudio()
     setMenu(null)
     setPlayer(null)
-    setDraft(null)
+    setDrafts({})
     setViewing(null)
     setScreen(to)
   }
@@ -175,26 +202,28 @@ export function App() {
         {screen === 'garden' && player && (
           <Garden
             player={player}
-            content={content}
-            draft={draft}
+            drafts={drafts}
             onOpen={openStage}
-            onReview={() => setMenu('check')}
+            onReview={() => {
+              select(tests[0].testId)
+              setMenu('check')
+            }}
             onHistory={() => setScreen('history')}
           />
         )}
         {screen === 'stage' && player && draft && (
-          <Stage content={content} draft={draft} act={act} onGarden={() => setScreen('garden')} />
+          <Stage content={content} draft={draft} act={act} onGarden={() => setScreen('garden')} onCheck={() => setMenu('check')} />
         )}
         {screen === 'results' && player && viewing && (
           <Results
             record={viewing.record}
             round={viewing.round}
             unsaved={unsaved?.attemptId === viewing.record.attemptId}
-            hasDraft={!!draft}
+            hasDraft={!!drafts[viewing.record.testId]}
             onSaveAgain={retryUnsaved}
             onHistory={() => setScreen('history')}
             onHome={() => setScreen('garden')}
-            onMain={() => (draft ? openStage() : tryAgain())}
+            onMain={() => (drafts[viewing.record.testId] ? openStage(viewing.record.testId) : tryAgain())}
           />
         )}
         {screen === 'history' && player && (
@@ -210,13 +239,13 @@ export function App() {
       </main>
 
       {menu === 'check' && player && draft && (
-        <Dialog title="Check your answers" onClose={() => setMenu(null)}>
+        <Dialog title="Check your work" onClose={() => setMenu(null)}>
           <CheckAnswers
             content={content}
             draft={draft}
             onOpen={(id) => {
               setMenu(null)
-              openStage(id)
+              openStage(testId, id)
             }}
             onFinish={finish}
             onBack={() => setMenu(null)}

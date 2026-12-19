@@ -57,7 +57,7 @@ test('switching players keeps each child’s work apart; renaming keeps the work
   await addPlayer(page, 'Mây')
   await page.getByRole('button', { name: 'Start' }).click()
   await page.getByRole('button', { name: 'Dev: fill' }).click()
-  await page.getByRole('button', { name: 'Back to garden' }).click()
+  await page.getByRole('button', { name: 'Home' }).click()
   await expect(page.getByText('1/15')).toBeVisible()
 
   await page.getByRole('button', { name: 'Mây' }).click()
@@ -92,12 +92,12 @@ test('Start, stage cards, Continue and reload all open the right place', async (
   const { attemptId } = await draftOf(page)
   expect(attemptId).toMatch(/^[0-9a-f]{32}$/)
 
-  await page.getByRole('button', { name: 'Back to garden' }).click()
+  await page.getByRole('button', { name: 'Home' }).click()
   await expect(page.getByText('2/15')).toBeVisible()
   await page.getByRole('button', { name: /Listen and Match/ }).click()
   await expect(page.getByRole('button', { name: 'Question 3' })).toHaveAttribute('aria-current', 'step')
 
-  await page.getByRole('button', { name: 'Back to garden' }).click()
+  await page.getByRole('button', { name: 'Home' }).click()
   await page.getByRole('button', { name: /Spell the Word/ }).click()
   await page.reload()
   await page.getByRole('button', { name: 'Mây' }).click()
@@ -117,7 +117,7 @@ test('P15 keeps playing when the browser refuses to save', async ({ page }) => {
   await expect(page.getByText('This browser can’t save your work.')).toBeVisible()
   await page.getByRole('button', { name: 'Start' }).click()
   await page.getByRole('button', { name: 'Dev: fill' }).click()
-  await page.getByRole('button', { name: 'Back to garden' }).click()
+  await page.getByRole('button', { name: 'Home' }).click()
   await expect(page.getByText('1/15')).toBeVisible()
 })
 

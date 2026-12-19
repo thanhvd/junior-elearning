@@ -41,18 +41,19 @@ const stored = (page: Page, part: string) =>
     return keys.map((k) => JSON.parse(localStorage.getItem(k)!).data)
   }, part)
 const spot = (page: Page, id: string) => page.locator(`[data-spot="${id}"]`)
-const dialog = (page: Page) => page.getByRole('dialog', { name: 'Check your answers' })
+const dialog = (page: Page) => page.getByRole('dialog', { name: 'Check your work' })
 async function review(page: Page) {
   await page.getByRole('button', { name: 'Review my answers' }).click()
   await expect(dialog(page)).toBeVisible()
 }
 async function finish(page: Page) {
   await review(page)
-  await dialog(page).getByRole('button', { name: 'Finish' }).click()
+  await dialog(page).getByRole('button', { name: 'Finish test' }).click()
+  await dialog(page).getByRole('button', { name: 'Finish', exact: true }).click()
   await expect(page.getByText(/^Round \d+ ·/)).toBeVisible()
 }
 async function openGame(page: Page, title: string) {
-  await page.getByRole('button', { name: 'Back to garden' }).click()
+  await page.getByRole('button', { name: 'Home' }).click()
   await page.getByRole('button', { name: new RegExp(title) }).click()
 }
 
@@ -71,7 +72,7 @@ async function reviewScript(page: Page) {
     await page.getByRole('button', { name: word, exact: true }).click()
     await spot(page, box).click()
   }
-  await page.getByRole('button', { name: 'Back to garden' }).click()
+  await page.getByRole('button', { name: 'Home' }).click()
 }
 
 test.describe('Check your answers', () => {
@@ -82,7 +83,8 @@ test.describe('Check your answers', () => {
     await review(page)
     for (const [title, n] of [['Listen and Match', '1/5'], ['Listen and Colour', '1/5'], ['Spell the Word', '1/1'], ['Label the Plant', '4/4']])
       await expect(dialog(page).getByRole('button', { name: new RegExp(title) })).toContainText(n)
-    await expect(dialog(page)).toContainText('You skipped 8 questions. Tap a game to go back.')
+    await expect(dialog(page).locator('.person')).toHaveText([/^1\. Listen and Match/, /^2\. Listen and Colour/, /^3\. Spell the Word/, /^4\. Label the Plant/])
+    await expect(dialog(page)).toContainText('8 left. Tap a task to go back.')
     await expect(dialog(page).getByText(/correct|wrong|well done|answer ·/i)).toHaveCount(0)
     expect(await stored(page, ':attempt:')).toEqual([])
 
@@ -95,7 +97,7 @@ test.describe('Check your answers', () => {
     await seeded(page, allRight)
     await expect(page.getByText('15/15')).toBeVisible()
     await review(page)
-    await expect(dialog(page)).toContainText('Ready to see your score?')
+    await expect(dialog(page)).toContainText('All done! Ready to finish?')
     await dialog(page).getByRole('button', { name: 'Back' }).click()
     await expect(dialog(page)).toHaveCount(0)
     expect(await stored(page, ':attempt:')).toEqual([])
@@ -108,7 +110,7 @@ test.describe('Check your answers', () => {
     await dialog(page).getByRole('button', { name: /Label the Plant/ }).click()
     await page.getByRole('button', { name: 'leaf', exact: true }).click()
     await spot(page, 'box-2').click()
-    await page.getByRole('button', { name: 'Back to garden' }).click()
+    await page.getByRole('button', { name: 'Home' }).click()
     await finish(page)
     const [record] = await stored(page, ':attempt:')
     expect(record.answers.label['box-2']).toBe('leaf')
@@ -163,7 +165,7 @@ test.describe('My results', () => {
     await seeded(page, swapped)
     await finish(page)
     await page.getByRole('button', { name: 'Try again' }).click()
-    await page.getByRole('button', { name: 'Back to garden' }).click()
+    await page.getByRole('button', { name: 'Home' }).click()
     await finish(page) // round 2: nothing answered
     await expect(page.locator('.score')).toHaveText('0/15')
 
@@ -177,7 +179,7 @@ test.describe('My results', () => {
 
     await page.getByRole('button', { name: 'Home' }).click()
     await page.getByRole('button', { name: 'Start' }).click() // a round in progress
-    await page.getByRole('button', { name: 'Back to garden' }).click()
+    await page.getByRole('button', { name: 'Home' }).click()
     await page.getByRole('button', { name: 'My results' }).click()
     await rows.nth(1).click()
     await expect(page.locator('.score')).toHaveText('2/15')
@@ -200,7 +202,8 @@ test.describe('saving a round', () => {
   test('a double tap on Finish makes one round, and a reload keeps it (P14)', async ({ page }) => {
     await seeded(page, swapped)
     await review(page)
-    await dialog(page).getByRole('button', { name: 'Finish' }).dblclick()
+    await dialog(page).getByRole('button', { name: 'Finish test' }).click()
+    await dialog(page).getByRole('button', { name: 'Finish', exact: true }).dblclick()
     await expect(page.locator('.score')).toHaveText('2/15')
     expect(await stored(page, ':attempt:')).toHaveLength(1)
     await page.reload()
@@ -221,7 +224,8 @@ test.describe('saving a round', () => {
     await finish(page)
     const before = await stored(page, ':attempt:')
     await expect(other.getByText('This page is out of date. Reload to keep going.')).toBeAttached()
-    await dialog(other).getByRole('button', { name: 'Finish' }).click()
+    await dialog(other).getByRole('button', { name: 'Finish test' }).click()
+    await dialog(other).getByRole('button', { name: 'Finish', exact: true }).click()
     await expect(other.getByText('This page is out of date. Reload to keep going.')).toBeVisible()
     await expect(other.locator('.score')).toHaveCount(0)
     expect(await stored(page, ':attempt:')).toEqual(before)
@@ -298,9 +302,12 @@ for (const [width, height] of [[360, 800], [390, 844], [768, 1024], [1366, 768]]
     expect((await page.getByRole('button', { name: 'My results' }).boundingBox())!.height).toBeLessThan(60) // one line
     await shot('garden')
     await review(page)
-    await expect(dialog(page).getByRole('button', { name: 'Finish' })).toBeInViewport()
+    await expect(dialog(page).getByRole('button', { name: 'Finish test' })).toBeInViewport()
     await shot('check')
-    await dialog(page).getByRole('button', { name: 'Finish' }).click()
+    await dialog(page).getByRole('button', { name: 'Finish test' }).click()
+    await expect(dialog(page).getByRole('button', { name: 'Finish', exact: true })).toBeInViewport()
+    await shot('confirm')
+    await dialog(page).getByRole('button', { name: 'Finish', exact: true }).click()
     await page.locator('summary', { hasText: 'Label the Plant' }).click()
     await expect(page.getByRole('button', { name: 'Try again' })).toBeVisible()
     await shot('results')
