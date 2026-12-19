@@ -1,0 +1,264 @@
+import { describe, expect, it } from 'vitest'
+import { applyRestore, canonical, checkBackup, checksum, copyName, ERRORS, exportBackup, MAX_BYTES, type BackupFile, type Plan } from './backup.ts'
+import { fakeBackend } from './fake-backend.ts'
+import { NAME_MAX, type Profile } from './profiles.ts'
+import { createStore, PREFIX } from './storage.ts'
+
+const T0 = Date.UTC(2026, 11, 19, 4)
+const profile = (profileId: string, displayName: string): Profile => ({ profileId, displayName, normalizedName: displayName.toLowerCase(), avatarId: 'fox', createdAt: T0, version: 1 })
+const attempt = (profileId: string, attemptId: string, extra: object = {}) => ({
+  attemptId, profileId, testId: 'mock-test-1', contentVersion: 'm1-v1', startedAt: T0, submittedAt: T0 + 60_000, mode: 'untimed',
+  answers: {}, score: { correct: 3, total: 48, wrong: 1, blank: 44, sections: {} }, groups: [], ...extra,
+})
+const draft = (profileId: string, attemptId: string, testId = 'mock-test-2') => ({
+  attemptId, profileId, testId, contentVersion: 'm2-v1', status: 'in-progress', startedAt: T0, updatedAt: T0, stageId: 'M2.L1', question: 0, answers: { 'M2.L1': { Anna: 'teacher' } },
+})
+const review = (profileId: string, reviewId: string) => ({ schemaVersion: 1, reviewId, profileId, sourceAttemptId: 'att-may-1', sourceStage: 1, questNo: 1, itemId: 'M1-L1-01', kind: 'item', group: 'try-again', previous: 'wrong', answer: 'x', outcome: 'help', at: T0 })
+
+const MAY = 'may-000001'
+const NANG = 'nang-00001'
+/** Mây with two rounds, a draft and a review; Nắng with one round. */
+function family() {
+  const b = fakeBackend()
+  const s = createStore(b)
+  s.write('profiles', [profile(MAY, 'Mây'), profile(NANG, 'Nắng')])
+  s.write(`${MAY}:attempt:att-may-1`, attempt(MAY, 'att-may-1'))
+  s.write(`${MAY}:attempt:att-may-2`, attempt(MAY, 'att-may-2', { parentAttemptId: 'att-may-1' }))
+  s.write(`${MAY}:draft:mock-test-2`, draft(MAY, 'drf-may-1'))
+  s.write(`${MAY}:review:rev-may-1`, review(MAY, 'rev-may-1'))
+  s.write(`${NANG}:attempt:att-nang-1`, attempt(NANG, 'att-nang-1'))
+  s.write('settings', { text: 'large' })
+  b.data.set(PREFIX + `quarantine:${MAY}:draft:x:1`, '{broken')
+  return { b, s }
+}
+/** Re-signs an edited file, as if a well-formed backup carried this content. */
+const sign = async (f: Omit<BackupFile, 'checksum'> & { checksum?: string }) => JSON.stringify({ ...f, checksum: await checksum(f) })
+const ok = async (text: string, existing: Profile[] = []) => {
+  const r = await checkBackup(text, existing)
+  if ('error' in r) throw new Error(r.error)
+  return r.ok
+}
+
+describe('export', () => {
+  it('canonical JSON sorts object keys, keeps array order', async () => {
+    expect(canonical({ b: 1, a: { d: 1, c: 2 } })).toBe('{"a":{"c":2,"d":1},"b":1}')
+    expect(canonical([3, { y: undefined, x: [2, 1] }])).toBe('[3,{"x":[2,1]}]')
+    expect(await checksum({ b: 1, a: { d: 1, c: 2 } })).toBe(await checksum({ a: { c: 2, d: 1 }, b: 1 }))
+    expect(await checksum({ a: 1 })).toMatch(/^[0-9a-f]{64}$/)
+  })
+
+  it('one player: only Mây, every record of hers, nothing of Nắng', async () => {
+    const { s } = family()
+    const f = await exportBackup(s, 'player', [MAY], T0)
+    expect(f).toMatchObject({ format: 'little-explorer-backup', schemaVersion: 1, appVersion: '0.1.0', exportedAt: '2026-12-19T04:00:00.000Z', scope: 'player' })
+    expect(f.profiles.map((p) => p.profile.displayName)).toEqual(['Mây'])
+    expect(Object.keys(f.profiles[0].records)).toEqual(['attempt:att-may-1', 'attempt:att-may-2', 'draft:mock-test-2', 'review:rev-may-1'])
+    expect(f.profiles[0].records['attempt:att-may-1']).toEqual(attempt(MAY, 'att-may-1'))
+    const text = JSON.stringify(f)
+    expect(text).not.toContain(NANG)
+    for (const bad of ['settings', 'quarantine', '"progress"', ':progress', 'data:', 'base64']) expect(text).not.toContain(bad)
+    expect(f.checksum).toBe(await checksum(f))
+  })
+
+  it('family with two players of the same name: two ids, each record under its own (B02)', async () => {
+    const { s } = family()
+    s.write('profiles', [profile(MAY, 'Mây'), profile(NANG, 'Mây')])
+    const f = await exportBackup(s, 'family', [MAY, NANG], T0)
+    expect(f.profiles.map((p) => p.profile.profileId)).toEqual([MAY, NANG])
+    expect(Object.keys(f.profiles[1].records)).toEqual(['attempt:att-nang-1'])
+    for (const p of f.profiles) for (const r of Object.values(p.records)) expect((r as { profileId: string }).profileId).toBe(p.profile.profileId)
+  })
+
+  it('exports work held only in this page when the browser cannot save', async () => {
+    const { b, s } = family()
+    b.fail = true
+    expect(s.write(`${MAY}:draft:discovery-garden`, draft(MAY, 'drf-may-2', 'discovery-garden'))).toBe('failed')
+    expect(s.status().ephemeral).toBe(true)
+    const f = await exportBackup(s, 'family', [MAY, NANG], T0)
+    expect(f.profiles[0].records['draft:discovery-garden']).toMatchObject({ attemptId: 'drf-may-2' })
+  })
+})
+
+describe('check', () => {
+  it('a fresh export is fine, and every player will be added', async () => {
+    const { s } = family()
+    const plan = await ok(JSON.stringify(await exportBackup(s, 'family', [MAY, NANG], T0)))
+    expect(plan.players.map((p) => [p.profile.displayName, p.copyOf])).toEqual([['Mây', undefined], ['Nắng', undefined]])
+    expect(plan).toMatchObject({ scope: 'family', exportedAt: '2026-12-19T04:00:00.000Z', appVersion: '0.1.0' })
+  })
+
+  it('a player already on this device becomes a copy with a new id', async () => {
+    const { s } = family()
+    const plan = await ok(JSON.stringify(await exportBackup(s, 'player', [MAY], T0)), [profile(MAY, 'Mây')])
+    const p = plan.players[0]
+    expect(p.copyOf).toBe(MAY)
+    expect(p.profile.profileId).not.toBe(MAY)
+    expect(p.profile.displayName).toBe('Mây (copy)')
+    for (const r of Object.values(p.records) as { profileId: string }[]) expect(r.profileId).toBe(p.profile.profileId)
+    expect((p.records['attempt:att-may-2'] as { parentAttemptId: string }).parentAttemptId).toBe('att-may-1')
+    // Saved under that id with no player in the list (an unreadable list): a copy too
+    expect((await checkBackup(JSON.stringify(await exportBackup(s, 'player', [MAY], T0)), [], (id) => id === MAY)) as { ok: Plan }).toMatchObject({ ok: { players: [{ copyOf: MAY }] } })
+  })
+
+  it('a long name is shortened so the copy fits', () => {
+    const long = 'A'.repeat(NAME_MAX)
+    expect(copyName(long)).toBe('A'.repeat(NAME_MAX - 7) + ' (copy)')
+    expect(copyName(long).length).toBe(NAME_MAX)
+  })
+
+  it('refuses every broken file with one fixed message', async () => {
+    const { s } = family()
+    const good = await exportBackup(s, 'family', [MAY, NANG], T0)
+    const { checksum: _, ...base } = structuredClone(good)
+    const edit = (fn: (f: typeof base) => void) => {
+      const f = structuredClone(base)
+      fn(f)
+      return sign(f)
+    }
+    const cases: [string, string][] = [
+      [JSON.stringify(good).slice(0, 200), ERRORS.notBackup],
+      [JSON.stringify({ ...good, format: 'other' }), ERRORS.notBackup],
+      [await edit((f) => void ((f as { schemaVersion: number }).schemaVersion = 2)), ERRORS.newer],
+      [JSON.stringify({ ...good, profiles: [{ ...good.profiles[0], records: { ...good.profiles[0].records, 'attempt:att-may-1': attempt(MAY, 'att-may-1', { score: { correct: 48, total: 48 } }) } }, good.profiles[1]] }), ERRORS.damaged],
+      [await edit((f) => void (f.profiles[1].profile.profileId = MAY)), ERRORS.twice],
+      [await edit((f) => void (f.profiles[0].records['attempt:att-may-1'] = attempt(NANG, 'att-may-1'))), ERRORS.damaged],
+      [await edit((f) => void (f.profiles[1].records['attempt:att-nang-1'] = attempt(NANG, 'att-nang-1', { sourceAttemptId: 'att-may-1' }))), ERRORS.damaged],
+      [await edit((f) => void (f.profiles[0].records['attempt:../x'] = attempt(MAY, '../x'))), ERRORS.damaged],
+      [await edit((f) => void (f.profiles[0].profile.avatarId = 'dragon' as 'fox')), ERRORS.damaged],
+      [await edit((f) => void (f.scope = 'player')), ERRORS.damaged],
+      ['x'.repeat(MAX_BYTES + 1), ERRORS.big],
+    ]
+    for (const [text, error] of cases) expect(await checkBackup(text, [])).toEqual({ error })
+    const twenty = Array.from({ length: 19 }, (_, i) => profile(`other-${i}-xx`, `P${i}`))
+    expect(await checkBackup(JSON.stringify(good), twenty)).toEqual({ error: ERRORS.tooMany })
+  })
+
+  it('a name with HTML stays plain text', async () => {
+    const { s } = family()
+    s.write('profiles', [profile(MAY, '<b>x</b>')])
+    const plan = await ok(JSON.stringify(await exportBackup(s, 'player', [MAY], T0)))
+    expect(plan.players[0].profile.displayName).toBe('<b>x</b>')
+  })
+
+  it('a big family file stays small and checks in under a second', async () => {
+    const b = fakeBackend()
+    const s = createStore(b)
+    const ids = ['big-player-1', 'big-player-2']
+    s.write('profiles', ids.map((id, i) => profile(id, `Player ${i}`)))
+    for (const pid of ids) {
+      const rows = Array.from({ length: 30 }, (_, i) => ({ id: `M1-${i}`, status: 'correct', answer: 'teacher', key: 'teacher' }))
+      for (let i = 0; i < 30; i++) s.write(`${pid}:attempt:test-${i}`, attempt(pid, `test-${i}`, { groups: [{ id: 'g', title: 'Task', subject: 'english', rows }] }))
+      for (let i = 0; i < 60; i++) s.write(`${pid}:attempt:prac-${i}`, attempt(pid, `prac-${i}`, { mode: 'practice', cards: Array.from({ length: 10 }, (_, k) => ({ id: `E1-0${k}`, outcome: 'first-try' })) }))
+      for (let i = 0; i < 10; i++) s.write(`${pid}:attempt:quest-${i}`, attempt(pid, `quest-${i}`, { mode: 'quest', quest: { questId: `q-${i}`, stage: 1, questNo: i + 1 } }))
+      for (let i = 0; i < 100; i++) s.write(`${pid}:review:rev-${i}`, review(pid, `rev-${i}`))
+    }
+    const text = JSON.stringify(await exportBackup(s, 'family', ids, T0))
+    console.log(`backup of 2 players × (30 tests, 60 practice, 10 quest stages, 100 reviews): ${new TextEncoder().encode(text).length} bytes`)
+    expect(text.length).toBeLessThan(MAX_BYTES)
+    const start = performance.now()
+    expect(await checkBackup(text, [])).toHaveProperty('ok')
+    expect(performance.now() - start).toBeLessThan(1000)
+  })
+})
+
+describe('restore', () => {
+  /** Every key under one player, as the device holds it. */
+  const under = (b: ReturnType<typeof fakeBackend>, pid: string) => [...b.data.entries()].filter(([k]) => k.startsWith(PREFIX + pid + ':')).sort()
+
+  it('into an empty browser: every key and value as it was (B01)', async () => {
+    const { b, s } = family()
+    const text = JSON.stringify(await exportBackup(s, 'family', [MAY, NANG], T0))
+    const b2 = fakeBackend()
+    const s2 = createStore(b2)
+    expect(applyRestore(s2, await ok(text))).toBe('ok')
+    expect(s2.read<Profile[]>('profiles')!.map((p) => p.profileId)).toEqual([MAY, NANG])
+    for (const pid of [MAY, NANG]) {
+      const from = under(b, pid).map(([k, v]) => [k, JSON.parse(v).data])
+      expect(under(b2, pid).map(([k, v]) => [k, JSON.parse(v).data])).toEqual(from)
+    }
+  })
+
+  it('a copy never touches the original player', async () => {
+    const { b, s } = family()
+    const plan = await ok(JSON.stringify(await exportBackup(s, 'player', [MAY], T0)), s.read<Profile[]>('profiles')!)
+    const before = under(b, MAY)
+    expect(applyRestore(s, plan)).toBe('ok')
+    expect(under(b, MAY)).toEqual(before)
+    const id = plan.players[0].profile.profileId
+    expect(s.read<Profile[]>('profiles')!.map((p) => p.displayName)).toEqual(['Mây', 'Nắng', 'Mây (copy)'])
+    expect(s.read(`${id}:attempt:att-may-2`)).toMatchObject({ profileId: id, attemptId: 'att-may-2', parentAttemptId: 'att-may-1' })
+    expect(s.read(`${id}:review:rev-may-1`)).toMatchObject({ profileId: id, sourceAttemptId: 'att-may-1' })
+    // A family file with Mây and her copy (same round ids) is still a good backup
+    const all = s.read<Profile[]>('profiles')!.map((p) => p.profileId)
+    expect(await checkBackup(JSON.stringify(await exportBackup(s, 'family', all, T0)), [])).toHaveProperty('ok')
+  })
+
+  it('a refused write on the fifth key: nothing of this restore stays', async () => {
+    const { s } = family()
+    const plan = await ok(JSON.stringify(await exportBackup(s, 'family', [MAY, NANG], T0)))
+    const b2 = fakeBackend()
+    const s2 = createStore(b2)
+    s2.write('profiles', [profile('kept-0001', 'Kim')])
+    let n = 0
+    const set = b2.setItem
+    b2.setItem = (k, v) => {
+      if (++n === 5) throw new DOMException('quota', 'QuotaExceededError')
+      set(k, v)
+    }
+    n = 0
+    expect(applyRestore(s2, plan)).toBe('failed')
+    expect([...b2.data.keys()]).toEqual([PREFIX + 'profiles'])
+    expect(s2.read<Profile[]>('profiles')!.map((p) => p.displayName)).toEqual(['Kim'])
+    expect(s2.keys(`${MAY}:`)).toEqual([])
+  })
+
+  it('the player list refused at the last step: the in-page list goes back too', async () => {
+    const { s } = family()
+    const plan = await ok(JSON.stringify(await exportBackup(s, 'player', [MAY], T0)))
+    const b2 = fakeBackend()
+    const s2 = createStore(b2)
+    const set = b2.setItem
+    b2.setItem = (k, v) => {
+      if (k === PREFIX + 'profiles') throw new DOMException('quota', 'QuotaExceededError')
+      set(k, v)
+    }
+    expect(applyRestore(s2, plan)).toBe('failed')
+    expect(b2.data.size).toBe(0)
+    expect(s2.read<Profile[]>('profiles')).toEqual([])
+  })
+
+  it('another tab changed the player list: fails and cleans up', async () => {
+    const { s } = family()
+    const plan = await ok(JSON.stringify(await exportBackup(s, 'player', [MAY], T0)))
+    const b2 = fakeBackend()
+    const s2 = createStore(b2)
+    s2.write('profiles', [profile('kept-0001', 'Kim')])
+    const other = JSON.stringify({ v: 1, rev: 2, data: [profile('kept-0001', 'Kim'), profile('tab-b-0001', 'Lan')] })
+    const set = b2.setItem
+    b2.setItem = (k, v) => {
+      set(k, v)
+      if (k.includes(':review:')) b2.data.set(PREFIX + 'profiles', other) // tab B adds a player mid-restore
+    }
+    expect(applyRestore(s2, plan)).toBe('failed')
+    expect([...b2.data.keys()]).toEqual([PREFIX + 'profiles'])
+    expect(b2.data.get(PREFIX + 'profiles')).toBe(other)
+  })
+
+  it('refuses without writing when the browser cannot save, or a key is already there', async () => {
+    const { s } = family()
+    const plan = await ok(JSON.stringify(await exportBackup(s, 'player', [MAY], T0)))
+    expect(applyRestore(createStore(null), plan)).toBe('failed')
+    const b2 = fakeBackend({ [PREFIX + `${MAY}:attempt:att-may-1`]: JSON.stringify({ v: 1, rev: 1, data: 'orphan' }) })
+    expect(applyRestore(createStore(b2), plan)).toBe('failed')
+    expect([...b2.data.keys()]).toEqual([PREFIX + `${MAY}:attempt:att-may-1`])
+  })
+
+  it('discard removes only the keys it is given', () => {
+    const { b, s } = family()
+    const keys = [...b.data.keys()]
+    s.write(`${MAY}:draft:tmp`, 'x')
+    s.discard([`${MAY}:draft:tmp`])
+    expect([...b.data.keys()]).toEqual(keys)
+    expect(s.read(`${MAY}:draft:tmp`)).toBeNull()
+  })
+})

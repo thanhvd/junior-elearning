@@ -31,12 +31,13 @@ import { todayOf, type Step } from './today.ts'
 import { Today } from './screens/Today.tsx'
 import { About, Gate, HubShell, Overview, ReviewPlan, SettingsScreen, type Section } from './screens/ParentHub.tsx'
 import { cardRange } from './content/practice.ts'
+import { BackupScreen, saveFamily } from './screens/Backup.tsx'
 
 const store = createStore(browserBackend())
 const rounds = new Map(allRounds().map((r) => [r.testId, r]))
 /** 'garden' is Home (app-shell); 'discovery', 'tests', 'practice' and 'quest' are the area screens it opens. */
 type Screen = 'welcome' | 'players' | 'garden' | 'discovery' | 'tests' | 'stage' | 'results' | 'history' | 'practice' | 'play' | 'progress' | 'quest' | 'review' | 'my-garden' | 'report'
-  | 'overview' | 'plan' | 'settings' | 'about'
+  | 'overview' | 'plan' | 'backup' | 'settings' | 'about'
 type Menu = null | 'player' | 'edit' | 'gate' | 'check' | 'rounds'
 /** Where a result opened from goes back to with its main button (quest stages), and that button's words. */
 const RETURN = { review: 'Back to my list', report: 'Back to report', overview: 'Back to Overview', plan: 'Back to Review plan', history: 'Back to Results' } as const
@@ -45,7 +46,7 @@ type ReturnTo = keyof typeof RETURN | null
 const areaOf = (testId: string): Screen =>
   testId === discoveryGarden.testId ? 'discovery' : testId.startsWith('quest-s') ? 'quest' : testId.startsWith('practice-') ? 'practice' : 'tests'
 const SECTION: Record<Section, Screen> = {
-  Overview: 'overview', Results: 'history', 'Practice progress': 'progress', 'Quest report': 'report', 'Review plan': 'plan', Settings: 'settings', About: 'about',
+  Overview: 'overview', Results: 'history', 'Practice progress': 'progress', 'Quest report': 'report', 'Review plan': 'plan', Backup: 'backup', Settings: 'settings', About: 'about',
 }
 
 export function App() {
@@ -485,7 +486,14 @@ export function App() {
           </button>
         </Notice>
       )}
-      {status.ephemeral && <Notice>This browser can’t save your work. Keep this page open. If you close or reload it, you’ll lose your changes.</Notice>}
+      {status.ephemeral && (
+        <Notice>
+          This browser can’t save your work. Keep this page open. If you close or reload it, you’ll lose your changes.{' '}
+          <button type="button" className="flat" onClick={() => void saveFamily(store)}>
+            Save a backup file
+          </button>
+        </Notice>
+      )}
       {quarantinedPlayers && <Notice>We couldn’t open the saved list of players. It has been kept safe.</Notice>}
       {status.quarantined.some((k) => k !== 'profiles') && <Notice>We couldn’t open some saved work. It has been kept safe.</Notice>}
 
@@ -633,6 +641,7 @@ export function App() {
                 onOpen={(id) => showRound(id, 'plan')}
               />
             )}
+            {screen === 'backup' && <BackupScreen store={store} player={player} profiles={profiles} onRestored={() => setProfiles(store.read<Profile[]>('profiles') ?? [])} />}
             {screen === 'settings' && <SettingsScreen settings={settings} onChange={changeSettings} />}
             {screen === 'about' && <About />}
           </HubShell>

@@ -1,0 +1,241 @@
+// p5-backup-restore: export from Parent Hub · Backup, check and preview a file, restore without overwriting, and the
+// "Save a backup file" button when the browser can't save.
+import { readFileSync } from 'node:fs'
+import { expect, test, type Download, type Page } from '@playwright/test'
+import { myResults, newPlayer, openDiscovery } from './helpers.ts'
+
+const button = (page: Page, name: string) => page.getByRole('button', { name, exact: true })
+const gate = (page: Page) => page.getByRole('dialog', { name: 'A quick grown-up check' })
+const preview = (page: Page) => page.getByRole('region', { name: 'Backup preview' })
+const fileInput = (page: Page) => page.locator('input[type="file"]')
+const players = (page: Page) => page.evaluate(() => JSON.parse(localStorage.getItem('hk1:v1:profiles')!).data as { profileId: string; displayName: string }[])
+/** Every hk1 key and its text: two equal snapshots mean not one byte changed. */
+const snapshot = (page: Page) => page.evaluate(() => JSON.stringify(Object.keys(localStorage).sort().map((k) => [k, localStorage.getItem(k)])))
+/** Keys under one player with their saved data (revisions left out). */
+const recordsOf = (page: Page, pid: string) =>
+  page.evaluate((pid) => Object.keys(localStorage).filter((k) => k.startsWith(`hk1:v1:${pid}:`)).sort().map((k) => [k.slice(`hk1:v1:${pid}:`.length), JSON.parse(localStorage.getItem(k)!).data]), pid)
+
+async function openBackup(page: Page) {
+  await button(page, 'For parents').click()
+  const [, a, b] = (await gate(page).getByText(/What is \d × \d\?/).innerText()).match(/(\d) × (\d)/)!
+  await gate(page).getByRole('textbox').fill(String(Number(a) * Number(b)))
+  await gate(page).getByRole('button', { name: 'Open Parent Hub' }).click()
+  await page.getByRole('navigation', { name: 'Parent Hub' }).getByRole('button', { name: 'Backup' }).click()
+  await expect(page.getByRole('heading', { name: 'Backup' })).toBeVisible()
+}
+async function save(page: Page, name: string) {
+  const [download] = await Promise.all([page.waitForEvent('download'), button(page, name).click()])
+  return download
+}
+const text = async (d: Download) => readFileSync((await d.path())!, 'utf8')
+const choose = (page: Page, name: string, body: string | Buffer) => fileInput(page).setInputFiles({ name, mimeType: 'application/json', buffer: Buffer.from(body) })
+
+/** Saves records straight to the device through the app's own code (dev server). */
+async function seed(page: Page, rounds: { testId: string; at: number; finished: boolean; mode?: 'timed' }[]) {
+  await page.evaluate(async (rounds) => {
+    const pid = JSON.parse(localStorage.getItem('hk1:v1:profiles')!).data[0].profileId
+    const session = await import('/src/session.ts' as string)
+    const attempts = await import('/src/attempts.ts' as string)
+    const practice = await import('/src/content/practice.ts' as string)
+    const index = await import('/src/content/index.ts' as string)
+    for (const { testId, at, finished, mode } of rounds) {
+      const c = practice.practiceRound(testId) ?? index.tests.find((t: { testId: string }) => t.testId === testId)
+      const d = session.createDraft(pid, c, at, undefined, mode)
+      const [key, data] = finished ? [`attempt:${d.attemptId}`, attempts.buildRecord(d, c, at + 60_000)] : [`draft:${testId}`, d]
+      localStorage.setItem(`hk1:v1:${pid}:${key}`, JSON.stringify({ v: 1, rev: 1, data }))
+    }
+  }, rounds)
+}
+
+test.beforeEach(async ({ page }) => {
+  await page.goto('/')
+})
+
+test('3.1: a new device has family export and restore; a player adds "Export this player"; the file is named by date', async ({ page }) => {
+  await openBackup(page)
+  await expect(button(page, 'Export all family data')).toBeVisible()
+  await expect(button(page, 'Restore from a file')).toBeVisible()
+  await expect(button(page, 'Export this player')).toHaveCount(0)
+  await expect(page.locator('.warning')).toHaveText('Backup files contain player names and learning history. They are not encrypted. Keep them private.')
+  await button(page, 'Back').click()
+
+  await newPlayer(page)
+  await openBackup(page)
+  await expect(button(page, 'Export this player')).toBeVisible()
+  const d = await save(page, 'Export all family data')
+  const day = await page.evaluate(() => {
+    const n = new Date()
+    return `${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, '0')}-${String(n.getDate()).padStart(2, '0')}`
+  })
+  expect(d.suggestedFilename()).toBe(`little-explorer-family-${day}.json`)
+  const file = JSON.parse(await text(d))
+  expect(file.checksum).toMatch(/^[0-9a-f]{64}$/)
+  expect(file).toMatchObject({ format: 'little-explorer-backup', schemaVersion: 1, scope: 'family' })
+  expect(file.profiles.map((p: { profile: { displayName: string } }) => p.profile.displayName)).toEqual(['Mây'])
+  const one = await save(page, 'Export this player')
+  expect(one.suggestedFilename()).toBe(`little-explorer-player-${day}.json`)
+  // Targets of at least 48 px, and the keyboard reaches the restore button
+  for (const name of ['Export this player', 'Export all family data', 'Restore from a file']) expect((await button(page, name).boundingBox())!.height).toBeGreaterThanOrEqual(48)
+  await button(page, 'Export all family data').focus()
+  await page.keyboard.press('Tab')
+  await expect(button(page, 'Restore from a file')).toBeFocused()
+})
+
+test('B01 + 3.2: export Mây, clear the browser, restore: same keys, same records, same results', async ({ page }) => {
+  await newPlayer(page)
+  const T = Date.now() - 3 * 86_400_000
+  await seed(page, [
+    { testId: 'science-mini-test', at: T, finished: true },
+    { testId: 'mock-test-1', at: T + 3_600_000, finished: true },
+    { testId: 'practice-E1-r1', at: T, finished: false },
+  ])
+  await page.evaluate(() => {
+    const pid = JSON.parse(localStorage.getItem('hk1:v1:profiles')!).data[0].profileId
+    for (const n of [1, 2, 3])
+      localStorage.setItem(`hk1:v1:${pid}:review:rev-${n}`, JSON.stringify({ v: 1, rev: 1, data: { schemaVersion: 1, reviewId: `rev-${n}`, profileId: pid, sourceAttemptId: 'none', sourceStage: 1, questNo: 1, itemId: `S-A1-0${n}`, kind: 'item', group: 'try-again', previous: 'wrong', answer: 'x', outcome: 'help', at: Date.now() } }))
+  })
+  await page.reload()
+  await button(page, 'Mây').click()
+  await myResults(page)
+  const before = await page.locator('.round').allInnerTexts()
+  expect(before).toHaveLength(2)
+  const [{ profileId }] = await players(page)
+  const records = await recordsOf(page, profileId)
+  expect(records.map(([k]) => k.split(':')[0])).toEqual(['attempt', 'attempt', 'draft', 'review', 'review', 'review'])
+
+  await openBackup(page)
+  const file = await text(await save(page, 'Export this player'))
+  await page.evaluate(() => localStorage.clear())
+  await page.reload()
+  await openBackup(page)
+  await choose(page, 'backup.json', file)
+  await expect(preview(page)).toContainText('Will be added: Mây')
+  await expect(preview(page)).toContainText('2 results · 1 round in progress · 3 reviews')
+  await expect(preview(page)).toContainText(/Exported \d{1,2} \w{3} \d{4}/)
+  await button(page, 'Restore backup').click()
+  await expect(page.getByRole('status')).toHaveText('Restored. Choose the player to keep going.')
+  expect(await players(page)).toEqual([expect.objectContaining({ profileId, displayName: 'Mây' })])
+  expect(await recordsOf(page, profileId)).toEqual(records)
+  await button(page, 'Back').click()
+  await button(page, 'Mây').click()
+  await myResults(page)
+  expect(await page.locator('.round').allInnerTexts()).toEqual(before)
+})
+
+test('B03: a broken, newer or too big file is refused with a reason and nothing changes', async ({ page }) => {
+  await newPlayer(page)
+  await openBackup(page)
+  const good = await text(await save(page, 'Export all family data'))
+  const before = await snapshot(page)
+  const cases: [string | Buffer, string][] = [
+    [good.slice(0, good.length / 2), 'This file is not a Little Explorer backup.'],
+    [JSON.stringify({ ...JSON.parse(good), format: 'something-else' }), 'This file is not a Little Explorer backup.'],
+    [JSON.stringify({ ...JSON.parse(good), schemaVersion: 2 }), 'This backup is from a newer version of the app.'],
+    [JSON.stringify({ ...JSON.parse(good), exportedAt: '2020-01-01T00:00:00.000Z' }), 'This file has been changed or damaged.'],
+    [Buffer.alloc(6 * 1024 * 1024, 32), 'This file is too big. Export one player at a time.'],
+  ]
+  for (const [body, reason] of cases) {
+    await choose(page, 'backup.json', body)
+    await expect(page.getByRole('alert').filter({ hasText: reason })).toBeVisible()
+    await expect(preview(page)).toHaveCount(0)
+  }
+  expect(await snapshot(page)).toBe(before)
+})
+
+test('B04: the same file on the same device comes back as a copy; Cancel first changes nothing; the copy is its own player', async ({ page }) => {
+  await newPlayer(page)
+  await openDiscovery(page)
+  await button(page, 'Start').click()
+  await button(page, 'Anna').click()
+  await page.locator('[data-spot="board-girl"]').click()
+  await openBackup(page)
+  const file = await text(await save(page, 'Export this player'))
+  const before = await snapshot(page)
+
+  await choose(page, 'backup.json', file)
+  await expect(preview(page)).toContainText('Will be added as a copy: Mây (copy)')
+  await button(page, 'Cancel').click()
+  await expect(preview(page)).toHaveCount(0)
+  expect(await snapshot(page)).toBe(before)
+
+  const [{ profileId }] = await players(page)
+  const mine = await recordsOf(page, profileId)
+  await choose(page, 'backup.json', file)
+  await button(page, 'Restore backup').click()
+  await expect(page.getByRole('status')).toHaveText('Restored. Choose the player to keep going.')
+  const list = await players(page)
+  expect(list.map((p) => p.displayName)).toEqual(['Mây', 'Mây (copy)'])
+  expect(await recordsOf(page, profileId)).toEqual(mine)
+  const copy = list[1].profileId
+  expect((await recordsOf(page, copy)).map(([k, d]) => [k, d.profileId])).toEqual(mine.map(([k]) => [k, copy]))
+
+  // A move in the copy leaves Mây as she was
+  await button(page, 'Child home').click()
+  await button(page, 'Mây').click()
+  await page.getByRole('dialog', { name: 'Mây' }).getByRole('button', { name: 'Switch player' }).click()
+  await page.getByRole('button', { name: /Mây \(copy\)/ }).click()
+  await openDiscovery(page)
+  await page.locator('.banner').getByRole('button', { name: 'Continue' }).click()
+  await button(page, 'Lucy').click()
+  await page.locator('[data-spot="teacher"]').click()
+  expect(await recordsOf(page, profileId)).toEqual(mine)
+  expect(JSON.stringify(await recordsOf(page, copy))).toContain('Lucy')
+})
+
+test('a name with HTML shows as plain text in the preview', async ({ page }) => {
+  await newPlayer(page, '<b>x</b>')
+  await openBackup(page)
+  const file = await text(await save(page, 'Export this player'))
+  await page.evaluate(() => localStorage.clear())
+  await page.reload()
+  await openBackup(page)
+  await choose(page, 'backup.json', file)
+  await expect(preview(page)).toContainText('Will be added: <b>x</b>')
+  await expect(preview(page).locator('b b, li b > b')).toHaveCount(0)
+  await expect(page.locator('main b', { hasText: /^x$/ })).toHaveCount(0)
+})
+
+test('2.2: a timed draft past its deadline is finished once at the deadline after restore', async ({ page }) => {
+  await newPlayer(page)
+  const start = Date.now() - 50 * 60_000
+  await seed(page, [{ testId: 'mock-test-1', at: start, finished: false, mode: 'timed' }])
+  await openBackup(page)
+  const file = await text(await save(page, 'Export this player'))
+  expect(JSON.parse(file).profiles[0].records['draft:mock-test-1'].deadlineAt).toBe(start + 40 * 60_000)
+  await page.evaluate(() => localStorage.clear())
+  await page.reload()
+  await openBackup(page)
+  await choose(page, 'backup.json', file)
+  await button(page, 'Restore backup').click()
+  await button(page, 'Back').click()
+  await button(page, 'Mây').click()
+  await expect(page.getByRole('button', { name: 'Continue test' })).toHaveCount(0)
+  await myResults(page)
+  await expect(page.locator('.round')).toHaveCount(1)
+  await expect(page.locator('.round')).toContainText('40 min · Time’s up')
+  const submitted = await page.evaluate(() => Object.keys(localStorage).filter((k) => k.includes(':attempt:')).map((k) => JSON.parse(localStorage.getItem(k)!).data.submittedAt))
+  expect(submitted).toEqual([start + 40 * 60_000])
+})
+
+test('U08: when the browser can’t save, "Save a backup file" downloads the work held in the page', async ({ page }) => {
+  await page.addInitScript(() => {
+    Storage.prototype.setItem = () => {
+      throw new DOMException('quota', 'QuotaExceededError')
+    }
+  })
+  await page.goto('/')
+  await newPlayer(page)
+  await openDiscovery(page)
+  await button(page, 'Start').click()
+  for (const [name, spot] of [['Anna', 'board-girl'], ['Lucy', 'teacher'], ['Tom', 'hand-up-boy']]) {
+    await button(page, name).click()
+    await page.locator(`[data-spot="${spot}"]`).click()
+  }
+  const notice = page.locator('.notice', { hasText: 'This browser can’t save your work.' })
+  await expect(notice).toBeVisible()
+  const file = JSON.parse(await text(await save(page, 'Save a backup file')))
+  expect(file.scope).toBe('family')
+  expect(file.profiles[0].records['draft:discovery-garden'].answers.match).toEqual({ Anna: 'board-girl', Lucy: 'teacher', Tom: 'hand-up-boy' })
+  await expect(notice).toBeVisible()
+  await expect(page.getByText(/saved to this browser/i)).toHaveCount(0)
+})

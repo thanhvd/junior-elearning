@@ -17,7 +17,7 @@ import { LABEL, tallyText } from './Practice.tsx'
 import { when } from './Results.tsx'
 import { mainLabel } from './Today.tsx'
 
-export type Section = 'Overview' | 'Results' | 'Practice progress' | 'Quest report' | 'Review plan' | 'Settings' | 'About'
+export type Section = 'Overview' | 'Results' | 'Practice progress' | 'Quest report' | 'Review plan' | 'Backup' | 'Settings' | 'About'
 
 /** Stops a tap by mistake, not a person: a times-table question a Grade 1 child has not learnt yet (D4). */
 export function Gate(props: { onPass: () => void; onClose: () => void }) {
@@ -58,7 +58,7 @@ export function Gate(props: { onPass: () => void; onClose: () => void }) {
 }
 
 /** Panel head (PHASE-5 p5-d-04): "Parent Hub · {player}" over the section title. The side nav is the way back. */
-function Head(props: { title: string; note?: string }) {
+export function Head(props: { title: string; note?: string }) {
   return (
     <div className="hub-head">
       <h2>{props.title}</h2>
@@ -68,14 +68,14 @@ function Head(props: { title: string; note?: string }) {
 }
 
 const EMOJI: Record<Section, string> = {
-  Overview: '📊', Results: '📝', 'Practice progress': '🌱', 'Quest report': '🗺️', 'Review plan': '🌼', Settings: '⚙️', About: 'ℹ️',
+  Overview: '📊', Results: '📝', 'Practice progress': '🌱', 'Quest report': '🗺️', 'Review plan': '🌼', Backup: '💾', Settings: '⚙️', About: 'ℹ️',
 }
 
 /** Parent Hub as one screen (D6): a side nav of sections and a panel with the open one. Changing section never asks the check again. */
 export function HubShell(props: { player: Profile | null; section: Section; onSection: (s: Section) => void; onBack: () => void; children: ReactNode }) {
   const list: Section[] = props.player
-    ? ['Overview', 'Results', 'Practice progress', 'Quest report', 'Review plan', 'Settings', 'About']
-    : ['Settings', 'About']
+    ? ['Overview', 'Results', 'Practice progress', 'Quest report', 'Review plan', 'Backup', 'Settings', 'About']
+    : ['Backup', 'Settings', 'About']
   return (
     <div className="parent-shell">
       <nav className="side card" aria-label="Parent Hub">
@@ -251,7 +251,8 @@ export function About() {
       <Head title="About" />
       <p>Your child picks their player, then chooses a game or a practice test. There are four games and three practice tests: Mock Test 1, Mock Test 2 and the Science Mini Test.</p>
       <p>Work is saved in this browser on this device. Use the same web address each time.</p>
-      <p>Safari may clear saved work if this site is not opened for 7 days.</p>
+      <p>Safari may clear saved work if this site is not opened for 7 days. Save a backup file in Backup to keep it safe.</p>
+      <p>On iPhone and iPad, the Home Screen app keeps its own data. Use a backup file to move it.</p>
       <p>Choosing a player is not a password. Anyone using this device can open any player.</p>
       <p>Only a name and a buddy picture are kept. Nothing is sent off this device.</p>
     </>

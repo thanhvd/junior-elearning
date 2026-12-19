@@ -18,6 +18,7 @@ export function fakeBackend(seed: Record<string, string> = {}) {
       if (b.fail) throw new DOMException('quota', 'QuotaExceededError')
       data.set(k, v)
     },
+    removeItem: (k: string) => void data.delete(k),
   }
   return b
 }

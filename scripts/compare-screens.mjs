@@ -609,6 +609,11 @@ Object.assign(SCREENS, {
   'hub-plan': { proto: { n: 5, steps: protoHub('Review plan') }, app: { steps: appHub('Review plan') }, probe: HUB_PROBE },
   'hub-results': { proto: { n: 5, steps: protoHub('Results') }, app: { steps: appHub('Results') }, probe: HUB_PROBE },
   'hub-settings': { proto: { n: 5, steps: protoHub('Settings') }, app: { steps: appHub('Settings') }, probe: HUB_PROBE },
+  'hub-backup': {
+    proto: { n: 5, steps: protoHub('Backup') },
+    app: { steps: appHub('Backup') },
+    probe: [...HUB_PROBE, ['warning', '.warning', '.warning'], ['drop', '.drop', '.drop'], ['export', '.panel .primary', '.panel .primary', BUTTON], ['export-2', '.panel .outline', '.panel .outline', BUTTON]],
+  },
   report: { proto: { n: 4, steps: async (p) => (await protoLogin(p), await tap(p, '[data-do="progress"]')) }, app: { steps: appHub('Quest report') } },
 })
 

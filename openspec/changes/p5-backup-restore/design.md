@@ -77,3 +77,20 @@ Các nút theo spec; `<input type="file" accept="application/json,.json">` ẩn 
 ## Migration Plan
 
 Không đổi khóa hay bản ghi. Tệp do bản này tạo có `schemaVersion: 1`; bản sau đổi schema phải thêm bộ chuyển đổi 1 → 2 và test chạy hai lần không đổi thêm (B06).
+
+## Quyết định khi áp (apply)
+
+- Tiêu đề mục là "Backup" (giống các mục Hub khác: tiêu đề = tên mục), dòng phụ và hộp cảnh báo, hai thẻ Export / Restore và vùng viền đứt như PHASE-5 `p5-d-09`. Bỏ nút "Print" của prototype (không thuộc spec). Nút dùng `.primary` / `.outline` như prototype.
+- Ô chọn tệp là `<input type="file" hidden>` sau nút "Restore from a file" (D7) thay cho ô chọn tệp gốc của trình duyệt trong prototype: cùng cỡ 48 px, dùng được bằng bàn phím.
+- Thông báo lỗi cố định: "This file is too big. Export one player at a time.", "This file is not a Little Explorer backup.", "This backup is from a newer version of the app.", "This file has been changed or damaged." (checksum sai, hoặc bản ghi sai kiểu, sai `profileId`, liên kết sang hồ sơ khác, khóa lạ), "This backup has the same player twice.", "This backup has no players.", "There can be up to 20 players.". Tệp "player" có ≠ 1 hồ sơ → "changed or damaged".
+- Giới hạn 5 MB = 5 × 1024 × 1024 byte; kiểm `file.size` trước khi đọc và kiểm lại độ dài chuỗi trong `checkBackup`.
+- Hồ sơ trong tệp được dựng lại chỉ với `profileId`, `displayName` (qua `cleanName`), `normalizedName`, `avatarId`, `createdAt`, `version: 1`: trường lạ trong tệp không vào máy.
+- Không coi `attemptId` trùng giữa hai hồ sơ là lỗi: bản sao (D4) giữ nguyên mã lượt, nên tệp "family" có Mây và "Mây (copy)" phải nhập lại được. Liên kết chỉ lỗi khi trỏ tới mã chỉ có ở hồ sơ khác trong tệp.
+- Bản sao cả khi mã hồ sơ chưa có trong danh sách nhưng đã có khóa `{profileId}:` trên máy (danh sách hồ sơ bị cách ly vì hỏng): `checkBackup(text, profiles, hasData)`. `applyRestore` kiểm lại trước khi ghi: mã đã có trong danh sách hoặc bất kỳ khóa đích nào đã tồn tại → `'failed'`, không ghi gì. Store đang `stale` → từ chối trước.
+- Ghi danh sách hồ sơ bị từ chối ở bước cuối: ghi lại danh sách cũ vào bộ nhớ trang (không bao giờ `discard('profiles')`), rồi dọn các khóa vừa ghi.
+- Bản xem trước: "Will be added: {tên}" / "Will be added as a copy: {tên} (copy)", dòng "n results · n rounds in progress · n reviews" (bài dở = bản nháp `status: 'in-progress'`; ảnh chụp Garden Quest không tính), ngày xuất en-GB có giờ, "App {phiên bản}". Khi không lưu được, "Restore backup" bị tắt với lý do.
+- Thành công: thông báo "Restored. Choose the player to keep going." (`role="status"`), danh sách hồ sơ đọc lại từ store; không tự vào hồ sơ. Thất bại: "Restore failed. Your players are unchanged." (`role="alert"`).
+- Tệp tải về dạng JSON gọn (không thụt lề) cho nhỏ; checksum tính trên dạng chuẩn hoá nên không phụ thuộc cách in.
+- About thêm câu nhắc Backup và dòng về app màn hình chính trên iPhone/iPad (Risks); mục Backup cũng có dòng đó.
+- Thứ tự mục Hub: … Review plan, Backup, Settings, About; chưa có hồ sơ: Backup, Settings, About (Hub vẫn mở ở Settings).
+- e2e B01 so dữ liệu từng khóa trước/sau và My results; "lượt luyện mở đúng thẻ" và "cùng số hạt" suy ra từ dữ liệu bằng nhau (cả hai đều dựng lại từ bản ghi), không bấm qua UI.

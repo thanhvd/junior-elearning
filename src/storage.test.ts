@@ -109,7 +109,7 @@ describe('storage', () => {
   it('only reads hk1:v1 keys, never the prototype ones', () => {
     const b = fakeBackend({ 'littleExplorer:p1:v1:profiles': '[{"name":"Mây"}]' })
     const reads: string[] = []
-    const spy: Backend = { getItem: (k) => (reads.push(k), b.getItem(k)), setItem: b.setItem, key: b.key, length: 0 }
+    const spy: Backend = { getItem: (k) => (reads.push(k), b.getItem(k)), setItem: b.setItem, removeItem: b.removeItem, key: b.key, length: 0 }
     const s = createStore(spy)
     expect(s.read('profiles')).toBeNull()
     expect(reads.every((k) => k.startsWith(PREFIX))).toBe(true)

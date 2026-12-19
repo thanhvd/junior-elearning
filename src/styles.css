@@ -1037,3 +1037,16 @@ dialog .checklist .round { min-height: 58px; }
   .parent-shell > .side button[aria-current="page"] { box-shadow: inset 0 -4px #0b9873; }
 }
 .parent-shell > .side button { text-align: left; }
+
+/* Parent Hub · Backup (PHASE-5 p5-d-09) */
+.warning { background: #fff3d6; color: #73510d; border-radius: 18px; padding: 14px; font-weight: 700; }
+.done-note { background: #e1f6ea; color: #057455; border-radius: 18px; padding: 14px; font-weight: 700; }
+.backup-cols > .card { display: grid; gap: 10px; align-content: start; }
+.backup-cols > .card > .grid { margin-top: 15px; gap: 14px; grid-template-columns: minmax(0, 1fr); }
+.drop { border: 3px dashed #bfd5e1; border-radius: 22px; padding: 14px; text-align: center; background: #f7fbfd; display: grid; gap: 12px; justify-items: center; }
+.preview { background: #eef8ff; border-radius: 20px; padding: 17px; }
+.backup-players { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.backup-players li { display: flex; align-items: center; gap: 12px; background: #fff; border-radius: 16px; padding: 10px 14px; overflow-wrap: anywhere; }
+.backup-players li > div { min-width: 0; }
+.backup-players small { display: block; }
+@media (max-width: 760px) { .drop { padding: 9px; } .drop button, .preview .row button { width: 100%; } }

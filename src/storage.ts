@@ -1,12 +1,12 @@
-// Device storage for hk1:v1:* keys. Never deletes data; never overwrites a newer
-// revision written by another tab; keeps working in memory when the browser refuses to save.
+// Device storage for hk1:v1:* keys. Never deletes data (only `discard`, for the keys a failed restore just wrote);
+// never overwrites a newer revision written by another tab; keeps working in memory when the browser refuses to save.
 
 export const PREFIX = 'hk1:v1:'
 
 /** Browser-wide preferences, last write wins: another tab changing them never makes this page out of date (p5-today-parent-hub). */
 const LOOSE = new Set(['settings'])
 
-export type Backend = Pick<Storage, 'getItem' | 'setItem' | 'key' | 'length'>
+export type Backend = Pick<Storage, 'getItem' | 'setItem' | 'removeItem' | 'key' | 'length'>
 export type WriteResult = 'ok' | 'stale' | 'failed'
 export interface StoreStatus {
   /** A write failed: work lives only in this page. */
@@ -160,10 +160,27 @@ export function createStore(backend: Backend | null, now: () => number = Date.no
     return [...found]
   }
 
+  /**
+   * Removes keys from the device and this page. Only for the keys one restore wrote before it failed (p5-backup-restore D5):
+   * never call it with anything else, so history is never deleted.
+   */
+  function discard(written: string[]) {
+    for (const key of written) {
+      memory.delete(key)
+      persisted.delete(key)
+      try {
+        backend?.removeItem(PREFIX + key)
+      } catch {
+        /* blocked: the key was never saved, or nobody reads it (its player is not in the list) */
+      }
+    }
+  }
+
   return {
     read,
     write,
     keys,
+    discard,
     externalChange,
     status: () => status,
     subscribe(l: () => void) {

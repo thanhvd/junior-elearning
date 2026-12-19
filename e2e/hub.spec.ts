@@ -80,7 +80,7 @@ test.beforeEach(async ({ page }) => {
   await page.goto('/')
 })
 
-test('3.1: the grown-up check — wrong, Escape, right; no player → only Settings and About; asked again after leaving', async ({ page }) => {
+test('3.1: the grown-up check — wrong, Escape, right; no player → only Backup, Settings and About; asked again after leaving', async ({ page }) => {
   await button(page, 'For parents').click()
   await expect(gate(page)).toContainText('This is not a password.')
   await expect(gate(page).getByRole('textbox')).toBeFocused() // keyboard: type the answer, then Enter
@@ -94,7 +94,7 @@ test('3.1: the grown-up check — wrong, Escape, right; no player → only Setti
 
   await openHub(page)
   await expect(page.getByRole('navigation', { name: 'Parent Hub' })).toBeVisible()
-  await expect(sections(page)).toHaveText(['Settings', 'About'])
+  await expect(sections(page)).toHaveText(['Backup', 'Settings', 'About'])
   await button(page, 'About').click()
   await expect(page.getByText('Choosing a player is not a password.')).toBeVisible()
   await button(page, 'Back').click()
@@ -107,8 +107,8 @@ test('3.1: the grown-up check — wrong, Escape, right; no player → only Setti
   await newPlayer(page, 'Minh Nguyệt')
   await openHub(page)
   await expect(page.locator('.panel .who')).toHaveText('Minh Nguyệt')
-  await expect(sections(page)).toHaveText(['Overview', 'Results', 'Practice progress', 'Quest report', 'Review plan', 'Settings', 'About'])
-  for (const name of ['', 'Overview', 'Review plan', 'Settings', 'About']) {
+  await expect(sections(page)).toHaveText(['Overview', 'Results', 'Practice progress', 'Quest report', 'Review plan', 'Backup', 'Settings', 'About'])
+  for (const name of ['', 'Overview', 'Review plan', 'Backup', 'Settings', 'About']) {
     if (name) await button(page, name).click()
     expect((await page.locator('main').innerText()).replaceAll('Minh Nguyệt', '')).not.toMatch(VIET)
   }
@@ -126,7 +126,7 @@ test('6.2: one Hub screen — opens at Settings without a player, at Overview wi
   const nav = page.getByRole('navigation', { name: 'Parent Hub' })
   await expect(nav.getByRole('button', { name: 'Settings' })).toHaveAttribute('aria-current', 'page')
   await expect(page.getByRole('heading', { name: 'Settings' })).toBeVisible()
-  await expect(sections(page)).toHaveCount(2)
+  await expect(sections(page)).toHaveCount(3)
   await expect(nav.getByRole('button', { name: 'Back', exact: true })).toBeVisible()
   await nav.getByRole('button', { name: 'Back', exact: true }).click()
 
@@ -243,7 +243,7 @@ test('3.3: Results day filter; Settings — Large stays after reload; Reduce mot
   await expect(page.getByText('Nothing here yet.')).toBeVisible()
   await button(page, 'Practice progress').click()
   await expect(page.getByRole('heading', { name: 'Practice progress' })).toBeVisible()
-  await expect(sections(page)).toHaveCount(7)
+  await expect(sections(page)).toHaveCount(8)
 
   await button(page, 'Settings').click()
   await button(page, 'Large').click()
