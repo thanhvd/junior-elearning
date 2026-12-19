@@ -16,7 +16,8 @@ export function Stage(props: { content: Content; draft: Draft; act: (a: Action) 
   const q = draft.question
   const count = questionCount(g)
   const done = answered(g, draft.answers[g.id])
-  useEffect(() => stopAudio, [g.id, q]) // stop on question change, stage change and leaving the screen
+  // Clips stop on question change; a full recording plays on across its task. Both stop on stage change and leaving.
+  useEffect(() => stopAudio, [g.id, g.items.some((it) => it.clip) ? q : 0])
 
   const following = content.groups[index + 1]
   const go = (stageId: string, question: number) => act({ type: 'go', stageId, question })
@@ -47,6 +48,7 @@ export function Stage(props: { content: Content; draft: Draft; act: (a: Action) 
     <section className="card stack">
       <div className="between">
         <p className="kicker">{kicker}</p>
+        {content.testId !== 'discovery-garden' && <Clock deadlineAt={draft.deadlineAt} />}
         <button type="button" className="ghost" onClick={props.onGarden}>
           <Icon name="home" /> Home
         </button>
@@ -99,6 +101,26 @@ export function Stage(props: { content: Content; draft: Draft; act: (a: Action) 
         </button>
       </div>
     </section>
+  )
+}
+
+const FIVE_MIN = 300_000
+
+/** Time left, always worked out from the deadline. App redraws every second while a timed round is open. */
+function Clock({ deadlineAt }: { deadlineAt?: number }) {
+  if (deadlineAt === undefined) return <span className="clock">No timer</span>
+  const left = Math.max(0, deadlineAt - Date.now())
+  const s = Math.ceil(left / 1000)
+  const low = left <= FIVE_MIN
+  return (
+    <span className={'clock' + (low ? ' clock-low' : '')}>
+      <Icon name="clock" />
+      <span role="timer" aria-label="Time left">
+        {Math.floor(s / 60)}:{String(s % 60).padStart(2, '0')}
+      </span>
+      {/* Changes once, so a screen reader says it once. No sound. */}
+      <span aria-live="polite">{low ? '5 minutes left' : ''}</span>
+    </span>
   )
 }
 

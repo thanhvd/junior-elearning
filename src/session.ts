@@ -16,6 +16,18 @@ export interface Draft {
   stageId: string
   question: number
   answers: Record<string, GroupAnswer>
+  /** Practice tests only. No mode = no timer (older drafts, Discovery Garden). */
+  mode?: 'timed' | 'untimed'
+  /** Timed rounds: startedAt + the test's time limit. The clock is always worked out from this. */
+  deadlineAt?: number
+  /** Full-track players, by groupId: where it stopped, whether it played to the end, how many times it failed. */
+  audio?: Record<string, TrackState>
+}
+
+export interface TrackState {
+  at: number
+  done?: boolean
+  errors?: number
 }
 
 export type Action =
@@ -26,11 +38,14 @@ export type Action =
   | { type: 'reset-tiles'; groupId: string; itemId: string }
   | { type: 'type'; groupId: string; itemId: string; text: string }
   | { type: 'go'; stageId: string; question: number }
+  | { type: 'audio'; groupId: string; at: number; done?: boolean; error?: boolean }
 
 export const draftKey = (profileId: string, testId: string) => `${profileId}:draft:${testId}`
 
-export function createDraft(profileId: string, content: Content, now = Date.now(), parentAttemptId?: string): Draft {
+export function createDraft(profileId: string, content: Content, now = Date.now(), parentAttemptId?: string, mode?: Draft['mode']): Draft {
   return {
+    ...(mode ? { mode } : {}),
+    ...(mode === 'timed' && content.timeLimitMin ? { deadlineAt: now + content.timeLimitMin * 60_000 } : {}),
     attemptId: newId(),
     ...(parentAttemptId ? { parentAttemptId } : {}),
     profileId,
@@ -59,9 +74,18 @@ const without = (map: MapAnswer, key: string) => {
   return rest
 }
 
+export const expired = (d: Draft, now = Date.now()) => d.deadlineAt !== undefined && now >= d.deadlineAt
+
 /** Pure. Returns the same draft object when the action is refused. */
 export function applyAction(d: Draft, a: Action, content: Content, now = Date.now()): Draft {
-  if (d.status !== 'in-progress') return d
+  if (d.status !== 'in-progress' || expired(d, now)) return d
+  if (a.type === 'audio') {
+    if (!content.groups.some((g) => g.id === a.groupId && g.audio)) return d
+    const was = d.audio?.[a.groupId]
+    const errors = (was?.errors ?? 0) + (a.error ? 1 : 0)
+    const track: TrackState = { at: a.at, ...(was?.done || a.done ? { done: true } : {}), ...(errors ? { errors } : {}) }
+    return { ...d, audio: { ...d.audio, [a.groupId]: track }, updatedAt: now }
+  }
   if (a.type === 'go') {
     const g = content.groups.find((x) => x.id === a.stageId)
     if (!g || a.question < 0 || a.question >= questionCount(g)) return d

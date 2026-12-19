@@ -185,3 +185,7 @@ dialog::backdrop { background: #183a5380; }
 }
 @media (max-width: 479px) { .brand-name, .profile .ic { display: none; } .profile { max-width: 62vw; padding-right: 16px; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+.clock { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 14px; background: #e5f3ff; font-variant-numeric: tabular-nums; }
+.clock-low { background: #ffe3d6; color: var(--warn); }
+.track-time { font-variant-numeric: tabular-nums; color: var(--soft); }
+.ready-parts { margin: 0; padding-left: 22px; }

@@ -74,6 +74,16 @@ Thay thế: `<audio controls>` như nguyên mẫu. Không chọn vì có thanh t
 - Vitest: `createDraft` timed/untimed (`deadlineAt = now + 2 400 000`); `applyAction` sau hạn trả nguyên bản nháp; hành động `audio` cộng `errors`, giữ `done`; `submit(…, 'time-up')` ghi `submittedAt = deadlineAt`, `mode`, `reason`, `audioIssue`; gọi `submit` lần hai cho cùng lượt → `stale`.
 - Playwright `e2e/exam.spec.ts` dùng `page.clock` (cài đặt đồng hồ giả của Playwright) để tua giờ: T04 (chưa kiểm tra, chặn MP3 → lỗi, thành công → Start test), §2 bước 2 (tranh đường phố, ví dụ Nick, tổng 4:31), bước 8 và T16 (tua 15 s, tải lại, đồng hồ giảm, `deadlineAt` giữ nguyên), T17 (tua qua hạn khi hộp xác nhận mở; khi ở hồ sơ Nắng; khi trang đóng — mở trang mới cùng context sau hạn), T18 (bấm Finish khi tua đến hạn → một khóa `attempt:*`), năm phút cuối, T05 (đổi câu không dừng `window.__audio`, đổi task dừng và lưu vị trí), T20 vị trí phát hai hồ sơ, nghe một lượt (tua `currentTime` tới cuối → "Played") và No timer "Start again", lỗi giữa bài (chặn MP3 sau khi phát → thông báo, `errors` trong bản nháp, Try again phát tiếp).
 
+### D6. Quyết định khi làm (apply)
+
+- Hộp thoại dùng chung vẫn gọi `stopAudio()` khi mở, cả khi đang thi: mở "Check your work" hay menu hồ sơ thì bài nghe trọn dừng và lưu vị trí, đồng hồ vẫn chạy (đúng mục "mở hộp thoại thì dừng" của proposal).
+- Bấm Finish khi đã qua hạn đi qua `expireDue` (lý do "time-up", `submittedAt = deadlineAt`), không phải "finished".
+- Chạm thẻ đề có lượt vừa hết hạn mở màn kết quả của lượt đó, không mở Get ready.
+- Mọi bản ghi mới đều có `mode` (Discovery Garden và Science là "untimed") và `reason`.
+- `trackLength(src)` (đọc metadata, có cache, lỗi thì thử lại lần sau) dùng chung cho Test my sound và tổng thời lượng trên `TrackPlayer`; tổng làm tròn giây (Task 2 = 23,95 s → 0:24), vị trí làm tròn xuống.
+- "Start again" chỉ hiện khi vị trí đã > 0; đồng hồ không hiện ở Discovery Garden.
+- Ca e2e "lỗi giữa bài" phát sự kiện `error` giả lên `__audio` sau khi chặn MP3, vì Chromium đã đệm cả tệp nên chặn mạng không tự sinh lỗi; đường lỗi thật đã có ở T04 và P06.
+
 ## Risks / Trade-offs
 
 - [iOS Safari chặn phát khi không trong cử chỉ] → mọi `playTrack` đều từ nút bấm; mẫu loa dùng chính cơ chế phát của bài thi nên kiểm tra loa thật sự kiểm tra đường phát.

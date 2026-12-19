@@ -1,7 +1,7 @@
 import { useEffect, useReducer, useRef, useState } from 'react'
-import { tests } from './content/index.ts'
+import { discoveryGarden, tests } from './content/index.ts'
 import { editProfile, type Profile } from './profiles.ts'
-import { applyAction, createDraft, draftKey, firstOpenQuestion, upgradeDraft, type Action, type Draft } from './session.ts'
+import { applyAction, createDraft, draftKey, expired, firstOpenQuestion, upgradeDraft, type Action, type Draft } from './session.ts'
 import { isSubmitted, listAttempts, saveAgain, submit, type AttemptRecord } from './attempts.ts'
 import { browserBackend, createStore } from './storage.ts'
 import { stopAudio } from './audio.ts'
@@ -10,6 +10,7 @@ import { Players, Welcome, ProfileForm } from './screens/Welcome.tsx'
 import { Garden } from './screens/Garden.tsx'
 import { Stage } from './screens/Stage.tsx'
 import { CheckAnswers, History, Results } from './screens/Results.tsx'
+import { Ready } from './screens/Ready.tsx'
 
 const store = createStore(browserBackend())
 const contentOf = (id: string) => tests.find((t) => t.testId === id)!
@@ -41,6 +42,8 @@ export function App() {
     setTestIdState(id)
   }
   const [menu, setMenu] = useState<Menu>(null)
+  /** A practice test waiting on Get ready; its round starts only at Start test. */
+  const [ready, setReady] = useState<{ testId: string; parentAttemptId?: string } | null>(null)
   const [viewing, setViewing] = useState<{ record: AttemptRecord; round: number } | null>(null)
   /** A submitted round that only lives in this page because the device refused to save it. */
   const [unsaved, setUnsaved] = useState<AttemptRecord | null>(null)
@@ -50,6 +53,23 @@ export function App() {
   const status = store.status()
 
   useEffect(() => store.subscribe(rerender), [])
+  // The deadline is checked every second (which also redraws the clock), when the page shows again, and on entering a player.
+  const expireLatest = useRef(expireDue)
+  expireLatest.current = expireDue
+  const timed = Object.values(drafts).some((d) => d.deadlineAt !== undefined)
+  useEffect(() => {
+    if (!timed) return
+    const id = setInterval(() => {
+      expireLatest.current()
+      rerender()
+    }, 1000)
+    return () => clearInterval(id)
+  }, [timed])
+  useEffect(() => {
+    const onShow = () => document.hidden || expireLatest.current()
+    document.addEventListener('visibilitychange', onShow)
+    return () => document.removeEventListener('visibilitychange', onShow)
+  }, [])
   useEffect(() => {
     const onStorage = (e: StorageEvent) => store.externalChange(e.key)
     window.addEventListener('storage', onStorage)
@@ -71,6 +91,7 @@ export function App() {
     setPlayer(p)
     setDrafts(found)
     setScreen('garden')
+    expireDue() // a round that ran out while the app was closed or another player was in
   }
 
   /** Saves every confirmed change straight away. */
@@ -81,7 +102,31 @@ export function App() {
   }
   const act = (a: Action) => {
     const d = current()
-    if (d) commit(applyAction(d, a, contentOf(d.testId)))
+    if (!d) return
+    const now = Date.now()
+    if (expired(d, now)) return expireDue(now) // no change after the deadline
+    commit(applyAction(d, a, contentOf(d.testId), now))
+  }
+
+  /** Submits every timed round of this player that is past its deadline, through the same path as Finish. */
+  function expireDue(now = Date.now()) {
+    const due = Object.values(draftsRef.current).filter((d) => expired(d, now))
+    if (!due.length || finishing.current) return
+    finishing.current = true
+    stopAudio() // the player saves its place first; that change is refused, as the round is over
+    let open: string | null = null
+    for (const d of due) {
+      const res = submit(store, d, contentOf(d.testId), now, 'time-up')
+      if (res === 'stale') continue // the out-of-date notice is showing
+      if (!res.saved) setUnsaved(res.record)
+      putDraft(d.testId, null)
+      if (d.testId === testRef.current && screen === 'stage') open = res.record.attemptId
+    }
+    finishing.current = false
+    if (open) {
+      setMenu(null) // Check your work or Finish test? closes
+      showRound(open)
+    }
   }
 
   /** Before a new draft can overwrite the old one on the device, try once more to save the unsaved round. */
@@ -92,6 +137,10 @@ export function App() {
   /** Opens the round in progress of this test (or starts one), at the saved place or at a stage. */
   function openStage(id = testRef.current, stageId?: string) {
     const c = contentOf(id)
+    const had = draftsRef.current[id]
+    expireDue()
+    if (had && !draftsRef.current[id]) return showRound(had.attemptId) // its time ran out: show how it went
+    if (!had && c !== discoveryGarden) return setReady({ testId: id })
     select(id)
     if (!current()) retryUnsaved()
     let d = current() ?? createDraft(player!.profileId, c)
@@ -105,6 +154,7 @@ export function App() {
 
   function finish() {
     const d = current()
+    if (d && expired(d)) return expireDue()
     if (!d || finishing.current) return
     finishing.current = true
     const res = submit(store, d, contentOf(d.testId))
@@ -125,9 +175,15 @@ export function App() {
 
   function tryAgain() {
     const { testId: id, attemptId } = viewing!.record
+    if (contentOf(id) !== discoveryGarden) return setReady({ testId: id, parentAttemptId: attemptId })
+    startRound(id, attemptId)
+  }
+
+  function startRound(id: string, parentAttemptId?: string, mode?: Draft['mode']) {
     retryUnsaved()
     select(id)
-    commit(createDraft(player!.profileId, contentOf(id), Date.now(), attemptId))
+    setReady(null)
+    commit(createDraft(player!.profileId, contentOf(id), Date.now(), parentAttemptId, mode))
     setScreen('stage')
   }
 
@@ -135,6 +191,7 @@ export function App() {
     // Every confirmed change is already saved; drop this player's state from the screen.
     stopAudio()
     setMenu(null)
+    setReady(null)
     setPlayer(null)
     setDrafts({})
     setViewing(null)
@@ -251,6 +308,9 @@ export function App() {
             onBack={() => setMenu(null)}
           />
         </Dialog>
+      )}
+      {ready && player && (
+        <Ready content={contentOf(ready.testId)} onStart={(mode) => startRound(ready.testId, ready.parentAttemptId, mode)} onBack={() => setReady(null)} />
       )}
       {menu === 'player' && player && (
         <Dialog title={player.displayName} onClose={() => setMenu(null)}>

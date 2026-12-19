@@ -1,7 +1,7 @@
-import { useState, useSyncExternalStore } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import type { ChoiceGroup, Clip, ColourGroup, Group, LabelGroup, MapAnswer, MatchGroup, Point, SpellAnswer, SpellGroup, WriteGroup } from '../content/types.ts'
 import { blanks, fillMask, joinTiles } from '../scoring.ts'
-import { audioState, playClip, stopAudio, subscribeAudio } from '../audio.ts'
+import { audioDuration, audioEnded, audioSrc, audioState, audioTime, playClip, playTrack, stopAudio, subscribeAudio, trackLength } from '../audio.ts'
 import { lettersByX } from '../board.ts'
 import type { Action, Draft } from '../session.ts'
 import { Icon } from '../ui/index.tsx'
@@ -48,6 +48,87 @@ export function ListenButton({ src, clip, n }: { src: string; clip: Clip; n: num
       {state === 'error' && (
         <p className="error" role="alert">
           The sound didn’t play. Tap Listen to try again.
+        </p>
+      )}
+    </div>
+  )
+}
+
+const mmss = (s: number | null) => (s === null ? '–:––' : `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`)
+
+/**
+ * The whole recording of a listening task. Its place is saved in the draft every 5 seconds and whenever it stops
+ * (Pause, a dialog, hiding the page, switching player, leaving the task). Timed rounds play each recording once.
+ */
+export function TrackPlayer({ g, draft, act }: GameProps<Group>) {
+  const src = g.audio!.src
+  const mine = () => audioSrc() === src
+  useSyncExternalStore(subscribeAudio, () => `${audioState()}:${mine() ? Math.floor(audioTime()) : -1}`)
+  const state = mine() ? audioState() : 'idle'
+  const saved = draft.audio?.[g.id]
+  const timed = draft.mode === 'timed'
+  const [length, setLength] = useState<number | null>(null)
+  useEffect(() => void trackLength(src).then(setLength, () => {}), [src])
+  const latest = useRef({ act, at: saved?.at ?? 0 })
+  latest.current = { act, at: saved?.at ?? 0 }
+
+  useEffect(() => {
+    let prev = audioState()
+    let last = -1
+    const save = (at: number, extra: { done?: true; error?: true } = {}) => {
+      last = at
+      latest.current.act({ type: 'audio', groupId: g.id, at, ...extra })
+    }
+    const off = subscribeAudio(() => {
+      const s = audioState()
+      if (mine()) {
+        if (prev === 'playing' && s !== 'playing') save(audioTime(), { ...(audioEnded(src) && { done: true }), ...(s === 'error' && { error: true }) })
+        else if (prev === 'loading' && s === 'error') save(latest.current.at, { error: true }) // never started: keep the old place
+        else if (s === 'playing' && Math.abs(audioTime() - last) >= 5) save(audioTime())
+      }
+      prev = s
+    })
+    return () => {
+      // Leaving the task (or the screen): stop while still listening, so the place is saved.
+      if (mine() && (audioState() === 'playing' || audioState() === 'loading')) stopAudio()
+      off()
+    }
+  }, [g.id, src])
+
+  const busy = state === 'playing' || state === 'loading'
+  const at = state === 'playing' ? audioTime() : (saved?.at ?? 0)
+  const played = timed && saved?.done && !saved.errors
+  const from = !timed && saved?.done ? 0 : (saved?.at ?? 0)
+  const total = (mine() && audioDuration()) || length
+  return (
+    <div className="stack">
+      <div className="row wrap">
+        {state === 'error' ? (
+          <button type="button" className="listen" onClick={() => playTrack(src, saved?.at ?? 0)}>
+            <Icon name="sound" /> Try again
+          </button>
+        ) : played ? (
+          <button type="button" className="listen" disabled>
+            <Icon name="check" /> Played
+          </button>
+        ) : (
+          <button type="button" className="listen" onClick={() => (busy ? stopAudio() : playTrack(src, from))}>
+            <Icon name={busy ? 'stop' : 'sound'} />
+            {state === 'playing' ? 'Pause' : state === 'loading' ? 'Loading…' : 'Play'}
+          </button>
+        )}
+        {!timed && at > 0 && (
+          <button type="button" onClick={() => playTrack(src, 0)}>
+            Start again
+          </button>
+        )}
+        <span className="track-time">
+          {mmss(at)} / {mmss(total && Math.round(total))}
+        </span>
+      </div>
+      {state === 'error' && (
+        <p className="error" role="alert">
+          The recording didn’t play. Tap Try again.
         </p>
       )}
     </div>
@@ -145,7 +226,7 @@ function Match({ g, draft, act }: GameProps<MatchGroup>) {
         ]}
       />
       <div className="stack">
-        {g.items[q].clip && <ListenButton src={g.audio!.src} clip={g.items[q].clip} n={q + 1} />}
+        {g.items[q].clip ? <ListenButton src={g.audio!.src} clip={g.items[q].clip} n={q + 1} /> : g.audio && <TrackPlayer g={g} draft={draft} act={act} />}
         <Options label="Names" picked={p.picked} status={p.status} onPick={(id) => p.pick(id, id)}
           locked={ex ? undefined : `${g.example.name} · Example`} items={g.names.map((n) => ({ id: n, text: n, used: n in map }))} />
       </div>
@@ -187,7 +268,7 @@ function Colour({ g, draft, act }: GameProps<ColourGroup>) {
         marks={ex ? [{ at: ex.at, text: `${cap(g.example.colour)} · Example`, fill: `${PAINT[g.example.colour]}dd` }] : []}
       />
       <div className="stack">
-        {g.items[q].clip && <ListenButton src={g.audio!.src} clip={g.items[q].clip} n={q + 1} />}
+        {g.items[q].clip ? <ListenButton src={g.audio!.src} clip={g.items[q].clip} n={q + 1} /> : g.audio && <TrackPlayer g={g} draft={draft} act={act} />}
         {!ex && <p className="example">Example · {cap(g.example.colour)}</p>}
         <Options label="Colours" picked={p.picked} status={p.status} onPick={(id) => p.pick(id, cap(id))}
           items={g.colours.map((c) => ({ id: c, text: cap(c), swatch: PAINT[c] }))} />

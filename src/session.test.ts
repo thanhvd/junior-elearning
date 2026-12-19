@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { discoveryGarden as c, mockTest1, mockTest2, scienceMiniTest } from './content/index.ts'
 import type { Content } from './content/types.ts'
-import { applyAction, createDraft, firstOpenQuestion, progress, totalProgress, upgradeDraft, type Action, type Draft } from './session.ts'
+import { applyAction, createDraft, expired, firstOpenQuestion, progress, totalProgress, upgradeDraft, type Action, type Draft } from './session.ts'
 
 const run = (actions: Action[], d: Draft = createDraft('p1', c, 0)) => actions.reduce((x, a) => applyAction(x, a, c, 1), d)
 const g = (id: string) => c.groups.find((x) => x.id === id)!
@@ -152,5 +152,40 @@ describe('answers for the practice tests', () => {
     expect(d.answers['M1.R2']).toEqual({ 'M1.R2.02': ['t1', 't2', 't3', 't4', 't5', 't6'] })
     expect(play(mockTest1, [place('t7')], d)).toBe(d)
     expect(play(mockTest1, [{ type: 'place-tile', groupId: 'M1.R2', itemId: 'M1.R2.09', tileId: 't1' }], d)).toBe(d)
+  })
+})
+
+describe('timed rounds', () => {
+  it('a timed round has a deadline 40 minutes after Start test; untimed rounds and the games have none', () => {
+    const timed = createDraft('p1', mockTest1, 1000, undefined, 'timed')
+    expect(timed).toMatchObject({ mode: 'timed', startedAt: 1000, deadlineAt: 1000 + 2_400_000 })
+    expect(createDraft('p1', mockTest1, 1000, undefined, 'untimed')).toMatchObject({ mode: 'untimed' })
+    expect(createDraft('p1', mockTest1, 1000, undefined, 'untimed').deadlineAt).toBeUndefined()
+    expect(createDraft('p1', scienceMiniTest, 1000, undefined, 'timed').deadlineAt).toBeUndefined() // no time limit
+    const dg = createDraft('p1', c, 1000)
+    expect(dg.mode).toBeUndefined()
+    expect(dg.deadlineAt).toBeUndefined()
+    expect(expired(dg, Number.MAX_SAFE_INTEGER)).toBe(false)
+  })
+
+  it('refuses every change at the deadline', () => {
+    const d = createDraft('p1', mockTest1, 0, undefined, 'timed')
+    const set: Action = { type: 'set', groupId: 'M1.R3', key: 'M1.R3.03', value: '✓' }
+    expect(applyAction(d, set, mockTest1, d.deadlineAt! - 1)).not.toBe(d)
+    expect(applyAction(d, set, mockTest1, d.deadlineAt!)).toBe(d)
+    expect(applyAction(d, { type: 'go', stageId: 'M1.R3', question: 2 }, mockTest1, d.deadlineAt!)).toBe(d)
+    expect(expired(d, d.deadlineAt! - 1)).toBe(false)
+    expect(expired(d, d.deadlineAt!)).toBe(true)
+  })
+
+  it('keeps where a recording stopped, counts its errors and keeps done', () => {
+    const d = createDraft('p1', mockTest1, 0, undefined, 'timed')
+    const audio = (at: number, extra = {}): Action => ({ type: 'audio', groupId: 'M1.L2', at, ...extra })
+    const once = applyAction(d, audio(24, { done: true }), mockTest1, 1)
+    const twice = [audio(5, { error: true }), audio(7, { error: true })].reduce((x, a) => applyAction(x, a, mockTest1, 2), once)
+    expect(twice.audio).toEqual({ 'M1.L2': { at: 7, done: true, errors: 2 } })
+    expect(totalProgress(mockTest1, twice)).toBe(totalProgress(mockTest1, d))
+    expect(twice.answers).toEqual({})
+    expect(applyAction(d, { type: 'audio', groupId: 'M1.R1', at: 3 }, mockTest1, 1)).toBe(d) // no recording in this task
   })
 })

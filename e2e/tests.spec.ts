@@ -20,6 +20,21 @@ async function switchTo(page: Page, from: string, to: string) {
   await page.getByRole('button', { name: to }).click()
 }
 const card = (page: Page, title: string) => page.getByRole('button', { name: new RegExp(title) })
+/** A new round starts through Get ready: No timer, and the sound check when the test has listening. */
+async function getReady(page: Page) {
+  const ready = page.getByRole('dialog', { name: 'Get ready' })
+  await expect(ready.or(page.getByRole('button', { name: 'All tasks' }))).toBeVisible()
+  if (!(await ready.isVisible())) return
+  const sound = ready.getByRole('button', { name: 'Test my sound' })
+  if (await sound.count()) await sound.click()
+  await ready.getByRole('button', { name: 'Start test' }).click({ timeout: 20_000 })
+  await expect(ready).toHaveCount(0)
+}
+/** Taps a test card: a round in progress opens at once, a new one goes through Get ready. */
+async function open(page: Page, title: string) {
+  await card(page, title).click()
+  await getReady(page)
+}
 const dialog = (page: Page) => page.getByRole('dialog', { name: 'Check your work' })
 const kicker = (page: Page) => page.locator('main .kicker').first()
 const spot = (page: Page, id: string) => page.locator(`[data-spot="${id}"]`)
@@ -105,7 +120,7 @@ test.describe('Practice tests on the garden', () => {
     await expect(card(page, 'Mock Test 1')).toContainText('48 questions · 40 min or no timer')
     await expect(card(page, 'Mock Test 2')).toContainText('43 questions · 40 min or no timer')
     await expect(card(page, 'Science Mini Test')).toContainText('30 questions · No timer')
-    await card(page, 'Mock Test 1').click()
+    await open(page, 'Mock Test 1')
     await expect(kicker(page)).toHaveText('Mock Test 1 · Listening · Task 1')
     await expect(page.getByRole('heading', { name: 'Listen and draw lines. There is one example.' })).toBeVisible()
     await expect(question(page, 1)).toHaveAttribute('aria-current', 'step')
@@ -116,7 +131,7 @@ test.describe('Practice tests on the garden', () => {
 
   test('§2 steps 3–5 and T20: three tests open at once, per player, then Mock Test 1 scores 3/48', async ({ page }) => {
     await newPlayer(page)
-    await card(page, 'Mock Test 1').click()
+    await open(page, 'Mock Test 1')
     // step 3: Alice to person E (the girl in the red dress, letters left to right), red for the bag
     await expect(page.getByRole('button', { name: 'Nick · Example' })).toBeDisabled()
     await page.getByRole('button', { name: 'Alice', exact: true }).click()
@@ -139,20 +154,20 @@ test.describe('Practice tests on the garden', () => {
     await expect(card(page, 'Mock Test 1')).toContainText('48 questions')
     await expect(page.getByText('answered')).toHaveCount(0)
     await switchTo(page, 'Nắng', 'Mây')
-    await card(page, 'Mock Test 1').click()
+    await open(page, 'Mock Test 1')
     await expect(kicker(page)).toHaveText('Mock Test 1 · Reading & Writing · Task 2')
     await expect(page.getByRole('group', { name: 'Your word' }).getByRole('button', { name: /^Remove letter/ })).toHaveText(['d', 'u'])
     for (const l of 'ck') await page.getByRole('group', { name: 'Letters' }).getByRole('button', { name: l, exact: true }).click()
     // T20: two more tests in progress
     await page.getByRole('button', { name: 'Home' }).click()
-    await card(page, 'Mock Test 2').click()
+    await open(page, 'Mock Test 2')
     await task(page, 5)
     await question(page, 3).click()
     await choices(page).getByRole('button', { name: 'Cross' }).click()
     await question(page, 5).click()
     await choices(page).getByRole('button', { name: 'Tick' }).click()
     await page.getByRole('button', { name: 'Home' }).click()
-    await card(page, 'Science Mini Test').click()
+    await open(page, 'Science Mini Test')
     await task(page, 3)
     for (let i = 0; i < 4; i++) await answer(page, group(sci, 'S.A3'), i)
     await page.getByRole('button', { name: 'Home' }).click()
@@ -160,16 +175,16 @@ test.describe('Practice tests on the garden', () => {
     await expect(card(page, 'Mock Test 2')).toContainText('2/43 answered')
     await expect(card(page, 'Science Mini Test')).toContainText('4/30 answered')
     for (const t of ['Mock Test 1', 'Mock Test 2', 'Science Mini Test']) await expect(card(page, t)).toContainText('Continue')
-    await card(page, 'Mock Test 2').click()
+    await open(page, 'Mock Test 2')
     await expect(kicker(page)).toHaveText('Mock Test 2 · Reading & Writing · Task 3')
     await expect(question(page, 5)).toHaveAttribute('aria-current', 'step')
     await page.getByRole('button', { name: 'Home' }).click()
-    await card(page, 'Science Mini Test').click()
+    await open(page, 'Science Mini Test')
     await expect(page.getByRole('heading', { name: 'Label the plant.' })).toBeVisible()
     await page.getByRole('button', { name: 'Home' }).click()
 
     // step 5: check, confirm, go back, then finish
-    await card(page, 'Mock Test 1').click()
+    await open(page, 'Mock Test 1')
     await expect(kicker(page)).toHaveText('Mock Test 1 · Reading & Writing · Task 2')
     await page.getByRole('button', { name: 'All tasks' }).click()
     await expect(dialog(page).locator('.person')).toHaveCount(9)
@@ -189,6 +204,7 @@ test.describe('Practice tests on the garden', () => {
     // Another test in progress does not count: Try again starts Mock Test 1, Mock Test 2 is kept
     const before = await draft(page, 'mock-test-2')
     await page.getByRole('button', { name: 'Try again' }).click()
+    await getReady(page)
     await expect(kicker(page)).toHaveText('Mock Test 1 · Listening · Task 1')
     expect((await draft(page, 'mock-test-1')).answers).toEqual({})
     expect(await draft(page, 'mock-test-2')).toEqual(before)
@@ -198,20 +214,20 @@ test.describe('Practice tests on the garden', () => {
 test.describe('Test screen', () => {
   test('header, Back across tasks, and Check my work at the end', async ({ page }) => {
     await newPlayer(page)
-    await card(page, 'Mock Test 2').click()
+    await open(page, 'Mock Test 2')
     await task(page, 5)
     await expect(kicker(page)).toHaveText('Mock Test 2 · Reading & Writing · Task 3')
     await expect(page.getByText('0/43 answered')).toBeVisible()
     await page.getByRole('button', { name: 'Home' }).click()
 
-    await card(page, 'Mock Test 1').click()
+    await open(page, 'Mock Test 1')
     await task(page, 3)
     await page.getByRole('button', { name: 'Back' }).click()
     await expect(kicker(page)).toHaveText('Mock Test 1 · Listening · Task 2')
     await expect(question(page, 5)).toHaveAttribute('aria-current', 'step')
     await page.getByRole('button', { name: 'Home' }).click()
 
-    await card(page, 'Science Mini Test').click()
+    await open(page, 'Science Mini Test')
     await task(page, 8)
     await question(page, 2).click()
     await page.getByRole('button', { name: 'Check my work' }).click()
@@ -221,7 +237,7 @@ test.describe('Test screen', () => {
 
   test('T15: Go back, change an answer, close: nothing is sent and the change is kept', async ({ page }) => {
     await newPlayer(page)
-    await card(page, 'Science Mini Test').click()
+    await open(page, 'Science Mini Test')
     await choices(page).getByRole('button', { name: 'L · Living', exact: true }).click()
     await page.getByRole('button', { name: 'All tasks' }).click()
     await dialog(page).getByRole('button', { name: 'Finish test' }).click()
@@ -240,7 +256,7 @@ test.describe('Test screen', () => {
 test.describe('Choice', () => {
   test('§2 step 6: ✗ then ✓ on the tick-or-cross task, both correct after Finish', async ({ page }) => {
     await newPlayer(page)
-    await card(page, 'Mock Test 2').click()
+    await open(page, 'Mock Test 2')
     await task(page, 5)
     await question(page, 3).click()
     await choices(page).getByRole('button', { name: 'Cross' }).click()
@@ -257,7 +273,7 @@ test.describe('Choice', () => {
 
   test('change then Clear says nothing about right or wrong', async ({ page }) => {
     await newPlayer(page)
-    await card(page, 'Mock Test 2').click()
+    await open(page, 'Mock Test 2')
     await task(page, 5)
     await choices(page).getByRole('button', { name: 'Tick' }).click()
     await choices(page).getByRole('button', { name: 'Cross' }).click()
@@ -271,7 +287,7 @@ test.describe('Choice', () => {
 
   test('T12: an answer used in another question is not taken', async ({ page }) => {
     await newPlayer(page)
-    await card(page, 'Mock Test 2').click()
+    await open(page, 'Mock Test 2')
     await task(page, 7)
     await expect(page.getByText('Example · Are you planting seeds? → Yes, I am!')).toBeVisible()
     await expect(choices(page).getByRole('button', { name: /Yes, I am!/ })).toHaveCount(0)
@@ -290,7 +306,7 @@ test.describe('Choice', () => {
   test('T13: the YES/NO tasks keep their own picture, with Zoom', async ({ page }) => {
     await newPlayer(page)
     for (const [title, n, picture, other] of [['Mock Test 1', 9, 'beach.jpg', 'farm.jpg'], ['Mock Test 2', 8, 'farm.jpg', 'beach.jpg']] as const) {
-      await card(page, title).click()
+      await open(page, title)
       await task(page, n)
       for (let q = 1; q <= 5; q++) {
         await question(page, q).click()
@@ -304,7 +320,7 @@ test.describe('Choice', () => {
 
   test('Science L/N and Loud/Quiet need no picture', async ({ page }) => {
     await newPlayer(page)
-    await card(page, 'Science Mini Test').click()
+    await open(page, 'Science Mini Test')
     await expect(page.getByRole('img', { name: 'Picture for question 1' })).toBeVisible()
     await choices(page).getByRole('button', { name: 'L · Living', exact: true }).click()
     await expect(choices(page).getByRole('button', { name: 'L · Living', exact: true })).toHaveAttribute('aria-pressed', 'true')
@@ -318,13 +334,13 @@ test.describe('Choice', () => {
 test.describe('Write', () => {
   test('T10: missing letters are saved as typed and survive a reload', async ({ page }) => {
     await newPlayer(page)
-    await card(page, 'Mock Test 1').click()
+    await open(page, 'Mock Test 1')
     await task(page, 6)
     const input = page.getByRole('textbox', { name: 'Missing letters' })
     await input.pressSequentially('o')
     await page.reload()
     await page.getByRole('button', { name: 'Mây' }).click()
-    await card(page, 'Mock Test 1').click()
+    await open(page, 'Mock Test 1')
     await expect(page.locator('.mask')).toHaveText('b o _ t s')
     await expect(input).toHaveValue('o')
     await expect(page.getByRole('button', { name: 'Question 1, answered' })).toHaveCount(0)
@@ -341,7 +357,7 @@ test.describe('Write', () => {
 
   test('the word bank is only to read, and nothing is filled in for the child', async ({ page }) => {
     await newPlayer(page)
-    await card(page, 'Science Mini Test').click()
+    await open(page, 'Science Mini Test')
     await task(page, 6)
     for (const w of ['metal', 'glass', 'wood', 'fabric']) await expect(page.locator('.bank')).toContainText(w)
     await page.locator('.bank').getByText('wood').click()
@@ -358,7 +374,7 @@ test.describe('Write', () => {
   test('at 360 × 800 the input scrolls into view when focused', async ({ page }) => {
     await page.setViewportSize({ width: 360, height: 800 })
     await newPlayer(page)
-    await card(page, 'Mock Test 1').click()
+    await open(page, 'Mock Test 1')
     await task(page, 6)
     const input = page.getByRole('textbox', { name: 'Missing letters' })
     await input.focus()
@@ -371,7 +387,7 @@ test.describe('Write', () => {
 test.describe('Spell', () => {
   test('T09: fixed hyphen, repeated letters, and a long word', async ({ page }) => {
     await newPlayer(page)
-    await card(page, 'Mock Test 1').click()
+    await open(page, 'Mock Test 1')
     await task(page, 4)
     await question(page, 2).click()
     const word = page.getByRole('group', { name: 'Your word' })
@@ -387,7 +403,7 @@ test.describe('Spell', () => {
     await expect(word.getByRole('button', { name: /^Remove letter/ })).toHaveText(['e', 'n', 't', 't'])
     await page.getByRole('button', { name: 'Home' }).click()
 
-    await card(page, 'Mock Test 2').click()
+    await open(page, 'Mock Test 2')
     await task(page, 4)
     await question(page, 5).click()
     await answer(page, group(m2, 'M2.R2'), 4)
@@ -396,7 +412,7 @@ test.describe('Spell', () => {
 
   test('T11: word tiles make a sentence, with ? next to the last word', async ({ page }) => {
     await newPlayer(page)
-    await card(page, 'Mock Test 1').click()
+    await open(page, 'Mock Test 1')
     await task(page, 7)
     await question(page, 4).click()
     const words = page.getByRole('group', { name: 'Words' })
@@ -414,7 +430,7 @@ test.describe('Spell', () => {
 test.describe('Listening pictures', () => {
   test('T06: the printed example is locked; a wrong person is still taken', async ({ page }) => {
     await newPlayer(page)
-    await card(page, 'Mock Test 1').click()
+    await open(page, 'Mock Test 1')
     await expect(page.getByRole('button', { name: /Listen ·/ })).toHaveCount(0) // sound comes with the timed test
     await expect(page.getByRole('button', { name: 'Nick · Example' })).toBeDisabled()
     await page.getByRole('button', { name: 'Bill', exact: true }).click()
@@ -425,7 +441,7 @@ test.describe('Listening pictures', () => {
 
   test('T07: the lorry in the tree can be coloured, nothing colours itself', async ({ page }) => {
     await newPlayer(page)
-    await card(page, 'Mock Test 2').click()
+    await open(page, 'Mock Test 2')
     await task(page, 2)
     await expect(page.locator('.mark', { hasText: 'Red · Example' })).toBeVisible()
     await page.getByRole('button', { name: 'Green', exact: true }).click()
@@ -437,7 +453,7 @@ test.describe('Listening pictures', () => {
   test('T08: street targets stay on their people after zoom and rotation', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 })
     await newPlayer(page)
-    await card(page, 'Mock Test 1').click()
+    await open(page, 'Mock Test 1')
     const check = async () => {
       const img = (await page.locator('.board img').boundingBox())!
       for (const person of group(m1, 'M1.L1').people) {
@@ -456,7 +472,7 @@ test.describe('Listening pictures', () => {
   test('street and objects pictures have no overlapping targets on a 360 px phone', async ({ page }) => {
     await page.setViewportSize({ width: 360, height: 800 })
     await newPlayer(page)
-    await card(page, 'Mock Test 1').click()
+    await open(page, 'Mock Test 1')
     for (const n of [1, 2]) {
       await task(page, n)
       await expect.poll(() => page.locator('.board img').evaluate((i: HTMLImageElement) => i.complete && i.naturalWidth)).toBeGreaterThan(0)
@@ -470,7 +486,7 @@ test.describe('Listening pictures', () => {
 test.describe('Science', () => {
   test('§2 step 7 and T14: plant labels only', async ({ page }) => {
     await newPlayer(page)
-    await card(page, 'Science Mini Test').click()
+    await open(page, 'Science Mini Test')
     await task(page, 3)
     for (let i = 0; i < 4; i++) await answer(page, group(sci, 'S.A3'), i)
     await page.getByRole('button', { name: 'All tasks' }).click()
@@ -479,6 +495,7 @@ test.describe('Science', () => {
     await expect(page.getByText('Living things 4/9 · Sound 0/11 · Materials 0/10')).toBeVisible()
 
     await page.getByRole('button', { name: 'Try again' }).click()
+    await getReady(page)
     await task(page, 3)
     for (const [box, word] of [['box-1', 'flower'], ['box-2', 'stem'], ['box-3', 'leaf'], ['box-4', 'roots']]) {
       await page.getByRole('button', { name: word, exact: true }).click()
@@ -494,7 +511,7 @@ test.describe('Science', () => {
 test.describe('Whole tests by taps and typing alone', () => {
   test('Science Mini Test 30/30', async ({ page }) => {
     await newPlayer(page)
-    await card(page, 'Science Mini Test').click()
+    await open(page, 'Science Mini Test')
     await walk(page, sci)
     await finishTest(page)
     await expect(page.locator('.score')).toHaveText('30/30')
@@ -502,7 +519,7 @@ test.describe('Whole tests by taps and typing alone', () => {
 
   test('Mock Test 1 48/48', async ({ page }) => {
     await newPlayer(page)
-    await card(page, 'Mock Test 1').click()
+    await open(page, 'Mock Test 1')
     await walk(page, m1)
     await dialog(page).getByRole('button', { name: 'Finish test' }).click()
     await expect(dialog(page)).toContainText('All questions answered. Once you finish, you can’t change your answers.')
@@ -514,7 +531,7 @@ test.describe('Whole tests by taps and typing alone', () => {
 
 test('T22: a choice and a write item by keyboard alone', async ({ page }) => {
   await newPlayer(page)
-  await card(page, 'Mock Test 1').click()
+  await open(page, 'Mock Test 1')
   await task(page, 5)
   await choices(page).getByRole('button', { name: 'Tick' }).focus()
   await page.keyboard.press('Enter')
@@ -534,7 +551,7 @@ for (const [width, height] of [[360, 800], [390, 844], [768, 1024], [1366, 768]]
     await page.setViewportSize({ width, height })
     await newPlayer(page, 'Minh Nguyệt')
     await page.screenshot({ path: info.outputPath('garden.png'), fullPage: true })
-    await card(page, 'Mock Test 1').click()
+    await open(page, 'Mock Test 1')
     for (const [n, name] of [[3, 'choice'], [4, 'letters'], [6, 'write'], [7, 'words'], [8, 'match-answers'], [9, 'yes-no']] as const) {
       await task(page, n)
       await expect(nextButton(page)).toBeVisible()

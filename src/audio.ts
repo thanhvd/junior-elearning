@@ -7,6 +7,9 @@ export type AudioState = 'idle' | 'loading' | 'playing' | 'error'
 let el: HTMLAudioElement | null = null
 let clip: Clip | null = null
 let state: AudioState = 'idle'
+/** The file of the last play, and the file that last played to its end. */
+let current: string | null = null
+let endedSrc: string | null = null
 const listeners = new Set<() => void>()
 
 function set(next: AudioState) {
@@ -28,6 +31,13 @@ function element(): HTMLAudioElement {
   })
   el.addEventListener('timeupdate', () => {
     if (clip && state === 'playing' && el!.currentTime >= clip.end) stopAudio()
+    else listeners.forEach((l) => l()) // full-track players redraw their time
+  })
+  el.addEventListener('ended', () => {
+    if (state !== 'playing') return
+    endedSrc = current
+    clip = null
+    set('idle')
   })
   el.addEventListener('error', () => {
     if (state === 'loading' || state === 'playing') fail()
@@ -47,10 +57,12 @@ export function playClip(src: string, next: Clip) {
   const a = element()
   stopAudio()
   clip = next
-  const ready = a.src.endsWith(src) && a.readyState >= HTMLMediaElement.HAVE_METADATA
+  current = src
+  endedSrc = null
+  const ready = a.src.endsWith(src) && a.readyState >= HTMLMediaElement.HAVE_METADATA && !a.error
   if (!ready) {
     // Start muted inside the gesture, then jump to the clip once the file's length is known.
-    if (!a.src.endsWith(src)) a.src = src
+    if (!a.src.endsWith(src) || a.error) a.src = src // after an error, load the file again
     a.muted = true
     set('loading')
   } else {
@@ -69,7 +81,41 @@ export function stopAudio() {
   if (state !== 'idle') set('idle')
 }
 
+/** A whole recording, from a saved place to its end. Call from a tap handler, like playClip. */
+export const playTrack = (src: string, from = 0) => playClip(src, { start: from, end: Infinity })
+
 export const audioState = () => state
+export const audioSrc = () => current
+export const audioEnded = (src: string) => endedSrc === src
+export const audioTime = () => el?.currentTime ?? 0
+export const audioDuration = () => (el && Number.isFinite(el.duration) ? el.duration : null)
+
+const lengths = new Map<string, Promise<number>>()
+/** Length of a recording in seconds, from its metadata only. Rejects on error or after 15 s; a failure is tried again next time. */
+export function trackLength(src: string): Promise<number> {
+  let p = lengths.get(src)
+  if (!p) {
+    p = new Promise<number>((resolve, reject) => {
+      const probe = new Audio()
+      const done = (n: number) => {
+        clearTimeout(timer)
+        probe.onloadedmetadata = probe.onerror = null
+        probe.removeAttribute('src') // drop the connection
+        probe.load()
+        if (Number.isFinite(n)) resolve(n)
+        else reject(new Error(`No length for ${src}`))
+      }
+      const timer = setTimeout(() => done(NaN), 15_000)
+      probe.preload = 'metadata'
+      probe.onloadedmetadata = () => done(probe.duration)
+      probe.onerror = () => done(NaN)
+      probe.src = src
+    })
+    lengths.set(src, p)
+    p.catch(() => lengths.delete(src))
+  }
+  return p
+}
 export function subscribeAudio(l: () => void) {
   listeners.add(l)
   return () => void listeners.delete(l)

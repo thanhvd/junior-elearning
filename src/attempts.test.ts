@@ -113,6 +113,32 @@ describe('submit', () => {
   })
 })
 
+describe('timed rounds', () => {
+  const timed = createDraft('p1', mockTest1, 1000, undefined, 'timed')
+
+  it('time-up records the deadline as the submit time, with mode and reason', () => {
+    const { b, store } = device(timed)
+    const res = submit(store, timed, mockTest1, timed.deadlineAt! + 90_000, 'time-up') as { record: AttemptRecord }
+    expect(res.record).toMatchObject({ mode: 'timed', reason: 'time-up', deadlineAt: 2_401_000, submittedAt: 2_401_000 })
+    expect(res.record.audioIssue).toBeUndefined()
+    expect(onDevice(b, draftKey('p1', mockTest1.testId))).toMatchObject({ status: 'submitted', submittedAt: 2_401_000 })
+  })
+
+  it('a round with a recording error is marked, and an untimed finish says so', () => {
+    const d = applyAction(createDraft('p1', mockTest1, 0, undefined, 'untimed'), { type: 'audio', groupId: 'M1.L1', at: 70, error: true }, mockTest1, 1)
+    expect(buildRecord(d, mockTest1, 5)).toMatchObject({ mode: 'untimed', reason: 'finished', audioIssue: true, submittedAt: 5 })
+    expect(buildRecord(swapped, c, 5)).toMatchObject({ mode: 'untimed', reason: 'finished' })
+  })
+
+  it('Finish then time-up on the same round makes one record (T18)', () => {
+    const { b, store } = device(timed)
+    expect(submit(store, timed, mockTest1, timed.deadlineAt! - 1)).toMatchObject({ saved: true })
+    expect(submit(store, timed, mockTest1, timed.deadlineAt!, 'time-up')).toBe('stale')
+    expect(records(b)).toHaveLength(1)
+    expect(onDevice(b, attemptKey('p1', timed.attemptId))).toMatchObject({ reason: 'finished', submittedAt: timed.deadlineAt! - 1 })
+  })
+})
+
 describe('history', () => {
   it('lists only this player’s rounds, newest first', () => {
     const { store } = device()

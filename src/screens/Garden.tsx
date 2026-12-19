@@ -70,7 +70,7 @@ export function Garden(props: {
                 <b>{c.title}</b>
                 <small>
                   {d
-                    ? `${totalProgress(c, d)}/${total} answered`
+                    ? `${totalProgress(c, d)}/${total} answered${d.deadlineAt ? ` · ${Math.max(0, Math.ceil((d.deadlineAt - Date.now()) / 60_000))} min left` : ''}`
                     : `${total} questions · ${c.timeLimitMin ? `${c.timeLimitMin} min or no timer` : 'No timer'}`}
                 </small>
               </div>
