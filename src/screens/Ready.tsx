@@ -6,7 +6,10 @@ import { Dialog } from '../ui/index.tsx'
 
 type Check = 'not-yet' | 'checking' | 'ok' | 'failed'
 
-/** Plays the speaker test to its end while every recording of the test loads its length. Call from a tap. */
+/**
+ * Plays the speaker test to its end while every recording of the test loads its length. Call from a tap.
+ * A recording that fails blocks the start; one that gives no answer does not (iOS), as its player has its own Try again.
+ */
 function soundCheck(c: Content): Promise<boolean> {
   const played = new Promise<boolean>((resolve) => {
     let started = false
@@ -21,7 +24,7 @@ function soundCheck(c: Content): Promise<boolean> {
   })
   playTrack(c.soundCheck!, 0)
   const tracks = [...new Set(c.groups.flatMap((g) => (g.audio ? [g.audio.src] : [])))]
-  return Promise.all([played, ...tracks.map((src) => trackLength(src).then(() => true, () => false))]).then((r) => r.every(Boolean))
+  return Promise.all([played, ...tracks.map((src) => trackLength(src).then(() => true, (e: Error) => e.message === 'timeout'))]).then((r) => r.every(Boolean))
 }
 
 /** Before a new round of a practice test: what is in it, timer or not, and a sound check. */

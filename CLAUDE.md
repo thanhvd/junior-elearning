@@ -2,7 +2,7 @@
 
 Family-use static web app so a Grade 1 child can revise English, Speaking and Science for the term-1 exam (school year 2026–2027). Parents review results. No server, no accounts, no AI, no microphone.
 
-**Status:** Phase 1 app code in `src/` (profiles, storage, games, scoring, history), deployed as a static site — see `deploy/README.md`. Later phases are planning + HTML prototypes.
+**Status:** Phases 1–2 app code in `src/` (profiles, storage, games, three practice tests with timer and full-track audio, per-section results, history per test), static site — see `deploy/README.md`. Later phases are planning + HTML prototypes.
 
 ## Where things are
 
@@ -51,5 +51,5 @@ React + TypeScript + Vite. Content as JSON validated by schema at build time. Pi
 ## Privacy
 
 - Never publish `docs/` source files (PDF, DOCX, mock-test folders, unused MP3s) to a public repo or host. Build only bundles the approved content.
-- The built app is hosted publicly at https://junior-elearning.thanhvu.work with `noindex` + `robots.txt` (parent's decision). Its bundle holds the answer keys and the pictures/MP3s the app uses. Re-check this decision whenever a phase adds content (e.g. Phase 2's four tracks). Deploy: `deploy/README.md`, `scripts/deploy.sh`.
+- The built app is hosted publicly at https://junior-elearning.thanhvu.work with `noindex` + `robots.txt` (parent's decision). Its bundle holds the answer keys and the pictures/MP3s the app uses. Re-check this decision whenever a phase adds content (re-checked for Phase 2's four tracks: kept public, `dist/content` holds only the files the content uses). Deploy: `deploy/README.md`, `scripts/deploy.sh`.
 - Store only display name + avatar. No analytics, nothing sent off-device.

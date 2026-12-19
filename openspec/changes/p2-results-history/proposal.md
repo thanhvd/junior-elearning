@@ -20,6 +20,7 @@ Tương ứng phần kết quả/lịch sử của task 2.8 và task 2.9 trong `
 <!-- Không có -->
 
 ### Modified Capabilities
+- `test-start`: bài nghe không trả lời trong 15 giây không khóa "Start test" khi mẫu loa đã phát hết (iOS, design D5).
 - `results-history`: màn kết quả theo phần, điểm quy đổi tham khảo, phần không chấm, hết giờ, chế độ, sự cố âm thanh; chi tiết từng task có câu hỏi và tranh; My results theo bài với "Round N" riêng từng bài.
 
 ## Impact

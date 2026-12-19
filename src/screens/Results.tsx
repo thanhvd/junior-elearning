@@ -2,6 +2,7 @@ import { useState } from 'react'
 import type { AttemptRecord } from '../attempts.ts'
 import type { Content } from '../content/types.ts'
 import { progress, totalItems, totalProgress, type Draft } from '../session.ts'
+import { practiceScore } from '../scoring.ts'
 import { Icon } from '../ui/index.tsx'
 import { subjectName } from './Garden.tsx'
 
@@ -67,6 +68,11 @@ export function CheckAnswers(props: { content: Content; draft: Draft; onOpen: (s
   )
 }
 
+// Records without a title are Phase 1 Discovery Garden rounds; records without a mode had no timer.
+const isGame = (r: AttemptRecord) => r.testId === 'discovery-garden'
+const titleOf = (r: AttemptRecord) => r.title ?? 'Discovery Garden'
+const modeOf = (r: AttemptRecord) => (r.mode === 'timed' && r.deadlineAt ? `${Math.round((r.deadlineAt - r.startedAt) / 60000)} min` : 'No timer')
+
 /** Screen 09. Everything comes from the saved record, never from the current content. */
 export function Results(props: {
   record: AttemptRecord
@@ -80,14 +86,15 @@ export function Results(props: {
 }) {
   const { record: r } = props
   const s = r.score
+  const english = !isGame(r) && r.groups.every((g) => g.subject === 'english')
   return (
     <section className="card stack">
       <div className="between">
         <div>
           <p className="kicker">
-            Round {props.round} · {when(r.submittedAt)}
+            {isGame(r) ? '' : `${titleOf(r)} · `}Round {props.round} · {when(r.submittedAt)}
           </p>
-          <h2>{s.correct === s.total ? 'Great job! You got them all right!' : 'Let’s check your answers!'}</h2>
+          <h2>{r.reason === 'time-up' ? 'Time’s up!' : s.correct === s.total ? 'Great job! You got them all right!' : 'Let’s check your answers!'}</h2>
         </div>
         <button type="button" onClick={props.onHistory}>
           <Icon name="clock" /> My results
@@ -106,27 +113,53 @@ export function Results(props: {
           {s.correct}/{s.total}
         </div>
         <div>
-          <b>
-            {Object.entries(s.sections ?? s.subjects ?? {})
-              .map(([name, t]) => `${s.sections ? name : subjectName(name)} ${t.correct}/${t.total}`)
-              .join(' · ')}
-          </b>
+          {isGame(r) ? (
+            <b>
+              {Object.entries(s.sections ?? s.subjects ?? {})
+                .map(([name, t]) => `${s.sections ? name : subjectName(name)} ${t.correct}/${t.total}`)
+                .join(' · ')}
+            </b>
+          ) : (
+            <>
+              {Object.entries(s.sections ?? {}).map(([name, t]) => (
+                <b key={name} className="block">
+                  {name} {t.correct}/{t.total}
+                  {english && ` · ${practiceScore(t.correct, t.total)}/10`}
+                </b>
+              ))}
+              {r.notAssessed?.map((name) => (
+                <b key={name} className="block">
+                  {name} · Not assessed
+                </b>
+              ))}
+            </>
+          )}
           <p>
             {s.wrong} to practise · {s.blank} skipped
           </p>
         </div>
       </div>
+      {!isGame(r) && (
+        <p>
+          {modeOf(r)} · Took {Math.ceil((r.submittedAt - r.startedAt) / 60000)} min
+        </p>
+      )}
+      {english && <p>Practice scores only.</p>}
+      {r.audioIssue && <p className="error">There was a sound problem. This is not a standard test result.</p>}
       <div>
-        {r.groups.map((g) => (
+        {r.groups.map((g, gi) => (
           <details key={g.id}>
             <summary>
-              {g.title}
+              {gi + 1}. {g.title}
               <b>
                 {g.rows.filter((x) => x.status === 'correct').length}/{g.rows.length}
               </b>
             </summary>
             {g.rows.map((row, i) => (
               <div key={i} className="answer">
+                {row.image && (
+                  <img src={row.image} alt={`Picture for question ${i + 1}`} onError={(e) => (e.currentTarget.hidden = true)} />
+                )}
                 <div className={row.status === 'correct' ? 'good' : 'bad'}>
                   <Icon name={row.status === 'correct' ? 'check' : 'close'} />
                   {row.label} · {row.given ?? 'Skipped'}
@@ -149,7 +182,7 @@ export function Results(props: {
   )
 }
 
-/** Screen 10: this player's rounds, newest first. */
+/** Screen 10: this player's rounds of every test, newest first. */
 export function History(props: { list: { record: AttemptRecord; round: number }[]; onOpen: (i: number) => void; onHome: () => void }) {
   return (
     <section className="card stack">
@@ -163,9 +196,11 @@ export function History(props: { list: { record: AttemptRecord; round: number }[
       {props.list.map(({ record, round }, i) => (
         <button key={record.attemptId} type="button" className="person round" onClick={() => props.onOpen(i)}>
           <span>
-            Round {round}
+            {titleOf(record)} · Round {round}
             <br />
-            <small>{when(record.submittedAt)}</small>
+            <small>
+              {[when(record.submittedAt), !isGame(record) && modeOf(record), record.reason === 'time-up' && 'Time’s up'].filter(Boolean).join(' · ')}
+            </small>
           </span>
           <b>
             {record.score.correct}/{record.score.total}

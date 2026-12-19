@@ -3,7 +3,7 @@ import { discoveryGarden as c, mockTest1, mockTest2, scienceMiniTest } from './c
 import { keyAnswers } from './content/check.ts'
 import type { Content, GroupAnswer, SpellGroup } from './content/types.ts'
 import { applyAction, createDraft, type Action } from './session.ts'
-import { joinTiles, score } from './scoring.ts'
+import { joinTiles, practiceScore, score } from './scoring.ts'
 
 const tiles = (w: string) => ({ 'M2-RW2-02': [...w].map((l) => `tile-${l}`) })
 const allRight: Record<string, GroupAnswer> = {
@@ -132,5 +132,16 @@ describe('scoring the practice tests', () => {
     const k = (keyAnswers(mockTest1)['M1.R6'] as Record<string, string>)
     const s = score(mockTest1, { 'M1.R6': { ...k, 'M1.R6.04': k['M1.R6.05'], 'M1.R6.05': k['M1.R6.04'] } }).groups['M1.R6']
     expect(s).toEqual(['correct', 'correct', 'correct', 'wrong', 'wrong'])
+  })
+})
+
+describe('practice score out of 10', () => {
+  it('rounds each section to one decimal, the same as exact half-up rounding', () => {
+    expect([practiceScore(31, 38), practiceScore(32, 33), practiceScore(8, 10), practiceScore(0, 38)]).toEqual(['8.2', '9.7', '8.0', '0.0'])
+    for (const t of [10, 33, 38])
+      for (let c = 0; c <= t; c++) {
+        const tenths = Math.floor((200 * c + t) / (2 * t)) // exact: round(100c/t) half up, in integers
+        expect(practiceScore(c, t)).toBe(`${Math.floor(tenths / 10)}.${tenths % 10}`)
+      }
   })
 })

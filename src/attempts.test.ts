@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { discoveryGarden as c, mockTest1, scienceMiniTest } from './content/index.ts'
+import { discoveryGarden as c, mockTest1, mockTest2, scienceMiniTest } from './content/index.ts'
 import { attemptKey, buildRecord, isSubmitted, listAttempts, saveAgain, submit, type AttemptRecord } from './attempts.ts'
 import { fakeBackend } from './fake-backend.ts'
 import { applyAction, createDraft, draftKey, type Action, type Draft } from './session.ts'
@@ -62,7 +62,20 @@ describe('submitted record for the practice tests', () => {
     expect(r.score.sections).toEqual({ Listening: { correct: 0, total: 10 }, 'Reading & Writing': { correct: 2, total: 38 } })
 
     const typed = buildRecord(applyAction(createDraft('p1', scienceMiniTest, 0), { type: 'type', groupId: 'S.C1', itemId: 'S.C1.01', text: ' Wood ' }, scienceMiniTest, 1), scienceMiniTest, 2)
-    expect(typed.groups.find((g) => g.id === 'S.C1')!.rows[0]).toEqual({ label: 'Question 1', given: ' Wood ', answer: 'wood', status: 'correct' })
+    expect(typed.groups.find((g) => g.id === 'S.C1')!.rows[0]).toMatchObject({ label: 'Question 1', given: ' Wood ', answer: 'wood', status: 'correct' })
+  })
+})
+
+describe('snapshot for reading back without the content (D1)', () => {
+  it('keeps the test title, unscored parts, sections and item picture paths', () => {
+    const r = buildRecord(createDraft('p1', mockTest2, 0), mockTest2, 5)
+    expect(r).toMatchObject({ title: 'Mock Test 2', notAssessed: ['Speaking'] })
+    const g = r.groups.find((x) => x.id === 'M2.R3')!
+    expect(g.section).toBe('Reading & Writing')
+    expect(g.rows[2].image).toBe('/content/mock-test-2/r3-3.jpg')
+    expect(JSON.stringify(r)).not.toMatch(/base64|data:/)
+    expect(buildRecord(swapped, c, 5)).toMatchObject({ title: 'Discovery Garden' })
+    expect(buildRecord(swapped, c, 5).notAssessed).toBeUndefined()
   })
 })
 
@@ -155,5 +168,21 @@ describe('history', () => {
     ])
     expect(list[0].record.parentAttemptId).toBe(swapped.attemptId)
     expect(listAttempts(store, 'p3')).toEqual([])
+  })
+
+  it('counts rounds per test, newest first, and still lists Phase 1 records without a title', () => {
+    const { store } = device()
+    const old = buildRecord(swapped, c, 10)
+    delete old.title
+    store.write(attemptKey('p1', old.attemptId), old)
+    const m1a = createDraft('p1', mockTest1, 0)
+    const m1b = createDraft('p1', mockTest1, 0)
+    store.write(attemptKey('p1', m1b.attemptId), buildRecord(m1b, mockTest1, 30))
+    store.write(attemptKey('p1', m1a.attemptId), buildRecord(m1a, mockTest1, 20))
+    expect(listAttempts(store, 'p1').map((x) => [x.record.testId, x.round, x.record.attemptId])).toEqual([
+      ['mock-test-1', 2, m1b.attemptId],
+      ['mock-test-1', 1, m1a.attemptId],
+      ['discovery-garden', 1, old.attemptId],
+    ])
   })
 })

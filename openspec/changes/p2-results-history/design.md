@@ -31,7 +31,7 @@ interface AttemptRecord { …; title?: string; notAssessed?: string[]
 - Dòng đầu: đề thi thử `"{title} · Round N · {when}"`; Discovery Garden giữ `"Round N · {when}"` (phân biệt bằng `record.testId === 'discovery-garden'`, cùng nhánh với Stage).
 - Tiêu đề: `reason === 'time-up'` → "Time’s up!"; đúng hết → "Great job! You got them all right!"; còn lại "Let’s check your answers!".
 - Phần: Discovery Garden giữ một dòng "English 3/11 · Science 4/4". Đề thi thử: một dòng mỗi phần; đề English (mọi nhóm `subject === 'english'`) thêm `" · " + (10 * c / t).toFixed(1) + "/10"` và câu "Practice scores only."; rồi mỗi phần trong `notAssessed` một dòng "Speaking · Not assessed".
-- Dòng phụ: `"{40 min | No timer} · {n} min"` với `n = ceil((submittedAt - startedAt) / 60000)`; `audioIssue` → "There was a sound problem. This is not a standard test result."
+- Dòng phụ: `"{40 min | No timer} · Took {n} min"` với `n = ceil((submittedAt - startedAt) / 60000)` (chữ "Took" thêm khi làm: "40 min · 40 min" khó đọc với phụ huynh; "40 min" lấy từ `deadlineAt - startedAt` của bản ghi, không cứng); "Practice scores only." là một dòng riêng; `audioIssue` → "There was a sound problem. This is not a standard test result."
 - Chi tiết: `<details>` cho mỗi chặng, `summary` = `"{i+1}. {title}"` + điểm chặng; mỗi dòng có tranh nhỏ (`<img alt="Picture for question n">`, 64 px), nhãn, câu trả lời, "Well done!" / "Answer · …" như Phase 1.
 - Một hàm thuần `practiceScore(c, t)` để test làm tròn (31/38 → "8.2", 32/33 → "9.7", 8/10 → "8.0").
 
@@ -44,6 +44,16 @@ interface AttemptRecord { …; title?: string; notAssessed?: string[]
 - `acceptance.md` trong change này: bảng T01–T24 của PHASE-2 §8, mỗi dòng ghi cách kiểm (tên test Vitest/Playwright hoặc "thủ công") và kết quả; các ca chưa chạy được bằng máy (iPhone, loa thật, thử với bé) ghi "chờ thủ công", không chặn archive.
 - Rà lại quyết định công bố (design D9 của `p2-test-content`) trước khi deploy: `dist/content/` chỉ gồm thư mục của bốn bài và `sound-check.mp3`; không có `docs/`, PDF, DOCX hay MP3 không dùng; `robots.txt` và `X-Robots-Tag` vẫn có (`scripts/deploy.sh --check`).
 - `CLAUDE.md`: dòng Status ghi Phase 2 đã có trong `src/` và dòng Privacy ghi đã rà lại với bốn track ở Phase 2.
+
+### D5. "Test my sound" không chặn bé trên iOS
+
+Rủi ro: Get ready đọc metadata từng track bằng `Audio` riêng `preload='metadata'`; iOS Safari có thể không bao giờ tải metadata cho phần tử không phát, kiểm tra thất bại sau 15 giây và đề English không bắt đầu được.
+
+Chọn (thay đổi nhỏ nhất, giữ T04):
+- `trackLength` gọi `probe.load()` ngay sau khi đặt `src`; Ready gọi trong cử chỉ chạm nên iOS được yêu cầu tải ngay.
+- `trackLength` từ chối với `'error'` (tệp lỗi thật: sự kiện `error`) hoặc `'timeout'` (15 giây không trả lời). Get ready: mẫu loa phải phát hết như cũ; track `error` vẫn khóa "Start test" (T04 "tệp lỗi"); track `timeout` không khóa — bộ phát cả track đã có đường lỗi/"Try again" riêng và ghi `audioIssue`.
+
+Thay thế: bỏ hẳn kiểm tra track (mất T04 "tệp lỗi"), hoặc chỉ dựa vào mẫu loa và kiểm track nền (phức tạp hơn). Chờ tối đa 15 giây vẫn còn khi iOS im lặng; chấp nhận vì sau `load()` trong cử chỉ ca này hiếm. Spec delta: `specs/test-start/spec.md`.
 
 ## Risks / Trade-offs
 

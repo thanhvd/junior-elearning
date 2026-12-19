@@ -91,25 +91,29 @@ export const audioTime = () => el?.currentTime ?? 0
 export const audioDuration = () => (el && Number.isFinite(el.duration) ? el.duration : null)
 
 const lengths = new Map<string, Promise<number>>()
-/** Length of a recording in seconds, from its metadata only. Rejects on error or after 15 s; a failure is tried again next time. */
+/**
+ * Length of a recording in seconds, from its metadata only. Rejects with 'error' when the file fails, or 'timeout' when
+ * no answer came in 15 s (iOS may never load metadata for a quiet element). A failure is tried again next time.
+ */
 export function trackLength(src: string): Promise<number> {
   let p = lengths.get(src)
   if (!p) {
     p = new Promise<number>((resolve, reject) => {
       const probe = new Audio()
-      const done = (n: number) => {
+      const done = (n: number, why = 'error') => {
         clearTimeout(timer)
         probe.onloadedmetadata = probe.onerror = null
         probe.removeAttribute('src') // drop the connection
         probe.load()
         if (Number.isFinite(n)) resolve(n)
-        else reject(new Error(`No length for ${src}`))
+        else reject(new Error(why))
       }
-      const timer = setTimeout(() => done(NaN), 15_000)
+      const timer = setTimeout(() => done(NaN, 'timeout'), 15_000)
       probe.preload = 'metadata'
       probe.onloadedmetadata = () => done(probe.duration)
       probe.onerror = () => done(NaN)
       probe.src = src
+      probe.load() // iOS may ignore preload; inside a tap this asks for the file straight away
     })
     lengths.set(src, p)
     p.catch(() => lengths.delete(src))

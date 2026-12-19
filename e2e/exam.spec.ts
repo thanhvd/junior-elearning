@@ -116,6 +116,22 @@ test.describe('Get ready', () => {
     expect(await draftKeys(page)).toEqual([])
   })
 
+  test('iOS: a recording that never answers does not block Start test once the speaker test played (D5)', async ({ page }) => {
+    await page.clock.install()
+    await page.reload()
+    await page.getByRole('button', { name: 'Mây' }).click()
+    await page.route('**/task-1.mp3', () => {}) // no answer at all, as when iOS never loads the metadata
+    await card(page, 'Mock Test 1').click()
+    await ready(page).getByRole('button', { name: 'Test my sound' }).click()
+    await expect(ready(page).getByRole('button', { name: 'Listen…' })).toBeDisabled()
+    await page.clock.fastForward('00:16') // the probe gives up after 15 s
+    await expect(ready(page)).toContainText('If you heard the voice, you’re ready.', { timeout: 20_000 })
+    await ready(page).getByRole('button', { name: 'Start test' }).click()
+    await expect(page.getByRole('button', { name: 'All tasks' })).toBeVisible()
+    expect(await draftKeys(page)).toHaveLength(1)
+    await page.unrouteAll({ behavior: 'ignoreErrors' })
+  })
+
   test('Science has no timer and no sound check; a round in progress opens straight away', async ({ page }) => {
     await card(page, 'Science Mini Test').click()
     await expect(ready(page)).toContainText('Take your time. You can come back later.')

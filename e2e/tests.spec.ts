@@ -198,7 +198,8 @@ test.describe('Practice tests on the garden', () => {
     expect(await attempts(page)).toEqual([])
     await finishTest(page)
     await expect(page.locator('.score')).toHaveText('3/48')
-    await expect(page.getByText('Listening 2/10 · Reading & Writing 1/38')).toBeVisible()
+    await expect(page.getByText('Listening 2/10 · 2.0/10')).toBeVisible()
+    await expect(page.getByText('Reading & Writing 1/38 · 0.3/10')).toBeVisible()
     await expect(page.getByText('0 to practise · 45 skipped')).toBeVisible()
 
     // Another test in progress does not count: Try again starts Mock Test 1, Mock Test 2 is kept
@@ -492,7 +493,7 @@ test.describe('Science', () => {
     await page.getByRole('button', { name: 'All tasks' }).click()
     await finishTest(page)
     await expect(page.locator('.score')).toHaveText('4/30')
-    await expect(page.getByText('Living things 4/9 · Sound 0/11 · Materials 0/10')).toBeVisible()
+    for (const t of ['Living things 4/9', 'Sound 0/11', 'Materials 0/10']) await expect(page.getByText(t, { exact: true })).toBeVisible()
 
     await page.getByRole('button', { name: 'Try again' }).click()
     await getReady(page)
@@ -525,7 +526,8 @@ test.describe('Whole tests by taps and typing alone', () => {
     await expect(dialog(page)).toContainText('All questions answered. Once you finish, you can’t change your answers.')
     await dialog(page).getByRole('button', { name: 'Finish', exact: true }).click()
     await expect(page.locator('.score')).toHaveText('48/48')
-    await expect(page.getByText('Listening 10/10 · Reading & Writing 38/38')).toBeVisible()
+    await expect(page.getByText('Listening 10/10 · 10.0/10')).toBeVisible()
+    await expect(page.getByText('Reading & Writing 38/38 · 10.0/10')).toBeVisible()
   })
 })
 
@@ -549,15 +551,10 @@ test('T22: a choice and a write item by keyboard alone', async ({ page }) => {
 for (const [width, height] of [[360, 800], [390, 844], [768, 1024], [1366, 768]]) {
   test(`layout ${width}x${height}: one item of each new kind fits`, async ({ page }, info) => {
     await page.setViewportSize({ width, height })
-    await newPlayer(page, 'Minh Nguyệt')
-    await page.screenshot({ path: info.outputPath('garden.png'), fullPage: true })
-    await open(page, 'Mock Test 1')
-    for (const [n, name] of [[3, 'choice'], [4, 'letters'], [6, 'write'], [7, 'words'], [8, 'match-answers'], [9, 'yes-no']] as const) {
-      await task(page, n)
-      await expect(nextButton(page)).toBeVisible()
+    const fits = async (name: string) => {
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true)
       const small = await page.evaluate(() =>
-        [...document.querySelectorAll('button')].filter((b) => {
+        [...document.querySelectorAll('button, summary')].filter((b) => {
           const r = b.getBoundingClientRect()
           return r.width > 0 && (r.width < 48 || r.height < 48)
         }).length,
@@ -565,8 +562,27 @@ for (const [width, height] of [[360, 800], [390, 844], [768, 1024], [1366, 768]]
       expect(small).toBe(0)
       await page.screenshot({ path: info.outputPath(`${name}.png`), fullPage: true })
     }
+    await newPlayer(page, 'Minh Nguyệt')
+    await fits('garden')
+    await card(page, 'Mock Test 1').click()
+    await expect(page.getByRole('dialog', { name: 'Get ready' }).getByRole('button', { name: 'Start test' })).toBeInViewport()
+    await fits('get-ready')
+    await getReady(page)
+    for (const [n, name] of [[3, 'choice'], [4, 'letters'], [6, 'write'], [7, 'words'], [8, 'match-answers'], [9, 'yes-no']] as const) {
+      await task(page, n)
+      await expect(nextButton(page)).toBeVisible()
+      await fits(name)
+    }
     // Nine tasks: Finish test must still be on screen without scrolling.
     await page.getByRole('button', { name: 'All tasks' }).click()
     await expect(dialog(page).getByRole('button', { name: 'Finish test' })).toBeInViewport({ ratio: 1 })
+    await fits('check')
+    await finishTest(page)
+    await page.locator('summary', { hasText: /^9\. / }).click()
+    await expect(page.getByRole('button', { name: 'Try again' })).toBeVisible()
+    await fits('results')
+    await page.getByRole('button', { name: 'My results' }).click()
+    await expect(page.locator('.round')).toContainText('Mock Test 1 · Round 1')
+    await fits('history')
   })
 }

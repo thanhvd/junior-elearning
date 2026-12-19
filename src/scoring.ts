@@ -87,3 +87,6 @@ export function score(content: Content, answers: Record<string, GroupAnswer>): S
   }
   return s
 }
+
+/** Practice score of one English section out of 10, one decimal: 31/38 → "8.2". Never a combined score. */
+export const practiceScore = (correct: number, total: number) => (Math.round((100 * correct) / total) / 10).toFixed(1)

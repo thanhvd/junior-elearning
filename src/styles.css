@@ -164,10 +164,12 @@ h3 { font-size: 22px; font-weight: 900; }
 .score { font-size: clamp(36px, 5vw, 44px); line-height: 1.3; font-weight: 900; color: var(--green); white-space: nowrap; }
 details { border: 2px solid var(--border); border-radius: 18px; padding: 4px 18px; margin: 12px 0; }
 summary { cursor: pointer; min-height: 48px; display: flex; align-items: center; gap: 10px; font-weight: 800; }
-summary b { margin-left: auto; color: var(--green); }
+summary b { margin-left: auto; color: var(--green); white-space: nowrap; }
 .answer { padding: 11px 0; border-top: 1px solid var(--border); font-size: 16px; display: grid; gap: 2px; }
 .answer > div { display: flex; align-items: center; gap: 8px; }
 .answer small { color: var(--soft); padding-left: 31px; }
+.answer img { width: 64px; height: 64px; object-fit: contain; border-radius: 10px; background: #f7fafc; }
+.summary .block { display: block; }
 .good { color: #007957; }
 .bad { color: var(--warn); }
 .person b { white-space: nowrap; }

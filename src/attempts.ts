@@ -29,7 +29,11 @@ export interface AttemptRecord {
   answers: Record<string, GroupAnswer>
   /** `sections` since Phase 2; Phase 1 records have `subjects` (english / science) instead. */
   score: Tally & { wrong: number; blank: number; sections?: Record<string, Tally>; subjects?: Record<string, Tally> }
-  groups: { id: string; title: string; subject: string; rows: ReviewRow[] }[]
+  /** Since Phase 2; older records are Discovery Garden. */
+  title?: string
+  notAssessed?: string[]
+  /** `section` and row `image` (a path, never picture data) since Phase 2. */
+  groups: { id: string; title: string; subject: string; section?: string; rows: (ReviewRow & { image?: string })[] }[]
 }
 
 export type SubmitReason = 'finished' | 'time-up'
@@ -88,7 +92,18 @@ export function buildRecord(d: Draft, content: Content, now: number, reason: Sub
     ...(Object.values(d.audio ?? {}).some((t) => t.errors) ? { audioIssue: true as const } : {}),
     answers: d.answers,
     score: totals,
-    groups: content.groups.map((g) => ({ id: g.id, title: g.title, subject: g.subject, rows: rows(g, d.answers[g.id], groups[g.id]) })),
+    title: content.title,
+    ...(content.notAssessed ? { notAssessed: content.notAssessed } : {}),
+    groups: content.groups.map((g) => ({
+      id: g.id,
+      title: g.title,
+      subject: g.subject,
+      section: g.section,
+      rows: rows(g, d.answers[g.id], groups[g.id]).map((row, i) => {
+        const image = (g.items[i] as { image?: string }).image
+        return image ? { ...row, image } : row
+      }),
+    })),
   }
 }
 
@@ -125,13 +140,13 @@ export function saveAgain(store: Store, r: AttemptRecord): boolean {
 
 export const isSubmitted = (store: Store, d: Draft) => store.read(attemptKey(d.profileId, d.attemptId)) !== null
 
-/** This player's rounds, newest first. */
+/** This player's rounds of every test, newest first; rounds are counted per test. */
 export function listAttempts(store: Store, profileId: string): { record: AttemptRecord; round: number }[] {
   return store
     .keys(`${profileId}:attempt:`)
     .map((k) => store.read<AttemptRecord>(k))
     .filter((r): r is AttemptRecord => r?.profileId === profileId && typeof r.submittedAt === 'number' && Array.isArray(r.groups))
     .sort((a, b) => a.submittedAt - b.submittedAt)
-    .map((record, i) => ({ record, round: i + 1 }))
+    .map((record, i, all) => ({ record, round: all.slice(0, i + 1).filter((x) => x.testId === record.testId).length }))
     .reverse()
 }
