@@ -6,8 +6,12 @@ import bp from './content/quest.json'
 import { mockTest1, mockTest2, scienceMiniTest } from './content/index.ts'
 import { contentVersion as practiceVersion, lessons } from './content/practice.ts'
 import { checkContent, QUEST_SIZES, questSources, SINGLE_FIELDS, usableItem, usableOral } from './content/check.ts'
-import type { ChoiceGroup, ChoiceItem, Content, Group, Item, OralCard, QuestBanks, QuestBlueprint, QuestSnapshot, QuestStage } from './content/types.ts'
-import type { Seen } from './evidence.ts'
+import type { ChoiceGroup, ChoiceItem, Content, Group, Item, OralCard, QuestBanks, QuestBlueprint, QuestRound, QuestSnapshot, QuestStage, QuestTag } from './content/types.ts'
+import { itemEvents, seenIndex, type Seen } from './evidence.ts'
+import type { AttemptRecord } from './attempts.ts'
+import type { Draft } from './session.ts'
+import type { Tally } from './scoring.ts'
+import { newId } from './profiles.ts'
 
 // Shape is checked by checkQuest in content.test.ts, which runs before every build.
 export const questBlueprint = bp as QuestBlueprint
@@ -216,4 +220,95 @@ export function validateQuest(snap: QuestSnapshot, banks: QuestBanks, fileExists
   }
   if (scored !== 73 || rated !== 17) at(`needs 73 scored + 17 rated, has ${scored} + ${rated}`)
   return errors.map((e) => `${e} (${snap.contentVersion})`)
+}
+
+// ---------- Playing a quest (p4-quest-play D1, D3–D5) ----------
+
+/** The open quest of a profile, saved at `draft:garden-quest` before any stage opens. */
+export interface QuestDraft { questId: string; profileId: string; createdAt: number; snapshot: QuestSnapshot }
+export const QUEST_DRAFT = 'garden-quest'
+export const questTestId = (stage: number) => `quest-s${stage}`
+export const stageLabel = (stage: number) => questBlueprint.stages[stage - 1].label
+/** Every picture and MP3 the app bundles is checked by content.test.ts before each build, so the page trusts them. */
+const bundled = () => true
+
+/** A new quest from this profile's own records. `prev` is the quest it replaces, so its number is never reused. */
+export function newQuest(profileId: string, records: AttemptRecord[], seed: number, now: number, prev?: QuestDraft | null): QuestDraft | { error: string } {
+  const mine = records.filter((r) => r.profileId === profileId)
+  const questNo = Math.max(prev?.snapshot.questNo ?? 0, ...mine.map((r) => r.quest?.questNo ?? 0)) + 1
+  const seen = seenIndex(itemEvents(mine, questBanks.tests))
+  try {
+    const snapshot = buildQuest({ blueprint: questBlueprint, banks: questBanks, questNo, seed, seen, fileExists: bundled })
+    const errors = validateQuest(snapshot, questBanks, bundled)
+    return errors.length ? { error: errors[0] } : { questId: newId(), profileId, createdAt: now, snapshot }
+  } catch (e) {
+    if (e instanceof QuestError) return { error: e.slot }
+    throw e
+  }
+}
+
+const built = new Map<string, Content | QuestRound | { error: string[] }>()
+/** Stage k of the quest as content the play screens take, tagged for its record. Same quest → same object. */
+export function questStage(qd: QuestDraft, k: number): Content | QuestRound | { error: string[] } {
+  const key = `${qd.questId}:${k}`
+  let c = built.get(key)
+  if (!c) {
+    const s = qd.snapshot
+    const raw = stageContent(s, k, questBanks)
+    const st = questBlueprint.stages[k - 1]
+    const quest: QuestTag = { questId: qd.questId, questNo: s.questNo, stage: k, blueprintId: s.blueprintId, seed: s.seed, snapshot: s.stages.find((x) => x.stage === k)! }
+    c = 'error' in raw ? raw
+      : 'cards' in raw ? { testId: questTestId(k), title: st.label, contentVersion: s.contentVersion, groups: [], cards: raw.cards, headings: (st.tasks ?? st.cards ?? []).map((t) => t.title), quest }
+      : { ...raw, quest }
+    built.set(key, c)
+  }
+  return c
+}
+
+const checked = new Map<string, boolean>()
+/** True when the quest no longer passes its checks (an id left the banks…): the map then offers a new quest. */
+export function questBroken(qd: QuestDraft): boolean {
+  if (!checked.has(qd.questId)) checked.set(qd.questId, validateQuest(qd.snapshot, questBanks, bundled).length > 0)
+  return checked.get(qd.questId)!
+}
+
+export interface QuestStatus {
+  stages: { stage: number; label: string; record?: AttemptRecord; draft?: Draft }[]
+  finished: number
+  complete: boolean
+  englishDone: number
+  /** Only once stages 1–4 are all finished. */
+  english?: Tally
+  /** Only once stage 5 is finished. */
+  science?: Tally
+  /** Rated cards of a finished stage 6 / 7. */
+  rated: { lab?: number; talk?: number }
+  /** The stage to suggest: the open one touched last, else the first open one. None when complete. */
+  next?: number
+}
+
+/** Pure: everything about a quest is worked out from its records and drafts, nothing else is stored (D3). */
+export function questStatus(qd: QuestDraft, records: AttemptRecord[], drafts: Record<string, Draft>): QuestStatus {
+  const stages = qd.snapshot.stages.map(({ stage }) => ({
+    stage,
+    label: stageLabel(stage),
+    record: records.find((r) => r.mode === 'quest' && r.profileId === qd.profileId && r.quest?.questId === qd.questId && r.quest.stage === stage),
+    draft: Object.values(drafts).find((d) => d.status === 'in-progress' && d.quest?.questId === qd.questId && d.quest.stage === stage),
+  }))
+  const tally = (list: typeof stages) => ({ correct: list.reduce((n, x) => n + x.record!.score.correct, 0), total: list.reduce((n, x) => n + x.record!.score.total, 0) })
+  const rated = (k: number) => stages[k - 1].record?.cards?.filter((c) => ['own', 'help', 'practice'].includes(c.outcome)).length
+  const eng = stages.slice(0, 4)
+  const open = stages.filter((x) => !x.record)
+  const touched = open.filter((x) => x.draft).sort((a, b) => b.draft!.updatedAt - a.draft!.updatedAt)[0]
+  const englishDone = eng.filter((x) => x.record).length
+  return {
+    stages,
+    finished: stages.length - open.length,
+    complete: open.length === 0,
+    englishDone,
+    ...(englishDone === 4 && { english: tally(eng) }),
+    ...(stages[4].record && { science: tally([stages[4]]) }),
+    rated: { lab: rated(6), talk: rated(7) },
+    next: (touched ?? open[0])?.stage,
+  }
 }

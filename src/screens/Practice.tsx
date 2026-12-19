@@ -3,10 +3,10 @@ import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { audioSrc, audioState, speak, stopAudio, subscribeAudio } from '../audio.ts'
 import type { AttemptRecord, CardRow } from '../attempts.ts'
 import { cardRange, lessonRounds, lessons } from '../content/practice.ts'
-import type { Lesson, OralCard, PracticeRound } from '../content/types.ts'
+import type { Lesson, OralCard, PracticeRound, QuestRound } from '../content/types.ts'
 import { itemStatus } from '../scoring.ts'
 import { outcome, type Action, type ClosedLog, type Draft, type Level, type OralLog, type Outcome } from '../session.ts'
-import { Icon, ZoomPicture } from '../ui/index.tsx'
+import { Dialog, Icon, ZoomPicture } from '../ui/index.tsx'
 import { Game } from './games.tsx'
 import { sourceText, type Progress, type ProgressRow, type Ratio } from '../progress.ts'
 import { when } from './Results.tsx'
@@ -185,7 +185,7 @@ export function RoundPicker(props: { lesson: Lesson; drafts: Record<string, Draf
 }
 
 /** One card: a closed card with Check (two tries) or a spoken card with an example and a rating. */
-export function PracticeCard(props: { round: PracticeRound; draft: Draft; act: (a: Action) => void; onHome: () => void; onFinish: () => void }) {
+export function PracticeCard(props: { round: PracticeRound | QuestRound; draft: Draft; act: (a: Action) => void; onHome: () => void; onFinish: () => void }) {
   const { round, draft, act } = props
   const p = draft.practice!
   const i = p.card
@@ -195,6 +195,8 @@ export function PracticeCard(props: { round: PracticeRound; draft: Draft; act: (
   const out = outcome(card, log)
   const all = round.cards.every((c) => outcome(c, p.log[c.id]))
   const [busy, setBusy] = useState(false)
+  const [confirm, setConfirm] = useState(false)
+  const quest = 'headings' in round
   const head = useRef<HTMLHeadingElement>(null)
   const shown = useRef(-1)
   const opened = !!(log as OralLog | undefined)?.example
@@ -252,14 +254,14 @@ export function PracticeCard(props: { round: PracticeRound; draft: Draft; act: (
     <section className="card stack">
       <div className="between">
         <p className="kicker">
-          {round.title} · Card {i + 1}/{n}
+          {quest && `Garden Quest ${round.quest.questNo} · `}{round.title} · Card {i + 1}/{n}
         </p>
         <button type="button" className="ghost" onClick={props.onHome}>
-          <Icon name="home" /> Home
+          <Icon name="home" /> {quest ? 'Map' : 'Home'}
         </button>
       </div>
       <h2 ref={head} tabIndex={-1} className="card-head">
-        {card.kind === 'closed' ? card.group.instruction : lessonOf(round.lessonId).instruction}
+        {quest ? round.headings[i] : card.kind === 'closed' ? card.group.instruction : lessonOf(round.lessonId).instruction}
       </h2>
       {body}
       <div className="feedback" aria-live="polite">
@@ -280,6 +282,11 @@ export function PracticeCard(props: { round: PracticeRound; draft: Draft; act: (
           {!out && (
             <button type="button" className="ghost" onClick={skip}>
               Skip
+            </button>
+          )}
+          {quest && !all && (
+            <button type="button" className="ghost" onClick={() => setConfirm(true)}>
+              Finish stage
             </button>
           )}
         </div>
@@ -303,6 +310,30 @@ export function PracticeCard(props: { round: PracticeRound; draft: Draft; act: (
               </button>
             )))}
       </div>
+      {confirm && (
+        <Dialog title="Finish stage?" onClose={() => setConfirm(false)}>
+          <p>
+            {(() => {
+              const left = round.cards.filter((c) => !outcome(c, p.log[c.id])).length
+              return `${left} not done. ${left === 1 ? 'It' : 'They'} will be skipped.`
+            })()}
+          </p>
+          <button
+            type="button"
+            className="action"
+            disabled={busy}
+            onClick={() => {
+              setBusy(true)
+              props.onFinish()
+            }}
+          >
+            Finish <Icon name="check" />
+          </button>
+          <button type="button" className="ghost" onClick={() => setConfirm(false)}>
+            Go back
+          </button>
+        </Dialog>
+      )}
     </section>
   )
 }
@@ -419,6 +450,7 @@ export function PracticeResults(props: {
   seeded: boolean
 }) {
   const r = props.record
+  const quest = r.quest
   const cards = r.cards!
   const closed = cards.filter((c) => c.kind === 'closed')
   const oral = cards.filter((c) => c.kind === 'oral')
@@ -437,9 +469,9 @@ export function PracticeResults(props: {
       <div className="between">
         <div>
           <p className="kicker">
-            {r.title} · {rangeText(r.cardRange!)} · Round {props.round} · {when(r.submittedAt)}
+            {quest ? `Garden Quest ${quest.questNo} · ${r.title}` : `${r.title} · ${rangeText(r.cardRange!)} · Round ${props.round}`} · {when(r.submittedAt)}
           </p>
-          <h2>You finished the round!</h2>
+          <h2>{quest ? 'You finished the stage!' : 'You finished the round!'}</h2>
           {props.seeded && (
             <p className="seeds">
               <Icon name="leaf" /> +1 seed
@@ -511,7 +543,7 @@ export function PracticeResults(props: {
           <Icon name="home" /> Home
         </button>
         <button type="button" className="action" onClick={props.onMain}>
-          {props.hasDraft ? 'Continue' : 'Play again'} <Icon name="arr" />
+          {quest ? 'Back to map' : props.hasDraft ? 'Continue' : 'Play again'} <Icon name="arr" />
         </button>
       </div>
     </section>

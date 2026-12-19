@@ -145,6 +145,8 @@ export interface Content {
   /** Parts of the paper the app does not score, e.g. ['Speaking']. */
   notAssessed?: string[]
   groups: Group[]
+  /** A Garden Quest stage (p4-quest-play D2): built from the snapshot, never from the JSON files. */
+  quest?: QuestTag
 }
 
 /** Answers are stored per group. Match/colour/label: key entry -> value. Choice: item id -> option. Write: item id -> typed text. */
@@ -269,6 +271,23 @@ export interface QuestSnapshot {
 }
 
 /** What the quest generator picks from: the fixed tests and the Phase 3 lessons. */
+/** What a stage of a quest carries into its draft and record: the quest and this stage's part of the snapshot. */
+export interface QuestTag {
+  questId: string
+  questNo: number
+  stage: number
+  blueprintId: string
+  seed: number
+  snapshot: QuestSnapshot['stages'][number]
+}
+
+/** Stages 6–7: rated cards with the blueprint title of each card as its heading. */
+export interface QuestRound extends Content {
+  cards: OralCard[]
+  headings: string[]
+  quest: QuestTag
+}
+
 export interface QuestBanks {
   tests: Content[]
   lessons: Lesson[]

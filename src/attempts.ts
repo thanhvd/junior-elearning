@@ -1,5 +1,5 @@
 // Submitted attempts: one immutable record per attemptId, readable without the current content.
-import type { Content, Group, GroupAnswer, MapAnswer, PracticeRound } from './content/types.ts'
+import type { Content, Group, GroupAnswer, MapAnswer, PracticeRound, QuestTag } from './content/types.ts'
 import { cardRange } from './content/practice.ts'
 import { answerText, score, type Status, type Tally } from './scoring.ts'
 import { draftKey, outcome, type ClosedLog, type Draft, type OralLog, type Outcome, type Rater } from './session.ts'
@@ -24,7 +24,7 @@ export interface AttemptRecord {
   startedAt: number
   submittedAt: number
   /** Since Phase 2. Older records have none: show them as no timer, finished. */
-  mode?: 'timed' | 'untimed' | 'practice'
+  mode?: 'timed' | 'untimed' | 'practice' | 'quest'
   deadlineAt?: number
   reason?: SubmitReason
   /** A full-track recording failed at least once in this round. */
@@ -43,6 +43,8 @@ export interface AttemptRecord {
   cardRange?: [number, number]
   sourceAttemptId?: string
   cards?: CardRow[]
+  /** Garden Quest stages (mode 'quest'): the quest, the stage and its part of the snapshot. */
+  quest?: QuestTag
 }
 
 export interface CardRow {
@@ -119,6 +121,7 @@ function cardRows(d: Draft, round: PracticeRound): CardRow[] {
 export function buildRecord(d: Draft, content: Content, now: number, reason: SubmitReason = 'finished'): AttemptRecord {
   const { groups, ...totals } = score(content, d.answers)
   const round = d.practice && 'cards' in content ? (content as PracticeRound) : null
+  const quest = content.quest
   return {
     attemptId: d.attemptId,
     profileId: d.profileId,
@@ -127,7 +130,7 @@ export function buildRecord(d: Draft, content: Content, now: number, reason: Sub
     ...(d.parentAttemptId ? { parentAttemptId: d.parentAttemptId } : {}),
     startedAt: d.startedAt,
     submittedAt: reason === 'time-up' && d.deadlineAt !== undefined ? d.deadlineAt : now,
-    mode: round ? 'practice' : (d.mode ?? 'untimed'),
+    mode: quest ? 'quest' : round ? 'practice' : (d.mode ?? 'untimed'),
     ...(d.deadlineAt !== undefined ? { deadlineAt: d.deadlineAt } : {}),
     reason,
     ...(Object.values(d.audio ?? {}).some((t) => t.errors) ? { audioIssue: true as const } : {}),
@@ -145,13 +148,14 @@ export function buildRecord(d: Draft, content: Content, now: number, reason: Sub
         return image ? { ...row, image } : row
       }),
     })),
-    ...(round && {
+    ...(round && !quest && {
       lessonId: round.lessonId,
       round: round.round,
       cardRange: cardRange(round),
       ...(d.practice!.sourceAttemptId && { sourceAttemptId: d.practice!.sourceAttemptId }),
-      cards: cardRows(d, round),
     }),
+    ...(round && { cards: cardRows(d, round) }),
+    ...(quest && { quest }),
   }
 }
 

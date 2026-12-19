@@ -23,10 +23,11 @@ export function CheckAnswers(props: { content: Content; draft: Draft; onOpen: (s
   const [confirm, setConfirm] = useState(false)
   const [busy, setBusy] = useState(false)
   const left = totalItems(content) - totalProgress(content, draft)
+  const label = content.quest ? 'Finish stage' : 'Finish test'
   if (confirm)
     return (
       <>
-        <h3>Finish test?</h3>
+        <h3>{label}?</h3>
         <p>
           {left === 0 ? 'All questions answered.' : `${left} question${left === 1 ? '' : 's'} left.`} Once you finish, you can’t change your
           answers.
@@ -63,7 +64,7 @@ export function CheckAnswers(props: { content: Content; draft: Draft; onOpen: (s
       <p>{left === 0 ? 'All done! Ready to finish?' : `${left} left. Tap a task to go back.`}</p>
       <div className="dialog-foot">
         <button type="button" className="action" onClick={() => setConfirm(true)}>
-          Finish test <Icon name="arr" />
+          {label} <Icon name="arr" />
         </button>
         <button type="button" className="ghost" onClick={props.onBack}>
           Back
@@ -96,13 +97,14 @@ export function Results(props: {
 }) {
   const { record: r } = props
   const s = r.score
-  const english = !isGame(r) && r.groups.every((g) => g.subject === 'english')
+  const quest = r.quest
+  const english = !isGame(r) && !quest && r.groups.every((g) => g.subject === 'english')
   return (
     <section className="card stack">
       <div className="between">
         <div>
           <p className="kicker">
-            {isGame(r) ? '' : `${titleOf(r)} · `}Round {props.round} · {when(r.submittedAt)}
+            {quest ? `Garden Quest ${quest.questNo} · ${r.title}` : `${isGame(r) ? '' : `${titleOf(r)} · `}Round ${props.round}`} · {when(r.submittedAt)}
           </p>
           <h2>{r.reason === 'time-up' ? 'Time’s up!' : s.correct === s.total ? 'Great job! You got them all right!' : 'Let’s check your answers!'}</h2>
         </div>
@@ -184,7 +186,7 @@ export function Results(props: {
               </div>
             ))}
           </details>
-          {g.rows.some((x) => x.status !== 'correct') && testLinks[g.id] && (
+          {!quest && g.rows.some((x) => x.status !== 'correct') && testLinks[g.id] && (
             <button type="button" className="ghost start" aria-label={`Practise this skill: ${g.title}`} onClick={() => props.onPractise(testLinks[g.id][0])}>
               Practise this skill <Icon name="arr" />
             </button>
@@ -212,7 +214,7 @@ export function Results(props: {
           <Icon name="home" /> Home
         </button>
         <button type="button" className="action" onClick={props.onMain}>
-          {props.hasDraft ? 'Continue' : 'Try again'} <Icon name="arr" />
+          {quest ? 'Back to map' : props.hasDraft ? 'Continue' : 'Try again'} <Icon name="arr" />
         </button>
       </div>
     </section>
@@ -220,10 +222,12 @@ export function Results(props: {
 }
 
 /** Screen 10: this player's rounds of every test, newest first. */
-const FILTERS = ['All', 'Tests', 'Speaking', 'English', 'Science'] as const
+const FILTERS = ['All', 'Tests', 'Speaking', 'English', 'Science', 'Quest'] as const
 type Filter = (typeof FILTERS)[number]
 const area = (r: AttemptRecord) => lessons.find((l) => l.id === r.lessonId)?.area
-const shows = (f: Filter, r: AttemptRecord) => (f === 'All' ? true : f === 'Tests' ? !r.cards : !!r.cards && area(r) === f.toLowerCase())
+const shows = (f: Filter, r: AttemptRecord) =>
+  f === 'All' ? true : f === 'Quest' ? !!r.quest : f === 'Tests' ? !r.cards && !r.quest : !!r.cards && area(r) === f.toLowerCase()
+const RATED = ['own', 'help', 'practice']
 
 export function History(props: { list: Listed[]; onOpen: (i: number) => void; onHome: () => void }) {
   const [filter, setFilter] = useState<Filter>('All')
@@ -247,7 +251,21 @@ export function History(props: { list: Listed[]; onOpen: (i: number) => void; on
       )}
       {props.list.length > 0 && !props.list.some((x) => shows(filter, x.record)) && <p>Nothing here yet.</p>}
       {props.list.map(({ record, round }, i) =>
-        !shows(filter, record) ? null : record.cards ? (
+        !shows(filter, record) ? null : record.quest ? (
+          <button key={record.attemptId} type="button" className="person round" onClick={() => props.onOpen(i)}>
+            <span>
+              Garden Quest {record.quest.questNo} · {record.title}
+              <br />
+              <small>{when(record.submittedAt)}</small>
+            </span>
+            <b>
+              {record.cards
+                ? `${record.cards.filter((c) => RATED.includes(c.outcome)).length}/${record.cards.length} rated`
+                : `${record.score.correct}/${record.score.total}`}
+            </b>
+            <Icon name="arr" />
+          </button>
+        ) : record.cards ? (
           <button key={record.attemptId} type="button" className="person round" onClick={() => props.onOpen(i)}>
             <span>
               {titleOf(record)} · {rangeText(record.cardRange!)} · Round {round}

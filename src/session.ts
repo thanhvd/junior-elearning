@@ -24,6 +24,8 @@ export interface Draft {
   audio?: Record<string, TrackState>
   /** Practice Garden rounds only. Choices in progress stay in `answers`, so the game screens work unchanged. */
   practice?: PracticeState
+  /** Garden Quest stages only (p4-quest-play D1): the quest this stage belongs to. */
+  quest?: { questId: string; stage: number }
 }
 
 export type Rater = 'self' | 'parent'
@@ -89,7 +91,8 @@ export function createDraft(profileId: string, content: Content, now = Date.now(
     stageId: content.groups[0]?.id ?? '', // a round of spoken cards has no groups
     question: 0,
     answers: {},
-    ...('cards' in content ? { practice: { card: 0, rater: 'self' as const, log: {} } } : {}),
+    ...('cards' in content ? { practice: { card: 0, rater: content.quest ? ('parent' as const) : ('self' as const), log: {} } } : {}),
+    ...(content.quest ? { quest: { questId: content.quest.questId, stage: content.quest.stage } } : {}),
   }
 }
 

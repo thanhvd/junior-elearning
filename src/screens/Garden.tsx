@@ -15,7 +15,11 @@ export function Garden(props: {
   onPractice: () => void
   /** Opens the practice round touched last; null when there is none. */
   onContinuePractice: (() => void) | null
+  /** The open (or last) Garden Quest; null before the first one. */
+  quest: { finished: number; complete: boolean } | null
+  onQuest: () => void
 }) {
+  const q = props.quest
   const { player, drafts } = props
   const [content, ...practice] = tests
   const draft = drafts[content.testId] ?? null
@@ -61,6 +65,13 @@ export function Garden(props: {
           Review my answers <Icon name="arr" />
         </button>
       )}
+      <h3>Garden Quest</h3>
+      <div className="banner">
+        <p>{q && !q.complete ? `${q.finished} of 7 stages finished` : 'Seven stages. Play them in any order.'}</p>
+        <button type="button" className="action" onClick={props.onQuest}>
+          {!q ? 'Start quest' : q.complete ? 'New quest' : 'Continue quest'} <Icon name="arr" />
+        </button>
+      </div>
       <h3>Practice Garden</h3>
       <div className="banner">
         <p>Practise words, sentences and science, one card at a time.</p>

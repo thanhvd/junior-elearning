@@ -22,8 +22,9 @@ export function Stage(props: { content: Content; draft: Draft; act: (a: Action) 
   const following = content.groups[index + 1]
   const go = (stageId: string, question: number) => act({ type: 'go', stageId, question })
   // Discovery Garden keeps its game header; the practice tests show the task number as printed in its section.
-  const kicker =
-    content.testId === 'discovery-garden'
+  const kicker = content.quest
+    ? `Garden Quest ${content.quest.questNo} · ${content.title} · Task ${index + 1}`
+    : content.testId === 'discovery-garden'
       ? `Game ${index + 1} of ${content.groups.length} · ${subjectName(g.subject)}`
       : `${content.title} · ${g.section} · Task ${content.groups.filter((x, i) => x.section === g.section && i <= index).length}`
 
@@ -50,7 +51,7 @@ export function Stage(props: { content: Content; draft: Draft; act: (a: Action) 
         <p className="kicker">{kicker}</p>
         {content.testId !== 'discovery-garden' && <Clock deadlineAt={draft.deadlineAt} />}
         <button type="button" className="ghost" onClick={props.onGarden}>
-          <Icon name="home" /> Home
+          <Icon name="home" /> {content.quest ? 'Map' : 'Home'}
         </button>
       </div>
       <div className="between">

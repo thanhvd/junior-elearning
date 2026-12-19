@@ -55,7 +55,7 @@ test('P19 shows a name as plain text and keeps the layout', async ({ page }) => 
 
 test('switching players keeps each child’s work apart; renaming keeps the work', async ({ page }) => {
   await addPlayer(page, 'Mây')
-  await page.getByRole('button', { name: 'Start' }).click()
+  await page.getByRole('button', { name: 'Start', exact: true }).click()
   await page.getByRole('button', { name: 'Dev: fill' }).click()
   await page.getByRole('button', { name: 'Home' }).click()
   await expect(page.getByText('1/15')).toBeVisible()
@@ -64,7 +64,7 @@ test('switching players keeps each child’s work apart; renaming keeps the work
   await page.getByRole('button', { name: 'Add a player' }).click()
   await addPlayer(page, 'Nắng', 'Panda')
   await expect(page.getByText('0/15')).toBeVisible()
-  await expect(page.getByRole('button', { name: 'Start' })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Start', exact: true })).toBeVisible()
 
   await page.getByRole('button', { name: 'Nắng' }).click()
   await page.getByRole('button', { name: 'Switch player' }).click()
@@ -81,7 +81,7 @@ test('switching players keeps each child’s work apart; renaming keeps the work
 
 test('Start, stage cards, Continue and reload all open the right place', async ({ page }) => {
   await addPlayer(page, 'Mây')
-  await page.getByRole('button', { name: 'Start' }).click()
+  await page.getByRole('button', { name: 'Start', exact: true }).click()
   await expect(page.getByRole('heading', { name: 'Listen and Match' })).toBeVisible()
   await expect(page.getByRole('button', { name: 'Question 1' })).toHaveAttribute('aria-current', 'step')
 
@@ -115,7 +115,7 @@ test('P15 keeps playing when the browser refuses to save', async ({ page }) => {
   await page.goto('/?dev')
   await addPlayer(page, 'Mây')
   await expect(page.getByText('This browser can’t save your work.')).toBeVisible()
-  await page.getByRole('button', { name: 'Start' }).click()
+  await page.getByRole('button', { name: 'Start', exact: true }).click()
   await page.getByRole('button', { name: 'Dev: fill' }).click()
   await page.getByRole('button', { name: 'Home' }).click()
   await expect(page.getByText('1/15')).toBeVisible()
@@ -123,7 +123,7 @@ test('P15 keeps playing when the browser refuses to save', async ({ page }) => {
 
 test('P16 a second tab cannot overwrite newer work', async ({ page, context }) => {
   await addPlayer(page, 'Mây')
-  await page.getByRole('button', { name: 'Start' }).click()
+  await page.getByRole('button', { name: 'Start', exact: true }).click()
 
   const other = await context.newPage()
   await other.goto('/?dev')
@@ -147,7 +147,7 @@ test('a damaged saved draft is kept aside and the garden still opens', async ({ 
   })
   await page.reload()
   await page.getByRole('button', { name: 'Mây' }).click()
-  await expect(page.getByRole('button', { name: 'Start' })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Start', exact: true })).toBeVisible()
   const kept = await page.evaluate(() => Object.keys(localStorage).filter((k) => k.includes(':quarantine:')))
   expect(kept).toHaveLength(1)
 })
@@ -183,7 +183,7 @@ for (const [width, height] of [[360, 800], [390, 844], [768, 1024], [1366, 768]]
     await shot('welcome')
     await addPlayer(page, 'Minh Nguyệt')
     await shot('garden')
-    await page.getByRole('button', { name: 'Start' }).click()
+    await page.getByRole('button', { name: 'Start', exact: true }).click()
     const picture = page.getByRole('img', { name: 'A classroom with a teacher and children.' })
     await expect.poll(() => picture.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth)).toBe(1184)
     await expect(page.locator('.profile .name')).toHaveText('Minh Nguyệt')

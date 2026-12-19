@@ -236,3 +236,13 @@ dialog:has(.big-picture) { width: min(96vw, 960px); }
 .progress-row > button { flex: none; margin-left: auto; }
 .filters { display: flex; flex-wrap: wrap; gap: 8px; }
 .task > details + button { margin-bottom: 8px; }
+
+/* Garden Quest map: one column on phones, map beside the continue card on big screens */
+.quest-body { display: grid; gap: 20px; }
+.quest-map { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.quest-stop { width: 100%; justify-content: flex-start; text-align: left; min-height: 64px; border: 2px solid var(--border); box-shadow: none; }
+.quest-stop > span:nth-child(2) { flex: 1; display: grid; min-width: 0; }
+.quest-stop small { color: var(--soft); font-size: 15px; }
+.quest-stop.next { border: 4px solid #e0a800; }
+.stop-no { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: #e2f6ec; color: var(--green); flex: none; }
+@media (min-width: 900px) { .quest-body { grid-template-columns: 1.2fr 1fr; align-items: start; } }

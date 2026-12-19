@@ -2,7 +2,7 @@
 
 Family-use static web app so a Grade 1 child can revise English, Speaking and Science for the term-1 exam (school year 2026–2027). Parents review results. No server, no accounts, no AI, no microphone.
 
-**Status:** Phases 1–3 app code in `src/` (profiles, storage, games, three practice tests with timer and full-track audio, per-section results, history per test; Practice Garden: 624 cards, device read-aloud, progress rebuilt from attempts in `src/progress.ts`, test → practice links `testLinks`), static site — see `deploy/README.md`. Phases 4–5 are planning + HTML prototypes.
+**Status:** Phases 1–3 app code in `src/` (profiles, storage, games, three practice tests with timer and full-track audio, per-section results, history per test; Practice Garden: 624 cards, device read-aloud, progress rebuilt from attempts in `src/progress.ts`, test → practice links `testLinks`; Garden Quest: generator `src/quest.ts`, map `src/screens/Quest.tsx`, 7 stages played and finished one by one as `mode: 'quest'` records), static site — see `deploy/README.md`. Phase 4 review queue and garden/report, and Phase 5, are planning + HTML prototypes.
 
 ## Where things are
 
@@ -44,6 +44,7 @@ React + TypeScript + Vite. Content as JSON validated by schema at build time. Pi
 
 - `hk1:v1:profiles`, `hk1:v1:active`
 - `hk1:v1:{profileId}:attempt:{attemptId}`, `…:draft:{testId}`, `…:review:{reviewId}`, `…:progress` (progress must be rebuildable from attempts)
+- Garden Quest: snapshot + seed at `…:draft:garden-quest` (saved before any stage opens), one draft per stage at `…:draft:quest-s{1..7}`; a quest replaced because it can't open is copied to `…:draft:garden-quest-{questId}` / `…:draft:quest-s{k}-{questId}`, never deleted.
 - Profile id is random, never the name. Name match = NFC, trim, collapse spaces, case-insensitive, **keep diacritics** ("Minh Nguyệt").
 - Save after every confirmed action. Revision check for multi-tab. On write failure: warn, keep in memory, never silently delete history.
 - Never store images, audio, base64, recordings or the question bank in localStorage.

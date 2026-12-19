@@ -84,6 +84,19 @@ function questStatus(qd: QuestDraft, records: AttemptRecord[]) // thuần
 
 Giữ cơ chế sẵn có: `leavePlayer` dừng âm thanh, bản nháp đã ghi sau mỗi thao tác; `enter()` thêm đọc `draft:garden-quest` và `draft:quest-s*` của hồ sơ; `store` báo trang cũ khi tab khác ghi (`stale`). Không thêm cơ chế mới.
 
+### D9. Không khóa người dùng khi hành trình hỏng (quyết định của điều phối)
+
+Kế hoạch gốc: mã trong bản chụp biến mất → điểm chặng hiện "This stage can’t open right now." và không được tạo hành trình mới khi còn hành trình mở — gia đình sẽ kẹt. Vì vậy: khi `validateQuest` (hoặc `stageContent` của một chặng) báo lỗi, bản đồ hiện thêm "Start a new quest". Bản ghi chặng đã chốt của hành trình cũ giữ nguyên trong lịch sử; bản chụp và bản nháp chặng dở của nó được chép sang `draft:garden-quest-{questId}` và `draft:quest-s{k}-{questId}` (vẫn dạng `draft:{testId}`, ứng dụng không đọc lại) trước khi ghi hành trình mới — không xóa gì. Số thứ tự hành trình mới = max(hành trình bỏ dở, bản ghi) + 1.
+
+### Quyết định nhỏ khi áp
+
+- Trong trình duyệt `fileExists = () => true` cho `buildQuest`/`validateQuest`: mọi tranh/MP3 đã được `content.test.ts` kiểm trước mỗi lần build.
+- Ghi `draft:garden-quest` trả `'failed'` (trình duyệt không cho lưu): vẫn giữ hành trình trong trang kèm thông báo "can’t save" sẵn có (theo CLAUDE.md: cảnh báo, giữ trong bộ nhớ); chỉ dừng khi `'stale'`.
+- "Start quest"/"New quest" ở Garden tạo hành trình rồi mở bản đồ ngay; "Continue quest" chỉ mở bản đồ.
+- Tiêu đề thẻ chặng 6–7 lấy `title` của nhiệm vụ/thẻ trong blueprint ("Sort the objects", "One or many?"); kicker "Garden Quest N · {chặng} · Card i/n".
+- Kết quả chặng English của quest không hiện điểm quy đổi "/10" và "Practice scores only." (chỉ x/tổng, tổng English /43 ở bản đồ).
+- E2e lấy khóa chặng 2–4 (trộn ngân hàng đề và Phase 3) bằng `keyAnswers(questStage(...))` import động trên dev server; chặng 1 và 5 vẫn tra từ JSON.
+
 ## Risks / Trade-offs
 
 - [Hai tab cùng tạo hành trình] → ghi `draft:garden-quest` đi qua kiểm revision của `store`; tab chậm thấy "This page is out of date".

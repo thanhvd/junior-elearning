@@ -1,7 +1,10 @@
 import { describe, expect, it } from 'vitest'
 import { discoveryGarden as c, mockTest1, mockTest2, scienceMiniTest } from './content/index.ts'
-import { practiceRound } from './content/practice.ts'
-import type { PracticeRound } from './content/types.ts'
+import { lessons, practiceRound } from './content/practice.ts'
+import type { Content, PracticeRound, QuestRound } from './content/types.ts'
+import { keyAnswers } from './content/check.ts'
+import { newQuest, questStage, type QuestDraft } from './quest.ts'
+import { progressOf } from './progress.ts'
 import { attemptKey, buildRecord, isSubmitted, listAttempts, saveAgain, submit, type AttemptRecord } from './attempts.ts'
 import { fakeBackend } from './fake-backend.ts'
 import { applyAction, createDraft, draftKey, type Action, type Draft } from './session.ts'
@@ -249,5 +252,46 @@ describe('practice round record', () => {
     expect(r.mode).toBe('untimed')
     expect(r.cards).toBeUndefined()
     expect(r.lessonId).toBeUndefined()
+  })
+})
+
+describe('Garden Quest stage record (p4-quest-play D2)', () => {
+  const q = newQuest('p1', [], 3, 0) as QuestDraft
+  const sci = questStage(q, 5) as Content
+  const key = keyAnswers(sci)
+  // Three labels right, one wrong, the other 26 blank.
+  const answers = { 'S.A3': { ...(key['S.A3'] as Record<string, string>), 'box-1': 'leaf' } }
+
+  it('Science with 3 right, 1 wrong, 26 blank: mode quest, stage 5, 3/30, rows with ids', () => {
+    const d = { ...createDraft('p1', sci, 0), answers }
+    const { store, b } = device(d)
+    const res = submit(store, d, sci, 9) as { record: AttemptRecord }
+    expect(submit(store, d, sci, 10)).toBe('stale') // a second tap never makes a second record
+    expect(records(b)).toHaveLength(1)
+    const r = res.record
+    expect(r).toMatchObject({ mode: 'quest', testId: 'quest-s5', contentVersion: q.snapshot.contentVersion, score: { correct: 3, wrong: 1, blank: 26, total: 30 } })
+    expect(r.quest).toMatchObject({ questId: q.questId, questNo: 1, stage: 5, blueprintId: 'mixed-v1', seed: 3, snapshot: q.snapshot.stages[4] })
+    expect(r.groups.find((g) => g.id === 'S.A3')!.rows[0]).toMatchObject({ id: 'S.A3.01', status: 'wrong' })
+    // Once submitted, the stage draft takes no more changes.
+    const done = onDevice(b, draftKey('p1', 'quest-s5')) as Draft
+    expect(done.status).toBe('submitted')
+    expect(applyAction(done, { type: 'set', groupId: 'S.A1', key: 'S.A1.01', value: 'L' }, sci, 11)).toBe(done)
+  })
+
+  it('Speaking with "P5M-02+P5W-03" With help: one card row, rated by Parent, no score', () => {
+    const edited = structuredClone(q)
+    edited.questId = 'q-speaking'
+    edited.snapshot.stages[6].cards![3] = 'P5M-02+P5W-03'
+    const talk = questStage(edited, 7) as QuestRound
+    let d = createDraft('p1', talk, 0)
+    d = applyAction(d, { type: 'rate', cardId: 'P5M-02+P5W-03', level: 'help' }, talk, 1)
+    const r = buildRecord(d, talk, 5)
+    expect(r.mode).toBe('quest')
+    expect(r.cardRange).toBeUndefined()
+    expect(r.lessonId).toBeUndefined()
+    expect(r.cards).toHaveLength(9)
+    expect(r.cards![3]).toMatchObject({ id: 'P5M-02+P5W-03', outcome: 'help', rater: 'parent' })
+    expect(r.score.total).toBe(0)
+    expect(progressOf([r], lessons).seededAttempts.size).toBe(0) // Practice Garden progress counts practice rounds only
   })
 })

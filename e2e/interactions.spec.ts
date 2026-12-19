@@ -8,7 +8,7 @@ async function start(page: Page, path = '/') {
   await page.goto(path)
   await page.getByLabel('What’s your name?').fill('Mây')
   await page.getByRole('button', { name: 'Let’s go!' }).click()
-  await page.getByRole('button', { name: 'Start' }).click()
+  await page.getByRole('button', { name: 'Start', exact: true }).click()
 }
 async function openGame(page: Page, title: string) {
   await page.getByRole('button', { name: 'Home' }).click()

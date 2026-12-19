@@ -1,9 +1,10 @@
 import { existsSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { keyAnswers, questSources, spoil } from './content/check.ts'
-import type { ChoiceGroup, Content, OralCard, QuestBanks, QuestSnapshot } from './content/types.ts'
+import type { ChoiceGroup, Content, OralCard, QuestBanks, QuestRound, QuestSnapshot } from './content/types.ts'
 import type { Seen } from './evidence.ts'
-import { buildQuest, questBanks, questBlueprint, QuestError, stageContent, validateQuest } from './quest.ts'
+import { buildQuest, newQuest, questBanks, questBlueprint, questBroken, QuestError, questStage, questStatus, stageContent, validateQuest, type QuestDraft } from './quest.ts'
+import { buildRecord, type AttemptRecord } from './attempts.ts'
 import { score } from './scoring.ts'
 import { applyAction, createDraft } from './session.ts'
 
@@ -239,4 +240,85 @@ describe('100 quests × 4 profiles (spec "Kiểm đề đã sinh", PHASE-4 §10.
         expect([english(r.sections), r.sections.Science.correct], where).toEqual([43, 30])
       }
     })
+})
+
+describe('playing a quest (p4-quest-play D1, D3)', () => {
+  const start = (records: AttemptRecord[] = [], prev?: QuestDraft) => newQuest('p1', records, 5, 0, prev) as QuestDraft
+  /** Finishes stage k with these answers: a record through the same path as Finish stage. */
+  const finish = (q: QuestDraft, k: number, answers: Record<string, unknown> = {}, now = 10, profileId = 'p1') => {
+    const c = questStage(q, k) as Content
+    return buildRecord({ ...createDraft(profileId, c, 0), answers: answers as never }, c, now)
+  }
+  const all = (q: QuestDraft) => [1, 2, 3, 4, 5, 6, 7].map((k) => finish(q, k))
+
+  it('first quest is number 1 with Mock 1 listening; after 7 finished stages the next is number 2 with Mock 2', () => {
+    const one = start()
+    expect(one.snapshot.questNo).toBe(1)
+    expect(one.snapshot.stages[0].groups!.map((g) => g.id)).toEqual(['M1.L1', 'M1.L2'])
+    const records = all(one)
+    expect(records.every((r) => r.mode === 'quest' && r.quest!.questId === one.questId)).toBe(true)
+    expect(questStatus(one, records, {})).toMatchObject({ complete: true, finished: 7, next: undefined })
+    const two = start(records, one)
+    expect(two.snapshot.questNo).toBe(2)
+    expect(two.snapshot.stages[0].groups!.map((g) => g.id)).toEqual(['M2.L1', 'M2.L2'])
+  })
+
+  it('never reuses the number of a quest left without records', () => {
+    const one = start()
+    expect(start([], one).snapshot.questNo).toBe(2)
+  })
+
+  it('shows English only once stages 1–4 are finished, and Science once stage 5 is', () => {
+    const q = start()
+    const three = [1, 2, 3].map((k) => finish(q, k, keyAnswers(questStage(q, k) as Content)))
+    const s = questStatus(q, three, {})
+    expect(s.english).toBeUndefined()
+    expect(s.science).toBeUndefined()
+    expect(s.englishDone).toBe(3)
+    const four = [...three, finish(q, 4, keyAnswers(questStage(q, 4) as Content))]
+    expect(questStatus(q, four, {}).english).toEqual({ correct: 43, total: 43 })
+  })
+
+  it('Science first, 25 right → Science 25/30', () => {
+    const q = start()
+    const c = questStage(q, 5) as Content
+    const wrong = c.groups.flatMap((g) => g.items.map((it) => it.id)).slice(0, 5)
+    const s = questStatus(q, [finish(q, 5, spoil(c, keyAnswers(c), wrong))], {})
+    expect(s.science).toEqual({ correct: 25, total: 30 })
+    expect(s.finished).toBe(1)
+  })
+
+  it('suggests the open stage touched last, else the first open stage', () => {
+    const q = start()
+    const draft = (k: number, updatedAt: number) => ({ ...createDraft('p1', questStage(q, k) as Content, 0), updatedAt })
+    expect(questStatus(q, [], {}).next).toBe(1)
+    expect(questStatus(q, [], { 'quest-s5': draft(5, 9), 'quest-s2': draft(2, 3) }).next).toBe(5)
+    expect(questStatus(q, [finish(q, 1), finish(q, 5)], { 'quest-s5': draft(5, 9) }).next).toBe(2)
+  })
+
+  it('does not count records of another profile or another quest', () => {
+    const q = start()
+    const other = start()
+    const s = questStatus(q, [finish(q, 5, {}, 10, 'p2'), finish(other, 1)], {})
+    expect(s.finished).toBe(0)
+  })
+
+  it('a snapshot with an E4 id that is gone: that stage cannot open, the others can, and the quest is broken', () => {
+    const q = start()
+    const gone = structuredClone(q)
+    gone.questId = 'edited'
+    gone.snapshot.stages[1].groups!.find((g) => g.slot === 'vowel')!.items[0] = 'E4-99'
+    expect(questStage(gone, 2)).toEqual({ error: ['E4-99'] })
+    expect('groups' in questStage(gone, 1)).toBe(true)
+    expect(questBroken(gone)).toBe(true)
+    expect(questBroken(q)).toBe(false)
+  })
+
+  it('stages 6–7 are rated cards with the blueprint titles as headings and the Parent as default rater', () => {
+    const q = start()
+    const talk = questStage(q, 7) as QuestRound
+    expect(talk.headings[3]).toBe('One or many?')
+    expect(createDraft('p1', talk, 0).practice!.rater).toBe('parent')
+    expect(createDraft('p1', talk, 0).quest).toEqual({ questId: q.questId, stage: 7 })
+  })
 })

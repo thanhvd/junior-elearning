@@ -20,13 +20,13 @@ async function newPlayer(page: Page, name = 'Mây') {
 async function start(page: Page) {
   await page.goto('/')
   await newPlayer(page)
-  await page.getByRole('button', { name: 'Start' }).click()
+  await page.getByRole('button', { name: 'Start', exact: true }).click()
 }
 /** Starts a round, puts these answers in its saved draft, reloads and opens the garden. */
 async function seeded(page: Page, answers: Answers, name = 'Mây') {
   await page.goto('/')
   await newPlayer(page, name)
-  await page.getByRole('button', { name: 'Start' }).click()
+  await page.getByRole('button', { name: 'Start', exact: true }).click()
   await page.evaluate((answers) => {
     const k = Object.keys(localStorage).find((x) => x.includes(':draft:'))!
     const env = JSON.parse(localStorage.getItem(k)!)
@@ -178,7 +178,7 @@ test.describe('My results', () => {
     await expect(rows.nth(1)).toContainText('2/15')
 
     await page.getByRole('button', { name: 'Home' }).click()
-    await page.getByRole('button', { name: 'Start' }).click() // a round in progress
+    await page.getByRole('button', { name: 'Start', exact: true }).click() // a round in progress
     await page.getByRole('button', { name: 'Home' }).click()
     await page.getByRole('button', { name: 'My results' }).click()
     await rows.nth(1).click()
@@ -208,7 +208,7 @@ test.describe('saving a round', () => {
     expect(await stored(page, ':attempt:')).toHaveLength(1)
     await page.reload()
     await page.getByRole('button', { name: 'Mây' }).click()
-    await expect(page.getByRole('button', { name: 'Start' })).toBeVisible()
+    await expect(page.getByRole('button', { name: 'Start', exact: true })).toBeVisible()
     await expect(page.getByText('0/15')).toBeVisible()
     await page.getByRole('button', { name: 'My results' }).click()
     await expect(page.locator('.round')).toHaveCount(1)

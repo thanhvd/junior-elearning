@@ -1,7 +1,7 @@
 import { useEffect, useReducer, useRef, useState } from 'react'
 import { discoveryGarden, tests } from './content/index.ts'
 import { allRounds, lessonRounds, lessons } from './content/practice.ts'
-import type { Content, Lesson } from './content/types.ts'
+import type { Content, Lesson, PracticeRound } from './content/types.ts'
 import { editProfile, type Profile } from './profiles.ts'
 import { applyAction, createDraft, draftKey, expired, firstOpenQuestion, upgradeDraft, type Action, type Draft } from './session.ts'
 import { isSubmitted, listAttempts, saveAgain, submit, type AttemptRecord } from './attempts.ts'
@@ -15,11 +15,12 @@ import { CheckAnswers, History, Results } from './screens/Results.tsx'
 import { Ready } from './screens/Ready.tsx'
 import { PracticeCard, PracticeGarden, PracticeResults, ProgressScreen, RoundPicker, scienceTalk } from './screens/Practice.tsx'
 import { progressOf } from './progress.ts'
+import { newQuest, QUEST_DRAFT, questBroken, questStage, questStatus, questTestId, type QuestDraft } from './quest.ts'
+import { QuestMap } from './screens/Quest.tsx'
 
 const store = createStore(browserBackend())
 const rounds = new Map(allRounds().map((r) => [r.testId, r]))
-const contentOf = (id: string): Content => tests.find((t) => t.testId === id) ?? rounds.get(id)!
-type Screen = 'welcome' | 'players' | 'garden' | 'stage' | 'results' | 'history' | 'practice' | 'rounds' | 'play' | 'progress'
+type Screen = 'welcome' | 'players' | 'garden' | 'stage' | 'results' | 'history' | 'practice' | 'rounds' | 'play' | 'progress' | 'quest'
 type Menu = null | 'player' | 'edit' | 'parents' | 'check'
 
 export function App() {
@@ -29,6 +30,20 @@ export function App() {
   /** testId -> the round in progress. Refs hold the latest values, so several actions in one event chain correctly. */
   const [drafts, setDraftsState] = useState<Record<string, Draft>>({})
   const draftsRef = useRef(drafts)
+  /** The player's open Garden Quest (`draft:garden-quest`); its stages are built from its snapshot only. */
+  const [quest, setQuestState] = useState<QuestDraft | null>(null)
+  const questRef = useRef(quest)
+  const setQuest = (q: QuestDraft | null) => {
+    questRef.current = q
+    setQuestState(q)
+  }
+  const [questError, setQuestError] = useState<string | null>(null)
+  /** A test, a practice round, or a stage of the open quest ('quest-s{k}'). Falls back to Discovery Garden when the quest is gone. */
+  const contentOf = (id: string): Content => {
+    if (!id.startsWith('quest-s')) return tests.find((t) => t.testId === id) ?? rounds.get(id)!
+    const c = questRef.current && questStage(questRef.current, Number(id.slice(7)))
+    return c && !('error' in c) ? c : discoveryGarden
+  }
   const [testId, setTestIdState] = useState(tests[0].testId)
   const testRef = useRef(testId)
   const content = contentOf(testId)
@@ -107,6 +122,15 @@ export function App() {
       const fits = r && saved.practice && saved.practice.card < r.cards.length && Object.keys(saved.practice.log).every((id) => r.cards.some((c) => c.id === id))
       if (fits && saved.status === 'in-progress' && saved.profileId === p.profileId && !isSubmitted(store, saved)) found[saved.testId] = saved
     }
+    // Garden Quest: the snapshot, then the stage drafts of that quest only (design D1, D8).
+    const qd = store.read<QuestDraft>(draftKey(p.profileId, QUEST_DRAFT))
+    const q = qd?.profileId === p.profileId && qd.snapshot ? qd : null
+    for (let k = 1; q && k <= 7; k++) {
+      const saved = store.read<Draft>(draftKey(p.profileId, questTestId(k)))
+      if (saved?.status === 'in-progress' && saved.quest?.questId === q.questId && saved.profileId === p.profileId && !isSubmitted(store, saved)) found[saved.testId] = saved
+    }
+    setQuest(q)
+    setQuestError(null)
     setPlayer(p)
     setDrafts(found)
     setScreen('garden')
@@ -189,7 +213,7 @@ export function App() {
     setScreen('rounds')
   }
   const latestPractice = Object.values(drafts)
-    .filter((d) => d.practice)
+    .filter((d) => d.practice && !d.quest)
     .sort((a, b) => b.updatedAt - a.updatedAt)[0]
   const continuePractice = latestPractice ? () => openRound(latestPractice.testId) : null
   const submitted = () => new Set(listAttempts(store, player!.profileId).map((x) => x.record.testId))
@@ -200,6 +224,48 @@ export function App() {
     if (lesson) return openLesson(lesson)
     setArea('speaking')
     setScreen('practice')
+  }
+
+  const records = () => listAttempts(store, player!.profileId).map((x) => x.record)
+  const questNow = () => quest && questStatus(quest, records(), drafts)
+
+  /**
+   * "Start quest" / "New quest" / "Start a new quest" (design D4). The seed is drawn once and saved with the snapshot
+   * before any stage opens. A quest that can't open is replaced, never deleted: its finished stages stay in history and
+   * copies of its snapshot and unfinished stage drafts are kept under its quest id (no lockout, design D9).
+   */
+  function startQuest() {
+    const pid = player!.profileId
+    const old = questRef.current
+    const made = newQuest(pid, records(), crypto.getRandomValues(new Uint32Array(1))[0], Date.now(), old)
+    setScreen('quest')
+    if ('error' in made) return setQuestError(made.error)
+    setQuestError(null)
+    if (old && !questStatus(old, records(), draftsRef.current).complete) {
+      const keep: [string, unknown][] = [[draftKey(pid, `${QUEST_DRAFT}-${old.questId}`), old]]
+      for (let k = 1; k <= 7; k++) {
+        const d = draftsRef.current[questTestId(k)]
+        if (d?.quest?.questId === old.questId) keep.push([draftKey(pid, `${questTestId(k)}-${old.questId}`), d])
+      }
+      if (keep.some(([key, data]) => store.write(key, data) === 'stale')) return
+    }
+    if (store.write(draftKey(pid, QUEST_DRAFT), made) === 'stale') return // 'failed' keeps it in this page, with the can't-save notice
+    setDrafts(Object.fromEntries(Object.entries(draftsRef.current).filter(([, d]) => !d.quest)))
+    setQuest(made)
+  }
+
+  /** A finished stage opens its results; an open one opens at its saved place, with no Get ready and no clock (D5). */
+  function openQuestStage(k: number) {
+    const done = questNow()?.stages[k - 1].record
+    if (done) return showRound(done.attemptId)
+    if ('error' in questStage(quest!, k)) return // the map shows it can't open
+    const id = questTestId(k)
+    select(id)
+    if (!current()) {
+      retryUnsaved()
+      commit(createDraft(player!.profileId, contentOf(id)))
+    }
+    setScreen(current()?.practice ? 'play' : 'stage')
   }
 
   function finish() {
@@ -243,6 +309,8 @@ export function App() {
     setMenu(null)
     setReady(null)
     setPlayer(null)
+    setQuest(null)
+    setQuestError(null)
     setDrafts({})
     setViewing(null)
     setScreen(to)
@@ -320,6 +388,20 @@ export function App() {
             onHistory={() => setScreen('history')}
             onPractice={() => setScreen('practice')}
             onContinuePractice={continuePractice}
+            quest={quest && (({ finished, complete }) => ({ finished, complete }))(questNow()!)}
+            onQuest={() => (!quest || questNow()!.complete ? startQuest() : setScreen('quest'))}
+          />
+        )}
+        {screen === 'quest' && player && (
+          <QuestMap
+            quest={quest}
+            status={questNow()}
+            error={questError}
+            broken={!!quest && questBroken(quest)}
+            onStart={startQuest}
+            onStage={openQuestStage}
+            onHistory={() => setScreen('history')}
+            onHome={() => setScreen('garden')}
           />
         )}
         {screen === 'practice' && player && (
@@ -346,10 +428,10 @@ export function App() {
           />
         )}
         {screen === 'play' && player && draft?.practice && (
-          <PracticeCard round={rounds.get(testId)!} draft={draft} act={act} onHome={() => setScreen('practice')} onFinish={finish} />
+          <PracticeCard round={contentOf(testId) as PracticeRound} draft={draft} act={act} onHome={() => setScreen(draft.quest ? 'quest' : 'practice')} onFinish={finish} />
         )}
         {screen === 'stage' && player && draft && (
-          <Stage content={content} draft={draft} act={act} onGarden={() => setScreen('garden')} onCheck={() => setMenu('check')} />
+          <Stage content={content} draft={draft} act={act} onGarden={() => setScreen(draft.quest ? 'quest' : 'garden')} onCheck={() => setMenu('check')} />
         )}
         {screen === 'results' && player && viewing?.record.cards && (
           <PracticeResults
@@ -359,8 +441,8 @@ export function App() {
             hasDraft={!!drafts[viewing.record.testId]}
             onSaveAgain={retryUnsaved}
             onHistory={() => setScreen('history')}
-            onHome={() => setScreen('practice')}
-            onMain={() => openRound(viewing.record.testId, viewing.record.attemptId)}
+            onHome={() => setScreen(viewing.record.quest ? 'garden' : 'practice')}
+            onMain={() => (viewing.record.quest ? setScreen('quest') : openRound(viewing.record.testId, viewing.record.attemptId))}
             onScienceTalk={talk && (() => openLesson(talk))}
             seeded={progress().seededAttempts.has(viewing.record.attemptId)}
           />
@@ -374,7 +456,7 @@ export function App() {
             onSaveAgain={retryUnsaved}
             onHistory={() => setScreen('history')}
             onHome={() => setScreen('garden')}
-            onMain={() => (drafts[viewing.record.testId] ? openStage(viewing.record.testId) : tryAgain())}
+            onMain={() => (viewing.record.quest ? setScreen('quest') : drafts[viewing.record.testId] ? openStage(viewing.record.testId) : tryAgain())}
             practised={listAttempts(store, player.profileId).filter((x) => x.record.sourceAttemptId === viewing.record.attemptId)}
             onOpen={showRound}
             onPractise={(id) => practiseFrom(lessons.find((l) => l.id === id))}
