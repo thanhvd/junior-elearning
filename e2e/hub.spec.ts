@@ -19,7 +19,7 @@ const button = (page: Page, name: string) => page.getByRole('button', { name, ex
 const gate = (page: Page) => page.getByRole('dialog', { name: 'A quick grown-up check' })
 const block = (page: Page, name: string) => page.getByRole('region', { name, exact: true })
 const check = (page: Page) => page.getByRole('dialog', { name: 'Check your work' })
-const sections = (page: Page) => page.locator('main .person')
+const sections = (page: Page) => page.locator('main nav.side .name')
 const noSideScroll = (page: Page) => page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)
 const VIET = /[ăâđêôơưàáạảãầấậẩẫằắặẳẵèéẹẻẽềếệểễìíịỉĩòóọỏõồốộổỗờớợởỡùúụủũừứựửữỳýỵỷỹ]/i
 
@@ -90,14 +90,13 @@ test('3.1: the grown-up check — wrong, Escape, right; no player → only Setti
   await expect(gate(page)).toBeVisible()
   await page.keyboard.press('Escape')
   await expect(gate(page)).toHaveCount(0)
-  await expect(page.getByRole('heading', { name: 'Parent Hub' })).toHaveCount(0)
+  await expect(page.getByRole('navigation', { name: 'Parent Hub' })).toHaveCount(0)
 
   await openHub(page)
-  await expect(page.getByRole('heading', { name: 'Parent Hub' })).toBeVisible()
+  await expect(page.getByRole('navigation', { name: 'Parent Hub' })).toBeVisible()
   await expect(sections(page)).toHaveText(['Settings', 'About'])
   await button(page, 'About').click()
   await expect(page.getByText('Choosing a player is not a password.')).toBeVisible()
-  await button(page, 'Parent Hub').click()
   await button(page, 'Back').click()
   await expect(page.getByLabel('What’s your name?')).toBeVisible()
   await button(page, 'For parents').click()
@@ -107,20 +106,43 @@ test('3.1: the grown-up check — wrong, Escape, right; no player → only Setti
   // A player: seven sections under their name, from the Today block and from the player menu; reload asks again.
   await newPlayer(page, 'Minh Nguyệt')
   await openHub(page)
-  await expect(page.getByRole('heading', { name: 'Minh Nguyệt' })).toBeVisible()
+  await expect(page.locator('.panel .who')).toHaveText('Minh Nguyệt')
   await expect(sections(page)).toHaveText(['Overview', 'Results', 'Practice progress', 'Quest report', 'Review plan', 'Settings', 'About'])
   for (const name of ['', 'Overview', 'Review plan', 'Settings', 'About']) {
     if (name) await button(page, name).click()
     expect((await page.locator('main').innerText()).replaceAll('Minh Nguyệt', '')).not.toMatch(VIET)
-    if (name) await button(page, 'Parent Hub').click()
   }
-  await button(page, 'Back to Garden').click()
+  await button(page, 'Child home').click()
   await page.getByRole('button', { name: 'Minh Nguyệt' }).click()
   await page.getByRole('dialog', { name: 'Minh Nguyệt' }).getByRole('button', { name: 'For parents' }).click()
   await expect(gate(page)).toBeVisible()
   await pass(page)
   await page.reload()
-  await expect(page.getByRole('heading', { name: 'Parent Hub' })).toHaveCount(0)
+  await expect(page.getByRole('navigation', { name: 'Parent Hub' })).toHaveCount(0)
+})
+
+test('6.2: one Hub screen — opens at Settings without a player, at Overview with one; sections switch without the check', async ({ page }) => {
+  await openHub(page)
+  const nav = page.getByRole('navigation', { name: 'Parent Hub' })
+  await expect(nav.getByRole('button', { name: 'Settings' })).toHaveAttribute('aria-current', 'page')
+  await expect(page.getByRole('heading', { name: 'Settings' })).toBeVisible()
+  await expect(sections(page)).toHaveCount(2)
+  await expect(nav.getByRole('button', { name: 'Back', exact: true })).toBeVisible()
+  await nav.getByRole('button', { name: 'Back', exact: true }).click()
+
+  await newPlayer(page)
+  await openHub(page)
+  await expect(nav.getByRole('button', { name: 'Overview' })).toHaveAttribute('aria-current', 'page')
+  await expect(nav.getByRole('button', { name: 'Child home' })).toBeVisible()
+  for (const [name, heading] of [['Results', 'Results'], ['Practice progress', 'Practice progress'], ['Quest report', 'Report'], ['Review plan', 'Review plan'], ['About', 'About']]) {
+    await nav.getByRole('button', { name }).click()
+    await expect(page.getByRole('heading', { name: heading, exact: true })).toBeVisible()
+    await expect(nav.getByRole('button', { name })).toHaveAttribute('aria-current', 'page')
+    await expect(gate(page)).toHaveCount(0)
+  }
+  await expect(nav.getByRole('button', { name: 'Overview' })).not.toHaveAttribute('aria-current', 'page')
+  await page.setViewportSize({ width: 390, height: 844 })
+  expect(await noSideScroll(page)).toBe(true)
 })
 
 test('3.2: Overview — empty first; then Mock Test 2 finished + E8 in progress; no answer of a test in progress anywhere (I02)', async ({ page }) => {
@@ -151,11 +173,9 @@ test('3.2: Overview — empty first; then Mock Test 2 finished + E8 in progress;
   await expect(row).toContainText('Reading & Writing 0/')
   await expect(row).toContainText('Speaking · Not assessed')
   for (const name of ['Overview', 'Results', 'Review plan']) {
-    await button(page, 'Parent Hub').click()
     await button(page, name).click()
     await expect(page.locator('main')).not.toContainText('Xylophonezz')
   }
-  await button(page, 'Parent Hub').click()
   await button(page, 'Overview').click()
   await row.click()
   await expect(page.locator('main .kicker').first()).toContainText('Mock Test 2')
@@ -163,7 +183,7 @@ test('3.2: Overview — empty first; then Mock Test 2 finished + E8 in progress;
   await expect(page.getByRole('heading', { name: 'Overview' })).toBeVisible()
   await row.click()
   await button(page, 'Home').click()
-  await expect(page.getByRole('heading', { name: 'Mây' })).toBeVisible() // back in the Hub, not asked again
+  await expect(page.locator('.panel .who')).toHaveText('Mây') // back in the Hub, not asked again
 
   // Without the timed test, the next thing is the practice round.
   await page.evaluate(() => localStorage.removeItem(Object.keys(localStorage).find((x) => x.endsWith(':draft:mock-test-1'))!))
@@ -221,9 +241,8 @@ test('3.3: Results day filter; Settings — Large stays after reload; Reduce mot
   await expect(page.locator('.round')).toContainText('Is or are?')
   await button(page, 'Tests').click()
   await expect(page.getByText('Nothing here yet.')).toBeVisible()
-  await button(page, 'Parent Hub').click()
   await button(page, 'Practice progress').click()
-  await button(page, 'Parent Hub').click()
+  await expect(page.getByRole('heading', { name: 'Practice progress' })).toBeVisible()
   await expect(sections(page)).toHaveCount(7)
 
   await button(page, 'Settings').click()
@@ -239,8 +258,7 @@ test('3.3: Results day filter; Settings — Large stays after reload; Reduce mot
   await button(page, 'Settings').click()
   await expect(button(page, 'Large')).toHaveAttribute('aria-pressed', 'true')
   await button(page, 'Reduce motion').click()
-  await button(page, 'Parent Hub').click()
-  await button(page, 'Back to Garden').click()
+  await button(page, 'Child home').click()
   await button(page, 'See my garden').click()
   await expect(page.locator('.bed')).toHaveCount(7)
   const names = await page.locator('.beds, .beds *').evaluateAll((els) => els.map((el) => getComputedStyle(el).animationName))
@@ -258,8 +276,7 @@ test('3.3: Extra large at 360×800 — Garden, Listen and Match and Check your w
   await button(page, 'Settings').click()
   await button(page, 'Extra large').click()
   expect(await page.evaluate(() => getComputedStyle(document.body).zoom)).toBe('1.3')
-  await button(page, 'Parent Hub').click()
-  await button(page, 'Back to Garden').click()
+  await button(page, 'Child home').click()
   expect(await noSideScroll(page)).toBe(true)
   await expect(button(page, 'Start today’s plan')).toBeInViewport() // the main button is on the first screen
   await openDiscovery(page)

@@ -29,17 +29,17 @@ import type { ReviewRecord } from './evidence.ts'
 import { applySettings, readSettings, saveSettings, type Settings } from './settings.ts'
 import { todayOf, type Step } from './today.ts'
 import { Today } from './screens/Today.tsx'
-import { About, Gate, HubMenu, Overview, ReviewPlan, SettingsScreen, type Section } from './screens/ParentHub.tsx'
+import { About, Gate, HubShell, Overview, ReviewPlan, SettingsScreen, type Section } from './screens/ParentHub.tsx'
 import { cardRange } from './content/practice.ts'
 
 const store = createStore(browserBackend())
 const rounds = new Map(allRounds().map((r) => [r.testId, r]))
 /** 'garden' is Home (app-shell); 'discovery', 'tests', 'practice' and 'quest' are the area screens it opens. */
-type Screen = 'welcome' | 'players' | 'garden' | 'discovery' | 'tests' | 'stage' | 'results' | 'history' | 'practice' | 'rounds' | 'play' | 'progress' | 'quest' | 'review' | 'my-garden' | 'report'
-  | 'hub' | 'overview' | 'plan' | 'settings' | 'about'
-type Menu = null | 'player' | 'edit' | 'gate' | 'check'
+type Screen = 'welcome' | 'players' | 'garden' | 'discovery' | 'tests' | 'stage' | 'results' | 'history' | 'practice' | 'play' | 'progress' | 'quest' | 'review' | 'my-garden' | 'report'
+  | 'overview' | 'plan' | 'settings' | 'about'
+type Menu = null | 'player' | 'edit' | 'gate' | 'check' | 'rounds'
 /** Where a result opened from goes back to with its main button (quest stages), and that button's words. */
-const RETURN = { review: 'Back to my list', report: 'Back to report', overview: 'Back to Overview', plan: 'Back to Review plan' } as const
+const RETURN = { review: 'Back to my list', report: 'Back to report', overview: 'Back to Overview', plan: 'Back to Review plan', history: 'Back to Results' } as const
 type ReturnTo = keyof typeof RETURN | null
 /** The area screen a round belongs to: where its "Home" button goes (design D7). */
 const areaOf = (testId: string): Screen =>
@@ -94,6 +94,8 @@ export function App() {
   const [returnTo, setReturnTo] = useState<ReturnTo>(null)
   /** Past the grown-up check. Any child screen (Garden, Welcome, Players) ends it, so the next "For parents" asks again. */
   const [inHub, setInHub] = useState(false)
+  /** The Hub section a result's "Home" goes back to. */
+  const [hubAt, setHubAt] = useState<Screen>('overview')
   /** A card of Today's plan to open straight away in My review list. */
   const [reviewStep, setReviewStep] = useState<Step['review'] | null>(null)
   /** "On my own" / "With a grown-up": for this visit only, never saved (D2). */
@@ -107,6 +109,8 @@ export function App() {
   const [lessonId, setLessonId] = useState<string | null>(null)
   /** The test round a "Practise this skill" / "Practise speaking" came from; new practice rounds link to it (design D4). Page state only. */
   const fromAttempt = useRef<string | null>(null)
+  /** The lesson card that opened the round picker; closing the picker puts focus back on it. */
+  const lessonCard = useRef<HTMLElement | null>(null)
   const [, rerender] = useReducer((n: number) => n + 1, 0)
   const status = store.status()
 
@@ -253,8 +257,11 @@ export function App() {
   function openLesson(l: Lesson) {
     const list = lessonRounds(l)
     if (list.length === 1) return openRound(list[0].testId)
+    // Safari does not focus a button on click, so fall back to the clicked card.
+    const clicked = (window.event?.target as Element | undefined)?.closest?.('button')
+    lessonCard.current = clicked ?? (document.activeElement as HTMLElement | null)
     setLessonId(l.id)
-    setScreen('rounds')
+    setMenu('rounds')
   }
   const latestPractice = Object.values(drafts)
     .filter((d) => d.practice && !d.quest)
@@ -412,6 +419,15 @@ export function App() {
     openRound(s.testId!)
   }
   const openGate = () => setMenu('gate')
+  /** The Hub section open now (D6): Results, Practice progress and Quest report reuse their screens inside the Hub panel. */
+  const hubSection = inHub ? (Object.keys(SECTION) as Section[]).find((k) => SECTION[k] === screen) : undefined
+  const openSection = (s: Section) => (setHubAt(SECTION[s]), setScreen(SECTION[s]))
+  /** A row of My results; opened from the Hub, the result's main button goes back to Results. */
+  const openListed = (i: number) => {
+    setReturnTo(hubSection ? 'history' : null)
+    setViewing(listAttempts(store, player!.profileId)[i])
+    setScreen('results')
+  }
   const hubBack = () => setScreen(player ? 'garden' : profiles.length ? 'players' : 'welcome')
 
   const quarantinedPlayers = status.quarantined.includes('profiles')
@@ -420,7 +436,7 @@ export function App() {
 
   return (
     <>
-      <Backdrop variant={screen === 'garden' ? 'home' : 'scene'} />
+      <Backdrop variant={screen === 'garden' || hubSection ? 'home' : 'scene'} />
       <header>
         {player ? (
           <button type="button" className="brand" aria-label="Little Explorer home" onClick={() => setScreen('garden')}>
@@ -473,7 +489,7 @@ export function App() {
       {quarantinedPlayers && <Notice>We couldn’t open the saved list of players. It has been kept safe.</Notice>}
       {status.quarantined.some((k) => k !== 'profiles') && <Notice>We couldn’t open some saved work. It has been kept safe.</Notice>}
 
-      <main className={screen === 'garden' ? 'garden p5' : screen}>
+      <main className={screen === 'garden' ? 'garden p5' : hubSection ? `${screen} hub p5` : screen}>
         {screen === 'welcome' && (
           <Welcome
             profiles={profiles}
@@ -529,7 +545,6 @@ export function App() {
         {screen === 'my-garden' && player && (
           <MyGarden garden={garden()} questLabel={questLabel(questNow())} onBed={openBed} onQuest={openQuest} onHome={() => setScreen('garden')} />
         )}
-        {screen === 'report' && player && <Report report={questReport(records(), reviews(), Date.now())} onRow={(id) => showRound(id, 'report')} onHub={() => setScreen('hub')} />}
         {screen === 'review' && player && (
           <ReviewList
             key={reviewStep?.itemId}
@@ -561,23 +576,7 @@ export function App() {
             onProgress={() => setScreen('progress')}
           />
         )}
-        {screen === 'progress' && player && (
-          <ProgressScreen
-            progress={progress()}
-            onLesson={openLesson}
-            onBack={() => setScreen(inHub ? 'hub' : 'practice')}
-            backLabel={inHub ? 'Parent Hub' : undefined}
-          />
-        )}
-        {screen === 'rounds' && player && lessonId && (
-          <RoundPicker
-            lesson={lessons.find((l) => l.id === lessonId)!}
-            drafts={drafts}
-            submitted={submitted()}
-            onRound={(id) => openRound(id)}
-            onBack={() => setScreen('practice')}
-          />
-        )}
+        {screen === 'progress' && player && !hubSection && <ProgressScreen progress={progress()} onLesson={openLesson} onBack={() => setScreen('practice')} />}
         {screen === 'play' && player && draft?.practice && (
           <PracticeCard round={contentOf(testId) as PracticeRound} draft={draft} act={act} onHome={() => setScreen(draft.quest ? 'quest' : 'practice')} onFinish={finish} />
         )}
@@ -592,7 +591,7 @@ export function App() {
             hasDraft={!!drafts[viewing.record.testId]}
             onSaveAgain={retryUnsaved}
             onHistory={() => setScreen('history')}
-            onHome={() => setScreen(inHub ? 'hub' : viewing.record.quest ? 'garden' : 'practice')}
+            onHome={() => setScreen(inHub ? hubAt : viewing.record.quest ? 'garden' : 'practice')}
             onMain={() => (returnTo ? setScreen(returnTo) : viewing.record.quest ? setScreen('quest') : openRound(viewing.record.testId, viewing.record.attemptId))}
             onScienceTalk={talk && (() => openLesson(talk))}
             seeded={(viewing.record.quest ? garden().seeded : progress().seededAttempts).has(viewing.record.attemptId)}
@@ -607,7 +606,7 @@ export function App() {
             hasDraft={!!drafts[viewing.record.testId]}
             onSaveAgain={retryUnsaved}
             onHistory={() => setScreen('history')}
-            onHome={() => setScreen(inHub ? 'hub' : viewing.record.quest ? 'garden' : areaOf(viewing.record.testId))}
+            onHome={() => setScreen(inHub ? hubAt : viewing.record.quest ? 'garden' : areaOf(viewing.record.testId))}
             onMain={() => (returnTo ? setScreen(returnTo) : viewing.record.quest ? setScreen('quest') : drafts[viewing.record.testId] ? openStage(viewing.record.testId) : tryAgain())}
             seeded={!!viewing.record.quest && garden().seeded.has(viewing.record.attemptId)}
             mainLabel={returnTo ? RETURN[returnTo] : undefined}
@@ -617,41 +616,27 @@ export function App() {
             onPractiseSpeaking={() => practiseFrom()}
           />
         )}
-        {screen === 'history' && player && (
-          <History
-            list={listAttempts(store, player.profileId)}
-            onOpen={(i) => {
-              setReturnTo(null)
-              setViewing(listAttempts(store, player.profileId)[i])
-              setScreen('results')
-            }}
-            onHome={() => setScreen(inHub ? 'hub' : 'garden')}
-            homeLabel={inHub ? 'Parent Hub' : undefined}
-          />
+        {screen === 'history' && player && !hubSection && <History list={listAttempts(store, player.profileId)} onOpen={openListed} onHome={() => setScreen('garden')} />}
+        {hubSection && (
+          <HubShell player={player} section={hubSection} onSection={openSection} onBack={hubBack}>
+            {screen === 'overview' && player && <Overview today={today()} recent={records().slice(0, 5)} garden={garden()} onOpen={(id) => showRound(id, 'overview')} />}
+            {screen === 'history' && player && <History list={listAttempts(store, player.profileId)} onOpen={openListed} />}
+            {screen === 'progress' && player && <ProgressScreen progress={progress()} onLesson={openLesson} />}
+            {screen === 'report' && player && <Report report={questReport(records(), reviews(), Date.now())} onRow={(id) => showRound(id, 'report')} />}
+            {screen === 'plan' && player && (
+              <ReviewPlan
+                queue={reviewQueue(records(), reviews(), Date.now())}
+                records={records()}
+                reviews={reviews()}
+                progress={progress()}
+                now={Date.now()}
+                onOpen={(id) => showRound(id, 'plan')}
+              />
+            )}
+            {screen === 'settings' && <SettingsScreen settings={settings} onChange={changeSettings} />}
+            {screen === 'about' && <About />}
+          </HubShell>
         )}
-        {screen === 'hub' && <HubMenu player={player} onSection={(s) => setScreen(SECTION[s])} onBack={hubBack} />}
-        {screen === 'overview' && player && (
-          <Overview
-            today={today()}
-            recent={records().slice(0, 5)}
-            garden={garden()}
-            onOpen={(id) => showRound(id, 'overview')}
-            onHub={() => setScreen('hub')}
-          />
-        )}
-        {screen === 'plan' && player && (
-          <ReviewPlan
-            queue={reviewQueue(records(), reviews(), Date.now())}
-            records={records()}
-            reviews={reviews()}
-            progress={progress()}
-            now={Date.now()}
-            onOpen={(id) => showRound(id, 'plan')}
-            onHub={() => setScreen('hub')}
-          />
-        )}
-        {screen === 'settings' && <SettingsScreen settings={settings} onChange={changeSettings} onHub={() => setScreen('hub')} />}
-        {screen === 'about' && <About onHub={() => setScreen('hub')} />}
       </main>
 
       {menu === 'check' && player && draft && (
@@ -677,6 +662,11 @@ export function App() {
             setReady(null)
           }}
         />
+      )}
+      {menu === 'rounds' && player && lessonId && (
+        <Dialog title={lessons.find((l) => l.id === lessonId)!.title} onClose={() => (setMenu(null), setTimeout(() => lessonCard.current?.focus()))}>
+          <RoundPicker lesson={lessons.find((l) => l.id === lessonId)!} drafts={drafts} submitted={submitted()} onRound={(id) => (setMenu(null), openRound(id))} />
+        </Dialog>
       )}
       {menu === 'player' && player && (
         <Dialog title={player.displayName} onClose={() => setMenu(null)}>
@@ -719,7 +709,7 @@ export function App() {
             stopAudio()
             setMenu(null)
             setInHub(true)
-            setScreen('hub')
+            openSection(player ? 'Overview' : 'Settings')
           }}
         />
       )}

@@ -1,5 +1,5 @@
 import { expect, test, type Locator, type Page } from '@playwright/test'
-import { openDiscovery, openTests } from './helpers.ts'
+import { goHome, newPlayer, openDiscovery, openLearn, openQuest, openTests } from './helpers.ts'
 
 // p5-visual-theme: interaction states, toast, backdrop and reduced motion, measured as computed styles (Chromium).
 test.skip(({ browserName }) => browserName !== 'chromium', 'Computed styles are checked in Chromium')
@@ -123,3 +123,59 @@ test('every button stays at least 48 × 48 on a phone', async ({ page }) => {
   await listenAndMatch(page)
   expect(await small()).toEqual([])
 })
+
+// p5-visual-screens 7.1: the restyled screens fit a phone — no sideways scroll, every button at least 48 × 48.
+for (const [width, height] of [[390, 844], [360, 740]]) {
+  test(`restyled screens fit ${width}×${height}`, async ({ page }) => {
+    test.setTimeout(90_000)
+    await page.setViewportSize({ width, height })
+    const fits = async (where: string) => {
+      const sideways = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth)
+      const small = await page.locator('main button:visible, dialog[open] button:visible').evaluateAll((els) =>
+        els.map((e) => e.getBoundingClientRect()).filter((r) => r.width < 47.5 || r.height < 47.5).map((r) => `${Math.round(r.width)}×${Math.round(r.height)}`),
+      )
+      expect({ where, sideways, small }).toEqual({ where, sideways: false, small: [] })
+    }
+    await newPlayer(page)
+    await openLearn(page)
+    await page.locator('.practice-lesson').filter({ has: page.getByText('Animals', { exact: true }) }).click()
+    await fits('round picker')
+    await page.locator('dialog .round').first().click()
+    await fits('spoken card')
+    await button(page, 'Show an example').click()
+    await fits('spoken card with example')
+    for (let i = 0; i < 6; i++) await button(page, 'On my own').click()
+    await button(page, 'See my results').click()
+    await fits('practice result')
+    await button(page, 'Home').click()
+    await page.getByRole('tab', { name: 'English' }).click()
+    await page.locator('.practice-lesson').filter({ has: page.getByText('Is or are?', { exact: true }) }).click()
+    await page.locator('dialog .round').first().click()
+    await button(page, 'is').click()
+    await button(page, 'Check').click()
+    await fits('closed card')
+    await button(page, 'Home').click()
+    await goHome(page)
+    await openQuest(page)
+    await button(page, 'Start quest').click()
+    await page.getByRole('button', { name: /^Stage 6,/ }).click()
+    await fits('quest Try It Out')
+    await button(page, 'Map').click()
+    await page.getByRole('button', { name: /^Stage 4,/ }).click()
+    await fits('quest Story Time')
+    await button(page, 'Map').click()
+    await page.getByRole('button', { name: /^My review list/ }).click()
+    await fits('review list')
+    await goHome(page)
+    await button(page, 'For parents').click()
+    const gate = page.getByRole('dialog', { name: 'A quick grown-up check' })
+    await fits('grown-up check')
+    const [, a, b] = (await gate.getByText(/What is \d × \d\?/).innerText()).match(/(\d) × (\d)/)!
+    await gate.getByRole('textbox').fill(String(Number(a) * Number(b)))
+    await gate.getByRole('button', { name: 'Open Parent Hub' }).click()
+    for (const name of ['Overview', 'Results', 'Practice progress', 'Quest report', 'Review plan', 'Settings', 'About']) {
+      await page.getByRole('navigation', { name: 'Parent Hub' }).getByRole('button', { name }).click()
+      await fits(`Parent Hub ${name}`)
+    }
+  })
+}

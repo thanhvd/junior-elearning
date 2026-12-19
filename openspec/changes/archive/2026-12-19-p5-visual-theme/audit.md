@@ -912,3 +912,31 @@ Bảng ánh xạ task cho từng nhóm selector của phụ lục (mọi dòng t
 - `@media print .history-row` {break-inside:avoid}
 - `@media print .review-card` {break-inside:avoid}
 - `@media print .trial-row` {break-inside:avoid}
+
+## 9. Trạng thái sau `p5-visual-screens` (2026-12-19)
+
+Các dòng gắn `screens` ở trên đã xử lý như sau. Ảnh đối chiếu: `npm run compare` → `test-results/visual/<màn>.png` và `<màn>-m.png` (1280×900 và 390×844). Kích thước điện thoại: `e2e/theme.spec.ts` ("restyled screens fit 390×844 / 360×740").
+
+| Dòng | Trạng thái | Ảnh / ghi chú |
+|---|---|---|
+| S10 Discovery (4 trò) | Đã sửa: kicker + nums 48px, cột `.side` 245px, ô `.choice`, chân "n/N done" | `game-colour`; nums 48px trên mobile (prototype 45px) để đủ vùng chạm |
+| S11 Get ready | Đã sửa: bảng phần, nút chế độ, "Test my sound", "Start test"; tiêu đề là tên bài | `tests-ready-mini` |
+| S12 Chặng đề thi | Đã sửa: một hàng đầu (kicker, bar, đếm, timer pill, Home), khối `.problem`, `.bottom` | `test-mini`, `test-m1-listening`, `test-m1-reading`; dòng hướng dẫn giữ dưới tiêu đề (một hướng dẫn mỗi màn) |
+| S13 Check your work | Đã sửa: dòng `.flat` có "n/m", "Finish test", "Back to test" | `check-discovery`, `test-check` |
+| S14 Kết quả + My results | Đã sửa: `.score`, `.summary`, `details`, hàng phần | `result-discovery`, `result-mini`, `history`; "Practise this skill" chỉ app có, đặt cạnh dòng |
+| S15 Chọn lượt luyện | Đã sửa: hộp thoại trên màn hiện tại | `practice-rounds` |
+| S16 Thẻ luyện (nói/đóng) | Đã sửa: tranh trái + cột nói, "Say it out loud" có cáo, Listen pill, "Show an example", khối ví dụ, 4 mức, khối phản hồi | `practice-speak`, `practice-speak-example`, `practice-closed`, `practice-result`, `practice-progress`; nhãn "Example", chip người chấm thay dropdown |
+| S17 Chặng quest | Đã sửa: hàng đầu kicker + bar + đếm + Map; thẻ trái + "With a grown-up" phải | `quest-stage`, `quest-listening`, `quest-tick`, `quest-yesno`, `quest-lab`, `quest-speaking`, `quest-seal`; Skip giữ ở chân thẻ |
+| S18 My review list | Đã sửa: trạng thái trống có hoa | `review` |
+| S19 Report | Đã sửa: 3 ô số (tổng các chặng), "Stage history" có icon chặng | `report` |
+| S20 My garden | Đã sửa: icon hạt/hoa/cúp của P4 cho luống và ba ô tổng | `my-garden`; luống giữ màu đất |
+| S21 Cổng phụ huynh | Đã sửa: kicker "For parents", nút gradient | `gate` |
+| S22 Parent Hub | Đã sửa: một màn, nav trái ("Child home", emoji, mục chọn `#e1f6ea` + vạch `#0b9873`) + panel (kicker, h2, mô tả) | `hub-overview`, `hub-plan`, `hub-results`; tên người chơi là tag riêng (kicker viết hoa làm mất dấu); mobile: nav cuộn ngang thay lưới 2 cột |
+| S23 Settings | Đã sửa: dòng tiêu đề + mô tả trái, điều khiển phải | `hub-settings`; chip thay `<select>` |
+| S24 Mobile 390×844 | Đã sửa cho mọi màn trên | ảnh `-m.png`; e2e 390×844 và 360×740 không cuộn ngang, nút ≥ 48px |
+| §4 `.dot`, `.side button.current` | Đã sửa | `game-colour`, `hub-*` |
+| §5 phản hồi luyện tập, cuộn tới câu | Đã sửa: khối `.feedback` (good/chưa đúng), nums `scrollIntoView` (tắt smooth khi giảm chuyển động) | `practice-closed`, `test-*-m` |
+| §6 hạt/hoa/cúp, emoji Hub, trạng thái trống | Đã sửa | `my-garden`, `hub-overview`, `review` |
+| §7 từng trò (match, colour, spell, label, choice, write, tick/YES-NO, TrackPlayer, timer, thẻ nói/đóng, Try It Out) | Đã sửa | `game-colour`, `test-*`, `quest-*`, `practice-*`; thanh TrackPlayer chỉ để nhìn (không tua); nhãn chỉ "Full recording" |
+| §8 "Child home" | Đã sửa | `hub-*` |
+| Phụ lục A selector `screens` | Đã thêm kiểu cho các nhóm có dùng trong app; selector chỉ có trong prototype mà app không có phần tử tương ứng (ví dụ `.deck*`, `.stamp*`, `.metric*`, `.callout*`) bỏ qua có chủ đích | |

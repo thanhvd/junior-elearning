@@ -3,7 +3,8 @@ import type { AttemptRecord } from '../attempts.ts'
 import type { Content } from '../content/types.ts'
 import { progress, totalItems, totalProgress, type Draft } from '../session.ts'
 import { practiceScore } from '../scoring.ts'
-import { Icon } from '../ui/index.tsx'
+import { Art, Icon } from '../ui/index.tsx'
+import { flowerIcon, seedIcon } from '../ui/art.ts'
 import { subjectName } from './Garden.tsx'
 import { rangeText, tallyText } from './Practice.tsx'
 import { lessons, testLinks } from '../content/practice.ts'
@@ -50,24 +51,25 @@ export function CheckAnswers(props: { content: Content; draft: Draft; onOpen: (s
     )
   return (
     <>
-      {content.groups.map((g, i) => (
-        <button key={g.id} type="button" className="person" onClick={() => props.onOpen(g.id)}>
-          <span>
-            {i + 1}. {g.title}
-          </span>
-          <b>
-            {progress(g, draft.answers[g.id])}/{g.items.length}
-          </b>
-          <Icon name="arr" />
-        </button>
-      ))}
       <p>{left === 0 ? 'All done! Ready to finish?' : `${left} left. Tap a task to go back.`}</p>
+      <div className="checklist">
+        {content.groups.map((g, i) => (
+          <button key={g.id} type="button" className="person" onClick={() => props.onOpen(g.id)}>
+            <span>
+              {i + 1}. {g.title}
+            </span>
+            <b>
+              {progress(g, draft.answers[g.id])}/{g.items.length}
+            </b>
+          </button>
+        ))}
+      </div>
       <div className="dialog-foot">
-        <button type="button" className="action" onClick={() => setConfirm(true)}>
-          {label} <Icon name="arr" />
+        <button type="button" className="action finish" onClick={() => setConfirm(true)}>
+          {label} <Icon name="check" />
         </button>
-        <button type="button" className="ghost" onClick={props.onBack}>
-          Back
+        <button type="button" className="ghost start" onClick={props.onBack}>
+          Back to test
         </button>
       </div>
     </>
@@ -103,8 +105,9 @@ export function Results(props: {
   const s = r.score
   const quest = r.quest
   const english = !isGame(r) && !quest && r.groups.every((g) => g.subject === 'english')
+  const took = Math.ceil((r.submittedAt - r.startedAt) / 60000)
   return (
-    <section className="card stack">
+    <section className="card stack results-card">
       <div className="between">
         <div>
           <p className="kicker">
@@ -112,8 +115,8 @@ export function Results(props: {
           </p>
           <h2>{r.reason === 'time-up' ? 'Time’s up!' : s.correct === s.total ? 'Great job! You got them all right!' : 'Let’s check your answers!'}</h2>
           {props.seeded && (
-            <p className="seeds">
-              <Icon name="leaf" /> +1 seed
+            <p className="seeds start">
+              <Art svg={seedIcon} /> +1 seed
             </p>
           )}
         </div>
@@ -130,45 +133,55 @@ export function Results(props: {
         </div>
       )}
       <div className="summary">
+        {isGame(r) && <Art svg={flowerIcon} className="summary-art" />}
         <div className="score">
           {s.correct}/{s.total}
         </div>
         <div>
           {isGame(r) ? (
-            <b>
+            <b className="block">
               {Object.entries(s.sections ?? s.subjects ?? {})
                 .map(([name, t]) => `${s.sections ? name : subjectName(name)} ${t.correct}/${t.total}`)
                 .join(' · ')}
             </b>
           ) : (
-            <>
-              {Object.entries(s.sections ?? {}).map(([name, t]) => (
-                <b key={name} className="block">
-                  {name} {t.correct}/{t.total}
-                  {english && ` · ${practiceScore(t.correct, t.total)}/10`}
-                </b>
-              ))}
-              {r.notAssessed?.map((name) => (
-                <b key={name} className="block">
-                  {name} · Not assessed
-                </b>
-              ))}
-            </>
+            <b className="block">
+              {s.wrong} to practise · {s.blank} skipped
+            </b>
           )}
-          <p>
-            {s.wrong} to practise · {s.blank} skipped
-          </p>
+          {isGame(r) ? (
+            <p>
+              {s.wrong} to practise · {s.blank} skipped
+            </p>
+          ) : (
+            <p>
+              {modeOf(r)} · Took {took} min
+            </p>
+          )}
         </div>
       </div>
+      {!isGame(r) && (
+        <ul className="section-rows">
+          {Object.entries(s.sections ?? {}).map(([name, t]) => (
+            <li key={name}>
+              {name}{' '}
+              <b>
+                {t.correct}/{t.total}
+                {english && ` · ${practiceScore(t.correct, t.total)}/10`}
+              </b>
+            </li>
+          ))}
+          {r.notAssessed?.map((name) => (
+            <li key={name}>
+              {name} · <b>Not assessed</b>
+            </li>
+          ))}
+        </ul>
+      )}
       {r.notAssessed?.includes('Speaking') && (
         <button type="button" className="flat start" onClick={props.onPractiseSpeaking}>
           Practise speaking <Icon name="arr" />
         </button>
-      )}
-      {!isGame(r) && (
-        <p>
-          {modeOf(r)} · Took {Math.ceil((r.submittedAt - r.startedAt) / 60000)} min
-        </p>
       )}
       {english && <p>Practice scores only.</p>}
       {r.audioIssue && <p className="error">There was a sound problem. This is not a standard test result.</p>}
@@ -218,8 +231,8 @@ export function Results(props: {
           ))}
         </div>
       )}
-      <div className="between">
-        <button type="button" className="ghost" onClick={props.onHome}>
+      <div className="between results-foot">
+        <button type="button" className="flat" onClick={props.onHome}>
           <Icon name="home" /> Home
         </button>
         <button type="button" className="action" onClick={props.onMain}>
@@ -246,18 +259,21 @@ const since = (d: Days, now: number) => {
   return d === 'All time' ? -Infinity : day.setHours(0, 0, 0, 0)
 }
 
-export function History(props: { list: Listed[]; onOpen: (i: number) => void; onHome: () => void; homeLabel?: string }) {
+/** `onHome` left out: shown inside the Parent Hub panel, which is its own way back. */
+export function History(props: { list: Listed[]; onOpen: (i: number) => void; onHome?: () => void; homeLabel?: string }) {
   const [filter, setFilter] = useState<Filter>('All')
   const [days, setDays] = useState<Days>('All time')
   const from = since(days, Date.now())
   const shows = (f: Filter, r: AttemptRecord) => r.submittedAt >= from && showsKind(f, r)
   return (
-    <section className="card stack">
+    <section className={props.onHome ? 'card stack history-card' : 'stack'}>
       <div className="between">
-        <h2>My results</h2>
-        <button type="button" className="flat" onClick={props.onHome}>
-          <Icon name={props.homeLabel ? 'back' : 'home'} /> {props.homeLabel ?? 'Home'}
-        </button>
+        <h2>{props.onHome ? 'My results' : 'Results'}</h2>
+        {props.onHome && (
+          <button type="button" className="flat" onClick={props.onHome}>
+            <Icon name={props.homeLabel ? 'back' : 'home'} /> {props.homeLabel ?? 'Home'}
+          </button>
+        )}
       </div>
       {props.list.length === 0 && <p>No scores yet. Finish a round to see your score here.</p>}
       {props.list.length > 0 && (

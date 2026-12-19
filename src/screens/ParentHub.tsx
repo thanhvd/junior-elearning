@@ -25,7 +25,7 @@ export function Gate(props: { onPass: () => void; onClose: () => void }) {
   const [value, setValue] = useState('')
   const [wrong, setWrong] = useState(false)
   return (
-    <Dialog title="A quick grown-up check" onClose={props.onClose}>
+    <Dialog title="A quick grown-up check" kicker="For parents" onClose={props.onClose}>
       <p>This is not a password.</p>
       <form
         className="stack"
@@ -57,42 +57,48 @@ export function Gate(props: { onPass: () => void; onClose: () => void }) {
   )
 }
 
-function Head(props: { title: string; onHub: () => void }) {
+/** Panel head (PHASE-5 p5-d-04): "Parent Hub · {player}" over the section title. The side nav is the way back. */
+function Head(props: { title: string; note?: string }) {
   return (
-    <div className="between">
-      <div>
-        <p className="kicker">Parent Hub</p>
-        <h2>{props.title}</h2>
-      </div>
-      <button type="button" className="ghost" onClick={props.onHub}>
-        <Icon name="back" /> Parent Hub
-      </button>
+    <div className="hub-head">
+      <h2>{props.title}</h2>
+      {props.note && <p className="hub-note">{props.note}</p>}
     </div>
   )
 }
 
-export function HubMenu(props: { player: Profile | null; onSection: (s: Section) => void; onBack: () => void }) {
+const EMOJI: Record<Section, string> = {
+  Overview: '📊', Results: '📝', 'Practice progress': '🌱', 'Quest report': '🗺️', 'Review plan': '🌼', Settings: '⚙️', About: 'ℹ️',
+}
+
+/** Parent Hub as one screen (D6): a side nav of sections and a panel with the open one. Changing section never asks the check again. */
+export function HubShell(props: { player: Profile | null; section: Section; onSection: (s: Section) => void; onBack: () => void; children: ReactNode }) {
   const list: Section[] = props.player
     ? ['Overview', 'Results', 'Practice progress', 'Quest report', 'Review plan', 'Settings', 'About']
     : ['Settings', 'About']
   return (
-    <section className="card stack">
-      <div className="between">
-        <div>
-          <p className="kicker">Parent Hub</p>
-          <h2>{props.player?.displayName ?? 'Parent Hub'}</h2>
+    <div className="parent-shell">
+      <nav className="side card" aria-label="Parent Hub">
+        <button type="button" className="flat child-home" onClick={props.onBack}>
+          <Icon name="back" /> {props.player ? 'Child home' : 'Back'}
+        </button>
+        {list.map((s) => (
+          <button key={s} type="button" aria-current={props.section === s ? 'page' : undefined} onClick={() => props.onSection(s)}>
+            <span className="emoji" aria-hidden="true">
+              {EMOJI[s]}
+            </span>
+            <span className="name">{s}</span>
+          </button>
+        ))}
+      </nav>
+      <section className="panel card stack" aria-label={props.section}>
+        <div className="panel-top">
+          <p className="kicker">Parent Hub · {props.section}</p>
+          {props.player && <span className="tag who">{props.player.displayName}</span>}
         </div>
-        <button type="button" className="ghost" onClick={props.onBack}>
-          <Icon name="home" /> {props.player ? 'Back to Garden' : 'Back'}
-        </button>
-      </div>
-      {list.map((s) => (
-        <button key={s} type="button" className="person" onClick={() => props.onSection(s)}>
-          <span>{s}</span>
-          <Icon name="arr" />
-        </button>
-      ))}
-    </section>
+        {props.children}
+      </section>
+    </div>
   )
 }
 
@@ -105,13 +111,13 @@ function scoreText(r: AttemptRecord) {
   return [...parts, ...(r.notAssessed ?? []).map((name) => `${name} · Not assessed`)].join(' · ') || `${r.score.correct}/${r.score.total}`
 }
 
-export function Overview(props: { today: Today; recent: AttemptRecord[]; garden: Garden; onOpen: (attemptId: string) => void; onHub: () => void }) {
+export function Overview(props: { today: Today; recent: AttemptRecord[]; garden: Garden; onOpen: (attemptId: string) => void }) {
   const { primary, open } = props.today
   const g = props.garden
   const next = (s: Step) => `${mainLabel(s)} · ${s.label}`
   return (
-    <section className="card stack">
-      <Head title="Overview" onHub={props.onHub} />
+    <>
+      <Head title="Overview" note="See what to practise next and why." />
       <div className="banner">
         <div>
           <b>{primary ? `Next · ${next(primary)}` : 'Next · All done for today!'}</b>
@@ -131,7 +137,12 @@ export function Overview(props: { today: Today; recent: AttemptRecord[]; garden:
         </ul>
       )}
       <h3>Latest finished rounds</h3>
-      {props.recent.length === 0 && <p>No finished rounds yet.</p>}
+      {props.recent.length === 0 && (
+        <div className="review-empty">
+          <span className="emoji-art" aria-hidden="true">🌱</span>
+          <p>No finished rounds yet.</p>
+        </div>
+      )}
       {props.recent.map((r) => (
         <button key={r.attemptId} type="button" className="person round" onClick={() => props.onOpen(r.attemptId)}>
           <span>
@@ -146,7 +157,7 @@ export function Overview(props: { today: Today; recent: AttemptRecord[]; garden:
       ))}
       <h3>Garden</h3>
       <p>{g.seeds + g.flowers + g.stickers.length ? `${plural(g.seeds, 'seed')} · ${plural(g.flowers, 'flower')} · ${plural(g.stickers.length, 'sticker')}` : 'No seeds yet.'}</p>
-    </section>
+    </>
   )
 }
 
@@ -154,7 +165,7 @@ const DAY = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', y
 const dueText = (due: number, now: number) => (due <= new Date(now).setHours(23, 59, 59, 999) ? 'Due today' : `Due ${DAY.format(due)}`)
 
 /** Read only (D4): what My review list and Practice progress would ask next. Never writes a review. */
-export function ReviewPlan(props: { queue: Queue; records: AttemptRecord[]; reviews: ReviewRecord[]; progress: Progress; now: number; onOpen: (attemptId: string) => void; onHub: () => void }) {
+export function ReviewPlan(props: { queue: Queue; records: AttemptRecord[]; reviews: ReviewRecord[]; progress: Progress; now: number; onOpen: (attemptId: string) => void }) {
   const { queue, now } = props
   const quest = (row: Pick<QueueRow, 'itemId' | 'source'>) => {
     const card = reviewCard(row.source, row.itemId, questBanks)
@@ -187,33 +198,34 @@ export function ReviewPlan(props: { queue: Queue; records: AttemptRecord[]; revi
   const practice = (rows: ProgressRow[]) =>
     rows.map((x) => row(x.cardId, `${x.cardId} · ${LABEL[x.reason]}`, [lessons.find((l) => l.id === x.lessonId)?.title, x.source && sourceText(x.source)].filter(Boolean).join(' · '), latest(x.cardId)?.attemptId))
   return (
-    <section className="card stack">
-      <Head title="Review plan" onHub={props.onHub} />
-      <p>What My review list and Practice Garden will ask next. Nothing here changes a score.</p>
+    <>
+      <Head title="Review plan" note="What My review list and Practice Garden will ask next. Nothing here changes a score." />
       {block('Try again', queue['try-again'].map((r) => row(r.itemId, `${r.itemId} · ${r.reason}`, quest(r), r.source.attemptId)))}
       {block('Memory check', queue['memory-check'].map((r) => row(r.itemId, `${r.itemId} · Due today`, quest(r), r.source.attemptId)))}
       {block('Coming up', coming.map((r) => row(r.itemId, `${r.itemId} · ${dueText(r.due!, now)}`, quest(r), r.source.attemptId)))}
       {block('Finish later', queue['finish-later'].map((r) => row(r.itemId, `${r.itemId} · ${r.reason}`, quest(r), r.source.attemptId)))}
       {block('Cards to practise', practice(props.progress.toPractise))}
       {block('Not checked yet', practice(props.progress.notChecked))}
-    </section>
+    </>
   )
 }
 
-const CHOICES: { name: string; key: keyof Settings; options: [Settings[keyof Settings], string][] }[] = [
-  { name: 'Text size', key: 'text', options: [['normal', 'Normal'], ['large', 'Large'], ['xlarge', 'Extra large']] },
-  { name: 'Motion', key: 'motion', options: [['device', 'Follow this device'], ['reduce', 'Reduce motion']] },
-  { name: 'Sound effects', key: 'effects', options: [[true, 'On'], [false, 'Off']] },
+const CHOICES: { name: string; note: string; key: keyof Settings; options: [Settings[keyof Settings], string][] }[] = [
+  { name: 'Text size', note: 'Make labels and questions easier to read.', key: 'text', options: [['normal', 'Normal'], ['large', 'Large'], ['xlarge', 'Extra large']] },
+  { name: 'Motion', note: 'Reduce movement and reward animations.', key: 'motion', options: [['device', 'Follow this device'], ['reduce', 'Reduce motion']] },
+  { name: 'Sound effects', note: 'Extra sounds only. Listening tracks and Listen buttons still play.', key: 'effects', options: [[true, 'On'], [false, 'Off']] },
 ]
 
-export function SettingsScreen(props: { settings: Settings; onChange: (s: Settings) => void; onHub: () => void }) {
+export function SettingsScreen(props: { settings: Settings; onChange: (s: Settings) => void }) {
   return (
-    <section className="card stack">
-      <Head title="Settings" onHub={props.onHub} />
-      <p>These settings are for this browser. They change how the app looks, never a score.</p>
+    <>
+      <Head title="Settings" note="These settings are for this browser. They change how the app looks, never a score." />
       {CHOICES.map((c) => (
-        <div key={c.key} className="stack">
-          <h3>{c.name}</h3>
+        <div key={c.key} className="setting">
+          <div>
+            <h3>{c.name}</h3>
+            <p>{c.note}</p>
+          </div>
           <div className="filters" role="group" aria-label={c.name}>
             {c.options.map(([value, label]) => (
               <button
@@ -229,19 +241,19 @@ export function SettingsScreen(props: { settings: Settings; onChange: (s: Settin
           </div>
         </div>
       ))}
-    </section>
+    </>
   )
 }
 
-export function About(props: { onHub: () => void }) {
+export function About() {
   return (
-    <section className="card stack">
-      <Head title="About" onHub={props.onHub} />
+    <>
+      <Head title="About" />
       <p>Your child picks their player, then chooses a game or a practice test. There are four games and three practice tests: Mock Test 1, Mock Test 2 and the Science Mini Test.</p>
       <p>Work is saved in this browser on this device. Use the same web address each time.</p>
       <p>Safari may clear saved work if this site is not opened for 7 days.</p>
       <p>Choosing a player is not a password. Anyone using this device can open any player.</p>
       <p>Only a name and a buddy picture are kept. Nothing is sent off this device.</p>
-    </section>
+    </>
   )
 }

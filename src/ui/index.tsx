@@ -65,8 +65,8 @@ export const Notice = ({ children }: { children: ReactNode }) => (
   </div>
 )
 
-/** Native <dialog>: Escape and the Close button both call onClose. */
-export function Dialog({ title, onClose, children }: { title: string; onClose: () => void; children: ReactNode }) {
+/** Native <dialog>: Escape and the Close button both call onClose. `heading` shows other words than its name (e.g. the test's title on Get ready). */
+export function Dialog({ title, heading, kicker, onClose, children }: { title: string; heading?: string; kicker?: string; onClose: () => void; children: ReactNode }) {
   const ref = useRef<HTMLDialogElement>(null)
   useEffect(() => {
     // No close() on cleanup: it fires onClose, which StrictMode's re-run would turn into an instant close.
@@ -78,7 +78,10 @@ export function Dialog({ title, onClose, children }: { title: string; onClose: (
     <dialog ref={ref} aria-label={title} onClose={onClose} onCancel={(e) => (e.preventDefault(), onClose())}>
       <div className="stack">
         <div className="between">
-          <h2>{title}</h2>
+          <div>
+            {kicker && <p className="kicker">{kicker}</p>}
+            <h2>{heading ?? title}</h2>
+          </div>
           <button type="button" className="square" aria-label="Close" onClick={onClose}>
             <Icon name="close" />
           </button>

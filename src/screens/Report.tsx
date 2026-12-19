@@ -1,7 +1,8 @@
 // Report for grown-ups (p4-garden-report D3): one block per stage, the latest four quests, and Tried / Mastered / To review.
 // Every row opens the stage result it comes from. Never a percentage.
 import type { QuestReport, ReportRow, StageReport } from '../report.ts'
-import { Icon } from '../ui/index.tsx'
+import { Art, Icon } from '../ui/index.tsx'
+import { stageIcons } from '../ui/art.ts'
 import { when } from './Results.tsx'
 
 const TYPE_NAME: Record<string, string> = {
@@ -14,23 +15,37 @@ function rowText(s: StageReport, r: ReportRow): string {
   return r.ownRatio ? `On my own ${r.ownRatio.own}/${r.ownRatio.rated} rated · ${rest}` : `${s.label} · Not assessed · ${rest}`
 }
 
-export function Report(props: { report: QuestReport; onRow: (attemptId: string) => void; onHub: () => void }) {
+export function Report(props: { report: QuestReport; onRow: (attemptId: string) => void; onHub?: () => void }) {
   const { report } = props
+  const sum = (k: 'tried' | 'mastered' | 'toReview') => report.stages.reduce((n, s) => n + s[k], 0)
   return (
-    <section className="card stack">
+    <section className={(props.onHub ? 'card results-card ' : '') + 'stack report-card'}>
       <div className="between">
         <div>
-          <p className="kicker">For grown-ups</p>
+          {props.onHub && <p className="kicker">For grown-ups</p>}
           <h2>Report</h2>
         </div>
-        <button type="button" className="ghost" onClick={props.onHub}>
-          <Icon name="back" /> Parent Hub
-        </button>
+        {props.onHub && (
+          <button type="button" className="flat" onClick={props.onHub}>
+            <Icon name="back" /> Parent Hub
+          </button>
+        )}
       </div>
       {report.empty ? (
         <p>No quest results yet.</p>
       ) : (
         <>
+          <ul className="stat-boxes" aria-label="All stages">
+            <li>
+              <b>{sum('tried')}</b> Tried
+            </li>
+            <li className="stat-good">
+              <b>{sum('mastered')}</b> Mastered
+            </li>
+            <li className="stat-review">
+              <b>{sum('toReview')}</b> To review
+            </li>
+          </ul>
           <ul className="progress-list">
             <li>
               Game types tried: {report.types.length} of 7
@@ -40,15 +55,19 @@ export function Report(props: { report: QuestReport; onRow: (attemptId: string) 
               Items asked: {report.asked} of {report.pool}
             </li>
           </ul>
-          <div className="grid">
+          <h3>Stage history</h3>
+          <div className="stage-history">
             {report.stages.map((s) => (
-              <section key={s.stage} className="progress-area stack" aria-label={s.label}>
-                <h3>{s.label}</h3>
-                <p className="report-counts">
-                  <span>Tried {s.tried}</span> · <span>Mastered {s.mastered}</span> · <span>To review {s.toReview}</span>
-                </p>
+              <section key={s.stage} className="stage-block" aria-label={s.label}>
+                <div className="stage-line">
+                  <Art svg={stageIcons[s.stage - 1]} />
+                  <h4>{s.label}</h4>
+                  <p className="report-counts">
+                    <span>Tried {s.tried}</span> · <span>Mastered {s.mastered}</span> · <span>To review {s.toReview}</span>
+                  </p>
+                </div>
                 {s.rows.length === 0 ? (
-                  <p>Not finished yet</p>
+                  <p className="not-yet">Not finished yet</p>
                 ) : (
                   s.rows.map((r) => (
                     <button key={r.attemptId} type="button" className="person report-row" onClick={() => props.onRow(r.attemptId)}>

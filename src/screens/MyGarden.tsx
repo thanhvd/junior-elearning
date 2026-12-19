@@ -2,7 +2,8 @@
 // Never compares players, never takes a seed away.
 import { stageLabel } from '../quest.ts'
 import type { Garden } from '../rewards.ts'
-import { Icon } from '../ui/index.tsx'
+import { Art, Icon } from '../ui/index.tsx'
+import { flowerIcon, seedIcon, trophyIcon } from '../ui/art.ts'
 import { seedText } from './Practice.tsx'
 
 export function MyGarden(props: {
@@ -15,22 +16,28 @@ export function MyGarden(props: {
 }) {
   const { beds, flowers, stickers, seeds } = props.garden
   return (
-    <section className="card stack">
+    <section className="card stack results-card my-garden">
       <div className="between">
         <div>
           <p className="kicker">Garden Quest</p>
           <h2>My garden</h2>
         </div>
-        <button type="button" className="ghost" onClick={props.onHome}>
+        <button type="button" className="flat" onClick={props.onHome}>
           <Icon name="home" /> Garden
         </button>
       </div>
-      <div className="row wrap garden-sum">
-        <p className="seeds">
-          <Icon name="leaf" /> {seedText(seeds)}
+      <div className="garden-sum">
+        <p className="sum-box">
+          <Art svg={seedIcon} />
+          {seedText(seeds)}
         </p>
-        <p className="seeds flowers">
-          <Icon name="flower" /> {flowers} flower{flowers === 1 ? '' : 's'}
+        <p className="sum-box sum-flowers">
+          <Art svg={flowerIcon} />
+          {flowers} flower{flowers === 1 ? '' : 's'}
+        </p>
+        <p className="sum-box sum-stickers">
+          <Art svg={trophyIcon} />
+          {stickers.length} sticker{stickers.length === 1 ? '' : 's'}
         </p>
       </div>
       <ul className="beds" aria-label="Beds">
@@ -40,7 +47,7 @@ export function MyGarden(props: {
               <b>{stageLabel(k)}</b>
               <span className="sprouts" aria-hidden="true">
                 {Array.from({ length: Math.min(beds[k], 6) }, (_, i) => (
-                  <Icon key={i} name="leaf" />
+                  <Art key={i} svg={seedIcon} />
                 ))}
               </span>
               <small>{seedText(beds[k])}</small>
@@ -53,7 +60,7 @@ export function MyGarden(props: {
         <ul className="stickers">
           {stickers.map((s) => (
             <li key={s.questId} className="sticker">
-              <Icon name="star" /> Quest {s.questNo}
+              <Art svg={trophyIcon} /> Quest {s.questNo}
             </li>
           ))}
         </ul>

@@ -72,8 +72,15 @@ test.describe('Practice Garden and rounds', () => {
 
     await page.getByRole('tab', { name: 'Speaking' }).click()
     await page.locator('.practice-lesson').filter({ has: page.getByText('Animals', { exact: true }) }).click()
+    await expect(page.getByRole('dialog', { name: 'Animals' })).toBeVisible()
     await expect(page.locator('.round')).toHaveText([/^Cards 1–6.*Start$/, /^Cards 7–12.*Start$/, /^Cards 13–19.*Start$/])
-    await button(page, 'Back').click()
+    await page.keyboard.press('Escape')
+    await expect(page.getByRole('dialog')).toHaveCount(0)
+    await expect(page.locator('.practice-lesson').filter({ has: page.getByText('Animals', { exact: true }) })).toBeFocused()
+    expect(await stored(page, ':draft:practice-')).toHaveLength(0)
+    await page.locator('.practice-lesson').filter({ has: page.getByText('Animals', { exact: true }) }).click()
+    await button(page, 'Close').click()
+    await expect(page.getByRole('dialog')).toHaveCount(0)
 
     await open(page, 'English', 'Build a sentence')
     await expect(kicker(page)).toHaveText('Build a sentence · Card 1/7')
@@ -327,7 +334,7 @@ test.describe('Finishing a round', () => {
     await button(page, 'Home').click()
     await open(page, 'English', 'Is or are?')
     await expect(page.locator('.round')).toHaveText([/^Cards 1–5.*Play again$/, /^Cards 6–10.*Start$/])
-    await button(page, 'Back').click()
+    await button(page, 'Close').click()
     await expect(page.locator('.practice-lesson').filter({ hasText: 'Is or are?' })).toContainText('10 cards · 1/2 rounds done')
   })
 

@@ -2,7 +2,8 @@ import { useState } from 'react'
 import type { Content } from '../content/types.ts'
 import { audioEnded, audioState, playTrack, subscribeAudio, trackLength } from '../audio.ts'
 import type { Draft } from '../session.ts'
-import { Dialog } from '../ui/index.tsx'
+import { Dialog, Icon } from '../ui/index.tsx'
+import { subjectName } from './Garden.tsx'
 
 type Check = 'not-yet' | 'checking' | 'ok' | 'failed'
 
@@ -40,23 +41,30 @@ export function Ready({ content: c, onStart, onBack }: { content: Content; onSta
   }
 
   return (
-    <Dialog title="Get ready" onClose={onBack}>
-      <h3>{c.title}</h3>
-      <ul className="ready-parts">
-        {[...parts].map(([section, n]) => (
-          <li key={section}>
-            {section} · {n} questions
-          </li>
-        ))}
-      </ul>
+    <Dialog title="Get ready" heading={c.title} onClose={onBack}>
+      <div className="ready">
+        <small>
+          {subjectName(c.groups[0].subject)} · {[...parts.values()].reduce((a, b) => a + b, 0)} questions
+        </small>
+        <ul className="ready-parts">
+          {[...parts].map(([section, n]) => (
+            <li key={section}>
+              <span>{section}</span>
+              <span className="sr-only"> · </span>
+              <b>{n}</b>
+              <span className="sr-only"> questions</span>
+            </li>
+          ))}
+        </ul>
+      </div>
       {c.timeLimitMin ? (
         <>
-          <div className="row wrap" role="group" aria-label="Timer">
+          <div className="modes" role="group" aria-label="Timer">
             <button type="button" className="chip" aria-pressed={mode === 'untimed'} onClick={() => setMode('untimed')}>
               No timer
             </button>
             <button type="button" className="chip" aria-pressed={mode === 'timed'} onClick={() => setMode('timed')}>
-              {c.timeLimitMin} min
+              <Icon name="clock" /> {c.timeLimitMin} min
             </button>
           </div>
           <p>{mode === 'timed' ? 'The clock keeps running if you leave.' : 'You can stop and come back later.'}</p>
@@ -66,7 +74,7 @@ export function Ready({ content: c, onStart, onBack }: { content: Content; onSta
       )}
       {c.soundCheck && check !== 'failed' && (
         <button type="button" className="listen" disabled={check === 'checking'} onClick={test}>
-          {check === 'checking' ? 'Listen…' : 'Test my sound'}
+          <Icon name="sound" /> {check === 'checking' ? 'Listen…' : 'Test my sound'}
         </button>
       )}
       {c.soundCheck && check === 'ok' && <p role="status">If you heard the voice, you’re ready.</p>}
@@ -86,7 +94,7 @@ export function Ready({ content: c, onStart, onBack }: { content: Content; onSta
         </>
       )}
       <button type="button" className="action" disabled={check !== 'ok'} onClick={() => onStart(c.timeLimitMin ? mode : 'untimed')}>
-        Start test
+        Start test <Icon name="arr" />
       </button>
     </Dialog>
   )

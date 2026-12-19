@@ -107,7 +107,7 @@ test('Progress lists a card whose answer was shown, with its source, and opens i
 
   await reenter(page)
   await open(page, 'English', 'Is or are?')
-  await button(page, 'Back').click()
+  await button(page, 'Close').click()
   await expect(seeds(page)).toHaveText('1 seed')
   await button(page, 'Progress').click()
   await expect(page.locator('.progress-row').filter({ hasText: 'E8-01 · Answer shown' })).toBeVisible()

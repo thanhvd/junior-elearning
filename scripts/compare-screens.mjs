@@ -59,6 +59,15 @@ const BASE_PROBE = [
 ]
 const BUTTON = ['rest', 'hover', 'active']
 
+const protoSpeak = async (p) => (await protoLogin(p), await tap(p, '[data-do="open:4"]'), await tap(p, '[data-do="round:0"]'))
+const appSpeak = async (p) => (await appArea(p, 'Learn'), await p.locator('.practice-lesson').filter({ has: p.getByText('Animals', { exact: true }) }).click(), await p.locator('dialog .round').first().click())
+const CARD_PROBE = [
+  ['card', '.card', 'main > .card'],
+  ['kicker', '.kicker', '.kicker'],
+  ['bar', '.bar', '.card .bar'],
+  ['listen', '[data-do="listen"]', '.listen', BUTTON],
+  ['skip', '[data-do="skip"]', '.card-foot .flat, .card-foot .ghost', BUTTON],
+]
 const SCREENS = {
   welcome: {
     proto: { n: 1, steps: async () => {} },
@@ -130,6 +139,10 @@ const SCREENS = {
       ['dialog-action', 'dialog .action', 'dialog .action', BUTTON],
       ['dialog-listen', 'dialog .listen', 'dialog .listen', BUTTON],
     ],
+  },
+  'tests-ready-mini': {
+    proto: { n: 2, steps: async (p) => (await protoLogin(p), await tap(p, '[data-do="test:2"]')) },
+    app: { steps: async (p) => (await appArea(p, 'Practice Tests'), await p.getByRole('button', { name: /Science Mini Test/ }).click()) },
   },
   'check-work': {
     proto: {
@@ -243,6 +256,31 @@ Object.assign(SCREENS, {
       ['shelf-h3', '.shelf h3', '.shelf h3'],
     ],
   },
+  'practice-rounds': {
+    proto: { n: 3, steps: async (p) => (await protoLogin(p), await tap(p, '[data-do="open:4"]')) },
+    app: { steps: async (p) => (await appArea(p, 'Learn'), await p.locator('.practice-lesson').filter({ has: p.getByText('Animals', { exact: true }) }).click()) },
+    probe: [['dialog', 'dialog', 'dialog'], ['row', 'dialog .round', 'dialog .round', BUTTON]],
+  },
+  'practice-speak': { proto: { n: 3, steps: protoSpeak }, app: { steps: appSpeak }, probe: CARD_PROBE },
+  'practice-speak-example': {
+    proto: { n: 3, steps: async (p) => (await protoSpeak(p), await tap(p, '[data-do="reveal"]')) },
+    app: { steps: async (p) => (await appSpeak(p), await p.getByRole('button', { name: 'Show an example', exact: true }).click()) },
+    probe: [...CARD_PROBE, ['rate', '[data-do^="rate"]', '.levels .choice', BUTTON]],
+  },
+  'practice-closed': {
+    proto: { n: 3, steps: async (p) => (await protoLogin(p), await tap(p, '[data-do="tab:1"]'), await tap(p, '[data-do="open:40"]'), await tap(p, '[data-do="round:0"]'), await tap(p, '[data-do="pick:0"]'), await tap(p, '[data-do="check"]')) },
+    app: {
+      steps: async (p) => {
+        await appArea(p, 'Learn')
+        await p.getByRole('tab', { name: 'English' }).click()
+        await p.locator('.practice-lesson').filter({ has: p.getByText('Is or are?', { exact: true }) }).click()
+        await p.locator('dialog .round').first().click()
+        await p.getByRole('button', { name: 'is', exact: true }).click()
+        await p.getByRole('button', { name: /^Check/ }).click()
+      },
+    },
+    probe: CARD_PROBE,
+  },
   'practice-english': {
     proto: { n: 3, steps: async (p) => (await protoLogin(p), await tap(p, '[data-do="tab:1"]')) },
     app: { steps: async (p) => (await appArea(p, 'Learn'), await p.getByRole('tab', { name: 'English' }).click()) },
@@ -281,10 +319,182 @@ Object.assign(SCREENS, {
   },
 })
 
+// p5-visual-screens: prototype result screens only exist after a full round, so these fill one (design D1).
+// Each step that can't be tapped is logged and the shot is taken where it stopped.
+const tryTap = (page, sel, why) =>
+  page.click(sel, { timeout: 1500 }).then(
+    () => page.waitForTimeout(150).then(() => true),
+    () => (why && console.log(`  fill: stopped at ${why} (${sel})`), false),
+  )
+/** PHASE-1: every game to 15/15 with the first options, then Review → the check dialog. */
+async function protoFillP1(page) {
+  await protoLogin(page)
+  await tryTap(page, '[data-do="stage:0"]', 'stage 1')
+  for (let i = 0; i < 40; i++) {
+    const done = (await page.locator('.bottom small').textContent({ timeout: 1500 }).catch(() => '')).startsWith('15/')
+    if (done) return (await page.locator('dialog[open]').count()) || tryTap(page, '[data-do="next"]', 'Review')
+    if (await page.locator('[data-do^="letter:"]:enabled').count()) {
+      while (await page.locator('[data-do^="letter:"]:enabled').count()) await tryTap(page, '[data-do^="letter:"]:enabled')
+    } else {
+      const nq = await page.locator('[data-do^="question:"]').count()
+      const q = nq ? Number((await page.locator('[data-do^="question:"].current').getAttribute('data-do')).split(':')[1]) : 0
+      const reps = nq ? 1 : await page.locator('[data-do^="target:"]').count()
+      for (let k = 0; k < reps; k++) {
+        const j = nq ? q : k
+        await tryTap(page, `[data-do="pick:${j}"]`)
+        await tryTap(page, `[data-do="target:${j}"]`)
+      }
+    }
+    if (!(await tryTap(page, '[data-do="next"]', `question ${i + 1}`))) return
+  }
+  console.log('  fill: PHASE-1 did not reach 15/15')
+}
+const protoResultP1 = async (page) => (await protoFillP1(page), await tryTap(page, 'dialog[open] [data-do="finish"]', 'Finish'))
+/** PHASE-2 Science Mini Test: the first answer (or "a") on every question, then Review → the check dialog. */
+async function protoFillMini(page) {
+  await protoLogin(page)
+  await tryTap(page, '[data-do="test:2"]', 'Mini Test')
+  await tryTap(page, '[data-do="start"]', 'Start test')
+  for (let i = 0; i < 45 && !(await page.locator('dialog[open]').count()); i++) {
+    if (!(await tryTap(page, '[data-do="answer:0"]'))) await page.locator('input.field').fill('a').catch(() => {})
+    if (!(await tryTap(page, '[data-do="next"]', `question ${i + 1}`))) return
+  }
+}
+const protoResultMini = async (page) => {
+  await protoFillMini(page)
+  await tryTap(page, 'dialog[open] [data-do="confirm"]', 'Finish test')
+  await tryTap(page, 'dialog[open] [data-do="finish"]', 'Finish')
+}
+/** App: results need no answers, so finish the round blank through Check your work. */
+const appFinish = async (page, label = 'Finish test') => {
+  await page.getByRole('button', { name: 'All tasks' }).click()
+  await page.getByRole('dialog').getByRole('button', { name: label }).click()
+  await page.getByRole('dialog').getByRole('button', { name: 'Finish', exact: true }).click()
+  await page.getByRole('button', { name: 'My results' }).first().waitFor()
+}
+const appStartDiscovery = async (page) => (await appDiscovery(page), await page.getByRole('button', { name: 'Start', exact: true }).click())
+const appStartMini = async (page) => {
+  await appArea(page, 'Practice Tests')
+  await page.getByRole('button', { name: /Science Mini Test/ }).click()
+  await page.getByRole('button', { name: 'Start test' }).click()
+}
+const RESULT_PROBE = [
+  ['card', '.card', '.card'],
+  ['kicker', '.kicker', '.kicker'],
+  ['h2', 'h2', 'h2'],
+  ['summary', '.summary', '.summary'],
+  ['score', '.score', '.score'],
+  ['details', 'details', 'details'],
+  ['summary-row', 'details summary', 'details summary'],
+  ['history-btn', '.flat', '.flat', BUTTON],
+  ['bottom', '.bottom', '.bottom'],
+  ['action', '.bottom .action', '.bottom .action', BUTTON],
+]
+Object.assign(SCREENS, {
+  'result-discovery': {
+    proto: { n: 1, steps: protoResultP1 },
+    app: { steps: async (p) => (await appStartDiscovery(p), await appFinish(p)) },
+    probe: RESULT_PROBE,
+  },
+  history: {
+    proto: { n: 1, steps: async (p) => (await protoResultP1(p), await tryTap(p, '[data-do="history"]', 'My results')) },
+    app: { steps: async (p) => (await appStartDiscovery(p), await appFinish(p), await p.getByRole('button', { name: 'My results' }).first().click()) },
+    probe: [['h2', 'h2', 'h2'], ['row', '.history', '.person.round', BUTTON], ['home', '.flat', '.card .flat', BUTTON]],
+  },
+  'check-discovery': {
+    proto: { n: 1, steps: protoFillP1 },
+    app: { steps: async (p) => (await appStartDiscovery(p), await p.getByRole('button', { name: 'All tasks' }).click()) },
+    probe: [['dialog', 'dialog', 'dialog'], ['row', 'dialog .flat', 'dialog .person', BUTTON], ['finish', 'dialog .action', 'dialog .action', BUTTON]],
+  },
+  'test-check': {
+    proto: { n: 2, steps: protoFillMini },
+    app: { steps: async (p) => (await appStartMini(p), await p.getByRole('button', { name: 'All tasks' }).click()) },
+    probe: [['dialog', 'dialog', 'dialog'], ['row', 'dialog .flat', 'dialog .person', BUTTON], ['finish', 'dialog .action', 'dialog .action', BUTTON]],
+  },
+  'result-mini': {
+    proto: { n: 2, steps: protoResultMini },
+    app: { steps: async (p) => (await appStartMini(p), await appFinish(p)) },
+    probe: RESULT_PROBE,
+  },
+})
+
+// p5-visual-screens 2.x: the stage frame and every game type
+const appM1 = async (p) => {
+  await appArea(p, 'Practice Tests')
+  await p.getByRole('button', { name: /Mock Test 1/ }).click()
+  await p.getByRole('button', { name: 'Test my sound' }).click()
+  await p.getByRole('button', { name: 'Start test' }).click({ timeout: 20_000 })
+}
+const protoM1 = async (p) => {
+  await protoLogin(p)
+  for (const s of ['test:0', 'checksound', 'start']) await tap(p, `[data-do="${s}"]:enabled`)
+}
+const appQuestStage = (k) => async (p) => {
+  await appArea(p, 'Garden Quest')
+  await p.getByRole('button', { name: 'Start quest' }).click()
+  await p.getByRole('button', { name: new RegExp(`^Stage ${k},`) }).click()
+}
+const protoQuestStage = (k) => async (p) => (await protoLogin(p), await tryTap(p, '[data-do="start:0"]', 'Start quest'), (await p.locator('[data-do^="stage:"]').count()) || (await tryTap(p, '[data-do="home"]', 'Map')), await tap(p, `[data-do="stage:${k - 1}"]`))
+const STAGE_PROBE = [
+  ['card', '.card', '.card'],
+  ['kicker', '.kicker', '.kicker'],
+  ['h2', 'h2', 'h2'],
+  ['num', '.num:not(.current):not(.done)', '.num:not([aria-current]):not(.done)', BUTTON],
+  ['num-current', '.num.current', '.num[aria-current="step"]'],
+  ['bar', '.testtop .bar', '.testtop .bar'],
+  ['timer', '.pilltime', '.clock'],
+  ['home', '.testtop .flat', '.testtop .flat', BUTTON],
+  ['bottom', '.bottom', '.bottom'],
+  ['back', '.bottom .flat', '.bottom .flat', BUTTON],
+  ['next', '.bottom .action', '.bottom .action', BUTTON],
+]
+const PROBLEM_PROBE = [
+  ...STAGE_PROBE,
+  ['problem', '.problem', '.problem'],
+  ['figure', '.figure', '.figure'],
+  ['answer', '.answerOpt:not(.current)', '.answerOpt:not([aria-pressed="true"])', BUTTON],
+]
+Object.assign(SCREENS, {
+  'game-colour': {
+    proto: { n: 1, steps: async (p) => (await protoLogin(p), await tap(p, '[data-do="stage:1"]')) },
+    app: { steps: async (p) => (await appDiscovery(p), await p.getByRole('button', { name: /Listen and Colour/ }).click()) },
+    probe: [
+      ['work', '.work', '.work'],
+      ['side', '.controls', '.side'],
+      ['choice', '.choice:not(.current)', '.options .chip:not([aria-pressed="true"])', BUTTON],
+      ['paint', '.choice .paint', '.options .swatch'],
+      ['truck', '.dot.truck', '.spot.truck', BUTTON],
+    ],
+  },
+  'test-mini': { proto: { n: 2, steps: async (p) => (await protoLogin(p), await tap(p, '[data-do="test:2"]'), await tap(p, '[data-do="start"]')) }, app: { steps: appStartMini }, probe: PROBLEM_PROBE },
+  'test-m1-listening': {
+    proto: { n: 2, steps: protoM1 },
+    app: { steps: appM1 },
+    probe: [
+      ...STAGE_PROBE,
+      ['audiobox', '.audiobox', '.audiobox'],
+      ['side', '.controls', '.side'],
+      ['dot', '.dot:enabled', '.spot:enabled', BUTTON],
+      ['choice', '.choice:not(.current)', '.options .chip:not([aria-pressed="true"])', BUTTON],
+    ],
+  },
+  'test-m1-reading': {
+    proto: { n: 2, steps: async (p) => (await protoM1(p), await tap(p, '[data-do="review"]'), await tap(p, '[data-do="jump:2"]')) },
+    app: {
+      steps: async (p) => (await appM1(p), await p.getByRole('button', { name: 'All tasks' }).click(), await p.getByRole('dialog').getByRole('button', { name: /^3\./ }).click()),
+    },
+    probe: PROBLEM_PROBE,
+  },
+  'quest-stage': { proto: { n: 4, steps: protoQuestStage(2) }, app: { steps: appQuestStage(2) }, probe: PROBLEM_PROBE },
+  'quest-listening': { proto: { n: 4, steps: protoQuestStage(1) }, app: { steps: appQuestStage(1) }, probe: STAGE_PROBE },
+  'quest-tick': { proto: { n: 4, steps: protoQuestStage(3) }, app: { steps: appQuestStage(3) }, probe: PROBLEM_PROBE },
+  'quest-yesno': { proto: { n: 4, steps: protoQuestStage(4) }, app: { steps: appQuestStage(4) }, probe: PROBLEM_PROBE },
+})
+
 const PROPS = [
   'transform', 'filter', 'boxShadow', 'backgroundColor', 'backgroundImage', 'color', 'opacity', 'outline',
   'transitionProperty', 'transitionDuration', 'borderRadius', 'borderTop', 'padding', 'minHeight', 'width', 'height',
-  'fontSize', 'fontWeight', 'letterSpacing', 'lineHeight', 'gap', 'backdropFilter',
+  'fontSize', 'fontWeight', 'letterSpacing', 'lineHeight', 'gap', 'backdropFilter', 'gridTemplateColumns',
 ]
 
 async function readStyle(page, sel) {
@@ -336,6 +546,71 @@ async function appUrl() {
   for (let i = 0; i < 60 && !(await ok('http://localhost:5179/')); i++) await new Promise((r) => setTimeout(r, 500))
   return { url: 'http://localhost:5179/', stop: () => vite.kill() }
 }
+
+Object.assign(SCREENS, {
+  'practice-result': {
+    proto: { n: 3, steps: async (p) => { await protoSpeak(p); for (let k = 0; k < 6; k++) { await tryTap(p, '[data-do="reveal"]', 'reveal'); await tryTap(p, '[data-do="rate:0"]', 'rate') } } },
+    app: {
+      steps: async (p) => {
+        await appSpeak(p)
+        for (let k = 0; k < 6; k++) await p.getByRole('button', { name: 'On my own', exact: true }).click()
+        await p.getByRole('button', { name: /See my results/ }).click()
+      },
+    },
+    probe: RESULT_PROBE,
+  },
+  'practice-progress': {
+    proto: { n: 4, steps: async (p) => (await protoLogin(p), await tap(p, '[data-do="progress"]')) },
+    app: { steps: async (p) => (await appArea(p, 'Learn'), await p.getByRole('button', { name: /^Progress/ }).first().click()) },
+  },
+})
+
+Object.assign(SCREENS, {
+  review: {
+    proto: { n: 4, steps: async (p) => (await protoLogin(p), await tap(p, '[data-do="queue"]')) },
+    app: { steps: async (p) => (await appArea(p, 'Garden Quest'), await p.getByRole('button', { name: /^My review list/ }).click()) },
+  },
+  'my-garden': {
+    proto: { n: 4, steps: protoLogin },
+    app: { steps: async (p) => (await appArea(p, 'Garden Quest'), await p.getByRole('button', { name: /See my garden/ }).click()) },
+  },
+  'quest-lab': { proto: { n: 4, steps: protoQuestStage(6) }, app: { steps: appQuestStage(6) }, probe: CARD_PROBE },
+  'quest-speaking': { proto: { n: 4, steps: protoQuestStage(7) }, app: { steps: appQuestStage(7) }, probe: CARD_PROBE },
+  'quest-seal': {
+    proto: { n: 4, steps: async (p) => (await protoQuestStage(6)(p), await tryTap(p, '[data-do="review"]', 'All tasks'), await tryTap(p, '[data-do="confirm"]', 'Finish')) },
+    app: { steps: async (p) => (await appQuestStage(6)(p), await p.getByRole('button', { name: 'Finish stage', exact: true }).click()) },
+  },
+})
+
+// p5-visual-screens 6.x: grown-up check and Parent Hub
+const appGate = async (p) => (await appLogin(p), await p.getByRole('button', { name: 'For parents' }).click())
+const appHub = (section) => async (p) => {
+  await appGate(p)
+  const q = await p.getByText(/What is \d × \d\?/).innerText()
+  const [, a, b] = q.match(/(\d) × (\d)/)
+  await p.getByRole('dialog').getByRole('textbox').fill(String(a * b))
+  await p.getByRole('button', { name: 'Open Parent Hub' }).click()
+  if (section) await p.getByRole('navigation', { name: 'Parent Hub' }).getByRole('button', { name: section }).click()
+}
+const protoHub = (section) => async (p) => (await protoLogin(p), await protoGate(p), section && (await p.getByRole('button', { name: new RegExp(section) }).first().click(), await p.waitForTimeout(300)))
+const HUB_PROBE = [
+  ['side', '.side', '.parent-shell > .side'],
+  ['side-current', '.side button.current', '.side button[aria-current="page"]'],
+  ['side-btn', '.side button:not(.current):not(.back)', '.side button:not([aria-current]):not(.child-home)', BUTTON],
+  ['panel', '.panel', '.panel'],
+]
+Object.assign(SCREENS, {
+  gate: {
+    proto: { n: 5, steps: async (p) => (await protoLogin(p), await tap(p, '[data-action="parent"]')) },
+    app: { steps: appGate },
+    probe: [['field', '#gateAnswer', 'dialog input'], ['dialog-action', 'dialog .primary', 'dialog .action', BUTTON]],
+  },
+  'hub-overview': { proto: { n: 5, steps: protoHub() }, app: { steps: appHub() }, probe: HUB_PROBE },
+  'hub-plan': { proto: { n: 5, steps: protoHub('Review plan') }, app: { steps: appHub('Review plan') }, probe: HUB_PROBE },
+  'hub-results': { proto: { n: 5, steps: protoHub('Results') }, app: { steps: appHub('Results') }, probe: HUB_PROBE },
+  'hub-settings': { proto: { n: 5, steps: protoHub('Settings') }, app: { steps: appHub('Settings') }, probe: HUB_PROBE },
+  report: { proto: { n: 4, steps: async (p) => (await protoLogin(p), await tap(p, '[data-do="progress"]')) }, app: { steps: appHub('Quest report') } },
+})
 
 const args = process.argv.slice(2)
 const names = args.filter((a) => !a.startsWith('--'))

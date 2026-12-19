@@ -97,7 +97,7 @@ export function QuestMap(props: {
             `A sticker needs a seed in every stage. No seed this time: ${noSeed.join(', ')}.`
           ) : (
             <>
-              <Icon name="star" /> Sticker · Quest {quest.snapshot.questNo}
+              <Art svg={trophyIcon} /> Sticker · Quest {quest.snapshot.questNo}
             </>
           )}
         </p>

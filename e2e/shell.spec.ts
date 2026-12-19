@@ -34,8 +34,8 @@ test('1.1: the logo goes Home once a player is in; "For parents" in the header o
   const [, a, b] = (await gate(page).getByText(/What is \d × \d\?/).innerText()).match(/(\d) × (\d)/)!
   await gate(page).getByRole('textbox').fill(String(Number(a) * Number(b)))
   await gate(page).getByRole('button', { name: 'Open Parent Hub' }).click()
-  await expect(page.getByRole('heading', { name: 'Mây' })).toBeVisible()
-  await button(page, 'Back to Garden').click()
+  await expect(page.locator('.panel .who')).toHaveText('Mây')
+  await button(page, 'Child home').click()
   await expect(page.getByRole('heading', { name: 'Hello, Mây!' })).toBeVisible()
 })
 
@@ -60,7 +60,7 @@ test('2.2: a new player is ready to grow with three 0s; a quest stage with a see
   await expect(gardenCard(page)).toContainText('Keep growing!')
   await expect(gardenCard(page).locator('.stats b')).toHaveText(['1', '0', '0'])
   await gardenCard(page).getByRole('button', { name: 'See my garden' }).click()
-  await expect(page.locator('main .seeds').first()).toHaveText('1 seed')
+  await expect(page.locator('main .garden-sum .sum-box').first()).toHaveText('1 seed')
 })
 
 test('2.3: Learn opens Practice Garden on Speaking; Garden Quest makes no quest by itself; Practice Tests greets the player', async ({ page }) => {

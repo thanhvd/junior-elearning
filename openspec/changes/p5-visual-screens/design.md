@@ -40,6 +40,37 @@ Report dùng bố cục "My progress" của PHASE-4 (3 ô Tried/Mastered/To revi
 ### D8. Thanh nghe và đồng hồ
 TrackPlayer: thanh nền `#f1f5f8` bo tròn, nút play/pause tròn, thời gian, thanh trượt, nhãn "Full recording · {câu mở đầu}" như PHASE-2; giữ mọi điều khiển và tên truy cập hiện có (`audio-playback`). Đồng hồ: pill vàng nhạt "No timer"/"mm:ss" trong dòng đầu; "5 minutes left" vẫn qua vùng thông báo.
 
+## Ảnh kết quả
+
+Luồng fill (D1) trong `scripts/compare-screens.mjs` chạy được trên cả hai prototype. Tên ảnh theo tên màn của script: `p1-result` → `result-discovery`, `p1-history` → `history`, `p2-result` → `result-mini`, `p2-check` → `test-check` (thêm `check-discovery`). Thông số `.score` của prototype: 44px, `rgb(0, 131, 97)`, `.summary` `#ebf9f0` padding 20px, `details` bo 18px.
+
+## Quyết định khi áp (apply)
+
+- Thanh tiến độ của TrackPlayer chỉ để nhìn (không phải thanh tua); hành vi phát giữ nguyên.
+- Nhãn bản ghi chỉ là "Full recording": dữ liệu không có câu mở đầu, và nhãn dài trùng chữ với nút ví dụ trong e2e.
+- Cục tẩy vẫn là một chip trong danh sách; Zoom chuyển vào hàng công cụ cột `.side`.
+- `.num` giữ 48px trên mobile (prototype 45px) để đủ vùng chạm.
+- Chân màn Discovery hiện "n/N done" như PHASE-1.
+- `Dialog` có `heading`: Get ready giữ tên truy cập "Get ready" và hiện tên bài làm tiêu đề như PHASE-2.
+- Nút phụ trong Check your work là "Back to test" như PHASE-2.
+- Dòng hướng dẫn vẫn nằm dưới tiêu đề chặng (spec yêu cầu một hướng dẫn mỗi màn).
+- PHASE-4 chặng 3 và 4 chỉ báo "Some activities are missing" khi chưa bấm `start:0`; `scripts/compare-screens.mjs` bấm `start:0` rồi về bản đồ, nên `quest-tick`/`quest-yesno` có ảnh tham chiếu.
+- Kết quả: "Practise this skill" (chỉ app có) đặt cạnh dòng nhiệm vụ ở ≥ 760px để danh sách gọn như prototype; trên mobile xếp dưới dòng.
+- Kết quả bài thi: dòng thứ hai của khối tóm tắt là "{chế độ} · Took n min" (giữ chữ "Took" của spec).
+- Chọn lượt luyện là hộp thoại mở đè lên màn hiện tại (Learn hoặc Practice progress); mỗi dòng lượt giữ số thẻ và pill Start/Continue; Escape/Close trả focus về thẻ bài.
+- Thẻ luyện giữ kicker "{bài} · Card i/n" (chữ của spec), câu hỏi là h2 ở hàng đầu, thêm "i / n" aria-hidden như PHASE-3.
+- Nhãn khối ví dụ là "Example" (ngắn hơn "One example"); người chấm chọn bằng chip, không dùng dropdown; "How did it go?" hiện chữ.
+- Thẻ đóng: Check rồi Next ở cùng một ô giữa thẻ để focus bàn phím không rơi.
+- Không thêm "Save & exit" (D5: lưu sau mỗi hành động, nút Home/Map đủ).
+- Thẻ nói của quest dùng khung PracticeCard với bố cục chia đôi (thẻ trái + "With a grown-up" phải); Skip giữ ở chân thẻ thay vì "Skip this card".
+- Report: ba ô Tried/Mastered/To review là tổng số của các chặng.
+- Parent Hub: kicker "Parent Hub · {mục}" + tag tên người chơi (không viết hoa để giữ dấu tiếng Việt); trong Hub, Results và Practice progress có tiêu đề "Results"/"Practice progress".
+- Mobile Hub: nav là một hàng cuộn ngang (theo tasks), không phải lưới 2 cột của PHASE-5, để panel lên sớm hơn.
+- Settings dùng chip thay cho `<select>` (vùng chạm lớn, đã có e2e).
+- Luống My garden giữ màu đất; thêm ba ô tổng (hạt / hoa / sticker) với icon P4.
+- YES/NO và tick/cross trên một tranh chung (Story Time, đề R&W) giữ câu + nút ở cột `.side` bên phải tranh trên màn rộng (PHASE-4 đặt dưới tranh): câu và nút nằm trong một khung nhìn, không phải cuộn; trên mobile xếp dưới tranh như prototype.
+- Hub Overview khi chưa có vòng nào: khối trống có 🌱 như PHASE-5 (không có nút "Add sample progress" vì app không tạo dữ liệu mẫu).
+
 ## Risks / Trade-offs
 
 - [Hub thành một màn làm hỏng e2e đi qua "Parent Hub" back] → đổi locator sang thanh mục; kịch bản "không hỏi lại cổng" giữ assertion.

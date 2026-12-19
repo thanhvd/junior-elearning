@@ -8,7 +8,8 @@ import { questBanks, stageLabel } from '../quest.ts'
 import { buildReview, reviewCard, type Queue, type QueueRow, type ReviewCard, type ReviewGroup } from '../review.ts'
 import { itemStatus } from '../scoring.ts'
 import { applyAction, createDraft, type Action, type Draft, type Level, type OralLog } from '../session.ts'
-import { Icon } from '../ui/index.tsx'
+import { Art, Icon } from '../ui/index.tsx'
+import { flowerIcon } from '../ui/art.ts'
 import { Game } from './games.tsx'
 import { LABEL, Spoken } from './Practice.tsx'
 import { when } from './Results.tsx'
@@ -55,11 +56,11 @@ export function ReviewList(props: {
       />
     )
   return (
-    <section className="card stack">
+    <section className="card stack results-card review-card">
       <div className="between">
         <h2>My review list</h2>
         {total > 0 && (
-          <button type="button" className="ghost" onClick={props.onMap}>
+          <button type="button" className="flat" onClick={props.onMap}>
             <Icon name="home" /> Map
           </button>
         )}
@@ -73,7 +74,10 @@ export function ReviewList(props: {
       </div>
       {total === 0 ? (
         <>
-          <p>Nothing to review yet.</p>
+          <div className="review-empty">
+            <Art svg={flowerIcon} />
+            <p>Nothing to review yet.</p>
+          </div>
           <div className="row wrap">
             <button type="button" className="action" onClick={props.onMap}>
               <Icon name="home" /> Map

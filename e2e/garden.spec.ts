@@ -47,7 +47,7 @@ async function openHub(page: Page) {
   const [, a, b] = (await gate.getByText(/What is \d × \d\?/).innerText()).match(/(\d) × (\d)/)!
   await gate.getByRole('textbox').fill(String(Number(a) * Number(b)))
   await gate.getByRole('button', { name: 'Open Parent Hub' }).click()
-  await expect(button(page, 'Back to Garden')).toBeVisible()
+  await expect(button(page, 'Child home')).toBeVisible()
 }
 /** From the quest map: Home, Parent Hub, Quest report. */
 async function toReport(page: Page) {
@@ -57,8 +57,7 @@ async function toReport(page: Page) {
 }
 /** From the Report back to the quest map, through the Parent Hub and the Garden. */
 async function reportToMap(page: Page) {
-  await button(page, 'Parent Hub').click()
-  await button(page, 'Back to Garden').click()
+  await button(page, 'Child home').click()
   await openQuest(page)
 }
 async function reenter(page: Page, name = 'Mây') {
@@ -149,7 +148,7 @@ test('1.2: seven empty beds; Science gives one seed that reloads never add to; a
   // Reduced motion: no animation in the beds; without it the sprouts pop once.
   await button(page, 'Map').click()
   await button(page, 'See my garden').click()
-  expect(await page.locator('.beds .ic').first().evaluate((el) => getComputedStyle(el).animationName)).toBe('sprout')
+  expect(await page.locator('.sprouts .art').first().evaluate((el) => getComputedStyle(el).animationName)).toBe('sprout')
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.locator('.bed').first().hover()
   const names = await page.locator('.beds, .beds *').evaluateAll((els) => els.map((el) => getComputedStyle(el).animationName))

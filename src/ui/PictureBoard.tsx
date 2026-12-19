@@ -1,4 +1,4 @@
-import { useState, type CSSProperties } from 'react'
+import { useState, type CSSProperties, type ReactNode } from 'react'
 import type { Point } from '../content/types.ts'
 import { minBoardWidth } from '../board.ts'
 import { Icon } from './index.tsx'
@@ -14,6 +14,10 @@ export interface Target {
   pill?: boolean
   /** Answered (a name or word is on it): green like the prototype's filled dot. */
   done?: boolean
+  /** A dashed box around a thing to colour (PHASE-1 `.dot.truck`), not a round dot. */
+  box?: boolean
+  /** Holds the answer of the question on screen: a yellow ring (PHASE-1 `.dot.picked`). Not the right answer, just this question's. */
+  current?: boolean
 }
 export interface Mark {
   at: Point
@@ -36,14 +40,18 @@ export function PictureBoard(props: {
   marks?: Mark[]
   lines?: Line[]
   onTap: (id: string) => void
+  /** The column beside the picture (PHASE-1/2 `.side`): Listen, the options; Zoom goes under them. */
+  side?: ReactNode
+  /** Practice tests and the quest: dots do not grow on hover (PHASE-2 `.mainimg .dot`). Discovery Garden's do. */
+  still?: boolean
 }) {
   const [aspect, setAspect] = useState(0)
   const [zoom, setZoom] = useState(1)
   const min = aspect ? minBoardWidth(props.targets.map((t) => t.at), aspect) : 0
 
   return (
-    <div className="stack">
-      <div className="frame">
+    <div className="work">
+      <div className={'frame' + (props.still ? ' still' : '') + (aspect && aspect < 1 ? ' tall' : '')}>
         <div className="board" style={{ ['--min' as string]: `${min}px`, ['--zoom' as string]: zoom }}>
           <img
             src={props.image.src}
@@ -67,7 +75,7 @@ export function PictureBoard(props: {
             <button
               key={t.id}
               type="button"
-              className={'spot' + (t.pill ? ' slot' : '') + (t.fill ? ' filled' : '') + (t.done ? ' done' : '') + edge(t.at)}
+              className={'spot' + (t.pill ? ' slot' : '') + (t.box ? ' truck' : '') + (t.fill ? ' filled' : '') + (t.done ? ' done' : '') + (t.current ? ' picked' : '') + edge(t.at)}
               style={{ ...pos(t.at), ...(t.fill && { ['--fill' as string]: `${t.fill}aa` }) /* see the lorry through the paint */ }}
               aria-label={t.label}
               data-spot={t.id}
@@ -79,9 +87,14 @@ export function PictureBoard(props: {
           ))}
         </div>
       </div>
-      <button type="button" className="ghost" onClick={() => setZoom(zoom === 1 ? 2 : 1)}>
-        <Icon name={zoom === 1 ? 'zoom' : 'out'} /> {zoom === 1 ? 'Zoom in' : 'Zoom out'}
-      </button>
+      <div className="side">
+        {props.side}
+        <div className="tools">
+          <button type="button" className="ghost" onClick={() => setZoom(zoom === 1 ? 2 : 1)}>
+            <Icon name={zoom === 1 ? 'zoom' : 'out'} /> {zoom === 1 ? 'Zoom in' : 'Zoom out'}
+          </button>
+        </div>
+      </div>
     </div>
   )
 }
