@@ -7,7 +7,7 @@ Giữ hồ sơ và bài làm trên trình duyệt của thiết bị theo một 
 ## Requirements
 
 ### Requirement: Hợp đồng khóa lưu trữ
-Hệ thống SHALL chỉ dùng các khóa `hk1:v1:profiles`, `hk1:v1:active`, `hk1:v1:{profileId}:draft:{testId}`, `hk1:v1:{profileId}:attempt:{attemptId}`, `hk1:v1:{profileId}:review:{reviewId}` và `hk1:v1:{profileId}:progress`. Dữ liệu của một hồ sơ MUST chỉ đọc từ các khóa mang `profileId` đó.
+Hệ thống SHALL chỉ dùng các khóa `hk1:v1:profiles`, `hk1:v1:active`, `hk1:v1:{profileId}:draft:{testId}`, `hk1:v1:{profileId}:attempt:{attemptId}`, `hk1:v1:{profileId}:review:{reviewId}`, `hk1:v1:{profileId}:progress` và `hk1:v1:settings` (cài đặt hiển thị của trình duyệt, không có dữ liệu cá nhân). Dữ liệu của một hồ sơ MUST chỉ đọc từ các khóa mang `profileId` đó.
 
 #### Scenario: Khóa theo mã hồ sơ, không theo tên
 - **WHEN** hồ sơ "Mây" có bản nháp Discovery Garden
@@ -24,6 +24,10 @@ Hệ thống SHALL chỉ dùng các khóa `hk1:v1:profiles`, `hk1:v1:active`, `h
 #### Scenario: Khóa của Garden Quest
 - **WHEN** Mây có hành trình đang làm và đang dở chặng Word Hunt
 - **THEN** bản chụp hành trình nằm ở `hk1:v1:{profileId}:draft:garden-quest`, bản nháp chặng ở `hk1:v1:{profileId}:draft:quest-s2`, và không có khóa mới nào ngoài hợp đồng
+
+#### Scenario: Cài đặt theo trình duyệt
+- **WHEN** bố mẹ chọn cỡ chữ "Large"
+- **THEN** giá trị nằm ở `hk1:v1:settings`, không nằm dưới khóa của hồ sơ nào, và đổi người chơi không đổi cỡ chữ
 
 ### Requirement: Chỉ lưu dữ liệu gọn
 Hệ thống MUST NOT lưu tranh, âm thanh, chuỗi base64, bản ghi âm hay nội dung đề vào localStorage. Chỉ lưu tên hiển thị, avatar, trạng thái và câu trả lời.

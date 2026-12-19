@@ -18,7 +18,7 @@ Mỗi hồ sơ SHALL có tối đa một lượt đang làm cho mỗi `testId`. 
 - **THEN** `attemptId` của bản nháp không đổi
 
 ### Requirement: Màn Garden
-Garden SHALL hiển thị lời chào có tên, thanh tiến độ "x/15", nút chính và bốn thẻ chặng, mỗi thẻ có tên, môn và số ý đã làm. Nút chính MUST là "Start" khi chưa có bản nháp, "Continue" khi có bản nháp chưa đủ 15 ý, và "Review my answers" khi bản nháp đủ 15 ý. Khi bản nháp chưa đủ 15 ý, Garden MUST có thêm một nút "Review my answers" phụ. Garden MUST có khối "Practice tests" với ba thẻ Mock Test 1, Mock Test 2, Science Mini Test; mỗi thẻ ghi số câu và thời lượng ("40 min or no timer" hoặc "No timer"), hoặc "x/N answered" cùng "Continue" khi có bài dở. Garden MUST có khối "Garden Quest" với nút "Start quest" khi hồ sơ chưa có hành trình đang làm (hoặc "New quest" khi hành trình gần nhất đã chốt đủ 7 chặng), "Continue quest" cùng "{n} of 7 stages finished" khi có hành trình đang làm; nút mở bản đồ Garden Quest. Garden MUST có khối "Practice Garden" với nút "Quick practice" mở màn Practice Garden, và khi hồ sơ có lượt luyện dở, thêm nút "Continue" mở lượt luyện dở có `updatedAt` mới nhất tại thẻ đã dừng.
+Garden SHALL bắt đầu bằng khối "Today" (đặc tả ở `today-plan`), sau đó hiển thị lời chào có tên, thanh tiến độ "x/15", nút chính và bốn thẻ chặng, mỗi thẻ có tên, môn và số ý đã làm. Nút chính MUST là "Start" khi chưa có bản nháp, "Continue" khi có bản nháp chưa đủ 15 ý, và "Review my answers" khi bản nháp đủ 15 ý. Khi bản nháp chưa đủ 15 ý, Garden MUST có thêm một nút "Review my answers" phụ. Garden MUST có khối "Practice tests" với ba thẻ Mock Test 1, Mock Test 2, Science Mini Test; mỗi thẻ ghi số câu và thời lượng ("40 min or no timer" hoặc "No timer"), hoặc "x/N answered" cùng "Continue" khi có bài dở. Garden MUST có khối "Garden Quest" với nút "Start quest" khi hồ sơ chưa có hành trình đang làm (hoặc "New quest" khi hành trình gần nhất đã chốt đủ 7 chặng), "Continue quest" cùng "{n} of 7 stages finished" khi có hành trình đang làm; nút mở bản đồ Garden Quest. Garden MUST có khối "Practice Garden" với nút "Quick practice" mở màn Practice Garden, và khi hồ sơ có lượt luyện dở, thêm nút "Continue" mở lượt luyện dở có `updatedAt` mới nhất tại thẻ đã dừng.
 
 #### Scenario: Garden lần đầu
 - **WHEN** hồ sơ mới vào Garden
@@ -59,6 +59,10 @@ Garden SHALL hiển thị lời chào có tên, thanh tiến độ "x/15", nút 
 #### Scenario: Khối Garden Quest
 - **WHEN** hồ sơ mới vào Garden
 - **THEN** khối "Garden Quest" có nút "Start quest"; sau khi tạo hành trình và chốt Science, khối ghi "1 of 7 stages finished" và nút "Continue quest"
+
+#### Scenario: Khối Today đứng đầu
+- **WHEN** Mây vào Garden
+- **THEN** khối "Today" là phần đầu tiên của màn, phía trên khối Discovery Garden, và các khối Discovery Garden, Garden Quest, Practice Garden, Practice tests vẫn có đủ nút như trước
 
 ### Requirement: Khung màn chặng
 Mỗi màn chặng SHALL có dòng đầu (Discovery Garden: "Game n of 4 · môn"; đề thi thử: "tên đề · phần · Task n" theo số task in trên đề), tiến độ của cả bài, tên chặng, một câu hướng dẫn, dòng ví dụ khi đề có, bộ chuyển câu khi chặng có nhiều câu, nút "Back", "All tasks", "Next" và "Home". Câu đã có câu trả lời MUST được đánh dấu bằng ký hiệu và chữ, không chỉ bằng màu. "Next" ở câu cuối của chặng là "Next task"; ở câu cuối của bài, nút MUST là "Check my work" và mở màn soát bài, không tự nộp. Màn MUST NOT hiện đúng sai, gợi ý hay bản dịch.

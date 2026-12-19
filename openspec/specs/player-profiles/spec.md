@@ -76,8 +76,12 @@ Tên người chơi SHALL luôn được hiển thị như văn bản thuần, k
 - **THEN** tên được rút gọn hoặc xuống dòng trong khung, trang không cuộn ngang ở khung 360 × 800
 
 ### Requirement: Lối vào cho phụ huynh
-Màn chào SHALL có nút "For parents" mở hộp thoại tiếng Anh ngắn giải thích cách dùng, nơi lưu dữ liệu và việc chọn hồ sơ không phải là mật khẩu.
+Màn chào và màn chọn người chơi SHALL có nút "For parents"; khi đã chọn hồ sơ, nút này MUST có ở khối Today và trong menu người chơi. Nút MUST mở cổng phụ huynh rồi Parent Hub (đặc tả ở `parent-hub`). Mục "About" của Hub MUST giải thích bằng tiếng Anh cách dùng, nơi lưu dữ liệu và việc chọn hồ sơ không phải là mật khẩu.
 
 #### Scenario: Mở hướng dẫn phụ huynh
-- **WHEN** chưa chọn hồ sơ và bấm "For parents"
-- **THEN** hộp thoại tiếng Anh mở ra và đóng được bằng nút "Close" hoặc phím Escape
+- **WHEN** chưa chọn hồ sơ, bấm "For parents", trả lời đúng cổng rồi mở "About"
+- **THEN** đoạn tiếng Anh về cách dùng, nơi lưu dữ liệu và "Choosing a player is not a password." hiện ra, và cổng đóng được bằng nút "Close" hoặc phím Escape mà không mở Hub
+
+#### Scenario: Từ menu người chơi
+- **WHEN** Mây đang trong Garden, bấm tên ở đầu trang rồi chọn "For parents"
+- **THEN** cổng phụ huynh mở ra

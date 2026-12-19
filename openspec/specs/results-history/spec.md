@@ -52,7 +52,7 @@ Màn kết quả SHALL có nút về Garden. Nút chính MUST là "Continue" khi
 - **THEN** nút chính là "Back to map", không có "Try again", và bấm vào mở bản đồ hành trình 1
 
 ### Requirement: Màn My results
-Garden SHALL có nút "My results". Màn này MUST liệt kê các lượt đã nộp của mọi bài, mới nhất trước, mỗi dòng có tên bài, "Round N" đếm riêng trong từng bài, ngày giờ, chế độ với đề thi thử, "Time’s up" khi hết giờ, và điểm "x/tổng". Dòng của lượt luyện tập MUST ghi tên bài, khoảng thẻ ("Cards 1–6"), "Round N" đếm riêng theo lượt đó, ngày giờ và số thẻ theo trạng thái thay cho điểm. Màn MUST có bộ lọc "All", "Tests", "Speaking", "English", "Science" (mặc định "All"); "Tests" gồm Discovery Garden và ba đề, ba bộ lọc còn lại gồm lượt luyện của khu vực đó. Màn MUST có thêm bộ lọc "Quest" gồm bản ghi chặng Garden Quest; dòng của chặng quest MUST ghi "Garden Quest N · {chặng}" (N là số thứ tự hành trình), ngày giờ, và điểm "x/tổng" với chặng 1–5 hoặc số thẻ đã đánh giá với chặng 6–7. Chạm một dòng mở màn kết quả của lượt đó. Khi chưa có lượt nào, màn MUST hiện "No scores yet. Finish a round to see your score here." và đường về Garden.
+Garden SHALL có nút "My results"; mục "Results" của Parent Hub MUST mở cùng màn này. Màn này MUST liệt kê các lượt đã nộp của mọi bài, mới nhất trước, mỗi dòng có tên bài, "Round N" đếm riêng trong từng bài, ngày giờ, chế độ với đề thi thử, "Time’s up" khi hết giờ, và điểm "x/tổng". Dòng của lượt luyện tập MUST ghi tên bài, khoảng thẻ ("Cards 1–6"), "Round N" đếm riêng theo lượt đó, ngày giờ và số thẻ theo trạng thái thay cho điểm. Màn MUST có bộ lọc "All", "Tests", "Speaking", "English", "Science" (mặc định "All"); "Tests" gồm Discovery Garden và ba đề, ba bộ lọc còn lại gồm lượt luyện của khu vực đó. Màn MUST có thêm bộ lọc "Quest" gồm bản ghi chặng Garden Quest; dòng của chặng quest MUST ghi "Garden Quest N · {chặng}" (N là số thứ tự hành trình), ngày giờ, và điểm "x/tổng" với chặng 1–5 hoặc số thẻ đã đánh giá với chặng 6–7. Màn MUST có thêm bộ lọc ngày "All time" (mặc định), "Last 7 days", "Today" theo giờ của thiết bị và thời điểm nộp, kết hợp với bộ lọc loại bài. Chạm một dòng mở màn kết quả của lượt đó. Khi chưa có lượt nào, màn MUST hiện "No scores yet. Finish a round to see your score here." và đường về Garden.
 
 #### Scenario: Hai lượt
 - **WHEN** Mây đã nộp hai lượt Discovery Garden và mở "My results"
@@ -77,6 +77,14 @@ Garden SHALL có nút "My results". Màn này MUST liệt kê các lượt đã 
 #### Scenario: Dòng chặng quest
 - **WHEN** Mây chốt Science (25 đúng) và Speaking (4 thẻ đánh giá) của hành trình 2 rồi chọn bộ lọc "Quest"
 - **THEN** chỉ hai dòng "Garden Quest 2 · Speaking" kèm "4/9 rated" và "Garden Quest 2 · Science" kèm "25/30" hiện ra
+
+#### Scenario: Lọc theo ngày
+- **WHEN** Mây nộp E8 hôm nay và Mock Test 1 cách đây 10 ngày, rồi chọn "Last 7 days"
+- **THEN** chỉ dòng E8 hiện ra; chọn thêm "Tests" thì màn hiện "Nothing here yet."
+
+#### Scenario: Mở từ Parent Hub
+- **WHEN** bố mẹ mở mục "Results" trong Parent Hub của Mây
+- **THEN** danh sách giống "My results" của Mây hiện ra và nút về đưa lại Parent Hub
 
 ### Requirement: Chỉ lịch sử của hồ sơ đang chọn
 "My results" SHALL chỉ đọc bản ghi dưới khóa mang `profileId` của hồ sơ đang chọn và có `profileId` trùng với hồ sơ đó.
