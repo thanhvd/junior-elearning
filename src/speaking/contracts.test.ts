@@ -1,0 +1,81 @@
+// p6-inventory-compat D5: contract tests that later Phase 6 changes must keep green.
+import { readFileSync } from 'node:fs'
+import { describe, expect, it } from 'vitest'
+import { applyRestore, checkBackup } from '../backup.ts'
+import { lessons } from '../content/practice.ts'
+import { fakeBackend } from '../fake-backend.ts'
+import { questBlueprint } from '../quest.ts'
+import { createStore } from '../storage.ts'
+import { itemPolicy, MANUAL_DRAFT } from './contracts.ts'
+import { coachEnabled, parsePolicy, policy, PolicyError } from './flag.ts'
+import { InventoryError, speakingInventory } from './inventory.ts'
+import raw from './policy.json'
+
+const items = speakingInventory(lessons, questBlueprint)
+const FIXTURE = 'e2e/fixtures/p6-baseline-backup.json'
+
+describe('items and policies', () => {
+  it('refuses a duplicate item id with a code and the item', () => {
+    const twice = [...lessons, { ...lessons.find((l) => l.id === 'P6')!, id: 'P6-copy' }]
+    expect(() => speakingInventory(twice, questBlueprint)).toThrow(InventoryError)
+    expect(() => speakingInventory(twice, questBlueprint)).toThrow('duplicate-item: P6-01')
+  })
+
+  it('gives every item a policy: manual draft until a rubric is approved', () => {
+    for (const it of items) expect(itemPolicy(it.itemId)).toEqual({ mode: 'manual', status: 'draft' })
+    expect(itemPolicy('P2N-03', [{ itemId: 'P2N-03', mode: 'auto', status: 'draft' }])).toBe(MANUAL_DRAFT)
+    expect(itemPolicy('P2N-03', [{ itemId: 'P2N-03', mode: 'auto', status: 'approved' }])).toEqual({ mode: 'auto', status: 'approved' })
+    expect(Object.isFrozen(MANUAL_DRAFT)).toBe(true)
+  })
+})
+
+describe('a backup from before Phase 6', () => {
+  it('passes the backup check and restores every record, as before', async () => {
+    const text = readFileSync(FIXTURE, 'utf8')
+    const file = JSON.parse(text)
+    expect(file).toMatchObject({ format: 'little-explorer-backup', schemaVersion: 1, scope: 'family', appVersion: '1.0.0-rc.1' })
+    expect(file.profiles.map((p: { profile: { displayName: string } }) => p.profile.displayName)).toEqual(['Player A', 'Player B'])
+    const r = await checkBackup(text, [])
+    if ('error' in r) throw new Error(r.error)
+    const counts = r.ok.players.map((p) => Object.keys(p.records).length)
+    expect(counts).toEqual([7, 0])
+    const testIds = Object.entries(r.ok.players[0].records).filter(([k]) => k.startsWith('attempt:')).map(([, x]) => (x as { testId: string }).testId).sort()
+    expect(testIds).toEqual(['practice-PW01-r1', 'quest-s7', 'science-mini-test'])
+
+    const b = fakeBackend()
+    const s = createStore(b)
+    expect(applyRestore(s, r.ok)).toBe('ok')
+    expect(s.read<{ profileId: string }[]>('profiles')!.map((p) => p.profileId)).toEqual(file.profiles.map((p: { profile: { profileId: string } }) => p.profile.profileId))
+    expect([...b.data.keys()].filter((k) => /:(attempt|draft|review):/.test(k))).toHaveLength(7)
+    expect([...b.data.keys()].some((k) => /:speak|:coach/.test(k))).toBe(false)
+  })
+})
+
+describe('feature flag', () => {
+  it('is Off in policy.json, with no cohorts', () => {
+    expect(raw).toEqual({ enabled: false, policyVersion: 'p6-policy-0', cohorts: [] })
+    expect(policy.enabled).toBe(false)
+    expect(coachEnabled('')).toBe(false)
+  })
+
+  it('turns on with ?coach=1 only on the dev server', () => {
+    expect(import.meta.env.DEV).toBe(true)
+    expect(coachEnabled('?coach=1')).toBe(true)
+    expect(coachEnabled('?coach=0')).toBe(false)
+  })
+
+  it('refuses a policy of the wrong shape, naming the field', () => {
+    const bad = (x: unknown) => {
+      try { parsePolicy(x) } catch (e) { return e instanceof PolicyError ? e.field : e }
+      return null
+    }
+    expect(bad(null)).toBe('policy')
+    expect(bad([])).toBe('policy')
+    expect(bad({ ...raw, enabled: 'false' })).toBe('enabled')
+    expect(bad({ ...raw, policyVersion: '' })).toBe('policyVersion')
+    expect(bad({ ...raw, cohorts: {} })).toBe('cohorts')
+    expect(bad({ ...raw, cohorts: [{ modelId: 'm', rubricKind: 'guess', device: 'ipad' }] })).toBe('cohorts[0]')
+    expect(bad({ ...raw, extra: 1 })).toBe('extra')
+    expect(bad({ ...raw, cohorts: [{ modelId: 'm', rubricKind: 'number', device: 'ipad' }] })).toBeNull()
+  })
+})

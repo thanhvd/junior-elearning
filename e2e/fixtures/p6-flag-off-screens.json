@@ -1,0 +1,159 @@
+{
+ "home": {
+  "headings": [
+   "Hello, Player A!",
+   "Find the picture",
+   "Today’s plan",
+   "Ready to grow",
+   "What shall we do?",
+   "Learn",
+   "Garden Quest",
+   "Practice Tests"
+  ],
+  "buttons": [
+   "Little Explorer home",
+   "Turn off sound effects",
+   "For parents",
+   "Player A",
+   "Start today’s plan",
+   "📚Find the picture New round",
+   "On my own",
+   "With a grown-up",
+   "See my garden",
+   "📚LearnSpeaking, English and Science lessons→",
+   "🗺️Garden QuestA seven-stage mixed challenge→",
+   "📝Practice TestsTwo English tests and one Science test→"
+  ]
+ },
+ "learnSpeaking": {
+  "headings": [
+   "Hello, Player A!",
+   "Describe the Picture",
+   "Talk about yourself",
+   "Colours & Numbers",
+   "Look and Say",
+   "Ask and Answer",
+   "Phonics",
+   "Where is it?",
+   "Spot the Difference",
+   "Describe the Picture",
+   "Speak Like a Scientist"
+  ],
+  "buttons": [
+   "Little Explorer home",
+   "Turn off sound effects",
+   "For parents",
+   "Player A",
+   "Progress",
+   "Home",
+   "Discovery GardenFour games · 0/15",
+   "Speaking",
+   "ABEnglish",
+   "Science",
+   "Play now",
+   "About Me",
+   "Picture words",
+   "Questions",
+   "Science talk",
+   "About Me6 cards · 0/1 rounds done",
+   "Colours11 cards · 0/2 rounds done",
+   "12Numbers 1–2020 cards · 0/3 rounds done",
+   "Find and count4 cards · 0/1 rounds done",
+   "Animals19 cards · 0/3 rounds done",
+   "Family and friends12 cards · 0/2 rounds done",
+   "Rooms and places7 cards · 0/1 rounds done",
+   "Things at home23 cards · 0/3 rounds done",
+   "Clothes and body parts30 cards · 0/4 rounds done",
+   "Toys and descriptions18 cards · 0/3 rounds done",
+   "Fruit and vegetables18 cards · 0/3 rounds done",
+   "Food and meals12 cards · 0/2 rounds done",
+   "School18 cards · 0/3 rounds done",
+   "Sports and actions20 cards · 0/3 rounds done",
+   "Hobbies15 cards · 0/2 rounds done",
+   "Daily routines15 cards · 0/2 rounds done",
+   "Name and describe7 cards · 0/1 rounds done",
+   "Questions and answers17 cards · 0/3 rounds done",
+   "Play together5 cards · 0/1 rounds done",
+   "First sounds4 cards · 0/1 rounds done",
+   "One or many?8 cards · 0/1 rounds done",
+   "Where is it?7 cards · 0/1 rounds done",
+   "Spot the Difference4 cards · 0/1 rounds done",
+   "Describe the Picture5 cards · 0/1 rounds done",
+   "Living things5 cards · 0/1 rounds done",
+   "Sound5 cards · 0/1 rounds done",
+   "Materials5 cards · 0/1 rounds done"
+  ]
+ },
+ "speakingCard": {
+  "headings": [
+   "Say one or two sentences."
+  ],
+  "buttons": [
+   "Little Explorer home",
+   "Turn off sound effects",
+   "For parents",
+   "Player A",
+   "Home",
+   "Show a bigger picture",
+   "Listen to the question",
+   "Show an example",
+   "For grown-ups",
+   "Self",
+   "Parent",
+   "On my own",
+   "With help",
+   "Needs practice",
+   "Not assessed",
+   "Skip"
+  ]
+ },
+ "questSpeaking": {
+  "headings": [
+   "About me"
+  ],
+  "buttons": [
+   "Little Explorer home",
+   "Turn off sound effects",
+   "For parents",
+   "Player A",
+   "Map",
+   "Listen to the question",
+   "Show an example",
+   "For grown-ups",
+   "Self",
+   "Parent",
+   "On my own",
+   "With help",
+   "Needs practice",
+   "Not assessed",
+   "Finish stage",
+   "Skip"
+  ]
+ },
+ "parentHub": {
+  "headings": [
+   "Overview",
+   "Not finished",
+   "Latest finished rounds",
+   "Garden"
+  ],
+  "buttons": [
+   "Little Explorer home",
+   "Turn off sound effects",
+   "For parents",
+   "Player A",
+   "Child home",
+   "📊Overview",
+   "📝Results",
+   "🌱Practice progress",
+   "🗺️Quest report",
+   "🌼Review plan",
+   "💾Backup",
+   "🔊Device check",
+   "⚙️Settings",
+   "ℹ️About",
+   "Garden Quest 1 · Speaking{time} · 1/9 rated",
+   "Describe the Picture{time} · 1 on my own · 1 with help · 3 skipped"
+  ]
+ }
+}

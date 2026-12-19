@@ -7,7 +7,11 @@ App MUST dựng được danh sách mọi item Speaking của 27 deck (P1, P2C, 
 
 #### Scenario: Đối chiếu baseline
 - **WHEN** chạy test inventory trên nội dung hiện tại
-- **THEN** tổng là 319, PW có 207 ô theo 12 deck, PC có 15 câu, và danh sách chênh lệch chỉ có P4R (4 so với 5)
+- **THEN** tổng là 320, PW có 207 ô theo 12 deck, PC có 15 câu, P4R có 5 thẻ và danh sách chênh lệch rỗng
+
+#### Scenario: Deck lệch baseline
+- **WHEN** một deck có số item khác bảng §4.1 (ví dụ P4R chỉ có 4)
+- **THEN** danh sách chênh lệch có đúng deck đó với số baseline và số thật
 
 #### Scenario: Item trùng
 - **WHEN** hai item có cùng `itemId`

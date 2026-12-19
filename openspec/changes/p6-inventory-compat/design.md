@@ -22,7 +22,7 @@
 | 2 | `p6-model-spike` | 6.1 | pin Transformers.js + model, giấy phép, tải model khi build có SHA-256, harness benchmark, fixture tổng hợp, chính sách thiết bị v1 |
 | 3 | `p6-audio-recorder` | 6.2 | thu âm, PCM 16 kHz, kiểm chất lượng, nghe lại, mức âm |
 | 4 | `p6-local-inference` | 6.3 | worker Whisper, cache model, service worker, CSP/nginx, mục Setup trong Hub |
-| 5 | `p6-coverage-evaluation` | 6.4 | rubric 319(+1) item, chuẩn hoá, bộ chấm thuần, policy, báo cáo phủ |
+| 5 | `p6-coverage-evaluation` | 6.4 | rubric 320 item, chuẩn hoá, bộ chấm thuần, policy, báo cáo phủ |
 | 6 | `p6-coach-ui-games` | 6.5 | màn Coach theo PHASE-6.html, 6 trò, preview, lối vào, lỗi; **design inventory** |
 | 7 | `p6-history-parent-hub` | 6.6 | bản ghi, báo cáo Speaking, review/thưởng, backup v2, quyền riêng tư |
 | 8 | `p6-verification-pilot` | 6.7 | 43 ca §11.2, chỉ tiêu §11.1, thử thật, pilot gia đình, phát hành |
@@ -49,6 +49,8 @@ Lý do: giữ mọi luật cũ còn đúng (không AI server, không API key, kh
 
 ### D3. P4R-05: ghi nhận, không thêm thẻ
 
+> **Thay khi áp (Q1 bên dưới):** P4R-05 dựng được từ nguồn nên đã được thêm; app 320 = baseline.
+
 Kiểm `docs/1A Semester 1 Speaking Revision.docx` mục "Play together" và PHASE-3.html `P4R-05`; ghi kết quả vào `mapping.md`. Không đổi nội dung Phase 3 trong change này (PHASE-6 §1: không đổi hành vi cũ). Baseline phủ của Phase 6 = 319 item thật + 1 chênh lệch có giải thích (§4.1: "xuất danh sách chênh lệch"). Nếu nguồn có lượt thứ năm, ghi đề xuất cho chủ dự án ở mục "Cần duyệt" của `mapping.md`.
 
 ### D4. Flag cấp app trong `src/speaking/policy.json`
@@ -63,3 +65,17 @@ Kiểm `docs/1A Semester 1 Speaking Revision.docx` mục "Play together" và PHA
 
 - [Kế hoạch §8 đặt `src/features/speaking/…`] → dùng `src/speaking/…` cho khớp cấu trúc phẳng hiện có (`src/*.ts`, `src/screens/`); mapping ghi rõ.
 - [Baseline e2e chậm] → lưu log vào `evidence/` (gitignored), chỉ số đếm vào `baseline.md`.
+
+## Quyết định khi áp
+
+- **Q1. P4R-05 được thêm (thay D3).** Luật của chủ dự án "không tự ý bỏ gì của thiết kế" + thẻ dựng được từ nguồn mà không bịa (bằng chứng ở `mapping.md` §5): hoạt động "đổi con vật" là một nhánh của dòng nguồn "Make your own questions. Change the food, action, animal or object. Practise both yes and no answers."; câu mẫu lấy từ hàng "Is it a cow?" của bank (`speaking.patterns`, thẻ P4-03), không chép chữ: "Is it a cow? Yes, it is. / No, it isn’t." (giữ cả Yes/No như nguồn, theo quy ước D10 của Phase 3); lời nhắc là câu cố định nguyên văn của PHASE-3.html "Ask a new question about an animal."; không gắn tranh (nguyên mẫu `pic: ""`, tranh bò sẽ thành câu đúng/sai theo tranh). P4R-04 giữ nguyên. `contentVersion` practice-1 → practice-2 (bản ghi Practice lưu thẻ "as it was" nên xem lại không đổi; quest mới mang chuỗi mới). Danh sách 320 id của app trùng thứ tự với 320 id trong mảng `decks` của PHASE-3.html (đối chiếu một lần bằng script, không đọc `docs/` lúc test). Commit riêng `Add the missing Speaking card P4R-05`; spec `practice-content` 624 → 625 (Speaking 320). Thay đổi giao diện duy nhất: ô "Play together" ghi 5 cards (đã chụp, thẻ thứ năm dùng mẫu thẻ nói có sẵn).
+- **Q2. Bộ đọc backup thật là `checkBackup` (+ `applyRestore`)** trong `src/backup.ts`; app không có `parseBackup`. Contract test chạy fixture qua cả hai: hợp lệ, 7 + 0 bản ghi, khôi phục vào store trống ra đúng 7 khóa, không khóa `:speak`/`:coach`.
+- **Q3. Fixture 1.3** `e2e/fixtures/p6-baseline-backup.json`: tạo bằng một script Playwright dùng một lần trên dev server :5173 (đã xoá): "Player A" làm PW01 Cards 1–6 (On my own, With help, Needs practice, On my own, Not assessed, Skip), nộp Science Mini Test (bỏ trống), chặng 7 Garden Quest (một thẻ On my own); "Player B" chỉ tạo hồ sơ; xuất "Export all family data". A có 3 attempt + 4 draft (gồm `draft:garden-quest`), B không có bản ghi. Không có tên thật (grep).
+- **Q4. "Cùng tiêu đề/nút như trước change"** = fixture `e2e/fixtures/p6-flag-off-screens.json` (heading + tên nút của Home, Learn · Speaking, thẻ nói đầu của Describe the Picture, Garden Quest chặng 7, Parent Hub Overview; giờ đổi thành `{time}`), ghi bằng `CAPTURE=1`. Bản chụp trước mọi thay đổi ở `evidence/p6-flag-off-screens.before*.json`; khác biệt duy nhất với fixture: "Play together4 cards" → "5 cards" (Q1). Ổn định qua 3 lần chạy và trên Chromium + WebKit.
+- **Q5. Spy micro**: `addInitScript` thay `navigator.mediaDevices.getUserMedia`, `navigator.getUserMedia`, `navigator.webkitGetUserMedia` bằng hàm đếm rồi từ chối (không bao giờ gọi thật).
+- **Q6. Inventory**: `sourceRef` dùng đúng định dạng `sourceText` của Practice progress ("P / 4 · Ask and answer / 2"); ba deck PC có nguồn S (Parent Check của booklet, `S / Parent Check/p20`), đúng dữ liệu. `inQuest` = id thẻ hoặc id deck nằm trong `parts` của chặng 7 (81 item). Lỗi có mã: `duplicate-item`, `missing-source`, `unknown-quest-part` (+ itemId). Bảng `BASELINE` chép từ §4.1, tách P2C/P2N/P2T, P4/P4R, P5B/P5M theo mảng `decks` của PHASE-3.html (đã đếm: 27 deck, 320).
+- **Q7. Contracts**: kiểu §7.1 chép nguyên văn; `RubricCriteria = never` (union rỗng, `p6-coverage-evaluation` thêm thành viên); chữ ký §8 gom trong `interface SpeakingModules`; thêm `AssessmentPolicy` (bảng cohort) cho `EvaluationContext`; `SpeakingMetrics` để trống cho `p6-history-parent-hub`. `itemPolicy()` trả `MANUAL_DRAFT` (`{ mode: 'manual', status: 'draft' }`, frozen) trừ khi rubric `approved`.
+- **Q8. Flag**: `flag.ts` đọc `policy.json` qua `parsePolicy` (sai dạng hoặc thừa khóa → `PolicyError` nêu trường, nên build/test hỏng ngay); `VITE_COACH=1` đã hỗ trợ trong `coachEnabled()` nhưng **chưa** bật cho Playwright `offline`/`compare`: chưa có UI Coach, bật bây giờ làm lệch baseline flag Off → `p6-coach-ui-games` nối khi có màn Coach. Kiểm `grep -rl 'coach=1' dist` rỗng nằm trong `release-check.sh`.
+- **Q9. Checksum tài liệu** trong `release-check.sh`: đọc khối `docs-checksums` của `mapping.md` (sau khi archive tự tìm `openspec/changes/archive/*-p6-inventory-compat/mapping.md`; `DOCS_SUMS=` để thử), đòi đủ 11 dòng, `shasum -a 256 -c`. Đã thử: PASS với danh sách thật; FAIL khi một byte của bản sao danh sách bị sửa; SKIP khi không có `docs/`.
+- **Q10. CLAUDE.md**: theo D1, thêm luôn khóa `…:speak-text:{attemptId}` và ngoại lệ removeItem của "Clear saved speaking text" (thiết kế của `p6-history-parent-hub` D7) dưới dạng khóa dành sẵn, để luật đúng trước khi change đó dựa vào; sửa câu `probeStorage` "the only removeItem besides discard" cho khỏi mâu thuẫn. Dòng Status chỉ đổi số thẻ 624 → 625 (sự thật mới, không đổi trạng thái phát hành). Thêm mục 6 vào "Phases" và hai hàng "Where things are" (`docs/PHASE-6.*`, `src/speaking/`).
+- **Q11. Adapter placeholder** `memoryAdapter()`: `commitAttempt` ghi một lần theo `attemptId` (lần hai → `duplicate`), từ chối `expectedRevision` cũ (`stale`), giữ bản sao (`structuredClone`).
