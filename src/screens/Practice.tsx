@@ -1,11 +1,12 @@
 // Practice Garden: lessons by area and topic, the rounds of a lesson, one card per screen, and the result of a round.
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
+import { audioSrc, audioState, speak, stopAudio, subscribeAudio } from '../audio.ts'
 import type { AttemptRecord, CardRow } from '../attempts.ts'
 import { cardRange, lessonRounds, lessons } from '../content/practice.ts'
 import type { Lesson, OralCard, PracticeRound } from '../content/types.ts'
 import { itemStatus } from '../scoring.ts'
 import { outcome, type Action, type ClosedLog, type Draft, type Level, type OralLog, type Outcome } from '../session.ts'
-import { Icon } from '../ui/index.tsx'
+import { Icon, ZoomPicture } from '../ui/index.tsx'
 import { Game } from './games.tsx'
 import { when } from './Results.tsx'
 
@@ -24,6 +25,14 @@ const ORAL: Outcome[] = ['own', 'help', 'practice', 'not-assessed', 'skipped']
 const RATED: Outcome[] = ['own', 'help', 'practice']
 
 const lessonOf = (id: string) => lessons.find((l) => l.id === id)!
+/** Each Science unit's last lesson leads to its Parent Check lesson (the same lessons as Speaking → Speak Like a Scientist). */
+const TALK: Record<string, string> = { S1E: 'PC1', S2E: 'PC2', S3G: 'PC3' }
+const TALK_TOPIC = 'Speak Like a Scientist'
+/** The Parent Check lesson to offer after this round: only after the last round of S1E, S2E or S3G. */
+export function scienceTalk(round: PracticeRound): Lesson | undefined {
+  const pc = TALK[round.lessonId]
+  return pc && lessonRounds(lessonOf(round.lessonId)).at(-1)!.testId === round.testId ? lessonOf(pc) : undefined
+}
 export const rangeText = ([a, b]: [number, number]) => `Cards ${a}–${b}`
 const cardsDone = (r: PracticeRound, d: Draft) => r.cards.filter((c) => outcome(c, d.practice!.log[c.id])).length
 const firstImage = (l: Lesson) => {
@@ -51,6 +60,12 @@ export function PracticeGarden(props: {
   onHome: () => void
 }) {
   const topics = [...new Set(lessons.filter((l) => l.area === props.area).map((l) => l.topic))]
+  const talk = useRef<HTMLHeadingElement>(null)
+  const jump = useRef(false)
+  useEffect(() => {
+    if (jump.current) talk.current?.focus() // focus scrolls it into view
+    jump.current = false
+  }, [props.area])
   return (
     <section className="card stack">
       <div className="between">
@@ -74,9 +89,19 @@ export function PracticeGarden(props: {
           </button>
         ))}
       </div>
+      {props.area === 'science' && (
+        <div className="banner">
+          <b>Talk about science with a grown-up.</b>
+          <button type="button" className="action" onClick={() => ((jump.current = true), props.onArea('speaking'))}>
+            Science talk <Icon name="arr" />
+          </button>
+        </div>
+      )}
       {topics.map((topic) => (
         <div key={topic} className="stack">
-          <h3>{topic}</h3>
+          <h3 ref={topic === TALK_TOPIC ? talk : undefined} tabIndex={topic === TALK_TOPIC ? -1 : undefined} className="card-head">
+            {topic}
+          </h3>
           <div className="grid">
             {lessons
               .filter((l) => l.area === props.area && l.topic === topic)
@@ -158,12 +183,14 @@ export function PracticeCard(props: { round: PracticeRound; draft: Draft; act: (
   const [busy, setBusy] = useState(false)
   const head = useRef<HTMLHeadingElement>(null)
   const shown = useRef(-1)
+  const opened = !!(log as OralLog | undefined)?.example
   useEffect(() => {
-    // A new card, or the focused button went away or turned off (Skip or a rating on the last card): focus the card heading.
+    // A new card, or the focused button went away or turned off (Skip, Show an example, a rating on the last card): focus the card heading.
     const at = document.activeElement as HTMLButtonElement | null
     if (shown.current !== i || !at || at === document.body || at.disabled) head.current?.focus()
     shown.current = i
-  }, [i, out])
+  }, [i, out, opened])
+  useEffect(() => stopAudio, [i]) // a new card (or leaving the round) stops the voice
 
   /** The next card; from the last card, the first one not done yet. */
   function forward() {
@@ -176,17 +203,21 @@ export function PracticeCard(props: { round: PracticeRound; draft: Draft; act: (
   let body
   let feedback: string[] = []
   let check = null
+  let listen = null
   if (card.kind === 'closed') {
     const g = card.group
     const it = g.items[0]
     const prompt = 'prompt' in it && it.prompt
     const checks = (log as ClosedLog | undefined)?.checks ?? []
     const extra = card.explain === it.key ? [] : [card.explain]
+    // Read the explanation when it is a sentence with the answer in it, otherwise the answer.
+    const answer = /^[A-Z].*[.?!]$/.test(card.explain) && card.explain.toLowerCase().includes(it.key.toLowerCase()) ? card.explain : it.key
     if (out === 'first-try') feedback = ['Well done!', ...extra]
     else if (out === 'corrected') feedback = ['You fixed it!', ...extra]
     else if (out === 'answer-shown') feedback = [`The answer is ${it.key}.`, ...extra]
     else if (out === 'skipped') feedback = ['Skipped.', `The answer is ${it.key}.`, ...extra]
     else if (checks.length === 1) feedback = ['Not yet.', card.hint]
+    if (out) listen = <SpeakButton text={answer} label="Listen" />
     const blank = itemStatus(g, it, draft.answers[g.id]) === 'blank'
     if (!out)
       check = (
@@ -201,7 +232,7 @@ export function PracticeCard(props: { round: PracticeRound; draft: Draft; act: (
         <Game key={card.id} g={g} draft={{ ...draft, question: 0 }} act={act} locked={!!out} alt={`Picture for card ${i + 1}`} />
       </>
     )
-  } else body = <Spoken card={card} log={log as OralLog | undefined} n={i + 1} rater={p.rater} act={act} onRated={forward} />
+  } else body = <Spoken key={card.id} card={card} log={log as OralLog | undefined} n={i + 1} rater={p.rater} act={act} onRated={forward} />
 
   return (
     <section className="card stack">
@@ -224,6 +255,7 @@ export function PracticeCard(props: { round: PracticeRound; draft: Draft; act: (
           </p>
         ))}
       </div>
+      {listen}
       <div className="between">
         <div className="row wrap">
           {i > 0 && (
@@ -266,18 +298,41 @@ function Spoken(props: { card: OralCard; log: OralLog | undefined; n: number; ra
   const { card, log, n, act } = props
   const level = log?.level
   const imgs = [card.image ?? []].flat()
+  const [help, setHelp] = useState(false)
   const say = (
     <div className="stack">
       {card.big && <p className="big">{card.big}</p>}
       {card.swatch && <div className="patch" role="img" aria-label="A colour patch" style={{ background: card.swatch }} />}
       <p className="prompt">{card.prompt}</p>
-      {card.tip && <p>{card.tip}</p>}
+      <SpeakButton text={card.prompt} label="Listen to the question" />
       {log?.example || level ? (
-        <p className="example">Example · {card.example}</p>
+        <div className="example stack">
+          <p>
+            Example · {card.example}
+            {card.ipa && <span className="ipa"> {card.ipa}</span>}
+          </p>
+          <SpeakButton text={card.example} label="Listen" />
+          {card.starters && (
+            <ul className="starters" aria-label="Sentence starters">
+              {card.starters.map((s) => (
+                <li key={s}>{s}</li>
+              ))}
+            </ul>
+          )}
+        </div>
       ) : (
         <button type="button" className="start" onClick={() => act({ type: 'example', cardId: card.id })}>
           Show an example
         </button>
+      )}
+      <button type="button" className="ghost start" aria-expanded={help} onClick={() => setHelp(!help)}>
+        <Icon name="people" /> For grown-ups
+      </button>
+      {help && (
+        <div className="grown-ups">
+          {card.tip && <p>{card.tip}</p>}
+          <p>Listen for: {card.criterion}</p>
+        </div>
       )}
       <div className="row wrap" role="group" aria-label="Who is rating?">
         <span>Rated by</span>
@@ -305,12 +360,33 @@ function Spoken(props: { card: OralCard; log: OralLog | undefined; n: number; ra
       <div className="pictures">
         {imgs.map((src, k) => (
           <figure key={src} className="picture item-picture">
-            <img src={src} alt={imgs.length > 1 ? `Picture ${card.captions?.[k] ?? k + 1} for card ${n}` : `Picture for card ${n}`} />
+            <ZoomPicture src={src} alt={imgs.length > 1 ? `Picture ${card.captions?.[k] ?? k + 1} for card ${n}` : `Picture for card ${n}`} />
             {card.captions && <figcaption>{card.captions[k]}</figcaption>}
           </figure>
         ))}
       </div>
       {say}
+    </div>
+  )
+}
+
+/** Reads a card's text with the device's voice. The text is never put in the page (no label, no attribute). */
+function SpeakButton({ text, label }: { text: string; label: string }) {
+  useSyncExternalStore(subscribeAudio, () => `${audioState()}:${audioSrc()}`) // redraw when another text starts too
+  const state = audioState()
+  const mine = audioSrc() === `speech:${text}`
+  const busy = mine && (state === 'playing' || state === 'loading')
+  return (
+    <div className="stack">
+      <button type="button" className="listen start" onClick={() => (busy ? stopAudio() : speak(text))}>
+        <Icon name={busy ? 'stop' : 'sound'} />
+        {busy ? 'Stop' : label}
+      </button>
+      {mine && state === 'error' && (
+        <p className="error" role="alert">
+          Ask a grown-up to read this with you.
+        </p>
+      )}
     </div>
   )
 }
@@ -325,6 +401,7 @@ export function PracticeResults(props: {
   onHistory: () => void
   onHome: () => void
   onMain: () => void
+  onScienceTalk?: () => void
 }) {
   const r = props.record
   const cards = r.cards!
@@ -401,6 +478,14 @@ export function PracticeResults(props: {
           </div>
         ))}
       </details>
+      {props.onScienceTalk && (
+        <div className="banner">
+          <b>Talk about it with a grown-up.</b>
+          <button type="button" className="action" onClick={props.onScienceTalk}>
+            Science talk <Icon name="arr" />
+          </button>
+        </div>
+      )}
       <div className="between">
         <button type="button" className="ghost" onClick={props.onHome}>
           <Icon name="home" /> Home

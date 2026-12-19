@@ -1,4 +1,4 @@
-import { useEffect, useRef, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { AVATARS, type AvatarId } from '../profiles.ts'
 import { stopAudio } from '../audio.ts'
 import { avatarBg, avatarNames, avatarSvg, iconPaths, logoSvg } from './art.ts'
@@ -76,5 +76,29 @@ export function Dialog({ title, onClose, children }: { title: string; onClose: (
         {children}
       </div>
     </dialog>
+  )
+}
+
+/** A card picture that opens bigger in a dialog; closing it puts focus back on the picture. */
+export function ZoomPicture({ src, alt }: { src: string; alt: string }) {
+  const [open, setOpen] = useState(false)
+  const btn = useRef<HTMLButtonElement>(null)
+  const was = useRef(false)
+  useEffect(() => {
+    if (was.current && !open) btn.current?.focus()
+    was.current = open
+  }, [open])
+  return (
+    <>
+      <button ref={btn} type="button" className="zoom" aria-label="Show a bigger picture" onClick={() => setOpen(true)}>
+        <img src={src} alt={alt} />
+        <Icon name="zoom" />
+      </button>
+      {open && (
+        <Dialog title="Bigger picture" onClose={() => setOpen(false)}>
+          <img className="big-picture" src={src} alt={alt} />
+        </Dialog>
+      )}
+    </>
   )
 }

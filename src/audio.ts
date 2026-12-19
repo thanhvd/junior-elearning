@@ -10,6 +10,9 @@ let state: AudioState = 'idle'
 /** The file of the last play, and the file that last played to its end. */
 let current: string | null = null
 let endedSrc: string | null = null
+/** Speech shares the one-sound rule: its state is audioState(), audioSrc() is 'speech:' + text, stopAudio() cuts it off. */
+let turn = 0
+let waited = false
 const listeners = new Set<() => void>()
 
 function set(next: AudioState) {
@@ -78,7 +81,56 @@ export function playClip(src: string, next: Clip) {
 export function stopAudio() {
   if (el && !el.paused) el.pause()
   clip = null
+  turn++ // events of the sentence being cut off are dropped
+  globalThis.speechSynthesis?.cancel()
   if (state !== 'idle') set('idle')
+}
+
+/** Text as spoken: "A. / B." is two sentences, a blank is a pause, bullets are commas. */
+export const spoken = (text: string) =>
+  text.replace(/\.?\s+\/\s+/g, '. Or, ').replace(/\s*_{2,}\s*/g, ' … ').replace(/\s*[•·]\s*/g, ', ')
+/** An English voice that runs on this device (en-GB first). Network voices would send the text off the device. */
+const pickVoice = (list: SpeechSynthesisVoice[]) => {
+  const en = list.filter((v) => v.localService && /^en[-_]/i.test(v.lang))
+  return en.find((v) => /^en[-_]GB/i.test(v.lang)) ?? en[0]
+}
+
+/** Reads a card's text aloud. Call from a tap handler (iOS). Never pass the player's name. */
+export function speak(text: string) {
+  stopAudio()
+  const id = turn
+  current = `speech:${text}`
+  endedSrc = null
+  const synth = globalThis.speechSynthesis
+  if (!synth) return set('error')
+  const go = (voice: SpeechSynthesisVoice | undefined) => {
+    if (id !== turn) return
+    if (!voice) return set('error')
+    const u = new SpeechSynthesisUtterance(spoken(text))
+    u.voice = voice
+    u.lang = voice.lang
+    u.rate = 0.85
+    u.onend = () => id === turn && set('idle')
+    u.onerror = () => {
+      if (id !== turn) return
+      turn++
+      synth.cancel()
+      set('error')
+    }
+    synth.speak(u)
+    set('playing')
+  }
+  if (synth.getVoices().length || waited) return go(pickVoice(synth.getVoices()))
+  // The list can be empty until the browser has loaded it: wait for it once, at most 1 s.
+  set('loading')
+  const done = () => {
+    waited = true
+    clearTimeout(timer)
+    synth.removeEventListener('voiceschanged', done)
+    go(pickVoice(synth.getVoices()))
+  }
+  const timer = setTimeout(done, 1000)
+  synth.addEventListener('voiceschanged', done)
 }
 
 /** A whole recording, from a saved place to its end. Call from a tap handler, like playClip. */

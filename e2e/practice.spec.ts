@@ -426,3 +426,269 @@ test('an open round and a closed round, to the end, on two players (milestone 3.
     await button(page, 'Home').click()
   }
 })
+
+type Voices = 'gb' | 'none' | 'network' | 'error'
+/**
+ * A fake speechSynthesis (headless browsers have no voices). Utterances end after window.__speech.delay ms (or fail, in
+ * 'error'); cancel() fails what is still queued, as browsers do. Also counts microphone requests.
+ */
+async function fakeSpeech(page: Page, voices: Voices = 'gb') {
+  await page.addInitScript((voices) => {
+    type U = { text: string; lang: string; onend?: () => void; onerror?: () => void }
+    const log = { spoken: [] as { text: string; lang: string }[], cancels: 0, overlap: 0, mic: 0, delay: 150 }
+    let queued: { u: U; t: number }[] = []
+    Object.assign(window, { __speech: log })
+    const list =
+      voices === 'none' ? [] : voices === 'network' ? [{ lang: 'en-GB', localService: false, name: 'net' }]
+        : [{ lang: 'en-US', localService: true, name: 'us' }, { lang: 'en-GB', localService: true, name: 'gb' }]
+    const synth = {
+      getVoices: () => list,
+      addEventListener() {},
+      removeEventListener() {},
+      cancel() {
+        log.cancels++
+        const old = queued
+        queued = []
+        for (const q of old) clearTimeout(q.t), q.u.onerror?.()
+      },
+      speak(u: U) {
+        if (queued.length) log.overlap++
+        log.spoken.push({ text: u.text, lang: u.lang })
+        const q = {
+          u,
+          t: window.setTimeout(() => {
+            queued = queued.filter((x) => x !== q)
+            if (voices === 'error') u.onerror?.()
+            else u.onend?.()
+          }, log.delay),
+        }
+        queued.push(q)
+      },
+    }
+    Object.defineProperty(window, 'speechSynthesis', { value: synth, configurable: true })
+    Object.assign(window, { SpeechSynthesisUtterance: class { lang = ''; constructor(public text: string) {} } })
+    if (navigator.mediaDevices) navigator.mediaDevices.getUserMedia = async () => (log.mic++, Promise.reject(new Error('no')))
+  }, voices)
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Mây' }).click()
+}
+const speech = (page: Page) =>
+  page.evaluate(() => (window as unknown as { __speech: { spoken: { text: string; lang: string }[]; cancels: number; overlap: number; mic: number } }).__speech)
+const slowSpeech = (page: Page) => page.evaluate(() => ((window as unknown as { __speech: { delay: number } }).__speech.delay = 60_000))
+const NO_VOICE = 'Ask a grown-up to read this with you.'
+
+test.describe('Read aloud', () => {
+  test('listening three times changes nothing (QA02); no microphone, no network', async ({ page }) => {
+    await fakeSpeech(page)
+    await open(page, 'Speaking', 'Describe the Picture')
+    const requests: string[] = []
+    page.on('request', (r) => requests.push(r.url()))
+    for (let k = 0; k < 3; k++) {
+      await button(page, 'Listen to the question').click()
+      await expect(button(page, 'Listen to the question')).toBeVisible() // it ended
+    }
+    expect((await speech(page)).spoken).toEqual(Array(3).fill({ text: 'Girl, horse', lang: 'en-GB' }))
+    expect(await page.content()).not.toContain('riding a horse')
+    await rate(page, 'On my own')
+    expect((await draftOf(page, 'practice-P6-r1')).practice.log['P6-01']).toEqual({ level: 'own', rater: 'self' })
+    expect(requests.filter((u) => !u.includes('/content/practice/'))).toEqual([]) // at most the next card's picture
+    const s = await speech(page)
+    expect(s.mic).toBe(0)
+    expect(s.spoken.some((x) => x.text.includes('riding'))).toBe(false)
+  })
+
+  test('the question then the example: one voice at a time', async ({ page }) => {
+    await fakeSpeech(page)
+    await slowSpeech(page)
+    await open(page, 'Speaking', 'Describe the Picture')
+    await button(page, 'Listen to the question').click()
+    await expect(button(page, 'Stop')).toBeVisible()
+    await button(page, 'Show an example').click()
+    await button(page, 'Listen').click()
+    await button(page, 'Listen to the question').click()
+    await button(page, 'Stop').click()
+    await button(page, 'Listen').click()
+    const s = await speech(page)
+    expect(s.overlap).toBe(0)
+    expect(s.spoken.map((x) => x.text)).toEqual(['Girl, horse', 'She’s riding a horse. The horse is brown.', 'Girl, horse', 'She’s riding a horse. The horse is brown.'])
+  })
+
+  test('a closed card reads its answer only once it is done', async ({ page }) => {
+    await fakeSpeech(page)
+    await open(page, 'English', 'Is or are?', 'Cards 1–5')
+    await expect(button(page, 'Listen')).toHaveCount(0)
+    await option(page, 'are').click()
+    await expect(button(page, 'Listen')).toHaveCount(0)
+    await button(page, 'Check').click()
+    await button(page, 'Listen').click()
+    expect((await speech(page)).spoken.map((x) => x.text)).toEqual(['The children are playing.'])
+  })
+
+  for (const voices of ['none', 'network'] as const)
+    test(`no local voice (${voices}): ask a grown-up, keep playing (QA09)`, async ({ page }) => {
+      await fakeSpeech(page, voices)
+      await open(page, 'Speaking', 'Animals', 'Cards 1–6')
+      await button(page, 'Listen to the question').click()
+      await expect(page.getByRole('alert').filter({ hasText: NO_VOICE })).toBeVisible()
+      expect((await speech(page)).spoken).toEqual([])
+      await rate(page, 'With help')
+      await expect(kicker(page)).toHaveText('Animals · Card 2/6')
+      await expect(page.getByText(NO_VOICE)).toHaveCount(0)
+    })
+
+  test('an error mid-sentence: ask a grown-up, nothing reads on, the card is kept', async ({ page }) => {
+    await fakeSpeech(page, 'error')
+    await open(page, 'Speaking', 'Animals', 'Cards 1–6')
+    await button(page, 'Listen to the question').click()
+    await expect(page.getByText(NO_VOICE)).toBeVisible()
+    await expect(button(page, 'Listen to the question')).toBeVisible()
+    expect((await speech(page)).spoken).toHaveLength(1)
+    expect(await draftOf(page, 'practice-PW01-r1')).toMatchObject({ practice: { card: 0, log: {} } })
+  })
+
+  test('a new card or another player stops the voice (QA09)', async ({ page }) => {
+    await fakeSpeech(page)
+    await slowSpeech(page)
+    await open(page, 'Speaking', 'Animals', 'Cards 1–6')
+    await button(page, 'Listen to the question').click()
+    let cancels = (await speech(page)).cancels
+    await rate(page, 'On my own')
+    await expect(kicker(page)).toHaveText('Animals · Card 2/6')
+    expect((await speech(page)).cancels).toBeGreaterThan(cancels)
+    await expect(button(page, 'Listen to the question')).toBeVisible()
+
+    await button(page, 'Show an example').click()
+    await button(page, 'Listen').click()
+    cancels = (await speech(page)).cancels
+    await switchTo(page, 'Mây')
+    expect((await speech(page)).cancels).toBeGreaterThan(cancels)
+    expect((await speech(page)).spoken).toHaveLength(2)
+  })
+})
+
+test.describe('Help on cards', () => {
+  test('For grown-ups: the tip and what to listen for, never the example', async ({ page }) => {
+    await open(page, 'Speaking', 'Where is it?')
+    for (let i = 0; i < 2; i++) await button(page, 'Skip').click()
+    await expect(kicker(page)).toHaveText('Where is it? · Card 3/7')
+    await expect(page.getByText('Put a rubber under a chair.')).toHaveCount(0)
+    await button(page, 'For grown-ups').click()
+    await expect(button(page, 'For grown-ups')).toHaveAttribute('aria-expanded', 'true')
+    await expect(page.getByText('Put a rubber under a chair.')).toBeVisible()
+    await expect(page.getByText(/^Listen for: /)).toBeVisible()
+    expect(await page.content()).not.toContain('It’s under a chair.')
+    expect((await draftOf(page, 'practice-P5W-r1')).practice.log['P5W-03']).toBeUndefined()
+    await rate(page, 'On my own')
+    await expect(button(page, 'For grown-ups')).toHaveAttribute('aria-expanded', 'false')
+  })
+
+  test('IPA and sentence starters come with the example', async ({ page }) => {
+    await open(page, 'English', 'Actions and body parts', 'Cards 1–')
+    expect(await page.content()).not.toContain('/θrəʊ/')
+    await button(page, 'Show an example').click()
+    await expect(page.locator('.example')).toContainText('throw /θrəʊ/')
+    await button(page, 'Home').click()
+
+    await open(page, 'Speaking', 'Describe the Picture')
+    await button(page, 'Skip').click()
+    await expect(page.getByRole('list', { name: 'Sentence starters' })).toHaveCount(0)
+    expect(await page.content()).not.toContain('There is …')
+    await button(page, 'Show an example').click()
+    await expect(page.getByText('Example · It’s a robot. It’s got two arms.')).toBeVisible()
+    await expect(page.getByRole('list', { name: 'Sentence starters' }).getByRole('listitem')).toHaveText(speaking.starters)
+    for (let i = 0; i < 3; i++) await button(page, 'Skip').click()
+    await expect(page.getByText('Try with a new picture')).toBeVisible()
+    await button(page, 'Show an example').click()
+    await expect(page.getByText('Example · It’s … / They’re … · There is … / There are … · He’s … / She’s …')).toBeVisible()
+  })
+
+  test('a bigger picture keeps the answer and gives focus back (QA08); it stops the voice', async ({ page }) => {
+    await fakeSpeech(page)
+    await slowSpeech(page)
+    await open(page, 'Science', 'Plant parts')
+    await button(page, 'Skip').click()
+    await expect(kicker(page)).toHaveText('Plant parts · Card 2/4')
+    await option(page, 'leaf').click()
+    const zoom = page.getByRole('button', { name: 'Show a bigger picture' })
+    await zoom.click()
+    const dialog = page.getByRole('dialog', { name: 'Bigger picture' })
+    await expect(dialog.getByRole('img', { name: 'Picture for card 2' })).toBeVisible()
+    for (const [width, height] of [[844, 390], [390, 844]]) {
+      await page.setViewportSize({ width, height })
+      const box = (await dialog.getByRole('img').boundingBox())!
+      expect(box.width).toBeLessThanOrEqual(width)
+      expect(box.height).toBeLessThanOrEqual(height)
+    }
+    await dialog.getByRole('button', { name: 'Close' }).click()
+    await expect(dialog).toHaveCount(0)
+    await expect(zoom).toBeFocused()
+    await expect(option(page, 'leaf')).toHaveAttribute('aria-pressed', 'true')
+
+    await page.getByText('Plant parts · Card 2/4').waitFor()
+    await button(page, 'Home').click()
+    await open(page, 'Speaking', 'Describe the Picture')
+    await button(page, 'Listen to the question').click()
+    const cancels = (await speech(page)).cancels
+    await page.getByRole('button', { name: 'Show a bigger picture' }).click()
+    expect((await speech(page)).cancels).toBeGreaterThan(cancels)
+    await page.keyboard.press('Escape')
+    await expect(button(page, 'Listen to the question')).toBeVisible()
+  })
+})
+
+test.describe('Science talk', () => {
+  test('the Science tab leads to Speak Like a Scientist', async ({ page }) => {
+    await open(page, 'Science', 'Plant parts')
+    await button(page, 'Home').click()
+    await page.getByRole('tab', { name: 'Science' }).click()
+    await page.getByRole('button', { name: 'Science talk' }).click()
+    await expect(page.getByRole('tab', { name: 'Speaking' })).toHaveAttribute('aria-selected', 'true')
+    await expect(page.getByRole('heading', { name: 'Speak Like a Scientist' })).toBeFocused()
+    await expect(page.locator('.practice-lesson').filter({ hasText: /^Sound/ })).toBeInViewport()
+  })
+
+  test('the end of S2E opens the same PC2 round, no second draft', async ({ page }) => {
+    await open(page, 'Speaking', 'Sound')
+    await rate(page, 'On my own')
+    const pc2 = await draftOf(page, 'practice-PC2-r1')
+    await button(page, 'Home').click()
+    await open(page, 'Science', 'Near and far')
+    while (await button(page, 'Skip').isVisible()) await button(page, 'Skip').click()
+    await button(page, 'See my results').click()
+    await page.getByRole('button', { name: 'Science talk' }).click()
+    await expect(kicker(page)).toContainText('Sound · Card 2/')
+    expect((await draftOf(page, 'practice-PC2-r1')).attemptId).toBe(pc2.attemptId)
+    expect(await stored(page, ':draft:practice-PC2')).toHaveLength(1)
+  })
+
+  test('other Science rounds have no Science talk', async ({ page }) => {
+    await open(page, 'Science', 'Plant parts')
+    for (let i = 0; i < 4; i++) await button(page, 'Skip').click()
+    await button(page, 'See my results').click()
+    await expect(page.getByText('You finished the round!')).toBeVisible()
+    await expect(page.getByRole('button', { name: 'Science talk' })).toHaveCount(0)
+  })
+})
+
+for (const voices of ['gb', 'none'] as const)
+  test(`PW01, P6 and PC1 to the end, listening on every card (voice: ${voices})`, async ({ page }) => {
+    await fakeSpeech(page, voices)
+    for (const [area, title, round] of [['Speaking', 'Animals', 'Cards 1–6'], ['Speaking', 'Describe the Picture'], ['Speaking', 'Living things']]) {
+      await open(page, area, title, round)
+      while (!(await button(page, 'See my results').isVisible())) {
+        await button(page, 'Listen to the question').click()
+        if (voices === 'none') await expect(page.getByText(NO_VOICE)).toBeVisible()
+        await button(page, 'Show an example').click()
+        await button(page, 'Listen').click()
+        await rate(page, 'On my own')
+      }
+      await button(page, 'See my results').click()
+      await expect(page.getByText(/^On my own (\d+)\/\1 rated$/)).toBeVisible()
+      await button(page, 'Home').click()
+    }
+    const s = await speech(page)
+    expect(s.overlap).toBe(0)
+    expect(s.mic).toBe(0)
+    if (voices === 'none') expect(s.spoken).toEqual([])
+    else expect(s.spoken.every((x) => x.lang === 'en-GB')).toBe(true)
+  })

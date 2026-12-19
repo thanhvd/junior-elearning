@@ -55,6 +55,16 @@ export function speak(text: string): void   // gọi trong handler chạm
 - Nút "Science talk" ở tab Science chuyển sang tab Speaking và cuộn tới nhóm "Speak Like a Scientist" (cùng các thẻ bài PC1–PC3). Kết quả lượt cuối của S1E/S2E/S3G (lượt có số lớn nhất của bài) có nút "Science talk" mở thẳng PC1/PC2/PC3 bằng cùng hàm mở bài của Practice Garden, nên lượt dở được tiếp tục, không tạo bản nháp thứ hai.
 - Một mức đánh giá cho mỗi câu Science (không tách "hiểu khái niệm" và "diễn đạt" như PHASE-3 §6.2 gợi ý). Lý do: thêm một trục đánh giá làm đổi bản ghi và thống kê mà chưa có nơi đọc; tiêu chí trong "For grown-ups" đã nhắc không trừ vì câu ngắn. Thêm ở Phase 4 nếu báo cáo kỹ năng cần.
 
+### Quyết định khi làm
+
+- Thẻ đóng đọc `explain` khi nó là một câu (chữ hoa đầu, dấu câu cuối) có chứa đáp án; ngược lại đọc khóa (vd. S1B đọc "Living", E5 đọc "f").
+- Không lưu lý do `no-voice` riêng: không giọng, lỗi và bị ngắt cùng hiện một câu nhắc, nên trạng thái `error` là đủ.
+- Chờ `voiceschanged` chỉ ở lần đầu; đã chờ một lần mà vẫn rỗng thì các lần sau báo ngay, bé không phải chờ 1 giây mỗi thẻ.
+- Dấu `•`/`·` đọc thành dấu phẩy (ngắt ngắn) thay vì bỏ hẳn, để "Girl • horse" không bị đọc liền.
+- Tranh lớn ở thẻ đóng chỉ bật khi màn truyền `alt` (chỉ Practice truyền), nên tranh của đề Phase 2 không đổi.
+- Nút "Show an example" biến mất → tiêu điểm về tiêu đề thẻ (cùng luật với Skip/đánh giá).
+- Nút "Science talk" ở kết quả nằm trên `PracticeResults` (trong `Practice.tsx`), không phải `Results.tsx`, vì kết quả lượt luyện tập hiển thị ở đó.
+
 ## Risks / Trade-offs
 
 - [iOS Safari chỉ có giọng en-GB khi người dùng đã tải] → câu nhắc người lớn đọc; chữ luôn hiện. Kiểm trên iPhone ở task thủ công.

@@ -4,7 +4,7 @@ import { blanks, fillMask, joinTiles } from '../scoring.ts'
 import { audioDuration, audioEnded, audioSrc, audioState, audioTime, playClip, playTrack, stopAudio, subscribeAudio, trackLength } from '../audio.ts'
 import { lettersByX } from '../board.ts'
 import type { Action, Draft } from '../session.ts'
-import { Icon } from '../ui/index.tsx'
+import { Icon, ZoomPicture } from '../ui/index.tsx'
 import { PictureBoard } from '../ui/PictureBoard.tsx'
 
 const RUBBER = 'rubber'
@@ -19,7 +19,7 @@ interface GameProps<G extends Group> {
   act: (a: Action) => void
   /** Practice cards once done: every control is off. */
   locked?: boolean
-  /** Alt text of the item picture; default "Picture for question n". Never names the thing. */
+  /** Alt text of the item picture; default "Picture for question n". Never names the thing. Practice cards pass it, and their pictures open bigger. */
   alt?: string
 }
 
@@ -306,9 +306,7 @@ function Spell({ g, draft, act, locked, alt }: GameProps<SpellGroup>) {
   return (
     <div className="work">
       {picture && (
-        <div className="picture spell-picture">
-          <img src={picture.src} alt={picture.alt} />
-        </div>
+        <div className="picture spell-picture">{alt ? <ZoomPicture src={picture.src} alt={picture.alt} /> : <img src={picture.src} alt={picture.alt} />}</div>
       )}
       <div className="stack">
         {words && <p className="sentence">{joinTiles(it, placed, 'words') || '\u00a0'}</p>}
@@ -335,9 +333,7 @@ function Spell({ g, draft, act, locked, alt }: GameProps<SpellGroup>) {
 
 const itemPicture = (src: string | undefined, q: number, alt?: string) =>
   src && (
-    <div className="picture item-picture">
-      <img src={src} alt={alt ?? `Picture for question ${q + 1}`} />
-    </div>
+    <div className="picture item-picture">{alt ? <ZoomPicture src={src} alt={alt} /> : <img src={src} alt={`Picture for question ${q + 1}`} />}</div>
   )
 
 const COUNT = ['', 'one', 'two', 'three', 'four', 'five']

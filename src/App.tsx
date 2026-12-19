@@ -13,7 +13,7 @@ import { Garden } from './screens/Garden.tsx'
 import { Stage } from './screens/Stage.tsx'
 import { CheckAnswers, History, Results } from './screens/Results.tsx'
 import { Ready } from './screens/Ready.tsx'
-import { PracticeCard, PracticeGarden, PracticeResults, RoundPicker } from './screens/Practice.tsx'
+import { PracticeCard, PracticeGarden, PracticeResults, RoundPicker, scienceTalk } from './screens/Practice.tsx'
 
 const store = createStore(browserBackend())
 const rounds = new Map(allRounds().map((r) => [r.testId, r]))
@@ -234,6 +234,8 @@ export function App() {
   }
 
   const quarantinedPlayers = status.quarantined.includes('profiles')
+  const viewedRound = viewing && rounds.get(viewing.record.testId)
+  const talk = viewedRound ? scienceTalk(viewedRound) : undefined
 
   return (
     <>
@@ -341,6 +343,7 @@ export function App() {
             onHistory={() => setScreen('history')}
             onHome={() => setScreen('practice')}
             onMain={() => openRound(viewing.record.testId, viewing.record.attemptId)}
+            onScienceTalk={talk && (() => openLesson(talk))}
           />
         )}
         {screen === 'results' && player && viewing && !viewing.record.cards && (

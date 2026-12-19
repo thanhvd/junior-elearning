@@ -217,3 +217,13 @@ dialog::backdrop { background: #183a5380; }
 .clock-low { background: #ffe3d6; color: var(--warn); }
 .track-time { font-variant-numeric: tabular-nums; color: var(--soft); }
 .ready-parts { margin: 0; padding-left: 22px; }
+
+/* Spoken cards: bigger pictures, help for grown-ups */
+.zoom { position: relative; display: block; width: 100%; padding: 0; background: none; box-shadow: none; border-radius: 12px; cursor: zoom-in; }
+.zoom > .ic { position: absolute; right: 4px; top: 4px; width: 36px; height: 36px; padding: 7px; border-radius: 50%; background: #ffffffe6; color: var(--ink); }
+.big-picture { display: block; width: 100%; max-height: 75vh; object-fit: contain; }
+dialog:has(.big-picture) { width: min(96vw, 960px); }
+.ipa { white-space: nowrap; }
+.starters { margin: 0; padding-left: 22px; color: var(--ink); }
+.grown-ups { display: grid; gap: 4px; background: #fffbea; border-radius: 14px; padding: 10px 16px; }
+.example.stack { gap: 10px; padding: 12px 14px; }
