@@ -49,6 +49,10 @@ describe('storage', () => {
     expect(b.data.get(PREFIX + 'quarantine:p1:draft:t:123')).toBe('{broken')
     expect(s.status().quarantined).toEqual(['p1:draft:t'])
     expect(s.read('p2:draft:t')).toBe('fine')
+    // Read again (every render does): no second copy, no second notice.
+    expect(s.read('p1:draft:t')).toBeNull()
+    expect([...b.data.keys()].filter((k) => k.includes('quarantine'))).toHaveLength(1)
+    expect(s.status().quarantined).toEqual(['p1:draft:t'])
     expect(s.write('p1:draft:t', 'new')).toBe('ok')
   })
 

@@ -56,7 +56,11 @@ export function createStore(backend: Backend | null, now: () => number = Date.no
     return { env: null, raw } // unreadable or unsupported version
   }
 
+  /** Key → the unreadable text already moved aside, so reading it again (every render) never copies it again. */
+  const kept = new Map<string, string>()
   function quarantine(key: string, raw: string) {
+    if (kept.get(key) === raw) return
+    kept.set(key, raw)
     try {
       backend!.setItem(`${PREFIX}quarantine:${key}:${now()}`, raw)
     } catch {

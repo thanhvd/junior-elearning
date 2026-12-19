@@ -232,6 +232,24 @@ test('3.2 F13: a damaged quest draft is kept aside with a notice; the old stage 
   await expect(bed(page, 'Science')).toContainText('1 seed')
 })
 
+test('3.2 F13: a damaged stage record is kept aside once; garden and Report still open', async ({ page }) => {
+  await newPlayer(page)
+  await button(page, 'Start quest').click()
+  await page.evaluate(() => {
+    const pid = Object.keys(localStorage).find((x) => x.endsWith(':draft:garden-quest'))!.split(':')[2]
+    localStorage.setItem(`hk1:v1:${pid}:attempt:broken`, '{broken')
+  })
+  await reenter(page)
+  await expect(page.getByText('We couldn’t open some saved work. It has been kept safe.')).toBeVisible()
+  await button(page, 'My garden').click()
+  await button(page, 'Continue quest').click()
+  await button(page, 'Report').click()
+  await expect(page.getByText('No quest results yet.')).toBeVisible()
+  const saved = await keys(page)
+  expect(saved.filter((k) => k.endsWith(':attempt:broken'))).toHaveLength(1)
+  expect(saved.filter((k) => k.includes(':quarantine:'))).toHaveLength(1)
+})
+
 test('3.1 F15: map, Listening, review list, garden and Report fit 360–1024 px; buttons ≥ 48 px; main buttons reached by keyboard', async ({ page }, info) => {
   test.setTimeout(120_000)
   await newPlayer(page)
