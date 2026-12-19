@@ -5,7 +5,7 @@
 - `App.tsx` điều khiển màn bằng `screen` (chuỗi). `'garden'` hiện render `Garden.tsx` = Today + 4 trò + khối Garden Quest + Practice Garden + ba đề. `onHome` của các màn trỏ về `'garden'`; Hub về `'garden'`.
 - Ô "Learn/Garden Quest/Practice Tests" của PHASE-5 mở *các prototype khác* (`open3/open4/open2`): PHASE-5 là vỏ, PHASE-1..4 là các màn khu vực. PHASE-3 không có Discovery Garden; PHASE-2 không có Practice Garden.
 - Prototype PHASE-5 có landing riêng (cáo nhỏ, cây tròn, "Learn, play and grow every day!"); PHASE-1..4 dùng chung landing có cáo cầm bản đồ.
-- Tranh, token, trạng thái, `Backdrop`, `npm run compare` có từ `p5-visual-theme`. Checklist: `../p5-visual-theme/audit.md`.
+- Tranh, token, trạng thái, `Backdrop`, `npm run compare` có từ `p5-visual-theme`. Checklist: `../archive/2026-12-19-p5-visual-theme/audit.md`.
 
 ## Goals / Non-Goals
 

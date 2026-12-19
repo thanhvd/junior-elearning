@@ -2,7 +2,7 @@
 
 ## Why
 
-Sau khi chọn hồ sơ, app hiện một trang dài xếp chồng Today, 4 trò Discovery Garden, Garden Quest, Practice Garden và ba đề — trong khi thiết kế đã duyệt là Home của PHASE-5 (thẻ TODAY, thẻ MY GARDEN, ba ô "Learn / Garden Quest / Practice Tests") dẫn tới các màn chính của PHASE-1..4 (màn 4 trò, Practice Garden, chọn đề, bản đồ phiêu lưu). Màn chào thiếu cáo và cảnh nền; bản đồ Garden Quest là danh sách nút. Xem `../p5-visual-theme/audit.md` mục 2 (S01–S09), 6, 8.
+Sau khi chọn hồ sơ, app hiện một trang dài xếp chồng Today, 4 trò Discovery Garden, Garden Quest, Practice Garden và ba đề — trong khi thiết kế đã duyệt là Home của PHASE-5 (thẻ TODAY, thẻ MY GARDEN, ba ô "Learn / Garden Quest / Practice Tests") dẫn tới các màn chính của PHASE-1..4 (màn 4 trò, Practice Garden, chọn đề, bản đồ phiêu lưu). Màn chào thiếu cáo và cảnh nền; bản đồ Garden Quest là danh sách nút. Xem `../archive/2026-12-19-p5-visual-theme/audit.md` mục 2 (S01–S09), 6, 8.
 
 Change 2/3 sửa giao diện. Phụ thuộc `p5-visual-theme` (token, trạng thái, tranh, `Backdrop`, công cụ so ảnh) — archive trước khi áp. Áp trước `p5-backup-restore`, `p5-device-offline`, `p5-release-gate`. Ước lượng 20–26 giờ.
 

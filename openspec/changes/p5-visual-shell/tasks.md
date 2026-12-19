@@ -1,6 +1,6 @@
 # Tasks
 
-Change 2/3 sửa giao diện. Trước khi áp: archive `p5-visual-theme`. Áp trước `p5-backup-restore`, `p5-device-offline`, `p5-release-gate`. Ước lượng 20–26 giờ. Checklist: `../p5-visual-theme/audit.md` (dòng ghi "shell x.y"). Mỗi task: thêm màn vào `scripts/compare-screens.mjs`, chạy `npm run compare -- <màn> --probe` ở 1280×900 và 390×844, đối chiếu bằng mắt từng vùng với ảnh prototype nêu trong task và các giá trị computed của audit mục 3–4.
+Change 2/3 sửa giao diện. Trước khi áp: archive `p5-visual-theme`. Áp trước `p5-backup-restore`, `p5-device-offline`, `p5-release-gate`. Ước lượng 20–26 giờ. Checklist: `../archive/2026-12-19-p5-visual-theme/audit.md` (dòng ghi "shell x.y"). Mỗi task: thêm màn vào `scripts/compare-screens.mjs`, chạy `npm run compare -- <màn> --probe` ở 1280×900 và 390×844, đối chiếu bằng mắt từng vùng với ảnh prototype nêu trong task và các giá trị computed của audit mục 3–4.
 
 ## 1. Đầu trang và màn chào (3–4 giờ)
 

@@ -2,7 +2,7 @@
 
 ## Why
 
-Sau `p5-visual-shell`, màn chính và màn khu vực đã đúng thiết kế, nhưng các màn bên trong vẫn lệch prototype: khung chặng (dòng đầu, cột chọn, nút câu), từng dạng trò (match, colour, spell, label, choice, write, sentence, tick/cross), Get ready, thanh nghe, đồng hồ, Check your work, kết quả, My results, thẻ luyện tập (P3 bố cục tranh trái/câu phải), chặng quest, My review list, Report, My garden, cổng và Parent Hub (P5 thanh mục + bảng). Xem `../p5-visual-theme/audit.md` mục 2 (S10–S24), 7, 8.
+Sau `p5-visual-shell`, màn chính và màn khu vực đã đúng thiết kế, nhưng các màn bên trong vẫn lệch prototype: khung chặng (dòng đầu, cột chọn, nút câu), từng dạng trò (match, colour, spell, label, choice, write, sentence, tick/cross), Get ready, thanh nghe, đồng hồ, Check your work, kết quả, My results, thẻ luyện tập (P3 bố cục tranh trái/câu phải), chặng quest, My review list, Report, My garden, cổng và Parent Hub (P5 thanh mục + bảng). Xem `../archive/2026-12-19-p5-visual-theme/audit.md` mục 2 (S10–S24), 7, 8.
 
 Change 3/3 sửa giao diện. Phụ thuộc `p5-visual-theme`, `p5-visual-shell` (archive trước khi áp). Áp trước `p5-backup-restore`, `p5-device-offline`, `p5-release-gate`. Ước lượng 24–30 giờ.
 

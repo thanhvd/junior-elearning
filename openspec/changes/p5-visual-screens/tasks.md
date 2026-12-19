@@ -1,10 +1,10 @@
 # Tasks
 
-Change 3/3 sửa giao diện. Trước khi áp: archive `p5-visual-theme` và `p5-visual-shell`. Áp trước `p5-backup-restore`, `p5-device-offline`, `p5-release-gate`. Ước lượng 24–30 giờ. Checklist: `../p5-visual-theme/audit.md` (dòng ghi "screens x.y"). Mỗi task: thêm màn vào `scripts/compare-screens.mjs`, chạy `npm run compare -- <màn> --probe` ở 1280×900 và 390×844, đối chiếu với ảnh prototype nêu trong task và giá trị computed của audit mục 3–4 / Phụ lục A nhóm tương ứng.
+Change 3/3 sửa giao diện. Trước khi áp: archive `p5-visual-theme` và `p5-visual-shell`. Áp trước `p5-backup-restore`, `p5-device-offline`, `p5-release-gate`. Ước lượng 24–30 giờ. Checklist: `../archive/2026-12-19-p5-visual-theme/audit.md` (dòng ghi "screens x.y"). Mỗi task: thêm màn vào `scripts/compare-screens.mjs`, chạy `npm run compare -- <màn> --probe` ở 1280×900 và 390×844, đối chiếu với ảnh prototype nêu trong task và giá trị computed của audit mục 3–4 / Phụ lục A nhóm tương ứng.
 
 ## 1. Ảnh tham chiếu còn thiếu (1–2 giờ)
 
-- [ ] 1.1 Luồng "fill" trong `compare-screens.mjs` (D1) cho PHASE-1 (15/15 → Review my answers → Finish → kết quả → My results) và PHASE-2 Science Mini Test (30/30 → Finish test → kết quả → Review); xác nhận: `test-results/visual/` có `p1-result`, `p1-history`, `p2-result`, `p2-check` (hoặc log ghi bước dừng); bổ sung ảnh/giá trị vào `../p5-visual-theme/audit.md` hàng S14 nếu change trước đã archive thì ghi vào `design.md` của change này mục "Ảnh kết quả"
+- [ ] 1.1 Luồng "fill" trong `compare-screens.mjs` (D1) cho PHASE-1 (15/15 → Review my answers → Finish → kết quả → My results) và PHASE-2 Science Mini Test (30/30 → Finish test → kết quả → Review); xác nhận: `test-results/visual/` có `p1-result`, `p1-history`, `p2-result`, `p2-check` (hoặc log ghi bước dừng); bổ sung ảnh/giá trị vào `../archive/2026-12-19-p5-visual-theme/audit.md` hàng S14 nếu change trước đã archive thì ghi vào `design.md` của change này mục "Ảnh kết quả"
 
 ## 2. Khung chặng và từng dạng trò (8–10 giờ)
 
@@ -40,5 +40,5 @@ Change 3/3 sửa giao diện. Trước khi áp: archive `p5-visual-theme` và `p
 
 ## 7. Kiểm tổng (2 giờ)
 
-- [ ] 7.1 Quét mọi màn của ba change ở 390×844 và 360×740: không cuộn ngang, mọi nút ≥ 48×48 (`e2e/theme.spec.ts` mở rộng danh sách màn); `npm run compare` cho toàn bộ danh sách màn và rà từng cặp ảnh; đánh dấu mọi dòng của `../p5-visual-theme/audit.md` (hoặc bản trong `openspec/changes/archive/`) đã sửa hoặc ghi lý do lệch có chủ đích; xác nhận bằng danh sách ảnh và output e2e
+- [ ] 7.1 Quét mọi màn của ba change ở 390×844 và 360×740: không cuộn ngang, mọi nút ≥ 48×48 (`e2e/theme.spec.ts` mở rộng danh sách màn); `npm run compare` cho toàn bộ danh sách màn và rà từng cặp ảnh; đánh dấu mọi dòng của `../archive/2026-12-19-p5-visual-theme/audit.md` (hoặc bản trong `openspec/changes/archive/`) đã sửa hoặc ghi lý do lệch có chủ đích; xác nhận bằng danh sách ảnh và output e2e
 - [ ] 7.2 Cập nhật `CLAUDE.md`; chạy `npm test`, `npm run build`, `npm run e2e` (Chromium + WebKit) đều xanh; xác nhận bằng output lệnh
