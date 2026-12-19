@@ -39,7 +39,7 @@ export function Garden(props: {
           <h2>Hi, {player.displayName}!</h2>
           <p>Try all four games!</p>
         </div>
-        <button type="button" className="push-end" onClick={props.onHistory}>
+        <button type="button" className="flat push-end" onClick={props.onHistory}>
           <Icon name="clock" /> My results
         </button>
       </div>
@@ -75,7 +75,7 @@ export function Garden(props: {
       <div className="banner">
         <p>{q && !q.complete ? `${q.finished} of 7 stages finished` : 'Seven stages. Play them in any order.'}</p>
         <div className="row wrap">
-          <button type="button" onClick={props.onMyGarden}>
+          <button type="button" className="flat" onClick={props.onMyGarden}>
             <Icon name="leaf" /> My garden
           </button>
           <button type="button" className="action" onClick={props.onQuest}>
@@ -92,7 +92,7 @@ export function Garden(props: {
               Continue <Icon name="arr" />
             </button>
           )}
-          <button type="button" className={props.onContinuePractice ? '' : 'action'} onClick={props.onPractice}>
+          <button type="button" className={props.onContinuePractice ? 'flat' : 'action'} onClick={props.onPractice}>
             Quick practice <Icon name="arr" />
           </button>
         </div>

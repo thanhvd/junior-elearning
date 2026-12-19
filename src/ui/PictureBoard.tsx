@@ -12,6 +12,8 @@ export interface Target {
   fill?: string
   caption?: string
   pill?: boolean
+  /** Answered (a name or word is on it): green like the prototype's filled dot. */
+  done?: boolean
 }
 export interface Mark {
   at: Point
@@ -65,8 +67,8 @@ export function PictureBoard(props: {
             <button
               key={t.id}
               type="button"
-              className={'spot' + (t.pill ? ' pill' : '') + (t.fill ? ' filled' : '') + edge(t.at)}
-              style={{ ...pos(t.at), background: t.fill && `${t.fill}aa` /* see the lorry through the paint */ }}
+              className={'spot' + (t.pill ? ' slot' : '') + (t.fill ? ' filled' : '') + (t.done ? ' done' : '') + edge(t.at)}
+              style={{ ...pos(t.at), ...(t.fill && { ['--fill' as string]: `${t.fill}aa` }) /* see the lorry through the paint */ }}
               aria-label={t.label}
               data-spot={t.id}
               onClick={() => props.onTap(t.id)}

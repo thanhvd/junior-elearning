@@ -21,20 +21,23 @@ export function ProfileForm(props: {
 
   return (
     <form className="stack" noValidate onSubmit={submit}>
-      <div className="entry">
+      <div>
         <label className="label" htmlFor="name">
           What’s your name?
         </label>
-        <input
-          id="name"
-          value={name}
-          maxLength={NAME_MAX}
-          autoComplete="off"
-          placeholder="Type your name"
-          aria-invalid={error}
-          aria-describedby={error ? 'name-error' : undefined}
-          onChange={(e) => (setName(e.target.value), setError(false))}
-        />
+        <div className="entry">
+          <Icon name="edit" />
+          <input
+            id="name"
+            value={name}
+            maxLength={NAME_MAX}
+            autoComplete="off"
+            placeholder="Type your name"
+            aria-invalid={error}
+            aria-describedby={error ? 'name-error' : undefined}
+            onChange={(e) => (setName(e.target.value), setError(false))}
+          />
+        </div>
         {error && (
           <p id="name-error" className="error" role="alert">
             Please type your name.

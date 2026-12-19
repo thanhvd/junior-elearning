@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { AVATARS, type AvatarId } from '../profiles.ts'
 import { stopAudio } from '../audio.ts'
-import { avatarBg, avatarNames, avatarSvg, iconPaths, logoSvg } from './art.ts'
+import { avatarBg, avatarNames, avatarSvg, homeSkySvg, iconPaths, logoSvg, sceneSvg } from './art.ts'
 
 export type IconName = keyof typeof iconPaths
 
@@ -28,6 +28,11 @@ export function AvatarPicker({ value, onChange }: { value: AvatarId; onChange: (
       {AVATARS.map((id) => (
         <button key={id} type="button" className="pick" aria-label={avatarName(id)} aria-pressed={value === id} onClick={() => onChange(id)}>
           <Avatar id={id} />
+          {value === id && (
+            <span className="tick">
+              <Icon name="check" />
+            </span>
+          )}
         </button>
       ))}
     </div>
@@ -101,5 +106,24 @@ export function ZoomPicture({ src, alt }: { src: string; alt: string }) {
         </Dialog>
       )}
     </>
+  )
+}
+
+/** The fixed picture behind every screen: "scene" for play screens, "home" for Home and Parent Hub. Decorative only. */
+export const Backdrop = ({ variant }: { variant: 'scene' | 'home' }) => (
+  <div className={`backdrop ${variant}`} aria-hidden="true" dangerouslySetInnerHTML={{ __html: variant === 'home' ? homeSkySvg : sceneSvg }} />
+)
+
+/** A short hint in a bubble at the bottom of the screen, read out politely, gone after 3.2 s. `at` tells a repeat of the same words apart. */
+export function Toast({ text, at }: { text: string; at: number }) {
+  const [gone, setGone] = useState(0)
+  useEffect(() => {
+    const t = setTimeout(() => setGone(at), 3200)
+    return () => clearTimeout(t)
+  }, [at])
+  return (
+    <p className="status toast" role="status" aria-live="polite">
+      {gone === at ? '' : text}
+    </p>
   )
 }

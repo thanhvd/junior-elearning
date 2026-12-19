@@ -85,14 +85,14 @@ export function Stage(props: { content: Content; draft: Draft; act: (a: Action) 
       {import.meta.env.DEV && location.search.includes('dev') && <DevTools g={g} q={q} act={act} />}
       <div className="between">
         <div className="row wrap">
-          <button type="button" className="ghost" onClick={back}>
+          <button type="button" className="flat" onClick={back}>
             <Icon name="back" /> Back
           </button>
-          <button type="button" className="ghost" onClick={props.onCheck}>
+          <button type="button" className="flat" onClick={props.onCheck}>
             All tasks
           </button>
           {(g.type === 'choice' || g.type === 'write') && (
-            <button type="button" className="ghost" onClick={clear}>
+            <button type="button" className="flat" onClick={clear}>
               Clear
             </button>
           )}
@@ -151,10 +151,10 @@ function DevTools({ g, q, act }: { g: Group; q: number; act: (a: Action) => void
   }
   return (
     <div className="row">
-      <button type="button" onClick={fill}>
+      <button type="button" className="flat" onClick={fill}>
         Dev: fill
       </button>
-      <button type="button" onClick={clear}>
+      <button type="button" className="flat" onClick={clear}>
         Dev: clear
       </button>
     </div>

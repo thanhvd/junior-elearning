@@ -51,3 +51,23 @@ Thêm selector cặp trong CSS (`.chip, .choice`, `.num[aria-current="step"], .n
 ## Migration Plan
 
 Chỉ CSS/TSX trình bày; deploy như thường. Rollback = deploy bản trước; dữ liệu trên máy không đổi.
+
+## Quyết định khi áp (apply)
+
+- Chấm hotspot: vùng chạm 48 px (luật ≥ 48), chấm nhìn thấy 36 px như prototype vẽ bằng `::before` (inset 6px); màu qua biến `--fill`.
+- Định vị chấm/nhãn trên tranh bằng thuộc tính `translate` thay cho `transform`, nên `transform` của hover/nhấn (`scale(1.07)`) cộng thêm chứ không đè vị trí; bỏ được rule riêng giữ `translate(-50%,-50%)`.
+- `.chip` (= `.choice` prototype) padding `3px 16px` thay `3px 9px`: app còn xếp chip thành hàng ngang, chưa có lưới 2 cột; về `3px 9px` khi `screens 2.2` dựng lưới.
+- `.listen` thêm padding `0 20px` (prototype luôn full-width; app có nút Listen/Play nằm trong hàng).
+- `.flat:hover`/`.chip:hover` chỉ khi `:enabled` (prototype đổi nền cả nút vô hiệu; nút vô hiệu không nên phản hồi).
+- Không thêm `--scale` (P5): app đã có `--z` cho cỡ chữ. Token P5 khác và rule thành phần P5 nằm dưới class `.p5`; `p5-visual-shell` gắn `.p5` lên `<main>` của Home/Hub.
+- Toast giữ class `status` (e2e cũ tìm `.status`) và thêm `role="status"`; lời nhắc lặp lại cùng chữ vẫn hiện lại nhờ bộ đếm `at`.
+- Dấu ✓ trên avatar đã chọn dùng class `.tick` (`.mark` của app là nhãn trên tranh).
+- Nút không class nhận `.flat`; "For parents" ở header nhận `.pill`; Back / All tasks / Clear của chặng đổi `ghost` → `flat` như hàng đáy prototype. Các `ghost` khác giữ (chữ xanh, không nền, như prototype).
+- `details` padding `9px 18px` (summary giữ min-height 48 px cho chạm; tổng cao ≈ prototype 66 px).
+- `.notice` thành dải toàn chiều ngang như prototype; `.notice.inline` (trong Results/Practice) giữ bo 14px.
+- `.dot.picked`, `.truck.picked`: app không có trạng thái "đã chọn chấm trước" (luồng là chọn tên rồi chạm chấm) → không áp; nếu `screens 2.2` thêm trạng thái đó thì dùng vòng `0 0 0 4px #ffbf39` / outline `#193958`.
+- Chấm đã có tên/chữ (match, label) nhận `.done` = nền `#008365` như `.dot.filled` của prototype; `.filled` của app vẫn là chấm đã tô màu.
+
+## Đo bundle
+
+`vite build`, gzip -9 của `assets/index-*.js`: trước 129 069 B (452 223 B thô), sau 131 486 B (467 629 B thô) → **+2,4 KB gzip** (CSS 4 014 → 5 496 B). Vite tree-shake các tranh chưa dùng: change này chỉ dùng `sceneSvg` (+ `homeSkySvg` qua `Backdrop`). Toàn bộ phần tranh sinh ra nén còn ≈ 6,3 KB gzip, nên khi hai change sau dùng hết vẫn dưới ngưỡng +15 KB. `dist/` không có tệp mới (danh sách tệp, bỏ hash, trùng hệt trước/sau).

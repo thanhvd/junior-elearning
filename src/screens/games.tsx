@@ -4,7 +4,7 @@ import { blanks, fillMask, joinTiles } from '../scoring.ts'
 import { audioDuration, audioEnded, audioSrc, audioState, audioTime, playClip, playTrack, stopAudio, subscribeAudio, trackLength } from '../audio.ts'
 import { lettersByX } from '../board.ts'
 import type { Action, Draft } from '../session.ts'
-import { Icon, ZoomPicture } from '../ui/index.tsx'
+import { Icon, Toast, ZoomPicture } from '../ui/index.tsx'
 import { PictureBoard } from '../ui/PictureBoard.tsx'
 
 const RUBBER = 'rubber'
@@ -123,7 +123,7 @@ export function TrackPlayer({ g, draft, act }: GameProps<Group>) {
           </button>
         )}
         {!timed && at > 0 && (
-          <button type="button" onClick={() => playTrack(src, 0)}>
+          <button type="button" className="flat" onClick={() => playTrack(src, 0)}>
             Start again
           </button>
         )}
@@ -146,12 +146,12 @@ function Options(props: {
   items: { id: string; text: string; swatch?: string; used?: boolean }[]
   picked: string | null
   onPick: (id: string) => void
-  status: string
+  status: { text: string; at: number }
   /** The printed example, shown but never picked. */
   locked?: string
 }) {
   const chip = (id: string, text: string, swatch?: string, used?: boolean) => (
-    <button key={id} type="button" className="chip" aria-pressed={props.picked === id} onClick={() => props.onPick(id)}>
+    <button key={id} type="button" className={'chip' + (used ? ' taken' : '')} aria-pressed={props.picked === id} onClick={() => props.onPick(id)}>
       {swatch && <span className="swatch" style={{ background: swatch }} />}
       {text}
       {used && <Icon name="check" />}
@@ -168,17 +168,16 @@ function Options(props: {
         {props.items.map((i) => chip(i.id, i.text, i.swatch, i.used))}
         {chip(RUBBER, 'Rubber')}
       </div>
-      <p className="status" aria-live="polite">
-        {props.status}
-      </p>
+      <Toast text={props.status.text} at={props.status.at} />
     </div>
   )
 }
 
-/** Shared "pick, then tap" rules. Returns the status line and the tap handler. */
+/** Shared "pick, then tap" rules. Returns the hint (shown as a toast) and the tap handler. */
 function usePick(noun: string) {
   const [picked, setPicked] = useState<string | null>(null)
-  const [status, setStatus] = useState('')
+  const [status, setHint] = useState({ text: '', at: 0 })
+  const setStatus = (text: string) => setHint((s) => ({ text, at: s.at + 1 }))
   const pick = (id: string, text: string) => {
     setPicked(id)
     setStatus(id === RUBBER ? 'You picked the rubber.' : `You picked ${text}.`)
@@ -215,7 +214,7 @@ function Match({ g, draft, act }: GameProps<MatchGroup>) {
         onTap={tap}
         targets={g.people.map((x, i) => {
           const who = owner(x.id)
-          return { id: x.id, at: x.at, text: letters[i], label: `Person ${letters[i]}${who ? `, ${who}` : ''}` }
+          return { id: x.id, at: x.at, text: letters[i], done: !!who, label: `Person ${letters[i]}${who ? `, ${who}` : ''}` }
         })}
         lines={Object.entries(map).map(([, id]) => {
           const x = g.people.find((y) => y.id === id)!
@@ -227,7 +226,7 @@ function Match({ g, draft, act }: GameProps<MatchGroup>) {
             return { at: x.tag ?? x.at, text: name }
           }),
           // Sits just above the example person so it does not cover a neighbour. No person: the example is printed.
-          ...(ex ? [{ at: [ex.at[0], ex.at[1] - 0.1] as Point, text: `${g.example.name} · Example`, fill: '#5a6b7a' }] : []),
+          ...(ex ? [{ at: [ex.at[0], ex.at[1] - 0.1] as Point, text: `${g.example.name} · Example`, fill: '#687b88' }] : []),
         ]}
       />
       <div className="stack">
@@ -316,7 +315,7 @@ function Spell({ g, draft, act, locked, alt }: GameProps<SpellGroup>) {
         </div>
         <div className="tiles" role="group" aria-label={words ? 'Words' : 'Letters'}>
           {it.tiles.map((t) => (
-            <button key={t.id} type="button" className={'tile' + (words ? ' wide' : '')} disabled={locked || placed.includes(t.id)}
+            <button key={t.id} type="button" className={'tile letter' + (words ? ' wide' : '')} disabled={locked || placed.includes(t.id)}
               onClick={() => act({ type: 'place-tile', ...tiles, tileId: t.id })}>
               {t.text}
             </button>
@@ -345,6 +344,7 @@ function Choice({ g, draft, act, locked, alt }: GameProps<ChoiceGroup>) {
   const q = draft.question
   const it = g.items[q]
   const [taken, setTaken] = useState(-1) // question index holding the option just tapped
+  const [tip, setTip] = useState(0) // counts taps on a taken option, so the hint shows again
   const holder = (o: string) => (g.unique ? g.items.findIndex((x) => x.id !== it.id && map[x.id] === o) : -1)
   const name = (o: string) => (o === '✓' ? 'Tick' : o === '✗' ? 'Cross' : undefined)
   return (
@@ -370,7 +370,7 @@ function Choice({ g, draft, act, locked, alt }: GameProps<ChoiceGroup>) {
                 onClick={() =>
                   g.multi
                     ? act({ type: 'toggle', groupId: g.id, key: it.id, value: o })
-                    : h >= 0 ? setTaken(h) : (setTaken(-1), act({ type: 'set', groupId: g.id, key: it.id, value: o }))
+                    : h >= 0 ? (setTaken(h), setTip((n) => n + 1)) : (setTaken(-1), act({ type: 'set', groupId: g.id, key: it.id, value: o }))
                 }>
                 {on && <Icon name="check" />}
                 <span>
@@ -381,11 +381,9 @@ function Choice({ g, draft, act, locked, alt }: GameProps<ChoiceGroup>) {
             )
           })}
         </div>
-        <p className="status" aria-live="polite">
-          {taken >= 0 && `That answer is in question ${taken + 1}.`}
-        </p>
+        <Toast text={taken >= 0 ? `That answer is in question ${taken + 1}.` : ''} at={tip} />
         {taken >= 0 && (
-          <button type="button" onClick={() => act({ type: 'go', stageId: g.id, question: taken })}>
+          <button type="button" className="flat" onClick={() => act({ type: 'go', stageId: g.id, question: taken })}>
             Go to question {taken + 1} <Icon name="arr" />
           </button>
         )}
@@ -456,6 +454,7 @@ function Label({ g, draft, act }: GameProps<LabelGroup>) {
           id: s.id,
           at: s.at,
           pill: true,
+          done: !!map[s.id],
           text: map[s.id] ? `${i + 1} · ${word(map[s.id])}` : `${i + 1}`,
           label: `Box ${i + 1}${map[s.id] ? `, ${word(map[s.id])}` : ''}`,
         }))}

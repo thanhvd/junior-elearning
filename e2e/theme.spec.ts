@@ -1,0 +1,117 @@
+import { expect, test, type Locator, type Page } from '@playwright/test'
+
+// p5-visual-theme: interaction states, toast, backdrop and reduced motion, measured as computed styles (Chromium).
+test.skip(({ browserName }) => browserName !== 'chromium', 'Computed styles are checked in Chromium')
+
+const button = (page: Page, name: string) => page.getByRole('button', { name, exact: true })
+const go = (page: Page) => button(page, 'Let’s go!')
+const style = (l: Locator, prop: string) => l.evaluate((el, p) => getComputedStyle(el).getPropertyValue(p), prop)
+/** Pointer on the element, then wait out the .15s transition. */
+async function hover(page: Page, l: Locator) {
+  const b = (await l.boundingBox())!
+  await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2)
+  await page.waitForTimeout(250)
+}
+async function listenAndMatch(page: Page) {
+  await page.getByLabel('What’s your name?').fill('Mây')
+  await go(page).click()
+  await button(page, 'Start').click()
+  await expect(page.getByRole('heading', { name: 'Listen and Match' })).toBeVisible()
+}
+async function expectStill(page: Page) {
+  await hover(page, go(page))
+  expect(await style(go(page), 'transform')).toBe('none')
+  expect(await style(go(page), 'transition-duration')).toBe('0s')
+}
+
+test.beforeEach(async ({ page }) => {
+  await page.goto('/')
+})
+
+test('the main button lifts and brightens on hover, sinks with a short lip when pressed', async ({ page }) => {
+  expect(await style(go(page), 'transition-duration')).toBe('0.15s, 0.15s')
+  await hover(page, go(page))
+  expect(await style(go(page), 'transform')).toBe('matrix(1, 0, 0, 1, 0, -2)')
+  expect(await style(go(page), 'filter')).toBe('brightness(1.04)')
+  await page.mouse.down()
+  await page.waitForTimeout(250)
+  expect(await style(go(page), 'transform')).toBe('matrix(1, 0, 0, 1, 0, 2)')
+  expect(await style(go(page), 'box-shadow')).toContain('0px 2px 0px')
+  await page.mouse.move(1, 1) // let go off the button: no submit
+  await page.mouse.up()
+})
+
+test('Listen and Match: names light up on hover, the open question is dark, a hint pops up at the bottom', async ({ page }) => {
+  await listenAndMatch(page)
+  const sue = button(page, 'Sue')
+  await hover(page, sue)
+  expect(await style(sue, 'background-color')).toBe('rgb(234, 247, 255)')
+
+  const current = page.getByRole('button', { name: 'Question 1' })
+  await expect(current).toHaveAttribute('aria-current', 'step')
+  expect(await style(current, 'background-color')).toBe('rgb(25, 57, 88)')
+  expect(await style(current, 'color')).toBe('rgb(255, 255, 255)')
+
+  await page.locator('[data-spot]').first().click()
+  const toast = page.getByRole('status').filter({ hasText: 'Pick a name first.' })
+  await expect(toast).toBeVisible()
+  expect(await style(toast, 'position')).toBe('fixed')
+  const box = (await toast.boundingBox())!
+  expect(page.viewportSize()!.height - (box.y + box.height)).toBeLessThan(40)
+  await page.waitForTimeout(3500)
+  await expect(page.locator('.toast')).toHaveText('')
+  await expect(page.locator('.toast')).toBeHidden()
+})
+
+test('a disabled button does not move on hover', async ({ page }) => {
+  await page.getByLabel('What’s your name?').fill('Mây')
+  await go(page).click()
+  await page.getByRole('button', { name: /Mock Test 1/ }).click()
+  const start = page.getByRole('dialog', { name: 'Get ready' }).getByRole('button', { name: 'Start test' })
+  await expect(start).toBeDisabled()
+  await hover(page, start)
+  expect(await style(start, 'transform')).toBe('none')
+  expect(await style(start, 'opacity')).toBe('0.48')
+  expect(await page.evaluate(() => getComputedStyle(document.querySelector('dialog')!, '::backdrop').backdropFilter)).toBe('blur(5px)')
+})
+
+test('the background picture is hidden, cannot be focused and never blocks a tap', async ({ page }) => {
+  const art = page.locator('.backdrop')
+  await expect(art).toHaveAttribute('aria-hidden', 'true')
+  expect(await style(art, 'pointer-events')).toBe('none')
+  expect(await art.locator('a, button, input, [tabindex]').count()).toBe(0)
+  await page.mouse.click(30, 600) // empty scenery left of the card
+  await expect(page.getByRole('heading', { name: 'Hello, explorer!' })).toBeVisible()
+  await page.getByLabel('What’s your name?').fill('Mây')
+  await go(page).click()
+  await expect(page.getByRole('heading', { name: 'Hi, Mây!' })).toBeVisible()
+})
+
+test('reduced motion from the device: no lift and no transition', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await expectStill(page)
+})
+
+test('Reduce motion in Settings: no lift and no transition', async ({ page }) => {
+  await button(page, 'For parents').click()
+  const gate = page.getByRole('dialog', { name: 'A quick grown-up check' })
+  const [, a, b] = (await gate.getByText(/What is \d × \d\?/).innerText()).match(/(\d) × (\d)/)!
+  await gate.getByRole('textbox').fill(String(Number(a) * Number(b)))
+  await gate.getByRole('button', { name: 'Open Parent Hub' }).click()
+  await button(page, 'Settings').click()
+  await button(page, 'Reduce motion').click()
+  await page.reload() // back to the start screen, setting kept
+  await expect(page.locator('html')).toHaveAttribute('data-motion', 'reduce')
+  await expectStill(page)
+})
+
+test('every button stays at least 48 × 48 on a phone', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  const small = () =>
+    page.locator('button:visible').evaluateAll((els) =>
+      els.map((e) => e.getBoundingClientRect()).filter((r) => r.width < 48 || r.height < 48).map((r) => `${r.width}×${r.height}`),
+    )
+  expect(await small()).toEqual([])
+  await listenAndMatch(page)
+  expect(await small()).toEqual([])
+})

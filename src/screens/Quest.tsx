@@ -46,10 +46,10 @@ export function QuestMap(props: {
           <h2>{st?.complete ? 'Quest complete!' : 'Garden Quest'}</h2>
         </div>
         <div className="row wrap">
-          <button type="button" onClick={props.onReview}>
+          <button type="button" className="flat" onClick={props.onReview}>
             <Icon name="undo" /> My review list
           </button>
-          <button type="button" onClick={props.onGarden}>
+          <button type="button" className="flat" onClick={props.onGarden}>
             <Icon name="leaf" /> My garden
           </button>
           <button type="button" className="ghost" onClick={props.onHome}>

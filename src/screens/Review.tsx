@@ -78,7 +78,7 @@ export function ReviewList(props: {
             <button type="button" className="action" onClick={props.onMap}>
               <Icon name="home" /> Map
             </button>
-            <button type="button" onClick={props.onPractice}>
+            <button type="button" className="flat" onClick={props.onPractice}>
               Quick practice
             </button>
           </div>

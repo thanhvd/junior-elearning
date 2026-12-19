@@ -10,7 +10,7 @@ Family-use static web app so a Grade 1 child can revise English, Speaking and Sc
 |---|---|
 | `docs/PLAN.md` | Master plan (Vietnamese). Source inventory, test matrices, game rules, scoring, storage keys, milestones, coverage appendix. Read first. |
 | `docs/PHASE-1..5.md` | Per-phase spec (Vietnamese): scope, screens, data contracts, task estimates, acceptance cases, exit criteria. |
-| `docs/PHASE-1..5.html` | Standalone clickable prototypes. 2–15 MB each (base64 images + audio embedded). **Never read whole** — grep or `sed -n` small ranges. |
+| `docs/PHASE-1..5.html` | Standalone clickable prototypes — **the approved design** (look, states, art), not just data. 2–15 MB each (base64 images + audio embedded). **Never read whole** — grep or `sed -n` small ranges, or open in Playwright. |
 | `docs/*.pdf`, `docs/*.docx`, `docs/mock-test-*/` | Original source material (worksheets, mock tests, 4 MP3s). Contains answer keys. |
 | `src/content/quest.json` | Phase 4 Garden Quest blueprint `mixed-v1` (7 stages, 24 groups, sources, 8 Try It Out tasks, 9 Speaking cards). Generator, stage builder and checks in `src/quest.ts`; evidence in `src/evidence.ts`. |
 | `openspec/` | OpenSpec (spec-driven). Use `/opsx:propose`, `/opsx:apply`, etc. for changes. `specs/` is empty so far. |
@@ -28,6 +28,12 @@ Source codes used everywhere: **E** = English PDF, **P** = Speaking DOCX, **S** 
 ## Planned stack
 
 React + TypeScript + Vite. Content as JSON validated by schema at build time. Picture + SVG hotspot overlay (coordinates as ratios of the image). HTML Audio for MP3. localStorage for profiles/attempts. Vitest for logic, Playwright for interaction. Static deploy to one stable URL.
+
+## Matching the design
+
+- `npm run compare -- <screen…> [--mobile] [--probe]` (`scripts/compare-screens.mjs`, dev only, needs local `docs/`): prototype | app screenshots in `test-results/visual/`, and with `--probe` computed styles at rest/hover/pressed. Check every UI change with it; add screens to its `SCREENS` list.
+- `npm run extract-art` (`scripts/extract-art.mjs`): regenerates the decorative SVGs at the end of `src/ui/art.ts` from the prototypes. Decorative art is `aria-hidden` and never shows an answer.
+- Theme tokens and interaction states live in `src/styles.css` (PHASE-1..4 base, PHASE-5 parts under `.p5`). Reduced motion (OS or Settings) turns off transitions and button lift.
 
 ## Hard rules
 

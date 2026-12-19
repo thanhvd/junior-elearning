@@ -7,7 +7,7 @@ import { applyAction, createDraft, draftKey, expired, firstOpenQuestion, outcome
 import { isSubmitted, listAttempts, saveAgain, submit, type AttemptRecord } from './attempts.ts'
 import { browserBackend, createStore, PREFIX } from './storage.ts'
 import { stopAudio } from './audio.ts'
-import { Avatar, Dialog, Icon, Logo, Notice } from './ui/index.tsx'
+import { Avatar, Backdrop, Dialog, Icon, Logo, Notice } from './ui/index.tsx'
 import { Players, Welcome, ProfileForm } from './screens/Welcome.tsx'
 import { Garden, questLabel } from './screens/Garden.tsx'
 import { MyGarden } from './screens/MyGarden.tsx'
@@ -407,6 +407,7 @@ export function App() {
 
   return (
     <>
+      <Backdrop variant="scene" />
       <header>
         <div className="brand">
           <Logo />
@@ -431,7 +432,7 @@ export function App() {
               <Icon name="down" />
             </button>
           ) : (
-            <button type="button" onClick={openGate}>
+            <button type="button" className="pill" onClick={openGate}>
               <Icon name="people" />
               <span>For parents</span>
             </button>
@@ -442,7 +443,7 @@ export function App() {
       {status.stale && (
         <Notice>
           This page is out of date. Reload to keep going.{' '}
-          <button type="button" onClick={() => location.reload()}>
+          <button type="button" className="flat" onClick={() => location.reload()}>
             Reload
           </button>
         </Notice>

@@ -117,14 +117,14 @@ export function Results(props: {
             </p>
           )}
         </div>
-        <button type="button" onClick={props.onHistory}>
+        <button type="button" className="flat" onClick={props.onHistory}>
           <Icon name="clock" /> My results
         </button>
       </div>
       {props.unsaved && (
         <div className="notice inline" role="alert">
           Your score is not saved on this device yet.{' '}
-          <button type="button" onClick={props.onSaveAgain}>
+          <button type="button" className="flat" onClick={props.onSaveAgain}>
             Save again
           </button>
         </div>
@@ -161,7 +161,7 @@ export function Results(props: {
         </div>
       </div>
       {r.notAssessed?.includes('Speaking') && (
-        <button type="button" className="start" onClick={props.onPractiseSpeaking}>
+        <button type="button" className="flat start" onClick={props.onPractiseSpeaking}>
           Practise speaking <Icon name="arr" />
         </button>
       )}
@@ -255,7 +255,7 @@ export function History(props: { list: Listed[]; onOpen: (i: number) => void; on
     <section className="card stack">
       <div className="between">
         <h2>My results</h2>
-        <button type="button" onClick={props.onHome}>
+        <button type="button" className="flat" onClick={props.onHome}>
           <Icon name={props.homeLabel ? 'back' : 'home'} /> {props.homeLabel ?? 'Home'}
         </button>
       </div>

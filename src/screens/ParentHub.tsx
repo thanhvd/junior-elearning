@@ -28,7 +28,7 @@ export function Gate(props: { onPass: () => void; onClose: () => void }) {
     <Dialog title="A quick grown-up check" onClose={props.onClose}>
       <p>This is not a password.</p>
       <form
-        className="stack entry"
+        className="stack"
         onSubmit={(e) => {
           e.preventDefault()
           if (value.trim() !== '' && Number(value.trim()) === a * b) return props.onPass()
@@ -40,7 +40,9 @@ export function Gate(props: { onPass: () => void; onClose: () => void }) {
           <span className="label">
             What is {a} × {b}?
           </span>
-          <input inputMode="numeric" autoComplete="off" data-autofocus value={value} aria-invalid={wrong} onChange={(e) => setValue(e.target.value)} />
+          <span className="entry">
+            <input inputMode="numeric" autoComplete="off" data-autofocus value={value} aria-invalid={wrong} onChange={(e) => setValue(e.target.value)} />
+          </span>
         </label>
         {wrong && (
           <p className="error" role="alert">

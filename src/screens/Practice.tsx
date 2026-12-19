@@ -80,7 +80,7 @@ export function PracticeGarden(props: {
           </p>
         </div>
         <div className="row wrap">
-          <button type="button" onClick={props.onProgress}>
+          <button type="button" className="flat" onClick={props.onProgress}>
             <Icon name="people" /> Progress
           </button>
           <button type="button" className="ghost" onClick={props.onHome}>
@@ -98,7 +98,7 @@ export function PracticeGarden(props: {
       )}
       <div className="tabs" role="tablist" aria-label="Practice areas">
         {AREAS.map(([a, name]) => (
-          <button key={a} type="button" role="tab" aria-selected={a === props.area} onClick={() => props.onArea(a)}>
+          <button key={a} type="button" className="tab" role="tab" aria-selected={a === props.area} onClick={() => props.onArea(a)}>
             {name}
           </button>
         ))}
@@ -366,7 +366,7 @@ export function Spoken(props: { card: OralCard; log: OralLog | undefined; n: num
           )}
         </div>
       ) : (
-        <button type="button" className="start" onClick={() => act({ type: 'example', cardId: card.id })}>
+        <button type="button" className="flat start" onClick={() => act({ type: 'example', cardId: card.id })}>
           Show an example
         </button>
       )}
@@ -481,14 +481,14 @@ export function PracticeResults(props: {
             </p>
           )}
         </div>
-        <button type="button" onClick={props.onHistory}>
+        <button type="button" className="flat" onClick={props.onHistory}>
           <Icon name="clock" /> My results
         </button>
       </div>
       {props.unsaved && (
         <div className="notice inline" role="alert">
           Your round is not saved on this device yet.{' '}
-          <button type="button" onClick={props.onSaveAgain}>
+          <button type="button" className="flat" onClick={props.onSaveAgain}>
             Save again
           </button>
         </div>
@@ -569,7 +569,7 @@ export function ProgressScreen(props: { progress: Progress; onLesson: (l: Lesson
             <span>
               {[x.cardId, LABEL[x.reason], l.title, x.source && sourceText(x.source)].filter(Boolean).join(' · ')}
             </span>
-            <button type="button" aria-label={`Practise ${l.title} (${x.cardId})`} onClick={() => props.onLesson(l)}>
+            <button type="button" className="flat" aria-label={`Practise ${l.title} (${x.cardId})`} onClick={() => props.onLesson(l)}>
               Practise
             </button>
           </div>
