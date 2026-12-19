@@ -2,6 +2,7 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { App } from './App.tsx'
 import { logEvent } from './log.ts'
+import { adoptWorker } from './offline.ts'
 import { ErrorBoundary } from './ui/ErrorBoundary.tsx'
 import './styles.css'
 
@@ -20,7 +21,7 @@ addEventListener('unhandledrejection', (e) => logEvent('promise-error', e.reason
 
 // Offline (D2): production only, and only where the browser has service workers (not over plain http).
 if (import.meta.env.PROD && 'serviceWorker' in navigator)
-  addEventListener('load', () => void navigator.serviceWorker.register('/sw.js').catch(() => {}))
+  addEventListener('load', () => void navigator.serviceWorker.register('/sw.js').then(adoptWorker, () => {}))
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

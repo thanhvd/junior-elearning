@@ -51,7 +51,7 @@ export function DeviceCheck(props: { settings: Settings }) {
   const [online, setOnline] = useState(() => navigator.onLine)
   const [offline, setOffline] = useState<'unsupported' | Readiness | null>(null)
   const [saving, setSaving] = useState<string | null>(null)
-  const [saveFailed, setSaveFailed] = useState(false)
+  const [saveFailed, setSaveFailed] = useState<'some' | 'full' | null>(null)
   const [copied, setCopied] = useState<string | null>(null)
   /** src → length in seconds, or 'error' when the file did not load. */
   const [lengths, setLengths] = useState<Record<string, number | 'error'>>({})
@@ -98,10 +98,10 @@ export function DeviceCheck(props: { settings: Settings }) {
   }
 
   async function save() {
-    setSaveFailed(false)
-    const failed = await saveForOffline((done, total) => setSaving(`Saving ${done} of ${total}`))
+    setSaveFailed(null)
+    const r = await saveForOffline((done, total) => setSaving(`Saving ${done} of ${total}`))
     setSaving(null)
-    setSaveFailed(failed > 0)
+    setSaveFailed(r.full ? 'full' : r.failed > 0 ? 'some' : null)
     setOffline(await offlineStatus())
   }
 
@@ -167,7 +167,7 @@ export function DeviceCheck(props: { settings: Settings }) {
       )}
       {saveFailed && (
         <p className="warning" role="alert">
-          Some files could not be saved. Try again later.
+          {saveFailed === 'full' ? 'This device is out of space. Free some space, then try again.' : 'Some files could not be saved. Try again later.'}
         </p>
       )}
       <section className="device-section" aria-label="Original recordings">

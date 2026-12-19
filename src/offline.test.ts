@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { offlineStatus, readiness, type AssetManifest } from './offline.ts'
+import { offlineStatus, readiness, saveForOffline, type AssetManifest } from './offline.ts'
 
 const m: AssetManifest = {
   build: 'abc123abc123',
@@ -35,5 +35,46 @@ describe('Ready offline (D4)', () => {
   it('no service worker in this browser (plain http) → unsupported, never throws', async () => {
     vi.stubGlobal('navigator', {})
     expect(await offlineStatus()).toBe('unsupported')
+  })
+})
+
+describe('Save for offline use (D4)', () => {
+  afterEach(() => vi.unstubAllGlobals())
+  const files = ['/content/a.jpg', '/content/b.jpg', '/content/c.mp3']
+  const body = (url: string) => new TextEncoder().encode('file ' + url)
+  const hex = async (b: Uint8Array<ArrayBuffer>) => [...new Uint8Array(await crypto.subtle.digest('SHA-256', b))].map((x) => x.toString(16).padStart(2, '0')).join('')
+  async function stub(put: (url: string) => void, open?: () => never) {
+    const content = await Promise.all(files.map(async (url) => ({ url, size: 1, sha256: await hex(body(url)) })))
+    const fetched: string[] = []
+    vi.stubGlobal('navigator', { serviceWorker: {} })
+    vi.stubGlobal('localStorage', { getItem: () => null, setItem: vi.fn() })
+    vi.stubGlobal('fetch', async (url: string) => {
+      if (url === '/asset-manifest.json') return new Response(JSON.stringify({ build: 'b', shell: [], content }))
+      fetched.push(url)
+      return new Response(body(url))
+    })
+    const cache = { keys: async () => [], match: async () => undefined, delete: async () => true, put: async (url: string) => put(url) }
+    vi.stubGlobal('caches', { open: open ?? (async () => cache) })
+    return fetched
+  }
+
+  it('the browser runs out of space part-way → stops there, says full, never throws', async () => {
+    const fetched = await stub((url) => {
+      if (url === '/content/b.jpg') throw new DOMException('full', 'QuotaExceededError')
+    })
+    expect(await saveForOffline(() => {})).toEqual({ failed: 2, full: true })
+    expect(fetched).toEqual(['/content/a.jpg', '/content/b.jpg']) // no 400 more downloads that cannot be kept
+  })
+
+  it('Cache Storage refuses to open → every file counted as not saved, never throws', async () => {
+    await stub(() => {}, () => {
+      throw new DOMException('no', 'SecurityError')
+    })
+    expect(await saveForOffline(() => {})).toEqual({ failed: 3, full: false })
+  })
+
+  it('all saved → nothing failed', async () => {
+    await stub(() => {})
+    expect(await saveForOffline(() => {})).toEqual({ failed: 0, full: false })
   })
 })

@@ -32,6 +32,16 @@ export function readiness(m: AssetManifest, now: { build: string; controlled: bo
   return { ready: true }
 }
 
+/**
+ * The page just loaded runs build X: a new worker of build X (waiting, or still installing) may take over at once, since
+ * this page already is that version. A worker of another build keeps waiting, so tabs of the old build keep their files.
+ */
+export function adoptWorker(reg: ServiceWorkerRegistration) {
+  const ask = (w: ServiceWorker | null) => w?.postMessage({ type: 'take-over', build: runningBuild() })
+  ask(reg.waiting ?? reg.installing)
+  reg.addEventListener('updatefound', () => ask(reg.installing))
+}
+
 export const supported = () => typeof navigator !== 'undefined' && 'serviceWorker' in navigator && typeof caches !== 'undefined'
 
 async function loadManifest(): Promise<AssetManifest | null> {
@@ -74,13 +84,20 @@ const digest = async (buf: ArrayBuffer) => hex(crypto.subtle ? new Uint8Array(aw
 
 /**
  * Downloads every picture and MP3 not yet saved with the right hash, one at a time, checks its SHA-256 and saves it.
- * A file with the wrong hash is never saved and is logged. Returns how many files could not be saved.
+ * A file with the wrong hash is never saved and is logged. Never throws. `full`: the browser ran out of space, so it stopped
+ * there (files saved so far stay saved and are skipped next time).
  */
-export async function saveForOffline(onProgress: (done: number, total: number) => void): Promise<number> {
+export async function saveForOffline(onProgress: (done: number, total: number) => void): Promise<{ failed: number; full: boolean }> {
   const m = await loadManifest()
-  if (!m || !supported()) return 1
-  const cache = await caches.open(CONTENT_CACHE)
-  const saved = await savedContent()
+  if (!m || !supported()) return { failed: 1, full: false }
+  let cache: Cache, saved: Map<string, string>
+  try {
+    cache = await caches.open(CONTENT_CACHE)
+    saved = await savedContent()
+  } catch {
+    logEvent('offline-save')
+    return { failed: m.content.length, full: false }
+  }
   let failed = 0
   for (const [i, e] of m.content.entries()) {
     onProgress(i + 1, m.content.length)
@@ -92,10 +109,11 @@ export async function saveForOffline(onProgress: (done: number, total: number) =
       if (!buf || (await digest(buf)) !== e.sha256) throw new Error('hash')
       const type = res.headers.get('content-type') ?? 'application/octet-stream'
       await cache.put(e.url, new Response(buf, { headers: { 'content-type': type, 'x-sha256': e.sha256 } }))
-    } catch {
-      failed++
+    } catch (err) {
       logEvent('offline-save', e.url)
+      if ((err as Error)?.name === 'QuotaExceededError') return { failed: m.content.length - i, full: true }
+      failed++
     }
   }
-  return failed
+  return { failed, full: false }
 }

@@ -52,6 +52,10 @@ Bản mới SHALL chỉ có hiệu lực khi trang được tải lại hay mở
 - **WHEN** Mây đang làm Mock Test 1 "40 min" và một bản mới được deploy
 - **THEN** trang đang mở không tự tải lại, Mây làm tiếp và nộp được; lần mở sau chạy bản mới với lượt đã nộp giữ nguyên
 
+#### Scenario: Một tab duy nhất hoặc app màn hình chính
+- **WHEN** thiết bị chỉ có một tab (hoặc app màn hình chính) đã "Ready offline" với bản cũ, một bản mới được deploy và trang được tải lại khi có mạng
+- **THEN** trang chạy bản mới, service worker của bản mới điều khiển trang mà không chờ đóng tab và không tự tải lại, và khi mất mạng trang mở bản mới đã lưu
+
 ### Requirement: Không gửi dữ liệu
 Service worker MUST chỉ xử lý yêu cầu GET cùng origin, MUST NOT gửi dữ liệu học hay nhật ký ra mạng, và MUST NOT lưu dữ liệu học vào Cache Storage.
 

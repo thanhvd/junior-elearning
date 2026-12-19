@@ -1,6 +1,7 @@
 // Little Explorer service worker (p5-device-offline D2). Hand-written, no library.
-// - Install: saves the app shell of this build (from /asset-manifest.json). Never skipWaiting: a new version starts only
-//   when every tab of the old one has closed, so nothing changes under a round in progress.
+// - Install: saves the app shell of this build (from /asset-manifest.json). It takes over only when a page of this same
+//   build asks (src/offline.ts `adoptWorker`): that page already runs this version, so nothing changes under it and nothing
+//   reloads. Without that a new worker would wait for every old tab to close, which one tab (or an iOS Home Screen app) may never do.
 // - Pages: network first, the saved shell when offline. Pictures and MP3s: only what "Save for offline use" saved
 //   (checked by SHA-256 in the page), with byte ranges for <audio>; anything not saved goes to the network as usual.
 // - Only same-origin GET over http(s). Never touches localStorage, never sends anything, never caches learning data.
@@ -21,6 +22,10 @@ self.addEventListener('install', (e) => {
       await cache.put('/asset-manifest.json', res)
     })(),
   )
+})
+
+self.addEventListener('message', (e) => {
+  if (e.data?.type === 'take-over' && e.data.build === BUILD) self.skipWaiting()
 })
 
 self.addEventListener('activate', (e) => {

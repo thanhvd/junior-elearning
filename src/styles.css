@@ -1021,7 +1021,7 @@ dialog .checklist .round { min-height: 58px; }
 .parent-shell .emoji { font-size: 1.05rem; }
 .panel { min-width: 0; align-content: start; }
 .panel-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: -14px; }
-.tag.who { font-weight: 800; }
+.tag.who { font-weight: 800; white-space: nowrap; max-width: 50%; overflow: hidden; text-overflow: ellipsis; }
 .hub-head h2 { margin: 0; }
 .hub-note { color: var(--muted); font-size: 1rem; margin-top: 4px; }
 .panel .person.round { border-radius: 18px; }

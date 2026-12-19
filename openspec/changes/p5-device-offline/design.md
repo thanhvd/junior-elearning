@@ -32,7 +32,7 @@
 
 ```
 const BUILD = '__BUILD__', SHELL = 'le-shell-' + BUILD, CONTENT = 'le-content'
-install:  cache SHELL ← fetch mọi url `shell` của /asset-manifest.json (cache: 'reload'). Không skipWaiting.
+install:  cache SHELL ← fetch mọi url `shell` của /asset-manifest.json (cache: 'reload'). skipWaiting chỉ khi trang cùng build xin (xem "Khi verify").
 activate: xoá le-shell-* khác SHELL; xoá mục trong CONTENT không có trong danh sách hoặc khác x-sha256. clients.claim().
 fetch (chỉ GET cùng origin):
   navigate          → fetch mạng; lỗi → SHELL '/'
@@ -44,7 +44,7 @@ fetch (chỉ GET cùng origin):
 
 - Trang HTML mạng trước. Lý do: giữ đúng spec "tải lại sau deploy nhận bản mới" khi có mạng và tránh lỗi kinh điển "kẹt bản cũ" của SW cache-first; offline vẫn có bản lưu.
 - Range tự xử lý. Lý do: Safari iOS chỉ phát `<audio>` khi nhận 206 cho yêu cầu Range; trả 200 nguyên tệp làm MP3 không phát offline.
-- Không `skipWaiting`: SW mới cài xong (đã lưu khung app của nó) rồi chờ tới khi mọi tab đóng. Trang cũ đang mở vẫn dùng SW cũ và khung cũ, nên tài nguyên không bị xoá dưới chân nó.
+- ~~Không `skipWaiting`~~ (đổi khi verify): SW mới cài xong (đã lưu khung app của nó) và chỉ tiếp quản khi một trang **chạy đúng build của nó** xin; không bao giờ tự tải lại trang.
 - Đăng ký trong `main.tsx` chỉ khi `import.meta.env.PROD && 'serviceWorker' in navigator`, sau sự kiện `load`. Dev và e2e thường không có SW.
 
 ### D3. Cập nhật không chen ngang
@@ -110,3 +110,16 @@ Lần đầu deploy, trình duyệt cài SW và lưu khung app; dữ liệu loca
 - **Playwright:** `webServer` thêm bản build `vite preview :4173 --bypass-lock` (Vite 8 chỉ cho một preview mỗi dự án; `--bypass-lock` để chạy song song với preview :4174 của `npm run compare`). Ca lỗi hash dùng `context.route` (yêu cầu do SW gửi đi không qua `page.route`). Bản build không có `window.__audio` nên ca offline bắt phần tử audio bằng `addInitScript` bọc `HTMLMediaElement.prototype.play`.
 - **Biểu tượng:** chụp `logoSvg` trên nền #bfe9ff (logo 80 %) bằng Playwright một lần, commit PNG; `purpose: "any"`.
 - **nginx:** kiểm bằng container `nginx:alpine` cục bộ phục vụ `dist/` + `scripts/deploy.sh --check http://localhost:8089`: mọi dòng PASS (gồm 10 dòng PWA mới). Lần deploy đầu trên server: 2 dòng FAIL — `asset-manifest.json lists the recordings` (curl | grep -q với pipefail: SIGPIPE) và kiểu `manifest.webmanifest` (compose up không nạp lại nginx.conf: tệp bind-mount giữ inode cũ sau khi git thay tệp). Sửa: đọc vào biến rồi grep; `deploy.sh` so cấu hình trong container với `deploy/*.conf` và `docker restart` khi khác.
+
+### Khi verify
+
+- **Đường cập nhật (lỗi thật, đã sửa):** không `skipWaiting` thì SW mới chờ mãi khi chỉ có một tab hoặc app màn hình chính iOS (tab cũ không bao giờ "đóng" trước khi tải lại). Đo bằng e2e: build A → deploy B (đổi mã build trong `dist/`) → tải lại: trang chạy B (HTML mạng trước) nhưng SW A vẫn điều khiển, `le-shell-A` còn, B kẹt ở `waiting`; offline thì app chạy khung A cũ trong khi Device check đã báo "Ready offline" cho B, và dọn content/sửa SW không bao giờ tới. Sửa đơn giản nhất: SW nghe tin `{ type: 'take-over', build }` và chỉ `skipWaiting()` khi `build === BUILD`; `main.tsx` sau `register()` gọi `adoptWorker(reg)` (`src/offline.ts`) gửi tin cho `reg.waiting ?? reg.installing` và cho worker mới ở `updatefound`, kèm mã build của trang đang chạy. Trang đã là bản mới nên tiếp quản không đổi gì dưới chân nó → **không reload, không cần nút, không cần chờ tap**; trang của build cũ (kể cả trang mở offline từ khung cũ) gửi mã cũ nên SW mới tiếp tục chờ. Tab cũ đang làm bài bị SW mới `claim` nhưng không tải lại; app là một bundle JS (không chunk lười) nên không có tệp nào bị thiếu dưới chân nó. Test: `e2e/offline.spec.ts` "update path, one tab…" (không còn `waiting`, chỉ còn `le-shell-B`, offline tải lại chạy B, không màn trắng) và "update path, a round open in one tab…" (tab B mới tiếp quản, đề 40 min ở tab A không tải lại, nộp được). Hai test này đỏ trước khi sửa.
+- **Khung cũ / chunk mới:** điều hướng mạng trước nên có mạng luôn nhận HTML mới; `/assets/*` tìm trong mọi `le-shell-*` rồi mạng; offline trả `/` của SW đang điều khiển, đi cùng JS của chính khung đó → không có cặp HTML cũ + JS không tồn tại. `rsync --delete-delay` chép `asset-manifest.json` và `assets/` trước `index.html`, `sw.js` sau cùng, xoá tệp cũ cuối cùng.
+- **Range:** đúng spec (bytes=0-1, mở cuối, hậu tố `-n`, cắt `end` quá cỡ, 416 kèm `bytes */size`, không Range → 200 nguyên tệp); thêm test e2e "a saved recording answers byte ranges…". Nhiều khoảng (`a-b,c-d`) → 416; trình duyệt không gửi kiểu này cho media. `crossOrigin='anonymous'` cùng origin: WebKit e2e (dev server) vẫn xanh các ca audio; xác nhận trên iPhone thật vẫn nằm ở 6.2.
+- **SW không đụng:** chỉ GET cùng origin http(s) (blob:, data:, POST, origin khác → không `respondWith`); chỉ cache những url trong `asset-manifest.json` (khung do SW `addAll`, content do trang lưu sau khi kiểm hash); không bao giờ cache response mạng tuỳ ý, không có `docs/` trong `dist/`; không có localStorage trong SW. Thêm test "plain http…": giả lập ngữ cảnh không an toàn (không `serviceWorker`, `caches`, `crypto.subtle`, `storage`, `clipboard`) → Device check "This browser can’t work offline.", nút lưu tắt, không lỗi console.
+- **Ready offline:** tính lại mỗi lần mở Device check và sau mỗi lần lưu, từ Cache Storage thật (không cờ); mục content chỉ được ghi bằng `cache.put` (nguyên tử) sau khi kiểm SHA-256, nên không có bản lưu dở mang `x-sha256` đúng. Giữ nguyên, không băm lại 25 MB mỗi lần mở.
+- **Hết dung lượng (đã sửa):** `saveForOffline` trước đây có thể ném (mở `caches` lỗi) làm nút kẹt ở "Saving x of y", và khi `QuotaExceededError` vẫn tải tiếp mọi tệp còn lại. Nay không bao giờ ném, trả `{ failed, full }`, dừng ngay ở lỗi quota; Device check hiện "This device is out of space. Free some space, then try again." (tệp đã lưu đúng giữ lại, lần sau bỏ qua). Test Vitest trong `src/offline.test.ts`.
+- **Nhật ký:** xác nhận không có tên, `profileId` (`damaged-data` chỉ ghi loại bản ghi), câu trả lời hay chữ nhập (lỗi chỉ ghi `name`, đường dẫn không query); "Copy log" chỉ `navigator.clipboard`; ghi thẳng localStorage, `externalChange` bỏ qua `log`; lỗi ghi bị nuốt.
+- **Xoá:** `probeStorage()` chỉ `removeItem('hk1:v1:device-check')`, "Clear log" ghi `[]`; không lệnh nào chạm `hk1:v1:{profileId}:`. Giữ.
+- **Giao diện:** `npm run compare -- hub-device hub-settings --mobile --probe` 0 dòng khác. Giữ các quyết định `.device-row`, bỏ Print và "Refresh English voices", tranh luôn hiện. Trên di động nhãn trạng thái xuống dưới chữ (nguyên mẫu để bên phải) — giữ vì 360 px + Extra large không đủ chỗ. 360×740 Extra large (Chromium + WebKit): không tràn ngang, mọi nút ≥ 48 px, Tab có viền focus, giảm chuyển động → transition 0s. Sửa nhỏ: thẻ tên người chơi ở đầu bảng Hub (`.tag.who`) bị bẻ "Mâ/y" ở Extra large → một dòng, cắt "…" khi quá nửa chiều ngang.
+

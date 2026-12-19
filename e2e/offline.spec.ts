@@ -1,5 +1,6 @@
 // p5-device-offline: offline use on a production build (vite preview :4173, project "offline", Chromium only, D5).
 // The service worker registers here; WebKit's Playwright support for service workers is limited, so iPad is manual (6.2).
+import { readFileSync, writeFileSync } from 'node:fs'
 import { expect, test, type Page } from '@playwright/test'
 import { newPlayer, openTests } from './helpers.ts'
 
@@ -15,7 +16,8 @@ const audio = (page: Page) => page.evaluate(() => {
   return a ? { paused: a.paused, time: a.currentTime, src: a.src } : null
 })
 
-test.beforeEach(async ({ page }) => {
+test.beforeEach(async ({ page }, info) => {
+  if (info.title.startsWith('plain http')) return // no service worker there
   await page.addInitScript(() => {
     const play = HTMLMediaElement.prototype.play
     HTMLMediaElement.prototype.play = function () {
@@ -121,4 +123,118 @@ test('an update never reloads a round in progress: a 40 min test keeps going and
   await check(page).getByRole('button', { name: 'Finish', exact: true }).click()
   await expect(page.locator('.score')).toBeVisible()
   expect(await page.evaluate(() => (window as any).__marker)).toBe(1)
+})
+
+/** "Deploys" build B over the preview's dist/ (vite preview reads files on each request): only the build id changes. */
+function deployB(): { build: string; restore: () => void } {
+  const files = ['dist/sw.js', 'dist/index.html', 'dist/asset-manifest.json']
+  const before = files.map((f) => readFileSync(f, 'utf8'))
+  const a = JSON.parse(before[2]).build as string
+  const build = [...a].reverse().join('') === a ? 'b' + a.slice(1) : [...a].reverse().join('')
+  files.forEach((f, i) => writeFileSync(f, before[i].replaceAll(a, build)))
+  return { build, restore: () => files.forEach((f, i) => writeFileSync(f, before[i])) }
+}
+const pageBuild = (page: Page) => page.evaluate(() => document.querySelector<HTMLMetaElement>('meta[name="app-build"]')!.content)
+const shells = (page: Page) => page.evaluate(async () => (await caches.keys()).filter((k) => k.startsWith('le-shell-')).sort())
+
+test('update path, one tab: build A → deploy B → reload runs B with B’s worker in control (no waiting worker), online and offline', async ({ page, context }) => {
+  test.setTimeout(120_000)
+  const a = await pageBuild(page)
+  const b = deployB()
+  try {
+    await page.reload()
+    expect(await pageBuild(page)).toBe(b.build) // network first: the new page at once
+    // The new worker must not wait for a tab that never closes (an iOS Home Screen app rarely does).
+    await expect.poll(() => page.evaluate(async () => { const r = (await navigator.serviceWorker.getRegistration())!; return !r.installing && !r.waiting && !!navigator.serviceWorker.controller }), { timeout: 15_000 }).toBe(true)
+    await expect.poll(() => shells(page), { timeout: 15_000 }).toEqual([`le-shell-${b.build}`])
+    await newPlayer(page)
+    await openDeviceCheck(page)
+    await expect(offlineRow(page)).not.toContainText('A new version is ready')
+    await expect(offlineRow(page)).toContainText('pictures and recordings to save') // the shell of B is saved; content waits for the tap
+    // Offline: the saved shell is B's (its page and its JS), never A's page or a white screen.
+    await context.setOffline(true)
+    await page.reload()
+    expect(await pageBuild(page)).toBe(b.build)
+    await expect(page.getByRole('button', { name: 'Mây' })).toBeVisible()
+    expect(a).not.toBe(b.build)
+  } finally {
+    b.restore()
+    await context.setOffline(false)
+  }
+})
+
+test('update path, a round open in one tab: a new tab of build B takes over without reloading the round, which can still be finished', async ({ page, context }) => {
+  test.setTimeout(120_000)
+  await newPlayer(page)
+  await startMock1(page, '40 min')
+  await page.evaluate(() => ((window as any).__marker = 1))
+  const b = deployB()
+  try {
+    const other = await context.newPage()
+    await other.goto('/')
+    expect(await pageBuild(other)).toBe(b.build)
+    await expect.poll(() => shells(other), { timeout: 15_000 }).toEqual([`le-shell-${b.build}`])
+    await other.close()
+    await page.waitForTimeout(1000)
+    expect(await page.evaluate(() => (window as any).__marker)).toBe(1) // never reloaded under the child
+    await page.getByRole('button', { name: 'Alice', exact: true }).click()
+    await page.locator('[data-spot="red-dress-girl"]').click()
+    await page.getByRole('button', { name: 'All tasks' }).click()
+    await check(page).getByRole('button', { name: 'Finish test' }).click()
+    await check(page).getByRole('button', { name: 'Finish', exact: true }).click()
+    await expect(page.locator('.score')).toBeVisible()
+    expect(await page.evaluate(() => (window as any).__marker)).toBe(1)
+    await page.reload()
+    expect(await pageBuild(page)).toBe(b.build)
+  } finally {
+    b.restore()
+  }
+})
+
+test('a saved recording answers byte ranges the way Safari needs: 206, Content-Range, Content-Length; 416 past the end', async ({ page }) => {
+  const url = '/content/sound-check.mp3'
+  const size = await page.evaluate(async (url) => {
+    const buf = await (await fetch(url, { cache: 'no-store' })).arrayBuffer()
+    await (await caches.open('le-content')).put(url, new Response(buf, { headers: { 'content-type': 'audio/mpeg', 'x-sha256': 'x' } }))
+    return buf.byteLength
+  }, url)
+  const ask = (range: string) =>
+    page.evaluate(
+      async ([url, range]) => {
+        const r = await fetch(url, { headers: { range } })
+        return { status: r.status, range: r.headers.get('content-range'), length: r.headers.get('content-length'), type: r.headers.get('content-type'), body: (await r.arrayBuffer()).byteLength }
+      },
+      [url, range],
+    )
+  expect(await ask('bytes=0-1')).toEqual({ status: 206, range: `bytes 0-1/${size}`, length: '2', type: 'audio/mpeg', body: 2 })
+  expect(await ask('bytes=0-')).toEqual({ status: 206, range: `bytes 0-${size - 1}/${size}`, length: String(size), type: 'audio/mpeg', body: size })
+  expect(await ask('bytes=100-')).toMatchObject({ status: 206, range: `bytes 100-${size - 1}/${size}`, body: size - 100 })
+  expect(await ask('bytes=-10')).toMatchObject({ status: 206, range: `bytes ${size - 10}-${size - 1}/${size}`, body: 10 })
+  expect(await ask(`bytes=10-${size + 50}`)).toMatchObject({ status: 206, range: `bytes 10-${size - 1}/${size}`, body: size - 10 })
+  expect(await ask(`bytes=${size}-`)).toMatchObject({ status: 416, range: `bytes */${size}` })
+  const whole = await page.evaluate(async (url) => (await fetch(url)).status, url)
+  expect(whole).toBe(200)
+})
+
+test('plain http (no service worker, no Cache Storage, no crypto.subtle): the app and Device check work quietly, no console errors', async ({ page }) => {
+  await page.addInitScript(() => {
+    // What a browser hides outside a secure context.
+    for (const [o, k] of [[Navigator.prototype, 'serviceWorker'], [Navigator.prototype, 'storage'], [Navigator.prototype, 'clipboard'], [Window.prototype, 'caches'], [window, 'caches'], [Crypto.prototype, 'subtle']] as const)
+      delete (o as any)[k]
+  })
+  const errors: string[] = []
+  page.on('console', (m) => m.type() === 'error' && errors.push(m.text()))
+  page.on('pageerror', (e) => errors.push(e.message))
+  await page.goto('/')
+  expect(await page.evaluate(() => [typeof caches, 'serviceWorker' in navigator, !!crypto.subtle])).toEqual(['undefined', false, false])
+  await newPlayer(page)
+  await openDeviceCheck(page)
+  await expect(offlineRow(page)).toContainText('This browser can’t work offline.')
+  await expect(page.getByRole('button', { name: 'Save for offline use' })).toBeDisabled()
+  await expect(page.locator('.device-row').filter({ hasText: 'Space' })).toContainText('The browser doesn’t say how much space is left.')
+  await page.getByRole('button', { name: 'Keep data on this device' }).click()
+  await expect(page.getByText('The browser may still clear data. Keep a backup file.')).toBeVisible()
+  await page.getByRole('button', { name: 'Child home' }).click()
+  await expect(page.getByRole('heading', { name: 'Hello, Mây!' })).toBeVisible()
+  expect(errors).toEqual([])
 })
