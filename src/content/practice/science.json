@@ -709,16 +709,6 @@
      "key": "turn it down",
      "fact": "U2C",
      "question": "2"
-    },
-    {
-     "n": 5,
-     "prompt": "Ben cannot hear the radio. What can he do? He can move ___ to the radio.",
-     "options": [
-      "closer",
-      "far away"
-     ],
-     "key": "closer",
-     "question": "3"
     }
    ]
   },
@@ -1161,6 +1151,12 @@
     "U2A-quiet"
    ],
    "where": "U2C/p8"
+  },
+  {
+   "id": "S2E-05",
+   "q": "Ben cannot hear the radio. What can he do?",
+   "a": "He can move closer to the radio.",
+   "where": "U2D/p9"
   },
   {
    "id": "S3G-05",

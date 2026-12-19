@@ -64,7 +64,15 @@ Mỗi thẻ SHALL có mã ổn định duy nhất trong toàn danh mục dạng 
 
 #### Scenario: Thẻ xếp chữ trỏ về mục từ
 - **WHEN** đọc thẻ E2-05 (`glasses`)
-- **THEN** thẻ có bảy thẻ chữ theo thứ tự in trên đề, hai chữ s có mã riêng, tranh là tranh của mục từ `glasses` trong ngân hàng
+- **THEN** thẻ có bảy thẻ chữ theo thứ tự in trên đề (s g a l e s s), ba chữ s có mã riêng, tranh là tranh của mục từ `glasses` trong ngân hàng
+
+#### Scenario: Chữ lặp đổi chỗ vẫn đúng (QA05)
+- **WHEN** bé xếp ba chữ s của E2-05 theo bất kỳ thứ tự nào giữa chúng
+- **THEN** ý được chấm đúng vì chấm so chữ ghép được, không so mã thẻ chữ
+
+#### Scenario: Bài in không có phương án thì là thẻ nói
+- **WHEN** nguồn chỉ in chỗ trống, không in phương án (S2E-05 "He can move ___ to the radio.")
+- **THEN** thẻ là thẻ nói có câu mẫu là khung in điền khóa đã chốt ("He can move closer to the radio."), không có phương án nhiễu tự chọn
 
 ### Requirement: Thẻ đóng có khóa, gợi ý và giải thích
 Mỗi thẻ đóng SHALL có đúng một khóa (với chọn nhiều: đúng một tập khóa), một gợi ý dùng sau lần sai đầu và một lời giải thích dùng khi thẻ xong. Khóa của E1–E9 MUST đúng bảng PHASE-3 §5.2 và khóa S1B–S3G MUST đúng bảng PHASE-3 §6.1. Ví dụ in trên nguồn MUST NOT là thẻ và MUST NOT được chọn làm phương án.

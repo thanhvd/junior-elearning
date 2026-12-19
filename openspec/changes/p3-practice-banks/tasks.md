@@ -48,3 +48,12 @@
 - S1B–S3G: câu, phương án in và tranh lấy từ `document.xml` (thứ tự ảnh ↔ câu theo bố cục DOCX); khóa §6.1; xem tranh: b14 ô 1 hoa, 2 lá, 3 thân, 4 rễ; b16 cây dưới hộp; b17 cây giữa khỏe; b36 vải góc trên phải là vải sần; b39 hàng trên khối gỗ, thìa gỗ, chai nhựa, chậu nhựa, hàng dưới thìa kim loại, chìa khóa, tờ giấy, hộp giấy; b42 xoắn (a), b43 uốn (b). Test so mảng viết lại từ §6.1.
 - S2E-05 không có phương án in (ô trống): phương án là khóa §6.1 "closer" và mục Remember "far away" (ghi ở design).
 
+
+## Ghi chép khi verify (19/12/2026)
+
+- Đối chiếu lại độc lập cả 79 khóa E1–E9 với ảnh trang 5–8 (150 dpi → 110 dpi đủ đọc) và 75 thẻ đóng Science với chữ `document.xml` + tranh (S1B, S1C, S1D tranh cà chua 1 flower · 2 leaf · 3 stem · 4 roots, S3D, S3F-05/06): khớp hết. 13 cặp tranh–chữ Speaking + 5 EV xem trên contact sheet: khớp, không tranh nào in đáp án.
+- **S2E-05 đổi thành thẻ nói**: nguồn không in phương án, "far away" là phương án nhiễu tự chọn. Câu mẫu "He can move closer to the radio." (khung in + khóa §6.1). Ma trận mới: **162 thẻ đóng, 462 thẻ nói**, tổng vẫn 624.
+- **E2-05 glasses**: ảnh trang 5 in `s – g – a – l – e – s – s` (ba chữ s, vì glasses có ba chữ s); spec sửa "hai" thành "ba". Chấm so chữ ghép nên đổi chỗ các chữ s vẫn đúng; thêm test QA05 cho ba thứ tự.
+- IPA: chỉ ghi nhận, không đổi (đối chiếu 10 IPA vẫn là việc thủ công 5.2).
+- Kiểm tra chặn build thử bằng dữ liệu hỏng: tranh thiếu (thẻ nói và thẻ đóng), mã thẻ trùng, khóa ngoài phương án, bài rỗng (mục ngân hàng không thẻ dùng) đều báo lỗi đúng mã.
+- `contentVersion` giữ `practice-1`: app chưa import ngân hàng, chưa có bản ghi nào dùng phiên bản này.

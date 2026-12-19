@@ -325,7 +325,7 @@ sci('S2A', 'Sound', 'Science words', 'Say what the word means.', words(['U2A'], 
 { const m = meta('S2B', 'Sound', 'Sound sources', 'Choose Yes or No.'); sci(m.id, m.topic, m.title, m.instruction, pick(m, 'S2B')) }
 { const m = meta('S2C', 'Sound', 'Make a sound', 'Tap all the right ones.'); sci(m.id, m.topic, m.title, m.instruction, [...pick(m, 'S2C'), talkCard('S2C-02'), talkCard('S2C-03'), sayCard('S2C-SAY')]) }
 { const m = meta('S2D', 'Sound', 'Loud or quiet?', 'Choose loud or quiet.'); sci(m.id, m.topic, m.title, m.instruction, [...pick(m, 'S2D'), talkCard('S2D-07')]) }
-{ const m = meta('S2E', 'Sound', 'Near and far', 'Choose the answer.'); sci(m.id, m.topic, m.title, m.instruction, pick(m, 'S2E')) }
+{ const m = meta('S2E', 'Sound', 'Near and far', 'Choose the answer.'); sci(m.id, m.topic, m.title, m.instruction, [...pick(m, 'S2E'), talkCard('S2E-05')]) }
 sci('S3A', 'Materials', 'Science words', 'Say what the word means.', words(['U3A', 'U3C', 'U3D', 'U3F', 'U3G'], 'S3A'))
 { const m = meta('S3B', 'Materials', 'What is it made of?', 'Choose the material.'); sci(m.id, m.topic, m.title, m.instruction, [...pick(m, 'S3B'), sayCard('S3B-SAY')]) }
 { const m = meta('S3C', 'Materials', 'Look and feel', 'Choose the word.'); sci(m.id, m.topic, m.title, m.instruction, [...pick(m, 'S3C'), sayCard('S3C-SAY')]) }

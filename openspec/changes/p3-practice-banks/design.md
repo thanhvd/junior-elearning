@@ -131,14 +131,14 @@ Mẫu đóng: **odd-one-out**, **unscramble** (`spell` letters, thẻ theo thứ
 | | S2B Sound sources | 9 | pick |
 | | S2C Make a sound | 4 | pick-many (1), qa (2), say |
 | | S2D Loud or quiet? | 7 | pick (6), qa (vẽ hai nguồn) |
-| | S2E Near and far | 5 | pick |
+| | S2E Near and far | 5 | pick (4), qa (S2E-05: khung in điền khóa §6.1) |
 | | S3A Science words · Materials | 29 | word-meaning |
 | | S3B What is it made of? | 9 | pick (8) + say |
 | | S3C Look and feel | 7 | pick (6) + say |
 | | S3D, S3E, S3F | 8, 3, 7 | pick |
 | | S3G Reuse and recycle | 5 | pick (4), qa ("I can reuse … to make …") |
 
-Tổng 59 bài, 624 thẻ (Speaking 319 = 27 bài; English 174 = 15 bài; Science 131 = 17 bài); 163 thẻ đóng (English 87 = E1–E9 79 + EU 8; Science 76) và 461 thẻ nói. Chênh với PHASE-3 (637): bỏ EM 12 (D10), P4R 4 thay 5 (D10), EU giữ 10.
+Tổng 59 bài, 624 thẻ (Speaking 319 = 27 bài; English 174 = 15 bài; Science 131 = 17 bài); 162 thẻ đóng (English 87 = E1–E9 79 + EU 8; Science 75) và 462 thẻ nói. Chênh với PHASE-3 (637): bỏ EM 12 (D10), P4R 4 thay 5 (D10), EU giữ 10.
 
 Tranh của thẻ qa chỉ được gắn khi chữ của mục tranh có trong câu hỏi hoặc câu mẫu (`goat` cho "It’s a goat.", `cow` cho "Is it a cow?"); kiểm tra build bắt buộc điều này. Lý do: luật không tạo câu theo tranh khi dữ liệu không có chi tiết đó.
 
@@ -209,7 +209,8 @@ Khuyến nghị: **giữ chính sách hiện tại** (công khai tại junior-el
 - P4 đánh số theo thứ tự trong tài liệu ("What are these?" là P4-02); dòng 1 và dòng 15 tách làm hai thẻ.
 - "What are these?" không có tranh, vì tranh ếch chỉ có một con.
 - S2D-07 dùng mẫu listen-for (định nghĩa loud/quiet), không dùng qa, vì nguồn không có câu trả lời mẫu.
-- S2E-05: phương án là "closer" (khóa §6.1) và "far away" (lấy từ Remember), vì nguồn không in phương án.
+- S2E-05 là thẻ nói (sửa khi verify): nguồn chỉ in chỗ trống, không in phương án; phương án nhiễu "far away" lúc apply là tự chọn, trái luật "không tự viết". Câu mẫu là khung in điền khóa §6.1: "He can move closer to the radio." (cùng kiểu E8 điền khóa vào câu). Mục `talk` thay cho ý bài luyện; 162 thẻ đóng, 462 thẻ nói.
+- S3G: nguồn không in phương án; phương án là tập bốn khóa của chính bài (glass, metal, paper, plastic), suy tất định từ dữ liệu, không thêm phương án nhiễu.
 - S1E-03 dùng tranh b17, vì b15 lộ đáp án.
 - S3C-06 dùng tranh b7, giống docx.
 - S2E-05 và S3F-07 không có tranh, vì nguồn không có tranh ở đó.

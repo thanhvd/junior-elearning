@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from 'vitest'
 import { allRounds, bankIds, english, lessonRounds, lessons, pictureWords, practiceRound, roundsOf, science, speaking } from './practice.ts'
 import { checkPractice, checkContent, keyAnswers } from './check.ts'
 import type { ChoiceGroup, ChoiceItem, ClosedCard, Lesson, OralCard, PracticeCard, SpellGroup, WriteGroup } from './types.ts'
-import { score } from '../scoring.ts'
+import { itemStatus, score } from '../scoring.ts'
 
 const onDisk = (src: string) => existsSync(`public${src}`)
 const lesson = (id: string) => lessons.find((l) => l.id === id)!
@@ -83,7 +83,7 @@ const S_KEYS: Record<string, string[]> = {
   S2B: ['Yes', 'No', 'Yes', 'No', 'Yes', 'No', 'Yes', 'No', 'Yes'],
   S2C: ['radio + mobile phone'],
   S2D: ['loud', 'quiet', 'loud', 'quiet', 'loud', 'quiet'],
-  S2E: ['louder', 'quieter', 'ears', 'turn it down', 'closer'],
+  S2E: ['louder', 'quieter', 'ears', 'turn it down'],
   S3B: ['metal', 'wood', 'plastic', 'paper', 'glass', 'fabric', 'rubber', 'stone'],
   S3C: ['soft', 'rough', 'shiny', 'transparent', 'flexible', 'hard'],
   S3D: ['Wood', 'Wood', 'Plastic', 'Plastic', 'Metal', 'Metal', 'Paper / cardboard', 'Paper / cardboard'],
@@ -111,6 +111,14 @@ describe('practice cards (4.1)', () => {
     expect(new Set(s).size).toBe(s.length)
     expect(it.key).toBe('glasses')
     expect(it.image).toBe(english.words.find((w) => w.text === 'glasses')!.image)
+    // QA05: the three s tiles are interchangeable, so every order of them spells the key.
+    const [s1, s2, s3] = s, [tg, ta, tl, te] = it.tiles.filter((t) => t.text !== 's').map((t) => t.id) // printed s g a l e s s
+    for (const [a, b, c] of [[s1, s2, s3], [s3, s1, s2], [s2, s3, s1]])
+      expect(itemStatus(g, it, { [it.id]: [tg, tl, ta, a, b, te, c] })).toBe('correct')
+  })
+
+  it('asks S2E-05 aloud: the booklet prints no options, so the §6.1 key fills its frame', () => {
+    expect(oral('S2E-05')).toMatchObject({ prompt: 'Ben cannot hear the radio. What can he do?', example: 'He can move closer to the radio.' })
   })
 
   it('keeps the printed numbers of E7: 01, 02, 04–08', () => {
@@ -213,14 +221,14 @@ describe('practice catalogue matrix (4.2)', () => {
   }
   const count = (pred: (c: PracticeCard, l: Lesson) => boolean) => lessons.reduce((n, l) => n + l.cards.filter((c) => pred(c, l)).length, 0)
 
-  it('has 59 lessons with the card counts of design D4: 624 cards, 163 closed, 461 spoken', () => {
+  it('has 59 lessons with the card counts of design D4: 624 cards, 162 closed, 462 spoken', () => {
     expect(Object.fromEntries(lessons.map((l) => [l.id, l.cards.length]))).toEqual(MATRIX)
     expect(lessons.map((l) => l.area).reduce((o, a) => ({ ...o, [a]: (o[a] ?? 0) + 1 }), {} as Record<string, number>)).toEqual({ speaking: 27, english: 15, science: 17 })
     expect(count(() => true)).toBe(624)
     expect(['speaking', 'english', 'science'].map((a) => count((_, l) => l.area === a))).toEqual([319, 174, 131])
-    expect(count((c) => c.kind === 'closed')).toBe(163)
-    expect(['english', 'science'].map((a) => count((c, l) => c.kind === 'closed' && l.area === a))).toEqual([87, 76])
-    expect(count((c) => c.kind === 'oral')).toBe(461)
+    expect(count((c) => c.kind === 'closed')).toBe(162)
+    expect(['english', 'science'].map((a) => count((c, l) => c.kind === 'closed' && l.area === a))).toEqual([87, 75])
+    expect(count((c) => c.kind === 'oral')).toBe(462)
     expect(lessons.map((l) => l.id)).not.toContain('EM')
   })
 
