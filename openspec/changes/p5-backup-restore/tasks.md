@@ -1,6 +1,8 @@
 # Tasks
 
-Trước khi áp: archive `p5-today-parent-hub`. Ước lượng 10–14 giờ.
+Trước khi áp: archive `p5-today-parent-hub`, rồi `p5-visual-theme`, `p5-visual-shell`, `p5-visual-screens` theo thứ tự.
+
+Ghi chú giao diện (từ `p5-visual-shell`/`p5-visual-screens`): mục "Backup" là một mục của thanh mục Parent Hub (emoji 💾 như PHASE-5) và hiện trong bảng của Hub, so ảnh với PHASE-5 `p5-d-09` bằng `npm run compare`; e2e làm ý Discovery Garden đi qua Home → Learn → banner "Discovery Garden" (helper `openDiscovery` trong `e2e/helpers.ts`); "For parents" ở đầu trang. Ước lượng 10–14 giờ.
 
 ## 1. Xuất và kiểm tra (thuần) (4–5 giờ)
 

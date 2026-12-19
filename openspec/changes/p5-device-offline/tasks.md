@@ -1,6 +1,8 @@
 # Tasks
 
-Trước khi áp: archive `p5-today-parent-hub`, rồi `p5-backup-restore`. Ước lượng 12–16 giờ.
+Trước khi áp: archive `p5-today-parent-hub`, `p5-visual-theme`, `p5-visual-shell`, `p5-visual-screens`, rồi `p5-backup-restore`.
+
+Ghi chú giao diện: mục "Device check" là một mục của thanh mục Parent Hub (emoji 🔊 như PHASE-5), hiện trong bảng của Hub, so ảnh với PHASE-5 `p5-d-10`; tranh trang trí nằm trong bundle JS (`src/ui/art.ts`) nên không cần thêm vào danh sách precache ngoài JS/CSS hash; 2 ảnh bìa mới của Practice Garden nằm trong `public/content/practice/` và đi theo `asset-manifest.json` như mọi tệp content; luồng e2e offline vào chặng nghe Mock Test 1 qua Home → Practice Tests. Ước lượng 12–16 giờ.
 
 ## 1. Nhật ký kỹ thuật (2–3 giờ)
 

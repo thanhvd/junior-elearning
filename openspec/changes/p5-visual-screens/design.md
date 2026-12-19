@@ -1,0 +1,52 @@
+# Design
+
+## Context
+
+- Tranh, token, trạng thái, toast, `Backdrop`, `npm run compare` từ `p5-visual-theme`; điều hướng theo khu vực và nút "Home" về màn khu vực từ `p5-visual-shell`.
+- Màn bên trong đã có bố cục gần prototype (thẻ trên nền) nhưng lệch chi tiết (audit S10–S23). CSS prototype cho các màn này nằm trong Phụ lục A của audit theo nhóm selector `.board/.nums/.work/.side/.choice/.dot/.tile/.player/.ready/.summary/.deck/.play/.oral/.queue/.side/.panel…`.
+- Prototype không có `@keyframes`; phản hồi đúng/sai là chữ màu + icon.
+- Kết quả của PHASE-1/2 chỉ hiện sau khi làm đủ bài: audit chưa có ảnh kết quả prototype.
+- Parent Hub hiện là danh sách nút (`HubMenu`) mở các màn riêng với nút "Parent Hub"; spec `results-history` và `parent-hub` nói tới "nút về".
+
+## Goals / Non-Goals
+
+**Goals:** mỗi màn trong bài, hộp thoại, kết quả, Practice, quest, Hub khớp ảnh prototype ở 1280×900 và 390×844; giữ hành vi và e2e.
+
+**Non-Goals:** tính năng chỉ có trong prototype (Hub "Skills", "Family trial", "Print"; "Sample progress"); Backup và Device check (hai change sau dùng kiểu bảng này).
+
+## Decisions
+
+### D1. Chụp kết quả prototype bằng cách điền đủ bài qua script
+`compare-screens.mjs` thêm luồng prototype "fill": PHASE-1 bấm lần lượt đáp án đầu tiên của mỗi câu (`data-do` `pick:`/`target:`/`letter:`/`question:`) tới 15/15 rồi `submit` → `finish`; PHASE-2 dùng `jump:`/`answer` tương tự cho Science Mini Test (30 câu, ngắn nhất). Lý do: không đọc mã prototype để giả trạng thái; chụp đúng màn thật. Nếu một bước không bấm được, script ghi rõ và chụp tới bước cuối đạt được.
+
+### D2. Khung chặng một hàng đầu
+Dòng đầu = `kicker` + `.bar` + "x/N" + pill đồng hồ (khi đề có chế độ) + pill "Home"/"Map" như PHASE-2/4; tiêu đề chặng + `.nums` bên phải; vùng làm bài `.work` lưới `minmax(0,1fr) 245px` với cột `.side` nền `#f5f9fc`; chân `.bottom`. Trên ≤ 700 px xếp dọc, `.nums` cuộn ngang trong hàng của nó (không cuộn trang). Chữ và thứ tự nút theo spec "Khung màn chặng" (giữ "Check my work", "Next task").
+
+### D3. Dạng trò dùng lại thành phần hiện có
+Chỉ đổi markup/class để khớp prototype (`.choice` lưới 2 cột cho tên, `.paint` tròn cho màu, `.tile` 64×70, ô nhãn có số tròn, `.answerOpt` dưới tranh cho chọn/tick/YES-NO). Hotspot giữ vùng chạm 48 px, phần nhìn thấy 36 px như prototype (`::before`). Không đổi logic `games.tsx`/`PictureBoard`.
+
+### D4. Hộp chọn lượt
+`RoundPicker` thành `Dialog` trên Practice Garden (như PHASE-3 `open:`), tiêu đề = tên bài; đóng trả tiêu điểm về thẻ bài (spec `practice-round` "Chọn lượt"). Màn `'rounds'` bỏ.
+
+### D5. Thẻ luyện tập theo PHASE-3
+Đầu thẻ: nút "Home" (icon mũi tên trái + chữ, vị trí nút ← của PHASE-3; spec "Khung màn thẻ" giữ chữ "Home"), kicker "{khu vực} · Round n", tên bài, "n/m", thanh tiến độ. Thân: tranh trái (dọc: trên), cột phải: dòng "Say it out loud" có avatar cáo (thẻ nói), câu hỏi lớn, pill "Listen to the question", "Show an example" `.action`, khối ví dụ nền xanh nhạt, lưới 2×2 bốn mức đánh giá, "Rated by Self/Parent" dạng chip. Chân: "No recording" giữa, "Skip" phải. Thẻ đóng: lựa chọn `.choice` + "Check", phản hồi trong thẻ (`.good`/`.bad` + icon). PHASE-3 có thêm "Save & exit" ở chân — bỏ vì "Home" đã lưu và về (tránh hai nút cùng việc).
+
+### D6. Parent Hub một màn có thanh mục
+`ParentHub` render `nav.side` + `section.panel`; mục là state trong Hub (không đổi `screen` của App), mục chọn có `aria-current="page"`. Emoji như PHASE-5 cho mục trùng tên (📊 Overview, 🌼 Review plan, 📝 Results, ⚙️ Settings); mục chỉ có ở app: 🌱 Practice progress, 🗺️ Quest report, ℹ️ About. Results/Practice progress/Quest report render component hiện có ở "chế độ Hub" (ẩn nút về riêng). Kết quả mở từ một dòng là màn đầy đủ như hiện có, nút chính về đúng mục (bảng `RETURN` thêm `results`, `progress`). Trên ≤ 760 px thanh mục thành hàng cuộn ngang phía trên bảng. Nền `home`. Lý do: đúng `p5-d-04..11`; spec đã sửa ở `parent-hub`, `results-history`.
+
+### D7. Report và My garden theo PHASE-4
+Report dùng bố cục "My progress" của PHASE-4 (3 ô Tried/Mastered/To review màu `#f5f9fc`/`#e6f7ea`/`#fff4d9`, danh sách "Stage history" có `stageIcons`) nhưng giữ chữ và quy tắc của `parent-report`. My garden: luống dùng `seedIcon`, tổng hoa `flowerIcon`, sticker `trophyIcon`; giữ `sprout` (spec `quest-rewards`), tắt khi giảm chuyển động.
+
+### D8. Thanh nghe và đồng hồ
+TrackPlayer: thanh nền `#f1f5f8` bo tròn, nút play/pause tròn, thời gian, thanh trượt, nhãn "Full recording · {câu mở đầu}" như PHASE-2; giữ mọi điều khiển và tên truy cập hiện có (`audio-playback`). Đồng hồ: pill vàng nhạt "No timer"/"mm:ss" trong dòng đầu; "5 minutes left" vẫn qua vùng thông báo.
+
+## Risks / Trade-offs
+
+- [Hub thành một màn làm hỏng e2e đi qua "Parent Hub" back] → đổi locator sang thanh mục; kịch bản "không hỏi lại cổng" giữ assertion.
+- [Script điền đủ bài prototype dễ gãy] → D1 ghi bước lỗi và vẫn chụp; ảnh kết quả là tham chiếu, không chặn task nếu prototype không cho nộp (ghi lại trong task).
+- [Cột `.side` 245px chật ở 768–900 px] → breakpoint xếp dọc ở ≤ 900 px như prototype (kiểm `@media` trong Phụ lục A).
+- [Bỏ "Save & exit"] → lệch nhỏ có chủ đích, ghi ở D5.
+
+## Migration Plan
+
+Không đổi dữ liệu. Deploy như thường; rollback bằng bản trước.

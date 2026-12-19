@@ -1,6 +1,8 @@
 # Tasks
 
-Trước khi áp: archive `p5-today-parent-hub`, `p5-backup-restore`, `p5-device-offline` theo thứ tự. Ước lượng 8–12 giờ.
+Trước khi áp: archive `p5-today-parent-hub`, `p5-visual-theme`, `p5-visual-shell`, `p5-visual-screens`, `p5-backup-restore`, `p5-device-offline` theo thứ tự.
+
+Ghi chú giao diện: luồng CSP đi Home → Practice Tests → chặng nghe → "For parents" (đầu trang) → Parent Hub (thanh mục) → Backup → Device check; CSP phải cho phép SVG nội tuyến của `src/ui/art.ts` (không cần `data:`/nguồn ngoài); kiểm tra phát hành thêm `npm run compare` cho toàn bộ màn (ảnh lưu kèm `acceptance.md`). Ước lượng 8–12 giờ.
 
 ## 1. CSP và phiên bản (2–3 giờ)
 
