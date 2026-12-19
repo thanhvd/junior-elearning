@@ -39,6 +39,27 @@ async function setAnswers(page: Page, testId: string, answers: unknown) {
     [testId, answers] as const,
   )
 }
+/** From the Garden: For parents, the grown-up check (read from the question), then the Parent Hub. */
+async function openHub(page: Page) {
+  await button(page, 'For parents').click()
+  const gate = page.getByRole('dialog', { name: 'A quick grown-up check' })
+  const [, a, b] = (await gate.getByText(/What is \d × \d\?/).innerText()).match(/(\d) × (\d)/)!
+  await gate.getByRole('textbox').fill(String(Number(a) * Number(b)))
+  await gate.getByRole('button', { name: 'Open Parent Hub' }).click()
+  await expect(button(page, 'Back to Garden')).toBeVisible()
+}
+/** From the quest map: Garden, Parent Hub, Quest report. */
+async function toReport(page: Page) {
+  await button(page, 'Garden').click()
+  await openHub(page)
+  await button(page, 'Quest report').click()
+}
+/** From the Report back to the quest map, through the Parent Hub and the Garden. */
+async function reportToMap(page: Page) {
+  await button(page, 'Parent Hub').click()
+  await button(page, 'Back to Garden').click()
+  await button(page, 'Continue quest').click()
+}
 async function reenter(page: Page, name = 'Mây') {
   await page.reload()
   await page.getByRole('button', { name }).click()
@@ -139,16 +160,16 @@ test('1.2: seven empty beds; Science gives one seed that reloads never add to; a
 test('2.2: Report — empty first, then Science 3/30 and Speaking On my own, rows open the stage result; review list returns to itself', async ({ page }) => {
   await newPlayer(page)
   await button(page, 'Start quest').click()
-  await button(page, 'Report').click()
+  await toReport(page)
   await expect(page.getByText('No quest results yet.')).toBeVisible()
   await expect(page.locator('main')).not.toContainText('%')
-  await button(page, 'Open the map').click()
+  await reportToMap(page)
 
   await science(page)
   await button(page, 'Back to map').click()
   await speaking(page)
   await button(page, 'Back to map').click()
-  await button(page, 'Report').click()
+  await toReport(page)
   await expect(block(page, 'Science').locator('.report-row')).toHaveCount(1)
   await expect(block(page, 'Science').locator('.report-row')).toContainText('Quest 1 · 3/30')
   await expect(block(page, 'Science').locator('.report-row')).not.toContainText('Review · same questions')
@@ -162,7 +183,9 @@ test('2.2: Report — empty first, then Science 3/30 and Speaking On my own, row
 
   await block(page, 'Science').locator('.report-row').click()
   await expect(page.locator('.score')).toHaveText('3/30')
-  await button(page, 'Back to map').click()
+  await button(page, 'Back to report').click()
+  await expect(page.getByRole('heading', { name: 'Report' })).toBeVisible()
+  await reportToMap(page)
   await expect(page.locator('.quest-map')).toBeVisible()
 
   // "See the quest result" from My review list comes back to the list.
@@ -242,8 +265,9 @@ test('3.2 F13: a damaged stage record is kept aside once; garden and Report stil
   await reenter(page)
   await expect(page.getByText('We couldn’t open some saved work. It has been kept safe.')).toBeVisible()
   await button(page, 'My garden').click()
-  await button(page, 'Continue quest').click()
-  await button(page, 'Report').click()
+  await button(page, 'Garden').click()
+  await openHub(page)
+  await button(page, 'Quest report').click()
   await expect(page.getByText('No quest results yet.')).toBeVisible()
   const saved = await keys(page)
   expect(saved.filter((k) => k.endsWith(':attempt:broken'))).toHaveLength(1)
@@ -261,7 +285,7 @@ test('3.1 F15: map, Listening, review list, garden and Report fit 360–1024 px;
     ['listening', () => stop(page, 'Listening').click(), () => button(page, 'All tasks')],
     ['review', () => button(page, 'My review list').click(), () => page.locator('.review-row .person').first()],
     ['garden', () => button(page, 'My garden').click(), () => button(page, 'Continue quest')],
-    ['report', () => button(page, 'Report').click(), () => page.locator('.report-row').first()],
+    ['report', () => toReport(page), () => page.locator('.report-row').first()],
   ]
   for (const [width, height] of [[360, 740], [390, 844], [768, 1024], [1024, 768]]) {
     await page.setViewportSize({ width, height })
@@ -285,7 +309,8 @@ test('3.1 F15: map, Listening, review list, garden and Report fit 360–1024 px;
       }
       expect(reached, `${name} ${width}: Tab reaches the main button`).toBe(true)
       await page.screenshot({ path: info.outputPath(`${name}-${width}.png`), fullPage: true })
-      if (name !== 'map') await button(page, name === 'garden' ? 'Continue quest' : 'Map').click()
+      if (name === 'report') await reportToMap(page)
+      else if (name !== 'map') await button(page, name === 'garden' ? 'Continue quest' : 'Map').click()
       await expect(page.locator('.quest-map')).toBeVisible()
     }
   }

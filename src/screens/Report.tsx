@@ -14,7 +14,7 @@ function rowText(s: StageReport, r: ReportRow): string {
   return r.ownRatio ? `On my own ${r.ownRatio.own}/${r.ownRatio.rated} rated · ${rest}` : `${s.label} · Not assessed · ${rest}`
 }
 
-export function Report(props: { report: QuestReport; onRow: (attemptId: string) => void; onMap: () => void }) {
+export function Report(props: { report: QuestReport; onRow: (attemptId: string) => void; onHub: () => void }) {
   const { report } = props
   return (
     <section className="card stack">
@@ -23,17 +23,12 @@ export function Report(props: { report: QuestReport; onRow: (attemptId: string) 
           <p className="kicker">For grown-ups</p>
           <h2>Report</h2>
         </div>
-        <button type="button" className="ghost" onClick={props.onMap}>
-          <Icon name="home" /> Map
+        <button type="button" className="ghost" onClick={props.onHub}>
+          <Icon name="back" /> Parent Hub
         </button>
       </div>
       {report.empty ? (
-        <>
-          <p>No quest results yet.</p>
-          <button type="button" className="action start" onClick={props.onMap}>
-            Open the map <Icon name="arr" />
-          </button>
-        </>
+        <p>No quest results yet.</p>
       ) : (
         <>
           <ul className="progress-list">

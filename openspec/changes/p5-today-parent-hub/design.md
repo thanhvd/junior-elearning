@@ -77,6 +77,16 @@ interface Settings { text: 'normal' | 'large' | 'xlarge'; motion: 'device' | 're
 
 `QuestMap` bỏ `onHistory`, `onReport`; còn "My review list", "My garden", "Garden". Lý do: 5 nút xuống dòng trên điện thoại; Report là màn cho người lớn nên vào qua Hub, My results vẫn có ở Garden.
 
+### Quyết định khi làm (apply)
+
+- `todayOf` nhận `describe(d) → { title, progress }` thay cho `titleOf(testId)`: tiến độ cần nội dung của bản nháp, hàm vẫn thuần (test truyền hàm giả).
+- Bù chỗ trống của kế hoạch tính trên 4 chỗ (2 sửa + 1 mới + 1 Memory check), thêm 1 chỗ nói khi "With a grown-up"; bước nói luôn cuối. "On my own" vì thế tối đa 4 bước.
+- Lượt chưa gặp bỏ qua cả lượt đang có bản nháp (đã ở "See all"); khu vực của bước sửa đầu đứng trước, sau đó các khu vực khác.
+- Không có state `hubUnlocked`: cổng chỉ mở được từ màn của bé (Garden, màn chào, chọn người chơi, menu người chơi), nên mỗi lần "For parents" đều hỏi; `inHub` chỉ quyết định nút về của My results / Progress / kết quả (về Hub hay về Garden) và tắt khi một màn của bé hiện ra.
+- Kết quả mở từ Overview / Review plan cũng dùng `returnTo` ("Back to Overview", "Back to Review plan") cho chặng quest; nút "Home" của kết quả về Hub khi đang ở Hub.
+- Report bỏ nút lớn "Open the map" khi trống; chỉ còn nút "Parent Hub" ở đầu (spec parent-report).
+- `zoom` nhân cả đơn vị `vw`/`svh`: chiều rộng `dialog`, `.profile` và `min-height` của `body` chia lại cho `--z` để không tràn ngang ở Extra large.
+
 ## Risks / Trade-offs
 
 - [Locator e2e cũ trùng tên với nút mới ("Continue", "For parents")] → khối Today là `region` tên "Today"; e2e cũ dùng `getByRole('button', { name: 'Continue' })` có thể khớp hai nút: sửa các locator đó bằng `exact: true` hoặc phạm vi khối, ghi trong task.

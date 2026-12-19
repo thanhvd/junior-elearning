@@ -556,7 +556,7 @@ export function PracticeResults(props: {
 const ratioText = (name: string, x: Ratio) => `${name} · ${x.total ? `${x.done}/${x.total}` : 'Not assessed'}`
 
 /** For grown-ups: what each area has seen, and the cards to practise with their reason, lesson and source. Never a score. */
-export function ProgressScreen(props: { progress: Progress; onLesson: (l: Lesson) => void; onBack: () => void }) {
+export function ProgressScreen(props: { progress: Progress; onLesson: (l: Lesson) => void; onBack: () => void; backLabel?: string }) {
   const { areas, toPractise, notChecked } = props.progress
   const list = (rows: ProgressRow[], empty: string) =>
     rows.length === 0 ? (
@@ -584,7 +584,7 @@ export function ProgressScreen(props: { progress: Progress; onLesson: (l: Lesson
           <h2>Progress</h2>
         </div>
         <button type="button" className="ghost" onClick={props.onBack}>
-          <Icon name="back" /> Back
+          <Icon name="back" /> {props.backLabel ?? 'Back'}
         </button>
       </div>
       <div className="grid">

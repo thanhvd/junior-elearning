@@ -2,7 +2,7 @@
 
 Family-use static web app so a Grade 1 child can revise English, Speaking and Science for the term-1 exam (school year 2026–2027). Parents review results. No server, no accounts, no AI, no microphone.
 
-**Status:** Phases 1–3 app code in `src/` (profiles, storage, games, three practice tests with timer and full-track audio, per-section results, history per test; Practice Garden: 624 cards, device read-aloud, progress rebuilt from attempts in `src/progress.ts`, test → practice links `testLinks`; Garden Quest: generator `src/quest.ts`, map `src/screens/Quest.tsx`, 7 stages played and finished one by one as `mode: 'quest'` records, My review list `src/review.ts`, seeds/flowers/stickers `src/rewards.ts` (My garden), parent Report `src/report.ts`), static site — see `deploy/README.md`. Phase 5 is planning + HTML prototype.
+**Status:** Phases 1–3 app code in `src/` (profiles, storage, games, three practice tests with timer and full-track audio, per-section results, history per test; Practice Garden: 624 cards, device read-aloud, progress rebuilt from attempts in `src/progress.ts`, test → practice links `testLinks`; Garden Quest: generator `src/quest.ts`, map `src/screens/Quest.tsx`, 7 stages played and finished one by one as `mode: 'quest'` records, My review list `src/review.ts`, seeds/flowers/stickers `src/rewards.ts` (My garden), parent Report `src/report.ts`); Phase 5 so far: Today block `src/today.ts` + `src/screens/Today.tsx` at the top of the Garden, Parent Hub behind a times-table check `src/screens/ParentHub.tsx`, display settings `src/settings.ts`), static site — see `deploy/README.md`. Rest of Phase 5 (backup, device check/offline, release gate) is planning + HTML prototype.
 
 ## Where things are
 
@@ -42,7 +42,7 @@ React + TypeScript + Vite. Content as JSON validated by schema at build time. Pi
 
 ## Storage contract (production app)
 
-- `hk1:v1:profiles`, `hk1:v1:active`
+- `hk1:v1:profiles`, `hk1:v1:active`, `hk1:v1:settings` (text size, motion, sound effects for this browser; no personal data)
 - `hk1:v1:{profileId}:attempt:{attemptId}`, `…:draft:{testId}`, `…:review:{reviewId}`, `…:progress` (progress must be rebuildable from attempts)
 - `…:review:{reviewId}` holds one Phase 4 review (a Check or parent rating in My review list): written once under a new random id, never overwritten; it never changes the source quest record. Review records count as item evidence.
 - Garden Quest: snapshot + seed at `…:draft:garden-quest` (saved before any stage opens), one draft per stage at `…:draft:quest-s{1..7}`; a quest replaced because it can't open is copied to `…:draft:garden-quest-{questId}` / `…:draft:quest-s{k}-{questId}`, never deleted.

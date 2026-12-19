@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import { tests } from '../content/index.ts'
 import type { Profile } from '../profiles.ts'
 import { progress, totalItems, totalProgress, type Draft } from '../session.ts'
@@ -8,6 +9,8 @@ export const questLabel = (q: { complete: boolean } | null) => (!q ? 'Start ques
 export const subjectName = (s: string) => (s === 'science' ? 'Science' : 'English')
 
 export function Garden(props: {
+  /** The Today block (p5-today-parent-hub D1), always first. */
+  today: ReactNode
   player: Profile
   drafts: Record<string, Draft>
   onOpen: (testId: string, stageId?: string) => void
@@ -29,6 +32,7 @@ export function Garden(props: {
   const all = done === totalItems(content)
   return (
     <section className="card stack">
+      {props.today}
       <div className="title">
         <Avatar id={player.avatarId} />
         <div style={{ minWidth: 0 }}>

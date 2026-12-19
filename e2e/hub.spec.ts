@@ -1,0 +1,277 @@
+// p5-today-parent-hub: the grown-up check, Parent Hub sections (Overview, Results with the day filter, Review plan,
+// Settings, About), display settings applied to the whole app, and the shorter quest map.
+import { readFileSync } from 'node:fs'
+import { expect, test, type Page } from '@playwright/test'
+
+const sci = JSON.parse(readFileSync('src/content/science-mini-test.json', 'utf8'))
+const label = sci.groups.find((g: any) => g.id === 'S.A3')
+const word = (ref: string) => label.labels.find((l: any) => l.id === label.key[ref]).word
+const HOUR = 3_600_000
+const DAY = 24 * HOUR
+
+async function newPlayer(page: Page, name = 'Mây') {
+  await page.getByLabel('What’s your name?').fill(name)
+  await page.getByRole('button', { name: 'Let’s go!' }).click()
+  await expect(page.getByRole('heading', { name: `Hi, ${name}!` })).toBeVisible()
+}
+const button = (page: Page, name: string) => page.getByRole('button', { name, exact: true })
+const gate = (page: Page) => page.getByRole('dialog', { name: 'A quick grown-up check' })
+const block = (page: Page, name: string) => page.getByRole('region', { name, exact: true })
+const check = (page: Page) => page.getByRole('dialog', { name: 'Check your work' })
+const sections = (page: Page) => page.locator('main .person')
+const noSideScroll = (page: Page) => page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)
+const VIET = /[ăâđêôơưàáạảãầấậẩẫằắặẳẵèéẹẻẽềếệểễìíịỉĩòóọỏõồốộổỗờớợởỡùúụủũừứựửữỳýỵỷỹ]/i
+
+/** The two numbers of the question, read from the dialog. */
+async function product(page: Page) {
+  const [, a, b] = (await gate(page).getByText(/What is \d × \d\?/).innerText()).match(/(\d) × (\d)/)!
+  return Number(a) * Number(b)
+}
+async function pass(page: Page) {
+  await gate(page).getByRole('textbox').fill(String(await product(page)))
+  await gate(page).getByRole('button', { name: 'Open Parent Hub' }).click()
+  await expect(gate(page)).toHaveCount(0)
+}
+async function openHub(page: Page) {
+  await button(page, 'For parents').click()
+  await pass(page)
+}
+async function reenter(page: Page, name = 'Mây') {
+  await page.reload()
+  await page.getByRole('button', { name }).click()
+}
+/** Saves a round straight to the device through the app's own code (dev server): a finished one at `at`, or one in progress. */
+async function seed(page: Page, testId: string, at: number, finished = true) {
+  await page.evaluate(
+    async ([testId, at, finished]) => {
+      const pid = JSON.parse(localStorage.getItem('hk1:v1:profiles')!).data[0].profileId
+      const session = await import('/src/session.ts' as string)
+      const attempts = await import('/src/attempts.ts' as string)
+      const practice = await import('/src/content/practice.ts' as string)
+      const index = await import('/src/content/index.ts' as string)
+      const c = practice.practiceRound(testId) ?? index.tests.find((t: { testId: string }) => t.testId === testId)
+      const d = session.createDraft(pid, c, at)
+      const [key, data] = finished ? [`attempt:${d.attemptId}`, attempts.buildRecord(d, c, at)] : [`draft:${testId}`, d]
+      localStorage.setItem(`hk1:v1:${pid}:${key}`, JSON.stringify({ v: 1, rev: 1, data }))
+    },
+    [testId, at, finished] as const,
+  )
+}
+/** Moves every saved record of the player back in time. */
+async function shift(page: Page, ms: number) {
+  await page.evaluate((ms) => {
+    for (const k of Object.keys(localStorage).filter((x) => x.includes(':attempt:'))) {
+      const env = JSON.parse(localStorage.getItem(k)!)
+      env.data.submittedAt -= ms
+      env.data.startedAt -= ms
+      localStorage.setItem(k, JSON.stringify(env))
+    }
+  }, ms)
+}
+async function finishStage(page: Page) {
+  await button(page, 'All tasks').click()
+  await check(page).getByRole('button', { name: 'Finish stage' }).click()
+  await check(page).getByRole('button', { name: 'Finish', exact: true }).click()
+  await expect(page.locator('.score')).toBeVisible()
+}
+
+test.beforeEach(async ({ page }) => {
+  await page.goto('/')
+})
+
+test('3.1: the grown-up check — wrong, Escape, right; no player → only Settings and About; asked again after leaving', async ({ page }) => {
+  await button(page, 'For parents').click()
+  await expect(gate(page)).toContainText('This is not a password.')
+  await gate(page).getByRole('textbox').fill('7') // never a product of 3–9
+  await gate(page).getByRole('button', { name: 'Open Parent Hub' }).click()
+  await expect(gate(page).getByRole('alert')).toHaveText('That’s not right. Try again.')
+  await expect(gate(page)).toBeVisible()
+  await page.keyboard.press('Escape')
+  await expect(gate(page)).toHaveCount(0)
+  await expect(page.getByRole('heading', { name: 'Parent Hub' })).toHaveCount(0)
+
+  await openHub(page)
+  await expect(page.getByRole('heading', { name: 'Parent Hub' })).toBeVisible()
+  await expect(sections(page)).toHaveText(['Settings', 'About'])
+  await button(page, 'About').click()
+  await expect(page.getByText('Choosing a player is not a password.')).toBeVisible()
+  await button(page, 'Parent Hub').click()
+  await button(page, 'Back').click()
+  await expect(page.getByLabel('What’s your name?')).toBeVisible()
+  await button(page, 'For parents').click()
+  await expect(gate(page)).toBeVisible() // asked again
+  await page.keyboard.press('Escape')
+
+  // A player: seven sections under their name, from the Today block and from the player menu; reload asks again.
+  await newPlayer(page, 'Minh Nguyệt')
+  await openHub(page)
+  await expect(page.getByRole('heading', { name: 'Minh Nguyệt' })).toBeVisible()
+  await expect(sections(page)).toHaveText(['Overview', 'Results', 'Practice progress', 'Quest report', 'Review plan', 'Settings', 'About'])
+  for (const name of ['', 'Overview', 'Review plan', 'Settings', 'About']) {
+    if (name) await button(page, name).click()
+    expect((await page.locator('main').innerText()).replaceAll('Minh Nguyệt', '')).not.toMatch(VIET)
+    if (name) await button(page, 'Parent Hub').click()
+  }
+  await button(page, 'Back to Garden').click()
+  await page.getByRole('button', { name: 'Minh Nguyệt' }).click()
+  await page.getByRole('dialog', { name: 'Minh Nguyệt' }).getByRole('button', { name: 'For parents' }).click()
+  await expect(gate(page)).toBeVisible()
+  await pass(page)
+  await page.reload()
+  await expect(page.getByRole('heading', { name: 'Parent Hub' })).toHaveCount(0)
+})
+
+test('3.2: Overview — empty first; then Mock Test 2 finished + E8 in progress; no answer of a test in progress anywhere (I02)', async ({ page }) => {
+  await newPlayer(page)
+  await openHub(page)
+  await button(page, 'Overview').click()
+  await expect(page.getByText('No finished rounds yet.')).toBeVisible()
+  await expect(page.locator('main')).not.toContainText('%')
+
+  const now = await page.evaluate(() => Date.now())
+  await seed(page, 'mock-test-2', now - HOUR)
+  await seed(page, 'practice-E8-r1', now - 10 * 60_000, false)
+  // Mock Test 1 "40 min" in progress, with a written answer.
+  await seed(page, 'mock-test-1', now - 5 * 60_000, false)
+  await page.evaluate((now) => {
+    const k = Object.keys(localStorage).find((x) => x.endsWith(':draft:mock-test-1'))!
+    const env = JSON.parse(localStorage.getItem(k)!)
+    env.data = { ...env.data, mode: 'timed', deadlineAt: now + 35 * 60_000, answers: { 'M1.R4': { 'M1.R4.01': 'Xylophonezz' } } }
+    localStorage.setItem(k, JSON.stringify(env))
+  }, now)
+  await reenter(page)
+  await openHub(page)
+  await button(page, 'Overview').click()
+  await expect(page.locator('main')).toContainText('Next · Continue test · Mock Test 1')
+  await expect(page.locator('main')).toContainText('Is or are? · Cards 1–5 · 0/5 done')
+  const row = page.locator('main .round').filter({ hasText: 'Mock Test 2' })
+  await expect(row).toContainText('Listening 0/')
+  await expect(row).toContainText('Reading & Writing 0/')
+  await expect(row).toContainText('Speaking · Not assessed')
+  for (const name of ['Overview', 'Results', 'Review plan']) {
+    await button(page, 'Parent Hub').click()
+    await button(page, name).click()
+    await expect(page.locator('main')).not.toContainText('Xylophonezz')
+  }
+  await button(page, 'Parent Hub').click()
+  await button(page, 'Overview').click()
+  await row.click()
+  await expect(page.locator('main .kicker').first()).toContainText('Mock Test 2')
+  await button(page, 'Home').click()
+  await expect(page.getByRole('heading', { name: 'Mây' })).toBeVisible() // back in the Hub, not asked again
+
+  // Without the timed test, the next thing is the practice round.
+  await page.evaluate(() => localStorage.removeItem(Object.keys(localStorage).find((x) => x.endsWith(':draft:mock-test-1'))!))
+  await reenter(page)
+  await openHub(page)
+  await button(page, 'Overview').click()
+  await expect(page.locator('main')).toContainText('Next · Continue · Is or are?')
+})
+
+test('3.2: Review plan — a Science item right yesterday is Due today; Not assessed and Skipped are named apart', async ({ page }) => {
+  await newPlayer(page)
+  await button(page, 'Start quest').click()
+  await page.locator('.quest-stop').filter({ hasText: 'Science' }).click()
+  await button(page, 'All tasks').click()
+  await check(page).locator('.person').nth(2).click()
+  for (const ref of ['box-1', 'box-2', 'box-3', 'box-4']) {
+    await button(page, ref === 'box-1' ? 'leaf' : word(ref)).click()
+    await page.locator(`[data-spot="${ref}"]`).click()
+  }
+  await finishStage(page)
+  await button(page, 'Back to map').click()
+  await page.locator('.quest-stop').filter({ hasText: 'Speaking' }).click()
+  await button(page, 'On my own').click()
+  await button(page, 'Not assessed').click()
+  await button(page, 'Finish stage').click()
+  await page.getByRole('dialog', { name: 'Finish stage?' }).getByRole('button', { name: 'Finish', exact: true }).click()
+  await expect(page.locator('.tally')).toBeVisible()
+  await shift(page, 25 * HOUR)
+  await reenter(page)
+  await openHub(page)
+  await button(page, 'Review plan').click()
+  await expect(block(page, 'Try again')).toContainText('S.A3.01 · Wrong answer')
+  await expect(block(page, 'Memory check').locator('.round').first()).toContainText('Due today')
+  await expect(block(page, 'Memory check').locator('.round')).toHaveCount(4) // 3 plant labels + 1 spoken card on its own
+  await expect(block(page, 'Finish later').locator('.round').filter({ hasText: '· Not assessed' })).toHaveCount(1)
+  await expect(block(page, 'Finish later').locator('.round').filter({ hasText: '· Skipped' }).first()).toBeVisible()
+  await block(page, 'Try again').locator('.round').first().click()
+  await expect(page.locator('.score')).toHaveText('3/30')
+  await button(page, 'Back to Review plan').click()
+  await expect(page.getByRole('heading', { name: 'Review plan' })).toBeVisible()
+})
+
+test('3.3: Results day filter; Settings — Large stays after reload; Reduce motion; sound effects stay off', async ({ page }) => {
+  await newPlayer(page)
+  const now = await page.evaluate(() => Date.now())
+  await seed(page, 'practice-E8-r1', now - 60_000)
+  await seed(page, 'mock-test-1', now - 10 * DAY)
+  await reenter(page)
+  await openHub(page)
+  await button(page, 'Results').click()
+  await expect(page.locator('.round')).toHaveCount(2)
+  await button(page, 'Last 7 days').click()
+  await expect(page.locator('.round')).toHaveCount(1)
+  await expect(page.locator('.round')).toContainText('Is or are?')
+  await button(page, 'Tests').click()
+  await expect(page.getByText('Nothing here yet.')).toBeVisible()
+  await button(page, 'Parent Hub').click()
+  await button(page, 'Practice progress').click()
+  await button(page, 'Parent Hub').click()
+  await expect(sections(page)).toHaveCount(7)
+
+  await button(page, 'Settings').click()
+  await button(page, 'Large').click()
+  await expect(page.locator('html')).toHaveAttribute('data-text', 'large')
+  expect(await page.evaluate(() => getComputedStyle(document.body).zoom)).toBe('1.15')
+  await page.reload()
+  await expect(page.locator('html')).toHaveAttribute('data-text', 'large')
+  expect(await page.evaluate(() => Object.keys(localStorage).filter((k) => k.endsWith(':settings')))).toEqual(['hk1:v1:settings'])
+
+  await page.getByRole('button', { name: 'Mây' }).click()
+  await openHub(page)
+  await button(page, 'Settings').click()
+  await expect(button(page, 'Large')).toHaveAttribute('aria-pressed', 'true')
+  await button(page, 'Reduce motion').click()
+  await button(page, 'Parent Hub').click()
+  await button(page, 'Back to Garden').click()
+  await button(page, 'My garden').click()
+  await expect(page.locator('.bed')).toHaveCount(7)
+  const names = await page.locator('.beds, .beds *').evaluateAll((els) => els.map((el) => getComputedStyle(el).animationName))
+  expect(names.every((n) => n === 'none')).toBe(true)
+
+  await button(page, 'Turn off sound effects').click()
+  await page.reload()
+  await expect(button(page, 'Turn on sound effects')).toHaveAttribute('aria-pressed', 'false')
+})
+
+test('3.3: Extra large at 360×800 — Garden, Listen and Match and Check your work fit; a picture target still takes a tap', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 800 })
+  await newPlayer(page)
+  await openHub(page)
+  await button(page, 'Settings').click()
+  await button(page, 'Extra large').click()
+  expect(await page.evaluate(() => getComputedStyle(document.body).zoom)).toBe('1.3')
+  await button(page, 'Parent Hub').click()
+  await button(page, 'Back to Garden').click()
+  expect(await noSideScroll(page)).toBe(true)
+  await expect(button(page, 'Start today’s plan')).toBeInViewport() // the main button is on the first screen
+  await page.locator('.banner', { hasText: 'My progress' }).getByRole('button', { name: 'Start', exact: true }).click()
+  await expect.poll(() => page.locator('.board img').evaluate((i: HTMLImageElement) => i.naturalWidth)).toBeGreaterThan(0)
+  expect(await noSideScroll(page)).toBe(true)
+  await button(page, 'Anna').click()
+  await page.locator('[data-spot="board-girl"]').click()
+  await expect(page.locator('[data-spot="board-girl"]')).toHaveAccessibleName('Person F, Anna')
+  await button(page, 'All tasks').click()
+  await expect(check(page).getByRole('button', { name: 'Finish test' })).toBeVisible()
+  expect(await noSideScroll(page)).toBe(true)
+  expect(await check(page).evaluate((d) => d.getBoundingClientRect().right <= window.innerWidth)).toBe(true)
+})
+
+test('3.4: the quest map at 360×740 has three buttons at the top and no sideways scroll', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 740 })
+  await newPlayer(page)
+  await button(page, 'Start quest').click()
+  await expect(page.locator('main .card > .between button')).toHaveText(['My review list', 'My garden', 'Garden'])
+  expect(await noSideScroll(page)).toBe(true)
+})

@@ -3,7 +3,7 @@ import { discoveryGarden, tests } from './content/index.ts'
 import { allRounds, lessonRounds, lessons } from './content/practice.ts'
 import type { Content, Lesson, PracticeRound } from './content/types.ts'
 import { editProfile, type Profile } from './profiles.ts'
-import { applyAction, createDraft, draftKey, expired, firstOpenQuestion, upgradeDraft, type Action, type Draft } from './session.ts'
+import { applyAction, createDraft, draftKey, expired, firstOpenQuestion, outcome, totalItems, totalProgress, upgradeDraft, type Action, type Draft } from './session.ts'
 import { isSubmitted, listAttempts, saveAgain, submit, type AttemptRecord } from './attempts.ts'
 import { browserBackend, createStore } from './storage.ts'
 import { stopAudio } from './audio.ts'
@@ -17,18 +17,30 @@ import { questReport } from './report.ts'
 import { Stage } from './screens/Stage.tsx'
 import { CheckAnswers, History, Results } from './screens/Results.tsx'
 import { Ready } from './screens/Ready.tsx'
-import { PracticeCard, PracticeGarden, PracticeResults, ProgressScreen, RoundPicker, scienceTalk } from './screens/Practice.tsx'
+import { PracticeCard, PracticeGarden, PracticeResults, ProgressScreen, rangeText, RoundPicker, scienceTalk } from './screens/Practice.tsx'
 import { progressOf } from './progress.ts'
-import { newQuest, QUEST_DRAFT, questBroken, questStage, questStatus, questTestId, type QuestDraft } from './quest.ts'
+import { newQuest, QUEST_DRAFT, questBroken, questStage, questStatus, questTestId, stageLabel, type QuestDraft } from './quest.ts'
 import { QuestMap } from './screens/Quest.tsx'
 import { ReviewList } from './screens/Review.tsx'
 import { reviewKey, reviewQueue } from './review.ts'
 import type { ReviewRecord } from './evidence.ts'
+import { applySettings, readSettings, saveSettings, type Settings } from './settings.ts'
+import { todayOf, type Step } from './today.ts'
+import { Today } from './screens/Today.tsx'
+import { About, Gate, HubMenu, Overview, ReviewPlan, SettingsScreen, type Section } from './screens/ParentHub.tsx'
+import { cardRange } from './content/practice.ts'
 
 const store = createStore(browserBackend())
 const rounds = new Map(allRounds().map((r) => [r.testId, r]))
 type Screen = 'welcome' | 'players' | 'garden' | 'stage' | 'results' | 'history' | 'practice' | 'rounds' | 'play' | 'progress' | 'quest' | 'review' | 'my-garden' | 'report'
-type Menu = null | 'player' | 'edit' | 'parents' | 'check'
+  | 'hub' | 'overview' | 'plan' | 'settings' | 'about'
+type Menu = null | 'player' | 'edit' | 'gate' | 'check'
+/** Where a result opened from goes back to with its main button (quest stages), and that button's words. */
+const RETURN = { review: 'Back to my list', report: 'Back to report', overview: 'Back to Overview', plan: 'Back to Review plan' } as const
+type ReturnTo = keyof typeof RETURN | null
+const SECTION: Record<Section, Screen> = {
+  Overview: 'overview', Results: 'history', 'Practice progress': 'progress', 'Quest report': 'report', 'Review plan': 'plan', Settings: 'settings', About: 'about',
+}
 
 export function App() {
   const [profiles, setProfiles] = useState<Profile[]>(() => store.read<Profile[]>('profiles') ?? [])
@@ -72,12 +84,19 @@ export function App() {
   /** A practice test waiting on Get ready; its round starts only at Start test. */
   const [ready, setReady] = useState<{ testId: string; parentAttemptId?: string } | null>(null)
   const [viewing, setViewing] = useState<{ record: AttemptRecord; round: number } | null>(null)
-  /** A quest result opened from My review list goes back there, not to the map. */
-  const [fromList, setFromList] = useState(false)
+  /** A quest result opened from My review list, Report, Overview or Review plan goes back there, not to the map. */
+  const [returnTo, setReturnTo] = useState<ReturnTo>(null)
+  /** Past the grown-up check. Any child screen (Garden, Welcome, Players) ends it, so the next "For parents" asks again. */
+  const [inHub, setInHub] = useState(false)
+  /** A card of Today's plan to open straight away in My review list. */
+  const [reviewStep, setReviewStep] = useState<Step['review'] | null>(null)
+  /** "On my own" / "With a grown-up": for this visit only, never saved (D2). */
+  const [together, setTogether] = useState(false)
+  const [settings, setSettingsState] = useState<Settings>(() => readSettings(store))
+  const changeSettings = (s: Settings) => setSettingsState(saveSettings(store, s))
   /** A submitted round that only lives in this page because the device refused to save it. */
   const [unsaved, setUnsaved] = useState<AttemptRecord | null>(null)
   const finishing = useRef(false)
-  const [effects, setEffects] = useState(true)
   const [area, setArea] = useState<Lesson['area']>('speaking')
   const [lessonId, setLessonId] = useState<string | null>(null)
   /** The test round a "Practise this skill" / "Practise speaking" came from; new practice rounds link to it (design D4). Page state only. */
@@ -86,6 +105,10 @@ export function App() {
   const status = store.status()
 
   useEffect(() => store.subscribe(rerender), [])
+  useEffect(() => applySettings(settings), [settings])
+  useEffect(() => {
+    if (screen === 'garden' || screen === 'welcome' || screen === 'players') setInHub(false)
+  }, [screen])
   useEffect(() => {
     if (screen === 'garden' || !player) fromAttempt.current = null
   }, [screen, player])
@@ -102,7 +125,7 @@ export function App() {
     return () => clearInterval(id)
   }, [timed])
   useEffect(() => {
-    const onShow = () => document.hidden || expireLatest.current()
+    const onShow = () => document.hidden || (expireLatest.current(), rerender()) // Today is worked out again
     document.addEventListener('visibilitychange', onShow)
     return () => document.removeEventListener('visibilitychange', onShow)
   }, [])
@@ -313,10 +336,10 @@ export function App() {
     showRound(res.record.attemptId)
   }
 
-  function showRound(attemptId: string, fromReview = false) {
+  function showRound(attemptId: string, from: ReturnTo = null) {
     const found = listAttempts(store, player!.profileId).find((x) => x.record.attemptId === attemptId)
     if (!found) return
-    setFromList(fromReview)
+    setReturnTo(from)
     setViewing(found)
     setScreen('results')
   }
@@ -345,8 +368,35 @@ export function App() {
     setQuestError(null)
     setDrafts({})
     setViewing(null)
+    setReviewStep(null)
+    setTogether(false)
     setScreen(to)
   }
+
+  /** Name and progress of a round in progress, for Today and Overview. Never its answers (I02). */
+  function describe(d: Draft) {
+    const c = contentOf(d.testId)
+    const round = rounds.get(d.testId)
+    const title = d.quest ? `Garden Quest ${quest?.snapshot.questNo} · ${stageLabel(d.quest.stage)}` : round ? `${round.title} · ${rangeText(cardRange(round))}` : c.title
+    const cards = 'cards' in c ? (c as PracticeRound).cards : null
+    const progress = cards ? `${cards.filter((x) => outcome(x, d.practice?.log[x.id])).length}/${cards.length} done` : `${totalProgress(c, d)}/${totalItems(c)} answered`
+    return { title, progress }
+  }
+  const today = () =>
+    todayOf({ drafts: Object.values(drafts), records: records(), reviews: reviews(), lessons, describe, now: Date.now(), together })
+  /** Today's main button, a "See all" row or a plan step: each opens an activity that already exists (D3). */
+  function openStep(s: Step) {
+    const d = s.testId ? draftsRef.current[s.testId] : undefined
+    if (s.review) {
+      setReviewStep(s.review)
+      return setScreen('review')
+    }
+    if (d?.quest) return openQuestStage(d.quest.stage)
+    if (d && !d.practice) return openStage(d.testId)
+    openRound(s.testId!)
+  }
+  const openGate = () => setMenu('gate')
+  const hubBack = () => setScreen(player ? 'garden' : profiles.length ? 'players' : 'welcome')
 
   const quarantinedPlayers = status.quarantined.includes('profiles')
   const viewedRound = viewing && rounds.get(viewing.record.testId)
@@ -365,11 +415,11 @@ export function App() {
           <button
             type="button"
             className="square"
-            aria-pressed={effects}
-            aria-label={effects ? 'Turn off sound effects' : 'Turn on sound effects'}
-            onClick={() => setEffects(!effects)}
+            aria-pressed={settings.effects}
+            aria-label={settings.effects ? 'Turn off sound effects' : 'Turn on sound effects'}
+            onClick={() => changeSettings({ ...settings, effects: !settings.effects })}
           >
-            <Icon name={effects ? 'sound' : 'off'} />
+            <Icon name={settings.effects ? 'sound' : 'off'} />
           </button>
           {player ? (
             <button type="button" className="profile" aria-haspopup="dialog" onClick={() => setMenu('player')}>
@@ -378,7 +428,7 @@ export function App() {
               <Icon name="down" />
             </button>
           ) : (
-            <button type="button" onClick={() => setMenu('parents')}>
+            <button type="button" onClick={openGate}>
               <Icon name="people" />
               <span>For parents</span>
             </button>
@@ -411,6 +461,7 @@ export function App() {
         {screen === 'players' && <Players profiles={profiles} onEnter={enter} onAdd={() => setScreen('welcome')} />}
         {screen === 'garden' && player && (
           <Garden
+            today={<Today today={today()} together={together} onTogether={setTogether} onStep={openStep} onParents={openGate} />}
             player={player}
             drafts={drafts}
             onOpen={openStage}
@@ -434,24 +485,25 @@ export function App() {
             broken={!!quest && questBroken(quest)}
             onStart={startQuest}
             onStage={openQuestStage}
-            onHistory={() => setScreen('history')}
             onHome={() => setScreen('garden')}
             onReview={() => setScreen('review')}
             onGarden={() => setScreen('my-garden')}
-            onReport={() => setScreen('report')}
             seeded={garden().seeded}
           />
         )}
         {screen === 'my-garden' && player && (
           <MyGarden garden={garden()} questLabel={questLabel(questNow())} onBed={openBed} onQuest={openQuest} onHome={() => setScreen('garden')} />
         )}
-        {screen === 'report' && player && <Report report={questReport(records(), reviews(), Date.now())} onRow={showRound} onMap={() => setScreen('quest')} />}
+        {screen === 'report' && player && <Report report={questReport(records(), reviews(), Date.now())} onRow={(id) => showRound(id, 'report')} onHub={() => setScreen('hub')} />}
         {screen === 'review' && player && (
           <ReviewList
+            key={reviewStep?.itemId}
             queue={reviewQueue(records(), reviews(), Date.now())}
             reviews={reviews()}
             onSave={saveReview}
-            onResult={(id) => showRound(id, true)}
+            initial={reviewStep}
+            onClose={() => (setReviewStep(null), setScreen('garden'))}
+            onResult={(id) => (setReviewStep(null), showRound(id, 'review'))}
             onMap={() => setScreen('quest')}
             onPractice={() => setScreen('practice')}
           />
@@ -469,7 +521,14 @@ export function App() {
             onProgress={() => setScreen('progress')}
           />
         )}
-        {screen === 'progress' && player && <ProgressScreen progress={progress()} onLesson={openLesson} onBack={() => setScreen('practice')} />}
+        {screen === 'progress' && player && (
+          <ProgressScreen
+            progress={progress()}
+            onLesson={openLesson}
+            onBack={() => setScreen(inHub ? 'hub' : 'practice')}
+            backLabel={inHub ? 'Parent Hub' : undefined}
+          />
+        )}
         {screen === 'rounds' && player && lessonId && (
           <RoundPicker
             lesson={lessons.find((l) => l.id === lessonId)!}
@@ -493,11 +552,11 @@ export function App() {
             hasDraft={!!drafts[viewing.record.testId]}
             onSaveAgain={retryUnsaved}
             onHistory={() => setScreen('history')}
-            onHome={() => setScreen(viewing.record.quest ? 'garden' : 'practice')}
-            onMain={() => (viewing.record.quest ? setScreen(fromList ? 'review' : 'quest') : openRound(viewing.record.testId, viewing.record.attemptId))}
+            onHome={() => setScreen(inHub ? 'hub' : viewing.record.quest ? 'garden' : 'practice')}
+            onMain={() => (viewing.record.quest ? setScreen(returnTo ?? 'quest') : openRound(viewing.record.testId, viewing.record.attemptId))}
             onScienceTalk={talk && (() => openLesson(talk))}
             seeded={(viewing.record.quest ? garden().seeded : progress().seededAttempts).has(viewing.record.attemptId)}
-            mainLabel={viewing.record.quest && fromList ? 'Back to my list' : undefined}
+            mainLabel={viewing.record.quest && returnTo ? RETURN[returnTo] : undefined}
           />
         )}
         {screen === 'results' && player && viewing && !viewing.record.cards && (
@@ -508,10 +567,10 @@ export function App() {
             hasDraft={!!drafts[viewing.record.testId]}
             onSaveAgain={retryUnsaved}
             onHistory={() => setScreen('history')}
-            onHome={() => setScreen('garden')}
-            onMain={() => (viewing.record.quest ? setScreen(fromList ? 'review' : 'quest') : drafts[viewing.record.testId] ? openStage(viewing.record.testId) : tryAgain())}
+            onHome={() => setScreen(inHub ? 'hub' : 'garden')}
+            onMain={() => (viewing.record.quest ? setScreen(returnTo ?? 'quest') : drafts[viewing.record.testId] ? openStage(viewing.record.testId) : tryAgain())}
             seeded={!!viewing.record.quest && garden().seeded.has(viewing.record.attemptId)}
-            mainLabel={viewing.record.quest && fromList ? 'Back to my list' : undefined}
+            mainLabel={viewing.record.quest && returnTo ? RETURN[returnTo] : undefined}
             practised={listAttempts(store, player.profileId).filter((x) => x.record.sourceAttemptId === viewing.record.attemptId)}
             onOpen={showRound}
             onPractise={(id) => practiseFrom(lessons.find((l) => l.id === id))}
@@ -522,13 +581,37 @@ export function App() {
           <History
             list={listAttempts(store, player.profileId)}
             onOpen={(i) => {
-              setFromList(false)
+              setReturnTo(null)
               setViewing(listAttempts(store, player.profileId)[i])
               setScreen('results')
             }}
-            onHome={() => setScreen('garden')}
+            onHome={() => setScreen(inHub ? 'hub' : 'garden')}
+            homeLabel={inHub ? 'Parent Hub' : undefined}
           />
         )}
+        {screen === 'hub' && <HubMenu player={player} onSection={(s) => setScreen(SECTION[s])} onBack={hubBack} />}
+        {screen === 'overview' && player && (
+          <Overview
+            today={today()}
+            recent={records().slice(0, 5)}
+            garden={garden()}
+            onOpen={(id) => showRound(id, 'overview')}
+            onHub={() => setScreen('hub')}
+          />
+        )}
+        {screen === 'plan' && player && (
+          <ReviewPlan
+            queue={reviewQueue(records(), reviews(), Date.now())}
+            records={records()}
+            reviews={reviews()}
+            progress={progress()}
+            now={Date.now()}
+            onOpen={(id) => showRound(id, 'plan')}
+            onHub={() => setScreen('hub')}
+          />
+        )}
+        {screen === 'settings' && <SettingsScreen settings={settings} onChange={changeSettings} onHub={() => setScreen('hub')} />}
+        {screen === 'about' && <About onHub={() => setScreen('hub')} />}
       </main>
 
       {menu === 'check' && player && draft && (
@@ -569,6 +652,10 @@ export function App() {
             <Icon name="edit" />
             <span>Change my name or buddy</span>
           </button>
+          <button type="button" className="person" onClick={openGate}>
+            <Icon name="shield" />
+            <span>For parents</span>
+          </button>
         </Dialog>
       )}
       {menu === 'edit' && player && (
@@ -585,14 +672,16 @@ export function App() {
           />
         </Dialog>
       )}
-      {menu === 'parents' && (
-        <Dialog title="For parents" onClose={() => setMenu(null)}>
-          <p>Your child picks their player, then chooses a game or a practice test. There are four games and three practice tests: Mock Test 1, Mock Test 2 and the Science Mini Test.</p>
-          <p>Work is saved in this browser on this device. Use the same web address each time.</p>
-          <p>Safari may clear saved work if this site is not opened for 7 days.</p>
-          <p>Choosing a player is not a password. Anyone using this device can open any player.</p>
-          <p>Only a name and a buddy picture are kept. Nothing is sent off this device.</p>
-        </Dialog>
+      {menu === 'gate' && (
+        <Gate
+          onClose={() => setMenu(null)}
+          onPass={() => {
+            stopAudio()
+            setMenu(null)
+            setInHub(true)
+            setScreen('hub')
+          }}
+        />
       )}
     </>
   )

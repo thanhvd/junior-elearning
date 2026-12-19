@@ -233,7 +233,8 @@ test('3.1, 4.1, 5.1: finish Science and Speaking, look at Try It Out, then My re
   await expect(page.getByText(/Wood · block and spoon/)).toBeVisible()
   await button(page, 'Map').click()
 
-  // My results: the Quest filter, a quest row back to the map, and no quest rows under Tests.
+  // My results (from the Garden): the Quest filter, a quest row back to the map, and no quest rows under Tests.
+  await button(page, 'Garden').click()
   await button(page, 'My results').click()
   await page.getByRole('button', { name: 'Quest', exact: true }).click()
   await expect(page.locator('.round')).toHaveCount(2)

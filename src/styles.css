@@ -213,6 +213,7 @@ dialog::backdrop { background: #183a5380; }
 }
 @media (max-width: 479px) { .brand-name, .profile .ic { display: none; } .profile { max-width: 62vw; padding-right: 16px; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+html[data-motion="reduce"] * { transition: none !important; animation: none !important; }
 .clock { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 14px; background: #e5f3ff; font-variant-numeric: tabular-nums; }
 .clock-low { background: #ffe3d6; color: var(--warn); }
 .track-time { font-variant-numeric: tabular-nums; color: var(--soft); }
@@ -272,3 +273,23 @@ dialog:has(.big-picture) { width: min(96vw, 960px); }
 .report-row small { color: var(--soft); font-size: 15px; }
 .report-counts { font-weight: 800; }
 .report-counts span { white-space: nowrap; }
+
+/* Text size (p5-today-parent-hub D6): zoom scales text, buttons and pictures alike. Viewport units are divided back so nothing gets wider than the screen. */
+html { --z: 1; }
+html[data-text="large"] { --z: 1.15; }
+html[data-text="xlarge"] { --z: 1.3; }
+body { zoom: var(--z); min-height: calc(100svh / var(--z)); }
+dialog { width: min(calc(92vw / var(--z)), 520px); max-height: calc(100svh / var(--z) - 32px); }
+dialog:has(.big-picture) { width: min(calc(96vw / var(--z)), 960px); }
+.profile { max-width: calc(46vw / var(--z)); }
+@media (max-width: 479px) { .profile { max-width: calc(62vw / var(--z)); } }
+
+/* Today */
+.today { background: #fffbea; border-radius: 24px; padding: 20px; }
+.today .banner { background: #fff; }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+button { overflow-wrap: normal; }
+@media (max-width: 479px) {
+  .today { padding: 14px; margin-inline: -8px; }
+  .today .banner { padding: 14px; }
+}

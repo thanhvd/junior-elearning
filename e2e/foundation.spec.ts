@@ -58,25 +58,25 @@ test('switching players keeps each child’s work apart; renaming keeps the work
   await page.getByRole('button', { name: 'Start', exact: true }).click()
   await page.getByRole('button', { name: 'Dev: fill' }).click()
   await page.getByRole('button', { name: 'Home' }).click()
-  await expect(page.getByText('1/15')).toBeVisible()
+  await expect(page.getByText('1/15', { exact: true })).toBeVisible()
 
   await page.getByRole('button', { name: 'Mây' }).click()
   await page.getByRole('button', { name: 'Add a player' }).click()
   await addPlayer(page, 'Nắng', 'Panda')
-  await expect(page.getByText('0/15')).toBeVisible()
+  await expect(page.getByText('0/15', { exact: true })).toBeVisible()
   await expect(page.getByRole('button', { name: 'Start', exact: true })).toBeVisible()
 
   await page.getByRole('button', { name: 'Nắng' }).click()
   await page.getByRole('button', { name: 'Switch player' }).click()
   await page.getByRole('button', { name: 'Mây' }).click()
-  await expect(page.getByText('1/15')).toBeVisible()
+  await expect(page.getByText('1/15', { exact: true })).toBeVisible()
 
   await page.getByRole('button', { name: 'Mây' }).click()
   await page.getByRole('button', { name: 'Change my name or buddy' }).click()
   await page.getByLabel('What’s your name?').fill('Mây Mây')
   await page.getByRole('button', { name: 'Save' }).click()
   await expect(page.getByRole('heading', { name: 'Hi, Mây Mây!' })).toBeVisible()
-  await expect(page.getByText('1/15')).toBeVisible()
+  await expect(page.getByText('1/15', { exact: true })).toBeVisible()
 })
 
 test('Start, stage cards, Continue and reload all open the right place', async ({ page }) => {
@@ -93,7 +93,7 @@ test('Start, stage cards, Continue and reload all open the right place', async (
   expect(attemptId).toMatch(/^[0-9a-f]{32}$/)
 
   await page.getByRole('button', { name: 'Home' }).click()
-  await expect(page.getByText('2/15')).toBeVisible()
+  await expect(page.getByText('2/15', { exact: true })).toBeVisible()
   await page.getByRole('button', { name: /Listen and Match/ }).click()
   await expect(page.getByRole('button', { name: 'Question 3' })).toHaveAttribute('aria-current', 'step')
 
@@ -101,7 +101,7 @@ test('Start, stage cards, Continue and reload all open the right place', async (
   await page.getByRole('button', { name: /Spell the Word/ }).click()
   await page.reload()
   await page.getByRole('button', { name: 'Mây' }).click()
-  await page.getByRole('button', { name: 'Continue' }).click()
+  await page.locator('.banner', { hasText: 'My progress' }).getByRole('button', { name: 'Continue' }).click()
   await expect(page.getByRole('heading', { name: 'Spell the Word' })).toBeVisible()
   expect((await draftOf(page)).attemptId).toBe(attemptId)
 })
@@ -118,7 +118,7 @@ test('P15 keeps playing when the browser refuses to save', async ({ page }) => {
   await page.getByRole('button', { name: 'Start', exact: true }).click()
   await page.getByRole('button', { name: 'Dev: fill' }).click()
   await page.getByRole('button', { name: 'Home' }).click()
-  await expect(page.getByText('1/15')).toBeVisible()
+  await expect(page.getByText('1/15', { exact: true })).toBeVisible()
 })
 
 test('P16 a second tab cannot overwrite newer work', async ({ page, context }) => {
@@ -128,7 +128,7 @@ test('P16 a second tab cannot overwrite newer work', async ({ page, context }) =
   const other = await context.newPage()
   await other.goto('/?dev')
   await other.getByRole('button', { name: 'Mây' }).click()
-  await other.getByRole('button', { name: 'Continue' }).click()
+  await other.locator('.banner', { hasText: 'My progress' }).getByRole('button', { name: 'Continue' }).click()
   await other.getByRole('button', { name: 'Dev: fill' }).click()
 
   await expect(page.getByText('This page is out of date. Reload to keep going.')).toBeVisible()
@@ -154,7 +154,7 @@ test('a damaged saved draft is kept aside and the garden still opens', async ({ 
 
 test('dialogs close with Escape and buttons work from the keyboard', async ({ page }) => {
   await page.getByRole('button', { name: 'For parents' }).click()
-  await expect(page.getByRole('dialog', { name: 'For parents' })).toBeVisible()
+  await expect(page.getByRole('dialog', { name: 'A quick grown-up check' })).toBeVisible()
   await page.keyboard.press('Escape')
   await expect(page.getByRole('dialog')).toHaveCount(0)
 

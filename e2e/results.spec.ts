@@ -78,8 +78,8 @@ async function reviewScript(page: Page) {
 test.describe('Check your answers', () => {
   test('lists each game, counts what is skipped, and goes back to a game', async ({ page }) => {
     await reviewScript(page)
-    await expect(page.getByText('7/15')).toBeVisible()
-    await expect(page.getByRole('button', { name: 'Continue' })).toBeVisible()
+    await expect(page.getByText('7/15', { exact: true })).toBeVisible()
+    await expect(page.locator('.banner', { hasText: 'My progress' }).getByRole('button', { name: 'Continue' })).toBeVisible()
     await review(page)
     for (const [title, n] of [['Listen and Match', '1/5'], ['Listen and Colour', '1/5'], ['Spell the Word', '1/1'], ['Label the Plant', '4/4']])
       await expect(dialog(page).getByRole('button', { name: new RegExp(title) })).toContainText(n)
@@ -95,7 +95,7 @@ test.describe('Check your answers', () => {
 
   test('with all 15 done, the main button reviews, and nothing is sent until Finish', async ({ page }) => {
     await seeded(page, allRight)
-    await expect(page.getByText('15/15')).toBeVisible()
+    await expect(page.getByText('15/15', { exact: true })).toBeVisible()
     await review(page)
     await expect(dialog(page)).toContainText('All done! Ready to finish?')
     await dialog(page).getByRole('button', { name: 'Back' }).click()
@@ -209,7 +209,7 @@ test.describe('saving a round', () => {
     await page.reload()
     await page.getByRole('button', { name: 'Mây' }).click()
     await expect(page.getByRole('button', { name: 'Start', exact: true })).toBeVisible()
-    await expect(page.getByText('0/15')).toBeVisible()
+    await expect(page.getByText('0/15', { exact: true })).toBeVisible()
     await page.getByRole('button', { name: 'My results' }).click()
     await expect(page.locator('.round')).toHaveCount(1)
   })

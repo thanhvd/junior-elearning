@@ -28,8 +28,16 @@ export function ReviewList(props: {
   onResult: (attemptId: string) => void
   onMap: () => void
   onPractice: () => void
+  /** Opened from a step of Today's plan: that card opens straight away, and leaving it calls onClose (D3). */
+  initial?: { group: ReviewGroup; itemId: string } | null
+  onClose?: () => void
 }) {
-  const [open, setOpen] = useState<{ row: QueueRow; card: Card } | null>(null)
+  const [open, setOpen] = useState<{ row: QueueRow; card: Card } | null>(() => {
+    const row = props.initial && props.queue[props.initial.group].find((r) => r.itemId === props.initial!.itemId)
+    const card = row && reviewCard(row.source, row.itemId, questBanks)
+    return row && card && !('error' in card) ? { row, card } : null
+  })
+  const fromToday = useRef(!!open)
   const [notice, setNotice] = useState<string[]>([])
   const cards = new Map<QueueRow, ReviewCard>()
   const cardOf = (row: QueueRow) => cards.get(row) ?? cards.set(row, reviewCard(row.source, row.itemId, questBanks)).get(row)!
@@ -43,7 +51,7 @@ export function ReviewList(props: {
         reviews={props.reviews}
         onSave={props.onSave}
         onResult={() => props.onResult(open.row.source.attemptId)}
-        onBack={(lines = []) => (setNotice(lines), setOpen(null))}
+        onBack={(lines = []) => (fromToday.current && props.onClose ? props.onClose() : (setNotice(lines), setOpen(null)))}
       />
     )
   return (

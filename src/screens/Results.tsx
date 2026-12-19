@@ -234,18 +234,25 @@ export function Results(props: {
 const FILTERS = ['All', 'Tests', 'Speaking', 'English', 'Science', 'Quest'] as const
 type Filter = (typeof FILTERS)[number]
 const area = (r: AttemptRecord) => lessons.find((l) => l.id === r.lessonId)?.area
-const shows = (f: Filter, r: AttemptRecord) =>
+const showsKind = (f: Filter, r: AttemptRecord) =>
   f === 'All' ? true : f === 'Quest' ? !!r.quest : f === 'Tests' ? !r.cards && !r.quest : !!r.cards && area(r) === f.toLowerCase()
 const RATED = ['own', 'help', 'practice']
+/** Day filter (p5-today-parent-hub D5), by this device's clock and the time the round was finished. */
+const DAYS = ['All time', 'Last 7 days', 'Today'] as const
+type Days = (typeof DAYS)[number]
+const since = (d: Days, now: number) => (d === 'All time' ? -Infinity : new Date(now).setHours(0, 0, 0, 0) - (d === 'Today' ? 0 : 6 * 86_400_000))
 
-export function History(props: { list: Listed[]; onOpen: (i: number) => void; onHome: () => void }) {
+export function History(props: { list: Listed[]; onOpen: (i: number) => void; onHome: () => void; homeLabel?: string }) {
   const [filter, setFilter] = useState<Filter>('All')
+  const [days, setDays] = useState<Days>('All time')
+  const from = since(days, Date.now())
+  const shows = (f: Filter, r: AttemptRecord) => r.submittedAt >= from && showsKind(f, r)
   return (
     <section className="card stack">
       <div className="between">
         <h2>My results</h2>
         <button type="button" onClick={props.onHome}>
-          <Icon name="home" /> Home
+          <Icon name={props.homeLabel ? 'back' : 'home'} /> {props.homeLabel ?? 'Home'}
         </button>
       </div>
       {props.list.length === 0 && <p>No scores yet. Finish a round to see your score here.</p>}
@@ -254,6 +261,15 @@ export function History(props: { list: Listed[]; onOpen: (i: number) => void; on
           {FILTERS.map((f) => (
             <button key={f} type="button" className="chip" aria-pressed={filter === f} onClick={() => setFilter(f)}>
               {f}
+            </button>
+          ))}
+        </div>
+      )}
+      {props.list.length > 0 && (
+        <div className="filters" role="group" aria-label="When">
+          {DAYS.map((d) => (
+            <button key={d} type="button" className="chip" aria-pressed={days === d} onClick={() => setDays(d)}>
+              {d}
             </button>
           ))}
         </div>

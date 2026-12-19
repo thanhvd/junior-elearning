@@ -28,11 +28,9 @@ export function QuestMap(props: {
   broken: boolean
   onStart: () => void
   onStage: (stage: number) => void
-  onHistory: () => void
   onHome: () => void
   onReview: () => void
   onGarden: () => void
-  onReport: () => void
   /** attemptIds of stage records that gave a seed (rewards.ts). */
   seeded: Set<string>
 }) {
@@ -51,14 +49,8 @@ export function QuestMap(props: {
           <button type="button" onClick={props.onReview}>
             <Icon name="undo" /> My review list
           </button>
-          <button type="button" onClick={props.onHistory}>
-            <Icon name="clock" /> My results
-          </button>
           <button type="button" onClick={props.onGarden}>
             <Icon name="leaf" /> My garden
-          </button>
-          <button type="button" onClick={props.onReport}>
-            <Icon name="chart" /> Report
           </button>
           <button type="button" className="ghost" onClick={props.onHome}>
             <Icon name="home" /> Garden

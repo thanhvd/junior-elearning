@@ -164,7 +164,7 @@ test.describe('Listen and Match', () => {
     await expect(status(page)).toHaveText('You picked Anna.')
     await page.reload()
     await page.getByRole('button', { name: 'Mây' }).click()
-    await page.getByRole('button', { name: 'Continue' }).click()
+    await page.locator('.banner', { hasText: 'My progress' }).getByRole('button', { name: 'Continue' }).click()
     expect(await answers(page)).toEqual({})
     await expect(page.getByRole('button', { name: 'Anna' })).toHaveAttribute('aria-pressed', 'false')
   })
@@ -277,5 +277,5 @@ test('all 15 items can be done with taps alone, and a game works from the keyboa
     await page.keyboard.press('Space')
   }
   await page.getByRole('button', { name: 'Home' }).click()
-  await expect(page.getByText('15/15')).toBeVisible()
+  await expect(page.getByText('15/15', { exact: true })).toBeVisible()
 })
