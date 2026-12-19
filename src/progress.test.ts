@@ -27,7 +27,7 @@ describe('progressOf (1.1)', () => {
     const r = p([])
     for (const a of ['speaking', 'english', 'science'] as const)
       expect(r.areas[a]).toEqual({ seen: { done: 0, total: total(a) }, firstTry: { done: 0, total: 0 }, corrected: 0, ownSelf: { done: 0, total: 0 }, ownParent: { done: 0, total: 0 } })
-    expect(total('speaking') + total('english') + total('science')).toBe(624)
+    expect(total('speaking') + total('english') + total('science')).toBe(625)
     expect([r.toPractise, r.notChecked, r.seeds]).toEqual([[], [], 0])
   })
 

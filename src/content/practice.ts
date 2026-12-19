@@ -146,10 +146,17 @@ add({ id: 'P4', area: 'speaking', topic: 'Ask and Answer', title: 'Questions and
   speaking.patterns.map((x, i) => oral(`P4-${pad(i + 1)}`, P('4 · Ask and answer', x.line), [`P4-${pad(i + 1)}`, ...(x.image ? [x.image] : [])], {
     prompt: x.q, ...(x.image && { image: entry(x.image).image }), example: x.a, criterion: criterion.qa,
   })))
-add({ id: 'P4R', area: 'speaking', topic: 'Ask and Answer', title: 'Play together', instruction: 'Play with a friend.' },
-  speaking.activities.map((x) => x.a
+// P4R-05 (p6-inventory-compat): the "animal" turn of "Make your own questions. Change the food, action, animal or object.
+// Practise both yes and no answers.", as the PHASE-3 prototype splits it; its example is the source's animal row of Ask and answer.
+const animalRow = speaking.patterns.findIndex((p) => p.q === 'Is it a cow?')
+add({ id: 'P4R', area: 'speaking', topic: 'Ask and Answer', title: 'Play together', instruction: 'Play with a friend.' }, [
+  ...speaking.activities.map((x) => x.a
     ? oral(x.id, P(x.where), [x.id], { prompt: x.q, example: x.a, criterion: criterion.qa })
-    : listenFor(x.id, P(x.where), x.q, [x.id], speaking.patterns.map((p) => p.q))))
+    : listenFor(x.id, P(x.where), x.q, [x.id], speaking.patterns.map((p) => p.q))),
+  oral('P4R-05', P('4 · Ask and answer', speaking.patterns[animalRow].line), [`P4-${pad(animalRow + 1)}`], {
+    prompt: 'Ask a new question about an animal.', example: `${speaking.patterns[animalRow].q} ${speaking.patterns[animalRow].a}`, criterion: criterion.qa,
+  }),
+])
 add({ id: 'P5B', area: 'speaking', topic: 'Phonics', title: 'First sounds', instruction: 'Say the words.' },
   speaking.sounds.map((x, i) => oral(`P5B-${pad(i + 1)}`, P('5 · Say the words clearly', x.letter), [`P5B-${pad(i + 1)}`, ...x.words], {
     prompt: 'Say each word, then say another word from the same group.', big: x.letter, image: x.words.map((w) => entry(w).image),

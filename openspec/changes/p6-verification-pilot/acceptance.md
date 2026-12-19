@@ -72,7 +72,7 @@
 | Mục | Trạng thái | Evidence |
 |---|---|---|
 | Mapping với source thật chốt; không đổi học liệu/tài liệu Phase 1–5 (checksum `release-check`) | | |
-| Mọi item Speaking có mode + sourceRef, 320 baseline đối chiếu (319 + P4R-05); auto chỉ cho tập nghiệm thu | | |
+| Mọi item Speaking có mode + sourceRef, 320 baseline đối chiếu (320 item, P4R-05 thêm ở 6.0); auto chỉ cho tập nghiệm thu | | |
 | Luồng thật record → transcribe → evaluate → feedback → save theo hồ sơ; không mock transcript trong release | | |
 | Regression: manual mode, ba đề, Garden Quest, export/import, lịch ôn, Parent Hub | | |
 | Privacy, integrity, audio lifecycle đạt; không blocker/critical; không major trên phạm vi bật | | |

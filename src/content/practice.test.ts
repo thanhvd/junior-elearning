@@ -179,6 +179,15 @@ describe('practice cards (4.1)', () => {
     expect(oral('P2N-13').example).toBe('Thirteen.')
   })
 
+  it('ends Play together with P4R-05, the animal turn, built from the cow row of Ask and answer, without a picture', () => {
+    expect(lesson('P4R').cards.map((c) => c.id)).toEqual(['P4R-01', 'P4R-02', 'P4R-03', 'P4R-04', 'P4R-05'])
+    expect(oral('P4R-05')).toEqual({
+      id: 'P4R-05', kind: 'oral', source: { doc: 'P', where: '4 · Ask and answer', question: '2' }, bank: ['P4-03'],
+      prompt: 'Ask a new question about an animal.', example: 'Is it a cow? Yes, it is. / No, it isn’t.', criterion: 'Answers in a sentence like the example.',
+    })
+    expect(oral('P4R-04').prompt).toBe('Make your own questions. Change the food, action, animal or object. Practise both yes and no answers.')
+  })
+
   it('keeps two mice apart: Animals and School', () => {
     const a = speaking.groups[0].entries.find((e) => e.text === 'mouse')!
     const s = speaking.groups[8].entries.find((e) => e.text === 'mouse')!
@@ -216,20 +225,20 @@ describe('practice cards (4.1)', () => {
 describe('practice catalogue matrix (4.2)', () => {
   const MATRIX: Record<string, number> = {
     P1: 6, P2C: 11, P2N: 20, P2T: 4, PW01: 19, PW02: 12, PW03: 7, PW04: 23, PW05: 30, PW06: 18, PW07: 18, PW08: 12, PW09: 18, PW10: 20, PW11: 15, PW12: 15,
-    P3: 7, P4: 17, P4R: 4, P5B: 4, P5M: 8, P5W: 7, P5D: 4, P6: 5, PC1: 5, PC2: 5, PC3: 5,
+    P3: 7, P4: 17, P4R: 5, P5B: 4, P5M: 8, P5W: 7, P5D: 4, P6: 5, PC1: 5, PC2: 5, PC3: 5,
     EV1: 19, EV2: 22, EV3: 21, EV4: 15, EA: 8, EU: 10, E1: 10, E2: 10, E3: 12, E4: 9, E5: 5, E6: 10, E7: 7, E8: 10, E9: 6,
     S1A: 12, S1B: 6, S1C: 6, S1D: 4, S1E: 3, S2A: 7, S2B: 9, S2C: 4, S2D: 7, S2E: 5, S3A: 29, S3B: 9, S3C: 7, S3D: 8, S3E: 3, S3F: 7, S3G: 5,
   }
   const count = (pred: (c: PracticeCard, l: Lesson) => boolean) => lessons.reduce((n, l) => n + l.cards.filter((c) => pred(c, l)).length, 0)
 
-  it('has 59 lessons with the card counts of design D4: 624 cards, 162 closed, 462 spoken', () => {
+  it('has 59 lessons with the card counts of design D4: 625 cards, 162 closed, 463 spoken', () => {
     expect(Object.fromEntries(lessons.map((l) => [l.id, l.cards.length]))).toEqual(MATRIX)
     expect(lessons.map((l) => l.area).reduce((o, a) => ({ ...o, [a]: (o[a] ?? 0) + 1 }), {} as Record<string, number>)).toEqual({ speaking: 27, english: 15, science: 17 })
-    expect(count(() => true)).toBe(624)
-    expect(['speaking', 'english', 'science'].map((a) => count((_, l) => l.area === a))).toEqual([319, 174, 131])
+    expect(count(() => true)).toBe(625)
+    expect(['speaking', 'english', 'science'].map((a) => count((_, l) => l.area === a))).toEqual([320, 174, 131])
     expect(count((c) => c.kind === 'closed')).toBe(162)
     expect(['english', 'science'].map((a) => count((c, l) => c.kind === 'closed' && l.area === a))).toEqual([87, 75])
-    expect(count((c) => c.kind === 'oral')).toBe(462)
+    expect(count((c) => c.kind === 'oral')).toBe(463)
     expect(lessons.map((l) => l.id)).not.toContain('EM')
   })
 
@@ -250,7 +259,7 @@ describe('practice catalogue matrix (4.2)', () => {
 
   it('builds a round as content with the bank version, or null', () => {
     const r = practiceRound('practice-PW01-r2')!
-    expect(r).toMatchObject({ lessonId: 'PW01', round: 2, title: 'Animals', contentVersion: 'practice-1', groups: [] })
+    expect(r).toMatchObject({ lessonId: 'PW01', round: 2, title: 'Animals', contentVersion: 'practice-2', groups: [] })
     expect(r.cards.map((c) => c.id)).toEqual(['PW01-07', 'PW01-08', 'PW01-09', 'PW01-10', 'PW01-11', 'PW01-12'])
     expect(practiceRound('practice-E1-r2')!.groups.map((g) => g.id)).toEqual(['g:E1-06', 'g:E1-07', 'g:E1-08', 'g:E1-09', 'g:E1-10'])
     expect([practiceRound('practice-XX-r9'), practiceRound('practice-PW01-r9'), practiceRound('practice-PW01-r0'), practiceRound('PW01-r1')]).toEqual([null, null, null, null])
@@ -350,6 +359,6 @@ describe('test → practice links (p3-progress-links 4.1, 5.1)', () => {
     expect(links(testLinks, [{ term: 'pond', from: 'M2.R6' }, { term: 'pond', from: 'M2.R6' }])).toMatch('"pond" (M2.R6): duplicate')
   })
   it('makes no new cards from the table', () => {
-    expect(lessons.flatMap((l) => l.cards)).toHaveLength(624)
+    expect(lessons.flatMap((l) => l.cards)).toHaveLength(625)
   })
 })

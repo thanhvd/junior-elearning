@@ -2,8 +2,8 @@
 
 ## Context
 
-- Bank Speaking `src/content/practice/speaking.json` (`contentVersion: practice-1`): `about` (P1, q/a), `colours` (P2C text+hex), `numbers` (1–20), `yourTurn` (P2T), `groups` (PW01–12, entries text+image), `describe` (P3-01..04 label, P3-02 có `example` "It’s a chair. It’s blue."), `pointTo` (P3-05..07 gia đình/quần áo/phòng), `patterns` (P4, q/a, có `image` trỏ entry PW), `activities` (P4R), `sounds` (P5B chữ cái + từ PW), `plurals` (P5M one/many), `positions` (P5W cụm giới từ), `compare` (P5D, a có câu hoặc `listen`), `pictures` (P6 A–D, `example` hai câu), `newPicture` (P6-05), `starters`. Science `science.json`: `parentCheck` (PC1–3, q + `refs` tới `remember`/`facts`/`exercises`).
-- Inventory 6.0: 319 item, chênh P4R-05. Harness 6.1 lưu transcript của fixture tổng hợp (dev/held-out).
+- Bank Speaking `src/content/practice/speaking.json` (`contentVersion: practice-2`): `about` (P1, q/a), `colours` (P2C text+hex), `numbers` (1–20), `yourTurn` (P2T), `groups` (PW01–12, entries text+image), `describe` (P3-01..04 label, P3-02 có `example` "It’s a chair. It’s blue."), `pointTo` (P3-05..07 gia đình/quần áo/phòng), `patterns` (P4, q/a, có `image` trỏ entry PW), `activities` (P4R), `sounds` (P5B chữ cái + từ PW), `plurals` (P5M one/many), `positions` (P5W cụm giới từ), `compare` (P5D, a có câu hoặc `listen`), `pictures` (P6 A–D, `example` hai câu), `newPicture` (P6-05), `starters`. Science `science.json`: `parentCheck` (PC1–3, q + `refs` tới `remember`/`facts`/`exercises`).
+- Inventory 6.0: 320 item = baseline §4.1 (P4R-05 thêm ở 6.0, `baselineDiff()` rỗng). Harness 6.1 lưu transcript của fixture tổng hợp (dev/held-out).
 
 ## Goals / Non-Goals
 
@@ -39,7 +39,7 @@ Mỗi alias/câu tương đương có lý do (`sourceRef` hoặc ghi chú duyệ
 | P3-01..04 | `picture-facts` (tên auto + màu) | tên = `label`; màu chỉ có trong dữ liệu cho P3-02 (blue) → P3-01/03/04 phần màu language-only cho tới khi chủ dự án thêm màu từ nguồn (mục "Cần duyệt"); thiếu màu → partial chỉ khi màu có trong dữ liệu |
 | P3-05..07 | `manual-context` / language-only | gia đình, quần áo, phòng thật |
 | P4 (17) | `closed-polarity` khi có `image` (khóa yes/no từ `entry(image).text` so với vật hỏi), `exact-concept` khi câu hỏi "What's this?" có ảnh, `personal-pattern` language-only cho câu hỏi về bé | không ảnh + "What are these?" → language-only |
-| P4R (4) | P4R-01 `role-turn` language-only ("Yes, please." / "No, thank you."), P4R-02 `manual-context` (mime), P4R-03 language-only, P4R-04 manual | P4R-05 không có trong app (inventory D3) |
+| P4R (5) | P4R-01 `role-turn` language-only ("Yes, please." / "No, thank you."), P4R-02 `manual-context` (mime), P4R-03 language-only, P4R-04 manual | P4R-05 (thêm ở 6.0: "Ask a new question about an animal.", mẫu "Is it a cow? Yes, it is. / No, it isn’t.", không tranh): chọn kind ở change này (gợi ý language-only, câu hỏi tự đặt nên không có khóa nội dung) |
 | P5B (4) | `concept-set` / auto cho các từ đã liệt kê | đếm từ đích khác nhau; "another word" → language-only; **không** xác minh âm đầu (§4.1) |
 | P5M (8) | `exact-concept` (dạng số nhiều) / auto | khóa = `many`; "two feet"/"feet" đúng; "two foots" → candidate retry chỉ khi policy cho phép, nếu không thì uncertain (B05) |
 | P5W (7) | `ordered-slots` / language-only | cục tẩy thật: micro không thấy vị trí (B09); chỉ kiểm cụm giới từ khớp `positions[i]` như luyện ngôn ngữ |
