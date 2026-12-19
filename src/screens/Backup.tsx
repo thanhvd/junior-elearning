@@ -48,7 +48,7 @@ export function BackupScreen(props: { store: Store; player: Profile | null; prof
     setPlan(null)
     setMessage(null)
     if (!file) return
-    const result = file.size > MAX_BYTES ? { error: ERRORS.big } : await checkBackup(await file.text(), props.profiles, (id) => store.keys(`${id}:`).length > 0)
+    const result = file.size > MAX_BYTES ? { error: ERRORS.big } : await checkBackup(await file.text().catch(() => ''), props.profiles, (id) => store.keys(`${id}:`).length > 0)
     if (mine !== ticket.current) return
     if ('error' in result) return setMessage({ text: result.error, error: true })
     setPlan(result.ok)

@@ -26,4 +26,4 @@ Ghi chú giao diện (từ `p5-visual-shell`/`p5-visual-screens`): mục "Backup
 
 ## 5. Thủ công, không chặn
 
-- [ ] 5.1 **Thủ công, không chặn:** trên iPhone Safari thật: xuất "family", kiểm tệp xuất hiện trong Files; khôi phục tệp đó trên trình duyệt thứ hai (hoặc app thêm ra màn hình chính) và so số lượt, mở lại một bài dở; ghi vào `acceptance.md` của `p5-release-gate` (Data confidence)
+- [ ] 5.1 **Thủ công, không chặn (chuyển sang danh sách nghiệm thu của `p5-release-gate` khi verify):** trên iPhone Safari thật: xuất "family", kiểm tệp xuất hiện trong Files; khôi phục tệp đó trên trình duyệt thứ hai (hoặc app thêm ra màn hình chính) và so số lượt, mở lại một bài dở; ghi vào `acceptance.md` của `p5-release-gate` (Data confidence)

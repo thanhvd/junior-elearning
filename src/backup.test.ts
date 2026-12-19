@@ -1,5 +1,6 @@
-import { describe, expect, it } from 'vitest'
-import { applyRestore, canonical, checkBackup, checksum, copyName, ERRORS, exportBackup, MAX_BYTES, type BackupFile, type Plan } from './backup.ts'
+import { createHash } from 'node:crypto'
+import { describe, expect, it, vi } from 'vitest'
+import { applyRestore, canonical, checkBackup, checksum, copyName, ERRORS, exportBackup, MAX_BYTES, sha256, type BackupFile, type Plan } from './backup.ts'
 import { fakeBackend } from './fake-backend.ts'
 import { NAME_MAX, type Profile } from './profiles.ts'
 import { createStore, PREFIX } from './storage.ts'
@@ -260,5 +261,99 @@ describe('restore', () => {
     s.discard([`${MAY}:draft:tmp`])
     expect([...b.data.keys()]).toEqual(keys)
     expect(s.read(`${MAY}:draft:tmp`)).toBeNull()
+  })
+})
+
+describe('found in verify', () => {
+  it('plain-JS SHA-256 matches Web Crypto, so plain http (no crypto.subtle) still exports and restores', async () => {
+    for (const text of ['', 'abc', 'a'.repeat(55), 'a'.repeat(56), 'a'.repeat(63), 'a'.repeat(64), 'Mây và Nắng 🌱'.repeat(100)]) {
+      const bytes = new TextEncoder().encode(text)
+      expect(Buffer.from(sha256(bytes)).toString('hex')).toBe(createHash('sha256').update(bytes).digest('hex'))
+    }
+    const { s } = family()
+    const withCrypto = JSON.stringify(await exportBackup(s, 'family', [MAY, NANG], T0))
+    vi.stubGlobal('crypto', undefined)
+    try {
+      expect(JSON.stringify(await exportBackup(s, 'family', [MAY, NANG], T0))).toBe(withCrypto)
+      expect(await checkBackup(withCrypto, [])).toHaveProperty('ok')
+    } finally {
+      vi.unstubAllGlobals()
+    }
+  })
+
+  it('nesting too deep to check is refused with a message, never a silent failure', async () => {
+    const { s } = family()
+    const f = await exportBackup(s, 'family', [MAY, NANG], T0)
+    const deep = JSON.stringify(f).replace('"answers":{}', `"answers":{"x":${'['.repeat(200_000)}${']'.repeat(200_000)}}`)
+    expect(await checkBackup(deep, [])).toEqual({ error: ERRORS.notBackup })
+  })
+
+  it('refuses picture data, web addresses and records the app cannot read, even with a good checksum', async () => {
+    const { s } = family()
+    const { checksum: _, ...base } = await exportBackup(s, 'family', [MAY, NANG], T0)
+    const edit = async (fn: (r: Record<string, unknown>) => void) => {
+      const f = structuredClone(base)
+      fn(f.profiles[0].records['attempt:att-may-1'] as Record<string, unknown>)
+      return checkBackup(await sign(f), [])
+    }
+    const row = (image: string) => (r: Record<string, unknown>) => void (r.groups = [{ id: 'g', title: 'T', subject: 'english', rows: [{ image }] }])
+    for (const image of ['data:image/png;base64,iVBORw0KGgo=', 'https://example.com/x.png', '//example.com/x.png', ' javascript:alert(1)', 'abc;base64,AAAA'])
+      expect(await edit(row(image))).toEqual({ error: ERRORS.damaged })
+    expect(await edit(row('/content/mock-test-1/p1.jpg'))).toHaveProperty('ok')
+    expect(await edit((r) => void delete r.groups)).toEqual({ error: ERRORS.damaged })
+    expect(await edit((r) => void (r.answers = 'x'))).toEqual({ error: ERRORS.damaged })
+    const noAnswers = structuredClone(base)
+    delete (noAnswers.profiles[0].records['draft:mock-test-2'] as Record<string, unknown>).answers
+    expect(await checkBackup(await sign(noAnswers), [])).toEqual({ error: ERRORS.damaged })
+    // __proto__ and constructor never reach a key: the key pattern refuses them and JSON.parse keeps them as plain data
+    for (const key of ['__proto__', 'constructor', 'attempt:__proto__x/..', 'littleExplorer:p4:v1:x']) {
+      const f = structuredClone(base)
+      Object.defineProperty(f.profiles[0].records, key, { value: attempt(MAY, 'x'), enumerable: true })
+      expect(await checkBackup(await sign(f), [])).toEqual({ error: ERRORS.damaged })
+    }
+    expect(({} as Record<string, unknown>).profileId).toBeUndefined()
+  })
+
+  it('an unreadable key under the player id stops the restore, and is never deleted even if it cannot be set aside', async () => {
+    const { s } = family()
+    const plan = await ok(JSON.stringify(await exportBackup(s, 'player', [MAY], T0)))
+    const raw = '{not json'
+    const b2 = fakeBackend({ [PREFIX + `${MAY}:attempt:att-may-1`]: raw })
+    const set = b2.setItem
+    b2.setItem = (k, v) => {
+      if (k.includes('quarantine:')) throw new DOMException('quota', 'QuotaExceededError')
+      set(k, v)
+    }
+    expect(applyRestore(createStore(b2), plan)).toBe('failed')
+    expect([...b2.data.entries()]).toEqual([[PREFIX + `${MAY}:attempt:att-may-1`, raw]])
+  })
+
+  it('a key another tab writes during the restore is theirs: the restore fails and never removes it', async () => {
+    const { s } = family()
+    const plan = await ok(JSON.stringify(await exportBackup(s, 'player', [MAY], T0)))
+    const b2 = fakeBackend()
+    const s2 = createStore(b2)
+    const keys = Object.keys(plan.players[0].records).map((k) => `${PREFIX}${MAY}:${k}`)
+    const theirs = JSON.stringify({ v: 1, rev: 1, data: attempt(MAY, 'att-may-2', { score: { correct: 40, total: 48 } }) })
+    const set = b2.setItem
+    b2.setItem = (k, v) => {
+      set(k, v)
+      if (k === keys[0]) b2.data.set(keys[1], theirs) // tab B saves the next key first
+    }
+    expect(applyRestore(s2, plan)).toBe('failed')
+    expect([...b2.data.entries()]).toEqual([[keys[1], theirs]])
+  })
+
+  it('restoring the same file twice adds two copies and never changes the first', async () => {
+    const { b, s } = family()
+    const text = JSON.stringify(await exportBackup(s, 'player', [MAY], T0))
+    const before = [...b.data.entries()].filter(([k]) => !k.endsWith('profiles'))
+    for (let i = 0; i < 2; i++) expect(applyRestore(s, await ok(text, s.read<Profile[]>('profiles')!))).toBe('ok')
+    const list = s.read<Profile[]>('profiles')!
+    expect(list.map((p) => p.displayName)).toEqual(['Mây', 'Nắng', 'Mây (copy)', 'Mây (copy)'])
+    expect(new Set(list.map((p) => p.profileId)).size).toBe(4)
+    for (const [k, v] of before) expect(b.data.get(k)).toBe(v)
+    // contentVersion and the submitted answers come back as they were
+    expect(s.read<{ contentVersion: string }>(`${list[3].profileId}:attempt:att-may-1`)!.contentVersion).toBe('m1-v1')
   })
 })

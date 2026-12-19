@@ -239,3 +239,15 @@ test('U08: when the browser can’t save, "Save a backup file" downloads the wor
   await expect(notice).toBeVisible()
   await expect(page.getByText(/saved to this browser/i)).toHaveCount(0)
 })
+
+test('plain http without crypto.subtle (an iPad on `vite --host`): export and restore still work', async ({ page }) => {
+  await page.addInitScript(() => Object.defineProperty(Crypto.prototype, 'subtle', { get: () => undefined }))
+  await page.goto('/')
+  expect(await page.evaluate(() => typeof crypto.subtle)).toBe('undefined')
+  await newPlayer(page)
+  await openBackup(page)
+  const file = JSON.parse(await text(await save(page, 'Export this player')))
+  expect(file.checksum).toMatch(/^[0-9a-f]{64}$/)
+  await choose(page, 'backup.json', JSON.stringify(file))
+  await expect(preview(page)).toContainText('Will be added as a copy: Mây (copy)')
+})

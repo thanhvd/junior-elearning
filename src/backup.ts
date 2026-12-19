@@ -59,11 +59,55 @@ export function canonical(v: unknown): string {
 /** SHA-256 (hex) of the canonical file without its checksum. Finds a damaged or edited file; it is not a security signature. */
 export async function checksum(file: Omit<BackupFile, 'checksum'> | Record<string, unknown>): Promise<string> {
   const { checksum: _, ...rest } = file as Record<string, unknown>
-  const hash = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(canonical(rest)))
-  return Array.from(new Uint8Array(hash), (b) => b.toString(16).padStart(2, '0')).join('')
+  const bytes = new TextEncoder().encode(canonical(rest))
+  // Web Crypto is missing on plain http other than localhost (`vite --host` opened on an iPad): use the plain version there.
+  const hash = globalThis.crypto?.subtle ? new Uint8Array(await crypto.subtle.digest('SHA-256', bytes)) : sha256(bytes)
+  return Array.from(hash, (b) => b.toString(16).padStart(2, '0')).join('')
+}
+
+// prettier-ignore
+const K = [
+  0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5, 0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+  0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da, 0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+  0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85, 0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+  0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3, 0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2,
+]
+const ror = (x: number, n: number) => (x >>> n) | (x << (32 - n))
+
+/** SHA-256 (FIPS 180-4) in plain JS, for pages without `crypto.subtle`. Same result, slower (a 5 MB file takes well under a second). */
+export function sha256(data: Uint8Array): Uint8Array {
+  const n = (((data.length + 8) >> 6) + 1) << 6
+  const m = new Uint8Array(n)
+  m.set(data)
+  m[data.length] = 0x80
+  const v = new DataView(m.buffer)
+  v.setUint32(n - 8, Math.floor(data.length / 2 ** 29))
+  v.setUint32(n - 4, data.length * 8)
+  const h = Uint32Array.of(0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19)
+  const w = new Uint32Array(64)
+  for (let o = 0; o < n; o += 64) {
+    for (let i = 0; i < 16; i++) w[i] = v.getUint32(o + i * 4)
+    for (let i = 16; i < 64; i++) {
+      const x = w[i - 15], y = w[i - 2]
+      w[i] = w[i - 16] + (ror(x, 7) ^ ror(x, 18) ^ (x >>> 3)) + w[i - 7] + (ror(y, 17) ^ ror(y, 19) ^ (y >>> 10))
+    }
+    let [a, b, c, d, e, f, g, k] = h
+    for (let i = 0; i < 64; i++) {
+      const t1 = (k + (ror(e, 6) ^ ror(e, 11) ^ ror(e, 25)) + ((e & f) ^ (~e & g)) + K[i] + w[i]) | 0
+      const t2 = ((ror(a, 2) ^ ror(a, 13) ^ ror(a, 22)) + ((a & b) ^ (a & c) ^ (b & c))) | 0
+      ;[k, g, f, e, d, c, b, a] = [g, f, e, (d + t1) | 0, c, b, a, (t1 + t2) | 0]
+    }
+    ;[a, b, c, d, e, f, g, k].forEach((x, i) => (h[i] += x))
+  }
+  const out = new DataView(new ArrayBuffer(32))
+  h.forEach((x, i) => out.setUint32(i * 4, x))
+  return new Uint8Array(out.buffer)
 }
 
 const KIND = /^(draft|attempt|review):[A-Za-z0-9_-]{1,80}$/
+/** Picture data or a web address: records hold paths and words only, and nothing may make the app load from off the device. */
+const OFF_DEVICE = /^\s*((data|https?|ftp|file|blob|javascript|vbscript):|\/\/|\\\\)|;base64,/i
+const offDevice = (v: unknown): boolean => (typeof v === 'string' ? OFF_DEVICE.test(v) : !!v && typeof v === 'object' && Object.values(v).some(offDevice))
 const ID = /^[A-Za-z0-9_-]{6,64}$/
 
 /** The players' drafts, submitted records and reviews: never settings, quarantined copies or anything rebuilt (rewards, progress). */
@@ -105,10 +149,11 @@ const isNum = (v: unknown): v is number => typeof v === 'number' && Number.isFin
 
 /** Does one record have the shape the app reads? Its tail is the part of the key after `draft:` / `attempt:` / `review:`. */
 function recordOk(kind: string, tail: string, r: Record<string, unknown>): boolean {
-  if (kind === 'attempt') return r.attemptId === tail && isStr(r.testId) && isStr(r.contentVersion) && isNum(r.submittedAt) && isObj(r.score) && isNum(r.score.correct) && isNum(r.score.total)
+  if (kind === 'attempt')
+    return r.attemptId === tail && isStr(r.testId) && isStr(r.contentVersion) && isNum(r.submittedAt) && isObj(r.score) && isNum(r.score.correct) && isNum(r.score.total) && isObj(r.answers) && Array.isArray(r.groups)
   if (kind === 'review') return r.reviewId === tail && isStr(r.itemId) && isNum(r.at)
   // A round in progress, or a Garden Quest snapshot (draft:garden-quest, draft:garden-quest-{questId}).
-  return (isStr(r.attemptId) && isStr(r.testId) && isStr(r.status)) || (isStr(r.questId) && isObj(r.snapshot))
+  return (isStr(r.attemptId) && isStr(r.testId) && isStr(r.status) && isObj(r.answers)) || (isStr(r.questId) && isObj(r.snapshot))
 }
 
 /**
@@ -116,6 +161,14 @@ function recordOk(kind: string, tail: string, r: Record<string, unknown>): boole
  * `hasData`: is anything saved under this player id on this device (a player missing from an unreadable list)? Then it is a copy too.
  */
 export async function checkBackup(text: string, existing: Profile[], hasData: (profileId: string) => boolean = () => false): Promise<{ ok: Plan } | { error: string }> {
+  try {
+    return await check(text, existing, hasData)
+  } catch {
+    return { error: ERRORS.notBackup } // e.g. nesting too deep to read: never a silent failure
+  }
+}
+
+async function check(text: string, existing: Profile[], hasData: (profileId: string) => boolean): Promise<{ ok: Plan } | { error: string }> {
   if (text.length > MAX_BYTES) return { error: ERRORS.big }
   let f: unknown
   try {
@@ -140,7 +193,8 @@ export async function checkBackup(text: string, existing: Profile[], hasData: (p
       return { error: ERRORS.damaged }
     if (players.some((x) => x.profile.profileId === p.profileId)) return { error: ERRORS.twice }
     for (const [key, r] of Object.entries(entry.records)) {
-      if (!KIND.test(key) || !isObj(r) || r.profileId !== p.profileId || !recordOk(key.split(':')[0], key.slice(key.indexOf(':') + 1), r)) return { error: ERRORS.damaged }
+      if (!KIND.test(key) || !isObj(r) || r.profileId !== p.profileId || !recordOk(key.split(':')[0], key.slice(key.indexOf(':') + 1), r) || offDevice(r))
+        return { error: ERRORS.damaged }
     }
     // Only the fields a profile has: a name, a buddy, an id and when it was made.
     const profile: Profile = { profileId: p.profileId, displayName: name, normalizedName: normalizeName(name), avatarId: p.avatarId as AvatarId, createdAt: p.createdAt, version: 1 }
@@ -181,12 +235,16 @@ export function applyRestore(store: Store, plan: Plan): 'ok' | 'failed' {
   if (store.status().ephemeral || store.status().stale) return 'failed'
   const before = store.read<Profile[]>('profiles') ?? []
   const writes = plan.players.flatMap((p) => Object.entries(p.records).map(([k, data]) => [`${p.profile.profileId}:${k}`, data] as const))
-  // Never over anything: not a player in the list, not a key on the device (even one no player reads).
-  if (plan.players.some((p) => before.some((x) => x.profileId === p.profile.profileId)) || writes.some(([key]) => store.read(key) !== null)) return 'failed'
+  // Never over anything: not a player in the list, not any key under the player id, even an unreadable one no player reads
+  // (reading it would set it aside and report nothing there, and a later discard would then delete it).
+  if (plan.players.some((p) => before.some((x) => x.profileId === p.profile.profileId) || store.keys(`${p.profile.profileId}:`).length)) return 'failed'
+  // Reading each key marks it "not on the device" here, so another tab writing it meanwhile makes our write 'stale', never an overwrite.
+  if (writes.some(([key]) => store.read(key) !== null)) return 'failed'
   const written: string[] = []
   for (const [key, data] of writes) {
-    written.push(key)
-    if (store.write(key, data) !== 'ok') return (store.discard(written), 'failed')
+    const res = store.write(key, data)
+    if (res !== 'stale') written.push(key) // 'stale': another tab wrote this key since; it is theirs, never discard it
+    if (res !== 'ok') return (store.discard(written), 'failed')
   }
   // ponytail: closing the page before this line leaves records no player reads; add a start-up sweep if they ever take real space.
   const res = store.write('profiles', [...before, ...plan.players.map((p) => p.profile)])
