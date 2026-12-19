@@ -8,3 +8,5 @@ playwright-report/
 deploy/www/
 # Screenshots of prototype | app (prototypes come from docs/, kept out of git): regenerate, see acceptance.md §7
 openspec/changes/**/evidence/
+# Prototype screenshots (docs/PHASE-6.html, kept out of git): regenerate, see p6-coach-ui-games/design-inventory.md
+openspec/changes/**/design-shots/

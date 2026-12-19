@@ -1,0 +1,63 @@
+# Design
+
+## Context
+
+- Sau 6.1: `public/models/<id>/<revision>/…` + `public/models/ort/<version>/…` (gitignored, tải khi build), `speaking-models.lock.json`, `modelManifest.ts`, nhóm `speaking` trong `asset-manifest.json`; `policy.json` `devicePolicy` v1.
+- Sau 6.2: `startCapture`, `prepareAudio`, `quality`, `replay`, `level`.
+- `public/sw.js`: shell `le-shell-<build>`, nội dung `le-content` (kiểm `x-sha256`), chỉ GET cùng origin. `src/offline.ts`: "Save for offline use", `ready` khi shell + content đủ.
+- CSP build (meta): `script-src 'self'; worker-src 'self'; connect-src 'self'`. Worker riêng (dedicated) nhận CSP từ header của chính tệp script worker, không kế thừa meta của trang (CSP3); trang không biên dịch WASM.
+- nginx: `/` no-cache, `/assets/` immutable, `/content/` 7 ngày; header chung trong `headers.conf`.
+
+## Goals / Non-Goals
+
+**Goals:** suy luận thật cục bộ; không request nào ra ngoài origin; không nới CSP của trang; tải/gỡ an toàn; mục Setup đúng PHASE-6.html.
+
+**Non-Goals:** bộ chấm (6.4), màn chơi của bé (6.5), lưu chữ nói an toàn (6.6), COOP/COEP để chạy WASM đa luồng (chỉ xem xét nếu benchmark 6.1 cho thấy một luồng quá chậm; khi đó là change riêng vì ảnh hưởng toàn site).
+
+## Decisions
+
+### D1. Cache riêng theo revision, page tải và kiểm
+
+`modelCache.download(modelId)`: `navigator.storage.estimate()` → thiếu chỗ (cần ≥ 1.1 × byte còn thiếu) → `error: 'no-space'` ("Not enough space on this device."). Với mỗi tệp chưa có trong cache: `fetch` (AbortController), đọc stream đếm byte (tiến độ = tổng byte đã nhận / tổng byte manifest, kể cả khi nginx nén), `crypto.subtle.digest('SHA-256')`, khớp → `cache.put(url, new Response(blob, { headers: { 'x-sha256', 'content-type' } }))`; không khớp → `error: 'bad-file'`, không ghi. Cache: `le-model-<id>@<revision>` cho model, `le-model-ort-<version>` cho runtime, `le-speaking-<build>` cho chunk worker. Lỗi mạng/quota/hủy → `error`/`cancelled`, tệp đã kiểm vẫn giữ (lần sau tiếp tục). Sau khi đủ tệp → `warming-up`: worker nạp pipeline + chạy một lần trên 1 s âm thử → `ready`. Gói cũ (revision khác) chỉ bị xoá sau khi gói mới `ready` (§5.1). `remove(modelId)` xoá cache model đó, runtime và chunk worker nếu không model nào còn dùng; không chạm localStorage (§2.3, §7.4). Transformers.js `env.useBrowserCache = false` để chỉ có một cơ chế cache.
+
+### D2. Service worker phục vụ nhóm speaking
+
+`sw.js`: `/models/*` và `/assets/speaking/*` → `caches.match(path)` (tìm qua mọi cache) rồi mạng. Cài bản SW mới: nếu `await caches.has` một cache `le-model-*` (gia đình đã tải Coach) thì tải thêm chunk `/assets/speaking/*` của bản mới vào `le-speaking-<build>` (kiểm SHA-256 theo manifest) để Coach vẫn chạy offline sau deploy; `activate` xoá `le-speaking-*` của bản cũ. SW không bao giờ xoá `le-model-*` (chỉ page làm, D1). `src/offline.ts`: trạng thái "Ready offline" khi có hồ sơ bật Coach trên máy này thì đòi thêm nhóm speaking của model đã chọn (§5.1 "Offline chỉ được tuyên bố khi … model, WASM … đã sẵn sàng"). Device check thêm dòng "Speaking model" (Pass "Ready offline" / Check manually "Not downloaded" / không hiện khi flag Off).
+
+### D3. Worker và giao thức
+
+`vite.config.ts`: `worker: { format: 'es', rollupOptions: { output: { entryFileNames: 'assets/speaking/[name]-[hash].js', chunkFileNames: 'assets/speaking/[name]-[hash].js' } } }`; `new Worker(new URL('./asr.worker.ts', import.meta.url), { type: 'module' })` chỉ khi vào Coach đã bật (nạp động `asrClient`). Kiểm: chunk vào (`dist/assets/index-*.js`) không chứa "onnxruntime"/"transformers", tăng < 10 KB gzip so với baseline 6.0.
+
+Worker: `env.allowRemoteModels = false; env.allowLocalModels = true; env.localModelPath = '/models/'; env.useBrowserCache = false; env.backends.onnx.wasm.wasmPaths = '/models/ort/<version>/'; env.backends.onnx.wasm.proxy = false`. `pipeline('automatic-speech-recognition', '<id>', { revision, device, dtype })` với model + dtype theo `policy.json`. Thông điệp: `{ type: 'load', modelId, backend }`, `{ type: 'transcribe', ctx: VoiceContext, pcm }` (pcm chuyển bằng transfer), `{ type: 'dispose' }`. Trả `AsrEvidence` (§7.1): `rawText` sau khi bỏ token đặc biệt/điều khiển, `usable`, `signals` (cờ chất lượng của 6.2 + `empty-output`, `repeated-tokens`, `too-long-output`), model id/revision, `engineVersion` (phiên bản Transformers.js), `backend`, `processingMs`. Không truyền `initial_prompt`/`prompt_ids`/`forced_decoder_ids` chứa nội dung bài; không có confidence 0–100 (§5.3).
+
+`asrClient.transcribe(ctx, pcm, signal)`: một yêu cầu đang chạy; yêu cầu mới → yêu cầu cũ thành stale (kết quả về bị bỏ); kết quả chỉ nhận khi `requestId` và `ctx.epoch` khớp epoch hiện tại (đổi thẻ/người/ẩn trang/tắt Coach → epoch mới); kết quả lặp cùng `requestId` bị bỏ; quá 15 s (sau warm) → `worker.terminate()`, `technical-error: 'timeout'`, lần sau tạo worker mới. Không `console.*` với transcript; `log.ts` chỉ ghi mã lỗi, thời lượng, lớp thiết bị (§5.3).
+
+### D4. Chọn backend bằng suy luận thật
+
+`backend.ts`: nếu `devicePolicy` cho phép `webgpu` và `navigator.gpu?.requestAdapter()` có adapter → worker nạp với `device: 'webgpu'` và chạy thử 1 s; lỗi ở bất kỳ bước nào → `dispose` + `terminate`, tạo worker mới với `wasm` đúng một lần (A08); WASM lỗi bộ nhớ (`RangeError`, thông điệp có "memory"/"OOM") → `error: 'out-of-memory'` → Setup đề xuất model nhẹ hơn, màn chơi chuyển Speak together (A09). Không tự tải model thứ hai.
+
+### D5. CSP và host
+
+- Trang: CSP meta **không đổi** (§7.4 không nới toàn bộ).
+- `deploy/nginx.conf` `location /assets/speaking/` (thừa kế immutable như `/assets/`) thêm `add_header Content-Security-Policy "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self'" always;` — chính sách của worker. Nếu thử trên Safari iPad (task 8.2) cho thấy WASM bị chặn bởi chính sách của trang, thêm `'wasm-unsafe-eval'` vào `script-src` của trang (chỉ từ khóa này, không `'unsafe-eval'`) và ghi vào "Quyết định khi áp".
+- `location /models/`: `Cache-Control: public, max-age=31536000, immutable` (đường dẫn có revision/phiên bản), `types { application/wasm wasm; application/octet-stream onnx; application/json json; text/javascript mjs js; text/plain txt; }`, `default_type application/octet-stream`; `gzip_types` thêm `application/wasm`.
+- `headers.conf`: `Permissions-Policy "microphone=(self), camera=(), geolocation=()" always` (§7.4).
+- `scripts/deploy.sh --check` thêm: Permissions-Policy có `microphone=(self)`; một tệp `.onnx` của lock trả 200 + immutable + `application/octet-stream`; tệp `.wasm` runtime trả `application/wasm`; một chunk `/assets/speaking/*.js` có header CSP chứa `'wasm-unsafe-eval'`; `asset-manifest.json` có nhóm `speaking`. `deploy/README.md`: bảng tệp model, cách tải tay khi server không tới được huggingface.co (rsync `public/models/`), cách tắt Coach khẩn (sửa `policy.json` `enabled: false`, push).
+
+### D6. Đồng ý theo hồ sơ: `hk1:v1:{profileId}:coach`
+
+`coachSettings.ts`: `{ enabled: boolean, modelId: string, saveText: false, consentAt?: string }`, đọc lỗi/thiếu → mặc định `enabled: false`, model theo `devicePolicy` của lớp máy. Ghi qua store (revision, lỗi ghi theo luồng sẵn có). Không thuộc backup (bật lại sau khi khôi phục là lựa chọn của phụ huynh trên máy đó). Coach dùng được khi: flag app bật ∧ `enabled` của hồ sơ ∧ model đã chọn `ready` ∧ không `unavailable` (thiếu `MediaRecorder`/`AudioContext`/secure context → "unavailable").
+
+### D7. Màn Setup = mục Hub "Local Speaking Coach", đúng PHASE-6.html
+
+Mục mới của Parent Hub (emoji 🎙️, sau "Practice progress"; chỉ hiện khi flag bật; cần người chơi đang chọn, không có thì "Choose a player first."). Nội dung theo inventory U01–U17 (chữ chế độ thật: lệch L12, L14 của `p6-coach-ui-games/design.md`): tag "For parents"; h1 "Local Speaking Coach"; "Your voice is processed on this device. Recordings are not saved. No paid API is required."; `.setting` "Enable local speaking" + `.switch`; lưới hai `.model` "Base English"/"Tiny English" với dòng phụ của prototype + "Download size: {n} MB" + tag "Selected"/"Choose model"; khối "Offline model" (tag "Ready"/"Not downloaded"/"Downloading…"/"Getting ready…"/"Couldn’t download", dòng "Download size: {n} MB. It stays on this device until you remove it.", `.meter` + "Downloading speaking model… {p}%" khi biết tổng byte, nút "Download model" (`.primary`, tắt khi công tắc tắt hoặc đã Ready), "Cancel" (`.plain`, khi đang tải), "Remove offline model" (`.plain`); `.setting` "Microphone check" + "The browser will ask for permission." + "Check microphone" (xin quyền thật, mở 2 s với mức âm, dừng track, kết quả trên `.statusline`); `.setting` "Save recordings" + "Off. Recordings will be temporary in-memory audio." + tag "Off"; `.setting` "Pronunciation assessment" + "Requires a validated acoustic model." + tag "Planned research"; nút `.primary` rộng "Back to speaking →". Lỗi: "Not enough space on this device.", "The download stopped. Check the connection and try again.", "This device needs a lighter model. Choose Tiny English.", "Speaking coach is not available in this browser." Tắt công tắc → hủy ngay attempt đang chạy, dừng track, `dispose` worker (§7.4).
+
+### D8. Nền giao diện `.p6` dựng ở đây
+
+Màn đầu tiên của Phase 6 là Setup, nên token và thành phần PHASE-6 (inventory G06–G17: nền gradient, `--ink/--soft/--green/--leaf…`, font, h1–h3, nút gốc + `.primary/.secondary/.plain/.danger`, hover `brightness(.97) translateY(-1px)`, pressed `translateY(1px)`, disabled .45, focus `3px #3473d1` offset 3, `.tag(.warm/.blue)`, `.card`, `.subtle`, `.layout`, `.meter`, `.setting`, `.switch`, `.model`, `.statusline`, breakpoints 850/470, giảm chuyển động) vào `src/styles.css` dưới `.p6` (giống cách `.p5`), áp cho mục Hub này và các màn Coach sau. Header app và khung Hub giữ nguyên (lệch L1).
+
+## Risks / Trade-offs
+
+- [Safari xoá Cache Storage sau 7 ngày không dùng (ITP) hoặc khi thiếu chỗ] → kiểm Ready mỗi lần vào Coach; mất gói → "Speaking coach is getting ready." + Speak together; nút Download lại. Đề nghị "Keep data on this device" có sẵn ở Device check.
+- [nginx nén `.wasm` → không có Content-Length] → tiến độ dựa trên byte của manifest, không dựa header.
+- [Worker treo không hủy được] → terminate theo timeout, tạo lại khi cần.
