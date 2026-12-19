@@ -67,6 +67,8 @@ Chỉ CSS/TSX trình bày; deploy như thường. Rollback = deploy bản trư�
 - `.notice` thành dải toàn chiều ngang như prototype; `.notice.inline` (trong Results/Practice) giữ bo 14px.
 - `.dot.picked`, `.truck.picked`: app không có trạng thái "đã chọn chấm trước" (luồng là chọn tên rồi chạm chấm) → không áp; nếu `screens 2.2` thêm trạng thái đó thì dùng vòng `0 0 0 4px #ffbf39` / outline `#193958`.
 - Chấm đã có tên/chữ (match, label) nhận `.done` = nền `#008365` như `.dot.filled` của prototype; `.filled` của app vẫn là chấm đã tô màu.
+- (verify) Ô chọn đang chọn (`.chip[aria-pressed=true]`) giữ nền ink khi hover (trước đó hover đè thành `#eaf7ff` với chữ trắng); hàng `.person` trong hộp thoại (Check your work = `.flat` của prototype) đổi nền `#eaf7ff` khi hover.
+- (verify, để lại cho `screens`) Chấm trên tranh Mock Test (PHASE-2 `.mainimg .dot`) không phóng to khi hover; app dùng chung `PictureBoard` với Discovery nên vẫn `scale(1.07)`.
 
 ## Đo bundle
 

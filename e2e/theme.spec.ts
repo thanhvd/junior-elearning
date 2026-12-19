@@ -61,6 +61,11 @@ test('Listen and Match: names light up on hover, the open question is dark, a hi
   await page.waitForTimeout(3500)
   await expect(page.locator('.toast')).toHaveText('')
   await expect(page.locator('.toast')).toBeHidden()
+
+  await sue.click() // picked: stays dark with white text on hover
+  await hover(page, sue)
+  expect(await style(sue, 'background-color')).toBe('rgb(25, 57, 88)')
+  expect(await style(sue, 'color')).toBe('rgb(255, 255, 255)')
 })
 
 test('a disabled button does not move on hover', async ({ page }) => {

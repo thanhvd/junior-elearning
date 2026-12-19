@@ -137,6 +137,7 @@ main { width: min(92%, 1120px); margin: 0 auto; padding: 24px 0 64px; }
   justify-content: flex-start; text-align: left; width: 100%; min-height: 64px; padding: 12px 16px;
   border-radius: 19px; background: #f5f9fc; border: 2px solid #deebef;
 }
+dialog .person:hover:enabled { background: #eaf7ff; } /* rows in Check your work = prototype .flat */
 .person > span:not(.avatar) { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 
 .avatar { display: grid; place-items: center; border-radius: 50%; width: 42px; height: 42px; flex: none; }
@@ -208,7 +209,8 @@ main { width: min(92%, 1120px); margin: 0 auto; padding: 24px 0 64px; }
 /* Pick-then-tap options (prototype .choice) */
 .chips, .tiles { display: flex; flex-wrap: wrap; gap: 8px; }
 .chip { background: #fff; border: 2px solid var(--border); border-radius: 13px; padding: 3px 16px; min-height: 48px; font-size: 17px; }
-.chip:hover:enabled, .choice:hover:enabled { background: #eaf7ff; }
+/* The picked one keeps its dark look on hover (prototype: .choice.current comes after .choice:hover) */
+.chip:not([aria-pressed="true"]):hover:enabled { background: #eaf7ff; }
 .chip.taken:not([aria-pressed="true"]) { background: #dcf9ea; color: #086647; }
 .chip[aria-pressed="true"] { color: #fff; background: var(--ink); border-color: var(--ink); }
 .swatch { width: 32px; height: 32px; border-radius: 50%; border: 1px solid #0002; }
