@@ -37,8 +37,9 @@ done
 pass "CSP: scripts and the service worker from this origin only; inline SVG art needs no source"
 
 step "Speaking Coach flag (p6-inventory-compat D4)"
-[ -z "$(grep -rl 'coach=1' dist)" ] || fail "dist/ has the dev-only ?coach=1 switch"
-pass "no dev-only coach switch in dist/"
+[ -z "${VITE_COACH:-}" ] || fail "VITE_COACH is set: this build would turn the Speaking Coach on"
+[ -z "$(grep -rlE 'coach=1|\.get\(["'"'"']coach["'"'"']\)' dist)" ] || fail "dist/ has the dev-only ?coach=1 switch"
+pass "no VITE_COACH, no dev-only coach switch in dist/"
 
 step "Phase 1–5 plans unchanged (SHA-256 in openspec/changes/p6-inventory-compat/mapping.md)"
 SUMS="${DOCS_SUMS:-openspec/changes/p6-inventory-compat/mapping.md}"
@@ -47,10 +48,17 @@ if [ ! -d docs ]; then
   echo "SKIP  no docs/ on this machine"
 else
   [ -n "$SUMS" ] && [ -f "$SUMS" ] || fail "no checksum list (mapping.md of p6-inventory-compat)"
-  list="$(sed -n '/<!-- docs-checksums:begin -->/,/<!-- docs-checksums:end -->/p' "$SUMS" | grep -E '^[0-9a-f]{64}  ')"
-  [ "$(wc -l <<<"$list")" -eq 11 ] || fail "the checksum list must name PLAN.md and PHASE-1..5 .md/.html (11 files)"
-  shasum -a 256 -c --quiet <<<"$list" || fail "a Phase 1–5 plan in docs/ changed"
-  pass "PLAN.md and PHASE-1..5 .md/.html match their checksums"
+  list="$(sed -n '/<!-- docs-checksums:begin -->/,/<!-- docs-checksums:end -->/p' "$SUMS" | grep -E '^[0-9a-f]{64}  docs/' || true)"
+  [ "$(grep -c . <<<"$list")" -eq 11 ] || fail "the checksum list in $SUMS must name PLAN.md and PHASE-1..5 .md/.html (11 files)"
+  # Only the 11 listed files count: other docs (PHASE-6, later plans) may come and go. A listed file this machine lacks is skipped.
+  missing="$(cut -c67- <<<"$list" | while read -r f; do [ -f "$f" ] || echo "$f"; done)"
+  [ -z "$missing" ] || echo "SKIP  not on this machine: $(tr '\n' ' ' <<<"$missing")"
+  if [ "$(grep -c . <<<"$missing")" -eq 11 ]; then
+    echo "SKIP  none of the 11 plans on this machine"
+  else
+    shasum -a 256 -c --quiet --ignore-missing <<<"$list" || fail "a Phase 1–5 plan in docs/ changed (Phase 6 must not edit them; an owner's edit updates the list in $SUMS)"
+    pass "PLAN.md and PHASE-1..5 .md/.html match their checksums"
+  fi
 fi
 
 step "Playwright: chromium, webkit, offline (production build under the CSP)"

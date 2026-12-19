@@ -262,6 +262,12 @@ Object.assign(SCREENS, {
     probe: [['dialog', 'dialog', 'dialog'], ['row', 'dialog .round', 'dialog .round', BUTTON]],
   },
   'practice-speak': { proto: { n: 3, steps: protoSpeak }, app: { steps: appSpeak }, probe: CARD_PROBE },
+  // P4R-05 (p6-inventory-compat): Play together, card 5 of 5, a spoken card without a picture.
+  'practice-speak-p4r5': {
+    proto: { n: 3, steps: async (p) => { await protoLogin(p); await tap(p, '[data-do="open:18"]'); for (let i = 0; i < 4; i++) await tap(p, '[data-do="skip"]') } },
+    app: { steps: async (p) => { await appArea(p, 'Learn'); await p.locator('.practice-lesson').filter({ has: p.getByText('Play together', { exact: true }) }).click(); await p.waitForTimeout(300); for (let i = 0; i < 4; i++) await p.getByRole('button', { name: 'Skip', exact: true }).click() } },
+    probe: CARD_PROBE,
+  },
   'practice-speak-example': {
     proto: { n: 3, steps: async (p) => (await protoSpeak(p), await tap(p, '[data-do="reveal"]')) },
     app: { steps: async (p) => (await appSpeak(p), await p.getByRole('button', { name: 'Show an example', exact: true }).click()) },

@@ -106,6 +106,12 @@ if [ -n "$served" ] && [ "$served" != "$ROOT/deploy" ]; then
 fi
 
 cd "$ROOT"
+# VITE_COACH=1 builds the Speaking Coach in whatever src/speaking/policy.json says: a test switch, never for the family
+# site (p6-inventory-compat D4). Vite reads it from the environment and from .env files.
+if [ -n "${VITE_COACH:-}" ] || grep -qs '^VITE_COACH' .env .env.local .env.production .env.production.local; then
+  echo "Refusing to deploy: VITE_COACH is set. Unset it (and remove it from .env files); the flag lives in src/speaking/policy.json." >&2
+  exit 1
+fi
 npm run build
 mkdir -p deploy/www
 # New files land first; old ones are removed only at the end.
