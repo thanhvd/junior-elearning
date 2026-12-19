@@ -44,6 +44,29 @@ function scoreQuest(s: QuestSnapshot, answers: (c: Content) => Record<string, un
   }
   return out
 }
+/**
+ * Exactly one valid key per scored item of stages 2–4: the key is one option, the options differ, and where each item has an
+ * answer of its own (not a shared ✓/✗, is/are… list) no two answers in a group are the same once "a"/"an" and case go.
+ * Also: no key text in the snapshot.
+ */
+function oneKeyEach(s: QuestSnapshot): string[] {
+  const out: string[] = []
+  const json = JSON.stringify(s)
+  for (const k of [2, 3, 4])
+    for (const g of contentOf(s, k).groups) {
+      const keys = g.items.map((it) => (it as { key: string }).key)
+      for (const key of keys) if (json.includes(JSON.stringify(key))) out.push(`${g.id}: key "${key}" in the snapshot`)
+      if (g.type === 'choice')
+        for (const it of g.items) {
+          const o = it.options ?? g.options ?? []
+          if (o.filter((x) => x === it.key).length !== 1 || new Set(o).size !== o.length) out.push(`${it.id}: key is not exactly one option`)
+        }
+      const own = g.type !== 'choice' || g.unique || new Set(g.items.map((it) => JSON.stringify(it.options ?? g.options))).size > 1
+      const same = keys.map((x) => x.toLowerCase().replace(/^(a|an) /, ''))
+      if (own && new Set(same).size !== same.length) out.push(`${g.id}: same answer twice (${keys.join(', ')})`)
+    }
+  return out
+}
 const english = (sec: Record<string, { correct: number; total: number }>) =>
   ['Listening', 'Word Hunt', 'Sentence Lab', 'Story Time'].reduce((n, k) => n + sec[k].correct, 0)
 
@@ -210,6 +233,8 @@ describe('100 quests × 4 profiles (spec "Kiểm đề đã sinh", PHASE-4 §10.
         let s: QuestSnapshot
         try { s = build(seed + 1, seed, seen) } catch (e) { throw new Error(`${where}: ${(e as Error).message}`) }
         expect(validateQuest(s, questBanks, onDisk), where).toEqual([])
+        expect(oneKeyEach(s), where).toEqual([])
+        expect(JSON.stringify(build(seed + 1, seed, seen)), where).toBe(JSON.stringify(s))
         const r = scoreQuest(s, keyAnswers)
         expect([english(r.sections), r.sections.Science.correct], where).toEqual([43, 30])
       }

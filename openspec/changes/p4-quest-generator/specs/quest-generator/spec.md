@@ -47,11 +47,15 @@ Trong mỗi ô, bộ sinh SHALL chọn ứng viên theo: chưa thử trực ti�
 - **THEN** ô is/are có E8-03
 
 ### Requirement: Không lặp trong một đề
-Một đề SHALL có 90 mã mục khác nhau. Trong một ô MUST NOT có hai ý cùng đáp án sau khi bỏ "a"/"an" và không phân biệt hoa thường. Câu ví dụ MUST NOT được chọn.
+Một đề SHALL có 90 mã mục khác nhau. Trong một ô mà mỗi ý có đáp án là từ riêng (xếp chữ, điền chữ, chọn từ với phương án riêng từng ý, ghép hỏi–đáp) MUST NOT có hai ý cùng đáp án sau khi bỏ "a"/"an" và không phân biệt hoa thường; ô dùng chung một danh sách phương án (✓/✗, YES/NO, Yes/No, a/e/u, is/are, chữ cái tranh) được lặp đáp án, nhưng mỗi ý vẫn có đúng một phương án là khóa. Câu ví dụ MUST NOT được chọn.
 
 #### Scenario: Cùng từ ở hai đề
 - **WHEN** ô chọn từ có ứng viên M1.R1 "cook" và M2.R1 "cook"
 - **THEN** đề chỉ có nhiều nhất một trong hai
+
+#### Scenario: Mỗi ý đúng một khóa qua 100 bộ đầu vào
+- **WHEN** sinh đề với seed 0–99 cho bốn hồ sơ kiểm
+- **THEN** mỗi ý chặng 2–4 có đúng một phương án bằng khóa, ô có đáp án riêng không lặp đáp án, và bản chụp không chứa chữ khóa nào
 
 ### Requirement: Ghép hỏi–đáp ba cặp
 Ô hỏi–đáp SHALL lấy 3 cặp của cùng một task và tạo danh sách đáp án chỉ từ 3 đáp án của các cặp đó, theo thứ tự giả ngẫu nhiên theo seed, mỗi đáp án dùng một lần. Đáp án hiện không có chữ cái đầu của đề in ("C. "). Ba đáp án MUST khác nhau.
