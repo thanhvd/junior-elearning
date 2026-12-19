@@ -23,14 +23,16 @@ if [ "${1:-}" != "--stage2" ]; then
   fi
 
   mkdir -p "$STATE"
-  # Keep the log short, then copy everything to it and to the caller.
-  [ -f "$LOG" ] && tail -n 2000 "$LOG" >"$LOG.tmp" && mv "$LOG.tmp" "$LOG"
-  exec > >(tee -a "$LOG") 2>&1
-
   # One deploy at a time. fd 9 stays open across exec, so stage 2 keeps the lock.
   exec 9>"$LOCK"
   echo "== $(date -Is) deploy requested ${req:-by hand}; waiting for lock"
   flock -w 900 9 || { echo "Another deploy held the lock for 15 minutes. Giving up."; exit 1; }
+
+  # Only the lock holder touches the log: trim it, then copy everything to it
+  # and to the caller.
+  [ -f "$LOG" ] && tail -n 2000 "$LOG" >"$LOG.tmp" && mv "$LOG.tmp" "$LOG"
+  exec > >(tee -a "$LOG") 2>&1
+  echo "== $(date -Is) lock taken (request ${req:-by hand})"
 
   cd "$ROOT"
   if [ -n "$(git status --porcelain)" ]; then
