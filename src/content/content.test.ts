@@ -2,7 +2,7 @@ import { existsSync, readdirSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { discoveryGarden, mockTest1, mockTest2, scienceMiniTest, tests } from './index.ts'
 import { checkContent, checkQuest, contentFiles, keyAnswers, spoil } from './check.ts'
-import { allRounds } from './practice.ts'
+import { allRounds, covers, coverOf, lessons } from './practice.ts'
 import type { ChoiceGroup, Content, Group, QuestBlueprint, SpellGroup, WriteGroup } from './types.ts'
 import { questBanks, questBlueprint } from '../quest.ts'
 import { score } from '../scoring.ts'
@@ -250,11 +250,20 @@ describe('content files', () => {
   })
 
   it('ships only files some content or practice round uses', () => {
-    const used = new Set([...tests, ...allRounds()].flatMap(contentFiles))
+    const used = new Set([...[...tests, ...allRounds()].flatMap(contentFiles), ...Object.values(covers)])
     const all = readdirSync('public/content', { recursive: true, withFileTypes: true })
       .filter((f) => f.isFile())
       .map((f) => `${f.parentPath.slice('public'.length)}/${f.name}`)
     expect(all.filter((f) => !used.has(f))).toEqual([])
+  })
+
+  it('gives lessons the covers of the design: 51 lessons, every file on disk, the rest fall back', () => {
+    const ids = new Set(lessons.map((l) => l.id))
+    expect(Object.keys(covers).filter((id) => !ids.has(id))).toEqual([])
+    expect(Object.keys(covers)).toHaveLength(51) // 52 in the prototype, less EM, which is not an app lesson
+    expect(Object.values(covers).filter((f) => !onDisk(f))).toEqual([])
+    expect(coverOf(lessons.find((l) => l.id === 'P3')!)).toBe(covers.P3)
+    expect(lessons.filter((l) => !covers[l.id]).map((l) => l.id)).toEqual(['P1', 'P2C', 'P2N', 'P2T', 'E1', 'E6', 'E7', 'E8'])
   })
 })
 

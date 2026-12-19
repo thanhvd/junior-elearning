@@ -2,6 +2,7 @@
 // Settings, About), display settings applied to the whole app, and the shorter quest map.
 import { readFileSync } from 'node:fs'
 import { expect, test, type Page } from '@playwright/test'
+import { openDiscovery, openLearn, openQuest, openTests } from './helpers.ts'
 
 const sci = JSON.parse(readFileSync('src/content/science-mini-test.json', 'utf8'))
 const label = sci.groups.find((g: any) => g.id === 'S.A3')
@@ -12,7 +13,7 @@ const DAY = 24 * HOUR
 async function newPlayer(page: Page, name = 'Mây') {
   await page.getByLabel('What’s your name?').fill(name)
   await page.getByRole('button', { name: 'Let’s go!' }).click()
-  await expect(page.getByRole('heading', { name: `Hi, ${name}!` })).toBeVisible()
+  await expect(page.getByRole('heading', { name: `Hello, ${name}!` })).toBeVisible()
 }
 const button = (page: Page, name: string) => page.getByRole('button', { name, exact: true })
 const gate = (page: Page) => page.getByRole('dialog', { name: 'A quick grown-up check' })
@@ -174,8 +175,9 @@ test('3.2: Overview — empty first; then Mock Test 2 finished + E8 in progress;
 
 test('3.2: Review plan — a Science item right yesterday is Due today; Not assessed and Skipped are named apart', async ({ page }) => {
   await newPlayer(page)
+  await openQuest(page)
   await button(page, 'Start quest').click()
-  await page.locator('.quest-stop').filter({ hasText: 'Science' }).click()
+  await page.locator('.node').filter({ hasText: 'Science' }).click()
   await button(page, 'All tasks').click()
   await check(page).locator('.person').nth(2).click()
   for (const ref of ['box-1', 'box-2', 'box-3', 'box-4']) {
@@ -184,7 +186,7 @@ test('3.2: Review plan — a Science item right yesterday is Due today; Not asse
   }
   await finishStage(page)
   await button(page, 'Back to map').click()
-  await page.locator('.quest-stop').filter({ hasText: 'Speaking' }).click()
+  await page.locator('.node').filter({ hasText: 'Speaking' }).click()
   await button(page, 'On my own').click()
   await button(page, 'Not assessed').click()
   await button(page, 'Finish stage').click()
@@ -260,6 +262,7 @@ test('3.3: Extra large at 360×800 — Garden, Listen and Match and Check your w
   await button(page, 'Back to Garden').click()
   expect(await noSideScroll(page)).toBe(true)
   await expect(button(page, 'Start today’s plan')).toBeInViewport() // the main button is on the first screen
+  await openDiscovery(page)
   await page.locator('.banner', { hasText: 'My progress' }).getByRole('button', { name: 'Start', exact: true }).click()
   await expect.poll(() => page.locator('.board img').evaluate((i: HTMLImageElement) => i.naturalWidth)).toBeGreaterThan(0)
   expect(await noSideScroll(page)).toBe(true)
@@ -272,11 +275,12 @@ test('3.3: Extra large at 360×800 — Garden, Listen and Match and Check your w
   expect(await check(page).evaluate((d) => d.getBoundingClientRect().right <= window.innerWidth)).toBe(true)
 })
 
-test('3.4: the quest map at 360×740 has three buttons at the top and no sideways scroll', async ({ page }) => {
+test('3.4: the quest map at 360×740 has two buttons at the top (My results, Home) and no sideways scroll', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 740 })
   await newPlayer(page)
+  await openQuest(page)
   await button(page, 'Start quest').click()
-  await expect(page.locator('main .card > .between button')).toHaveText(['My review list', 'My garden', 'Garden'])
+  await expect(page.locator('main .quest-home > .top button')).toHaveText(['My results', 'Home'])
   expect(await noSideScroll(page)).toBe(true)
 })
 
@@ -298,6 +302,7 @@ test('3.3: Extra large — every target of a colour picture and a listening matc
   await newPlayer(page)
   expect(await page.evaluate(() => document.documentElement.dataset.text)).toBe('xlarge')
 
+  await openDiscovery(page)
   await page.getByRole('button', { name: /Listen and Colour/ }).click()
   await expect.poll(() => page.locator('.board img').evaluate((i: HTMLImageElement) => i.naturalWidth)).toBeGreaterThan(0)
   expect(await spotsHitTrue(page)).toBe(true)
@@ -307,6 +312,7 @@ test('3.3: Extra large — every target of a colour picture and a listening matc
   expect(await noSideScroll(page)).toBe(true)
   await button(page, 'Home').click()
 
+  await openTests(page)
   await page.getByRole('button', { name: /Mock Test 1/ }).click()
   const ready = page.getByRole('dialog', { name: 'Get ready' })
   const sound = ready.getByRole('button', { name: 'Test my sound' })
@@ -322,17 +328,19 @@ test('3.3: Extra large — every target of a colour picture and a listening matc
 
   // Long words in list buttons wrap instead of pushing the page sideways.
   await button(page, 'Home').click()
-  await button(page, 'Quick practice').click()
+  await openLearn(page)
   await expect(page.getByRole('tablist', { name: 'Practice areas' })).toBeVisible()
   expect(await noSideScroll(page)).toBe(true)
   await button(page, 'Home').click()
+  await openQuest(page)
   await button(page, 'Start quest').click()
-  await expect(button(page, 'My review list')).toBeVisible()
+  await expect(page.getByRole('button', { name: /^My review list/ })).toBeVisible()
   expect(await noSideScroll(page)).toBe(true)
 })
 
 test('settings changed in another tab apply here at once and never stop a child in the middle of a test', async ({ page, context }) => {
   await newPlayer(page)
+  await openDiscovery(page)
   await page.getByRole('button', { name: /Listen and Colour/ }).click()
   await button(page, 'Blue').click()
 
@@ -354,6 +362,7 @@ test('settings changed in another tab apply here at once and never stop a child 
   await reenter(page)
   await expect(button(page, 'Turn off sound effects')).toBeVisible()
   expect(await page.evaluate(() => document.documentElement.dataset.text)).toBe('large')
+  await openDiscovery(page)
   await page.getByRole('button', { name: /Listen and Colour/ }).click()
   await expect(page.locator('[data-spot="between"]')).toContainText('Blue')
 })

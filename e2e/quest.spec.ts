@@ -3,6 +3,7 @@
 // the content files; keys of the mixed stages 2–4 (built from test and practice banks) come from keyAnswers on the dev server.
 import { readFileSync } from 'node:fs'
 import { expect, test, type Page } from '@playwright/test'
+import { myResults, openLearn, openQuest } from './helpers.ts'
 
 const load = (f: string) => JSON.parse(readFileSync(`src/content/${f}.json`, 'utf8'))
 const m1 = load('mock-test-1')
@@ -18,7 +19,7 @@ async function newPlayer(page: Page, name = 'Mây', buddy?: number) {
 }
 const button = (page: Page, name: string) => page.getByRole('button', { name, exact: true })
 const spot = (page: Page, id: string) => page.locator(`[data-spot="${id}"]`)
-const stop = (page: Page, name: string) => page.locator('.quest-stop').filter({ hasText: name })
+const stop = (page: Page, name: string) => page.locator('.node').filter({ hasText: name })
 const check = (page: Page) => page.getByRole('dialog', { name: 'Check your work' })
 const kicker = (page: Page) => page.locator('main .kicker').first()
 const local = (page: Page, suffix: string) =>
@@ -32,10 +33,12 @@ async function reenter(page: Page, name = 'Mây', nth = 0) {
   await page.reload()
   await page.getByRole('button', { name }).nth(nth).click()
 }
-/** From the garden: Start quest, New quest or Continue quest, then the map. */
+/** Home → Garden Quest, then Start quest or New quest when there is one: the map. */
 async function toMap(page: Page) {
-  await page.getByRole('button', { name: /^(Start quest|New quest|Continue quest)/ }).click()
-  await expect(page.locator('.quest-map')).toBeVisible()
+  await openQuest(page)
+  const start = page.getByRole('button', { name: /^(Start quest|New quest)/ })
+  if (await start.isVisible()) await start.click()
+  await expect(page.locator('.map')).toBeVisible()
 }
 async function labels(page: Page, wrongFirst = false) {
   await button(page, 'All tasks').click()
@@ -77,10 +80,11 @@ test.beforeEach(async ({ page }) => {
 
 test('2.1: Start quest saves the snapshot first; any order; reload keeps map, stage and snapshot', async ({ page }) => {
   await newPlayer(page)
-  await expect(page.locator('.banner').filter({ hasText: 'Seven stages' })).toBeVisible()
+  await expect(page.locator('.activity').filter({ hasText: 'A seven-stage mixed challenge' })).toBeVisible()
+  await openQuest(page)
   await button(page, 'Start quest').click()
-  await expect(page.locator('.quest-stop')).toHaveCount(7)
-  for (const s of await page.locator('.quest-stop').all()) await expect(s).toContainText('Not started')
+  await expect(page.locator('.node')).toHaveCount(7)
+  for (const s of await page.locator('.node').all()) await expect(s).toContainText('Not started')
   await expect(page.getByRole('button', { name: /New quest|Start a new quest/ })).toHaveCount(0)
   const saved = await local(page, ':draft:garden-quest')
   expect(saved.snapshot.questNo).toBe(1)
@@ -99,16 +103,16 @@ test('2.1: Start quest saves the snapshot first; any order; reload keeps map, st
   await expect(stop(page, 'Science')).toContainText('Next')
 
   await reenter(page)
-  await expect(page.getByText('0 of 7 stages finished')).toBeVisible()
   await toMap(page)
+  await expect(page.locator('.pct')).toHaveText('0 / 7 stages')
   await expect(stop(page, 'Science')).toContainText('4/30 answered')
   await button(page, 'Continue').click()
   await expect(page.getByText('4/30 answered')).toBeVisible()
 
   // A practice round after the quest was made never changes it.
   await button(page, 'Map').click()
-  await button(page, 'Garden').click()
-  await button(page, 'Quick practice').click()
+  await button(page, 'Home').click()
+  await openLearn(page)
   await page.getByRole('tab', { name: 'English' }).click()
   await page.locator('.practice-lesson').filter({ has: page.getByText('Is or are?', { exact: true }) }).click()
   await page.locator('.round').filter({ hasText: 'Cards 1–5' }).click()
@@ -120,6 +124,7 @@ test('2.1: Start quest saves the snapshot first; any order; reload keeps map, st
 
 test('2.2 and no lockout: an id gone from the banks closes that stage only, and a new quest can start', async ({ page }) => {
   await newPlayer(page)
+  await openQuest(page)
   await button(page, 'Start quest').click()
   await stop(page, 'Science').click()
   await labels(page)
@@ -141,8 +146,8 @@ test('2.2 and no lockout: an id gone from the banks closes that stage only, and 
   await expect(stop(page, 'Science')).toContainText('4/30 answered')
 
   await button(page, 'Start a new quest').click()
-  await expect(kicker(page)).toHaveText('Garden Quest 2')
-  for (const s of await page.locator('.quest-stop').all()) await expect(s).toContainText('Not started')
+  await expect(kicker(page)).toHaveText('Mixed challenge · Quest 2')
+  for (const s of await page.locator('.node').all()) await expect(s).toContainText('Not started')
   // The old quest is kept, not deleted: its snapshot and its unfinished Science answers.
   expect((await local(page, `:draft:garden-quest-${old.questId}`)).questId).toBe(old.questId)
   expect(Object.keys((await local(page, `:draft:quest-s5-${old.questId}`)).answers['S.A3'])).toHaveLength(4)
@@ -151,6 +156,7 @@ test('2.2 and no lockout: an id gone from the banks closes that stage only, and 
 
 test('3.1: Listening has no clock; Map and Continue keep the question and the names on the picture', async ({ page }) => {
   await newPlayer(page)
+  await openQuest(page)
   await button(page, 'Start quest').click()
   await stop(page, 'Listening').click()
   await expect(page.getByRole('timer')).toHaveCount(0)
@@ -169,6 +175,7 @@ test('3.1: Listening has no clock; Map and Continue keep the question and the na
 
 test('3.1, 4.1, 5.1: finish Science and Speaking, look at Try It Out, then My results', async ({ page }) => {
   await newPlayer(page)
+  await openQuest(page)
   await button(page, 'Start quest').click()
   // Science: four labels, the first one wrong.
   await stop(page, 'Science').click()
@@ -187,8 +194,8 @@ test('3.1, 4.1, 5.1: finish Science and Speaking, look at Try It Out, then My re
   await expect(page.getByRole('button', { name: /Try again|Play again|Practise this skill/ })).toHaveCount(0)
   await reenter(page)
   expect((await records(page)).filter((r) => r.testId === 'quest-s5')).toHaveLength(1)
-  await expect(page.getByText('1 of 7 stages finished')).toBeVisible()
   await toMap(page)
+  await expect(page.locator('.pct')).toHaveText('1 / 7 stages')
   await expect(stop(page, 'Science')).toContainText('Finished')
   await expect(page.getByText('Science 3/30')).toBeVisible()
   await stop(page, 'Science').click()
@@ -234,8 +241,8 @@ test('3.1, 4.1, 5.1: finish Science and Speaking, look at Try It Out, then My re
   await button(page, 'Map').click()
 
   // My results (from the Garden): the Quest filter, a quest row back to the map, and no quest rows under Tests.
-  await button(page, 'Garden').click()
-  await button(page, 'My results').click()
+  await button(page, 'Home').click()
+  await myResults(page)
   await page.getByRole('button', { name: 'Quest', exact: true }).click()
   await expect(page.locator('.round')).toHaveCount(2)
   await expect(page.locator('.round').nth(0)).toContainText('Garden Quest 1 · Speaking')
@@ -249,7 +256,7 @@ test('3.1, 4.1, 5.1: finish Science and Speaking, look at Try It Out, then My re
   await page.locator('.round').nth(1).click()
   await noVietnamese(page)
   await button(page, 'Back to map').click()
-  await expect(page.locator('.quest-map')).toBeVisible()
+  await expect(page.locator('.map')).toBeVisible()
 })
 
 test('3.2 F01: moving between stages while listening never plays two sounds and keeps each place', async ({ page }) => {
@@ -265,6 +272,7 @@ test('3.2 F01: moving between stages while listening never plays two sounds and 
   await page.reload() // the init script runs from the next load
   const playing = () => page.evaluate(() => (window as any).__playing() as number)
   await newPlayer(page)
+  await openQuest(page)
   await button(page, 'Start quest').click()
   await stop(page, 'Listening').click()
   await page.getByRole('button', { name: /^Question 2/ }).click()
@@ -285,6 +293,7 @@ test('3.2 F01: moving between stages while listening never plays two sounds and 
 
 test('3.2 F12: two players called Mây keep their own quests; switching keeps the letters placed', async ({ page }) => {
   await newPlayer(page)
+  await openQuest(page)
   await button(page, 'Start quest').click()
   await stop(page, 'Word Hunt').click()
   await button(page, 'All tasks').click()
@@ -295,6 +304,7 @@ test('3.2 F12: two players called Mây keep their own quests; switching keeps th
   await page.locator('header .profile').click()
   await button(page, 'Add a player').click()
   await newPlayer(page, 'Nắng')
+  await openQuest(page)
   await expect(button(page, 'Start quest')).toBeVisible() // Nắng has no quest
   await page.locator('header .profile').click()
   await button(page, 'Switch player').click()
@@ -308,6 +318,7 @@ test('3.2 F12: two players called Mây keep their own quests; switching keeps th
   await button(page, 'Add a player').click()
   await newPlayer(page, 'Mây', 3)
   await page.getByRole('dialog', { name: 'Is this you?' }).getByRole('button', { name: 'Make a new profile' }).click()
+  await openQuest(page)
   await button(page, 'Start quest').click()
   await stop(page, 'Science').click()
   await labels(page)
@@ -326,6 +337,7 @@ test('3.2 F12: two players called Mây keep their own quests; switching keeps th
 test('6.1 F05: the summary waits for all English stages; seven stages finish the quest; quest 2 uses Mock 2', async ({ page }) => {
   test.setTimeout(120_000)
   await newPlayer(page)
+  await openQuest(page)
   await button(page, 'Start quest').click()
   // Open stages 1–4 so each has a draft, then put the key in each and reload.
   for (const name of ['Listening', 'Word Hunt', 'Sentence Lab', 'Story Time']) {
@@ -360,7 +372,7 @@ test('6.1 F05: the summary waits for all English stages; seven stages finish the
   await expect(page.getByRole('heading', { name: 'Quest complete!' })).toBeVisible()
   await expect(page.getByText('Try It Out 0/8 rated')).toBeVisible()
   await button(page, 'New quest').click()
-  await expect(kicker(page)).toHaveText('Garden Quest 2')
+  await expect(kicker(page)).toHaveText('Mixed challenge · Quest 2')
   expect((await local(page, ':draft:garden-quest')).snapshot.stages[0].groups.map((g: any) => g.id)).toEqual(['M2.L1', 'M2.L2'])
   await stop(page, 'Listening').click()
   await expect(page.locator('.board img')).toHaveAttribute('src', /classroom\.jpg/) // Track 07's picture

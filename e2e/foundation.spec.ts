@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
+import { openDiscovery } from './helpers.ts'
 
 async function addPlayer(page: Page, name: string, buddy = 'Rabbit') {
   await page.getByLabel('What’s your name?').fill(name)
@@ -26,7 +27,7 @@ test('P01 rejects a blank name with the app’s own message', async ({ page }) =
 
 test('P02 offers the old profile for the same name, or a new one', async ({ page }) => {
   await addPlayer(page, 'Mây')
-  await expect(page.getByRole('heading', { name: 'Hi, Mây!' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Hello, Mây!' })).toBeVisible()
   await page.getByRole('button', { name: 'Mây' }).click()
   await page.getByRole('button', { name: 'Add a player' }).click()
 
@@ -34,7 +35,7 @@ test('P02 offers the old profile for the same name, or a new one', async ({ page
   const dialog = page.getByRole('dialog', { name: 'Is this you?' })
   await expect(dialog).toBeVisible()
   await dialog.getByRole('button', { name: 'Make a new profile' }).click()
-  await expect(page.getByRole('heading', { name: 'Hi, Mây!' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Hello, Mây!' })).toBeVisible()
 
   await page.reload()
   await expect(page.getByRole('heading', { name: 'Who’s playing today?' })).toBeVisible()
@@ -44,31 +45,34 @@ test('P02 offers the old profile for the same name, or a new one', async ({ page
 test('P19 shows a name as plain text and keeps the layout', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 800 })
   await addPlayer(page, '<b>Tom & Jerry</b>')
-  await expect(page.getByRole('heading', { name: 'Hi, <b>Tom & Jerry</b>!' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Hello, <b>Tom & Jerry</b>!' })).toBeVisible()
   expect(await page.locator('main b, header b').filter({ hasText: 'Tom & Jerry' }).count()).toBe(0)
   await page.getByRole('button', { name: '<b>Tom & Jerry</b>' }).click()
   await page.getByRole('button', { name: 'Add a player' }).click()
   await addPlayer(page, 'Abcdefghijklmnopqrstuvwxyzabcdef') // cut to 28
-  await expect(page.getByRole('heading', { name: 'Hi, Abcdefghijklmnopqrstuvwxyzab!' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Hello, Abcdefghijklmnopqrstuvwxyzab!' })).toBeVisible()
   expect(await noSideScroll(page)).toBe(true)
 })
 
 test('switching players keeps each child’s work apart; renaming keeps the work', async ({ page }) => {
   await addPlayer(page, 'Mây')
+  await openDiscovery(page)
   await page.getByRole('button', { name: 'Start', exact: true }).click()
   await page.getByRole('button', { name: 'Dev: fill' }).click()
-  await page.getByRole('button', { name: 'Home' }).click()
+  await page.getByRole('button', { name: 'Home', exact: true }).click()
   await expect(page.getByText('1/15', { exact: true })).toBeVisible()
 
   await page.getByRole('button', { name: 'Mây' }).click()
   await page.getByRole('button', { name: 'Add a player' }).click()
   await addPlayer(page, 'Nắng', 'Panda')
+  await openDiscovery(page)
   await expect(page.getByText('0/15', { exact: true })).toBeVisible()
   await expect(page.getByRole('button', { name: 'Start', exact: true })).toBeVisible()
 
   await page.getByRole('button', { name: 'Nắng' }).click()
   await page.getByRole('button', { name: 'Switch player' }).click()
   await page.getByRole('button', { name: 'Mây' }).click()
+  await openDiscovery(page)
   await expect(page.getByText('1/15', { exact: true })).toBeVisible()
 
   await page.getByRole('button', { name: 'Mây' }).click()
@@ -81,6 +85,7 @@ test('switching players keeps each child’s work apart; renaming keeps the work
 
 test('Start, stage cards, Continue and reload all open the right place', async ({ page }) => {
   await addPlayer(page, 'Mây')
+  await openDiscovery(page)
   await page.getByRole('button', { name: 'Start', exact: true }).click()
   await expect(page.getByRole('heading', { name: 'Listen and Match' })).toBeVisible()
   await expect(page.getByRole('button', { name: 'Question 1' })).toHaveAttribute('aria-current', 'step')
@@ -92,15 +97,16 @@ test('Start, stage cards, Continue and reload all open the right place', async (
   const { attemptId } = await draftOf(page)
   expect(attemptId).toMatch(/^[0-9a-f]{32}$/)
 
-  await page.getByRole('button', { name: 'Home' }).click()
+  await page.getByRole('button', { name: 'Home', exact: true }).click()
   await expect(page.getByText('2/15', { exact: true })).toBeVisible()
   await page.getByRole('button', { name: /Listen and Match/ }).click()
   await expect(page.getByRole('button', { name: 'Question 3' })).toHaveAttribute('aria-current', 'step')
 
-  await page.getByRole('button', { name: 'Home' }).click()
+  await page.getByRole('button', { name: 'Home', exact: true }).click()
   await page.getByRole('button', { name: /Spell the Word/ }).click()
   await page.reload()
   await page.getByRole('button', { name: 'Mây' }).click()
+  await openDiscovery(page)
   await page.locator('.banner', { hasText: 'My progress' }).getByRole('button', { name: 'Continue' }).click()
   await expect(page.getByRole('heading', { name: 'Spell the Word' })).toBeVisible()
   expect((await draftOf(page)).attemptId).toBe(attemptId)
@@ -115,19 +121,22 @@ test('P15 keeps playing when the browser refuses to save', async ({ page }) => {
   await page.goto('/?dev')
   await addPlayer(page, 'Mây')
   await expect(page.getByText('This browser can’t save your work.')).toBeVisible()
+  await openDiscovery(page)
   await page.getByRole('button', { name: 'Start', exact: true }).click()
   await page.getByRole('button', { name: 'Dev: fill' }).click()
-  await page.getByRole('button', { name: 'Home' }).click()
+  await page.getByRole('button', { name: 'Home', exact: true }).click()
   await expect(page.getByText('1/15', { exact: true })).toBeVisible()
 })
 
 test('P16 a second tab cannot overwrite newer work', async ({ page, context }) => {
   await addPlayer(page, 'Mây')
+  await openDiscovery(page)
   await page.getByRole('button', { name: 'Start', exact: true }).click()
 
   const other = await context.newPage()
   await other.goto('/?dev')
   await other.getByRole('button', { name: 'Mây' }).click()
+  await openDiscovery(other)
   await other.locator('.banner', { hasText: 'My progress' }).getByRole('button', { name: 'Continue' }).click()
   await other.getByRole('button', { name: 'Dev: fill' }).click()
 
@@ -147,6 +156,7 @@ test('a damaged saved draft is kept aside and the garden still opens', async ({ 
   })
   await page.reload()
   await page.getByRole('button', { name: 'Mây' }).click()
+  await openDiscovery(page)
   await expect(page.getByRole('button', { name: 'Start', exact: true })).toBeVisible()
   const kept = await page.evaluate(() => Object.keys(localStorage).filter((k) => k.includes(':quarantine:')))
   expect(kept).toHaveLength(1)
@@ -163,7 +173,7 @@ test('dialogs close with Escape and buttons work from the keyboard', async ({ pa
   await page.keyboard.press('Space')
   await page.getByRole('button', { name: 'Let’s go!' }).focus()
   await page.keyboard.press('Enter')
-  await expect(page.getByRole('heading', { name: 'Hi, Mây!' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Hello, Mây!' })).toBeVisible()
 })
 
 for (const [width, height] of [[360, 800], [390, 844], [768, 1024], [1366, 768]]) {
@@ -182,7 +192,9 @@ for (const [width, height] of [[360, 800], [390, 844], [768, 1024], [1366, 768]]
     }
     await shot('welcome')
     await addPlayer(page, 'Minh Nguyệt')
-    await shot('garden')
+    await shot('home')
+    await openDiscovery(page)
+    await shot('discovery')
     await page.getByRole('button', { name: 'Start', exact: true }).click()
     const picture = page.getByRole('img', { name: 'A classroom with a teacher and children.' })
     await expect.poll(() => picture.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth)).toBe(1184)

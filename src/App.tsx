@@ -10,6 +10,8 @@ import { stopAudio } from './audio.ts'
 import { Avatar, Backdrop, Dialog, Icon, Logo, Notice } from './ui/index.tsx'
 import { Players, Welcome, ProfileForm } from './screens/Welcome.tsx'
 import { Garden, questLabel } from './screens/Garden.tsx'
+import { Home } from './screens/Home.tsx'
+import { Tests } from './screens/Tests.tsx'
 import { MyGarden } from './screens/MyGarden.tsx'
 import { Report } from './screens/Report.tsx'
 import { gardenOf } from './rewards.ts'
@@ -32,12 +34,16 @@ import { cardRange } from './content/practice.ts'
 
 const store = createStore(browserBackend())
 const rounds = new Map(allRounds().map((r) => [r.testId, r]))
-type Screen = 'welcome' | 'players' | 'garden' | 'stage' | 'results' | 'history' | 'practice' | 'rounds' | 'play' | 'progress' | 'quest' | 'review' | 'my-garden' | 'report'
+/** 'garden' is Home (app-shell); 'discovery', 'tests', 'practice' and 'quest' are the area screens it opens. */
+type Screen = 'welcome' | 'players' | 'garden' | 'discovery' | 'tests' | 'stage' | 'results' | 'history' | 'practice' | 'rounds' | 'play' | 'progress' | 'quest' | 'review' | 'my-garden' | 'report'
   | 'hub' | 'overview' | 'plan' | 'settings' | 'about'
 type Menu = null | 'player' | 'edit' | 'gate' | 'check'
 /** Where a result opened from goes back to with its main button (quest stages), and that button's words. */
 const RETURN = { review: 'Back to my list', report: 'Back to report', overview: 'Back to Overview', plan: 'Back to Review plan' } as const
 type ReturnTo = keyof typeof RETURN | null
+/** The area screen a round belongs to: where its "Home" button goes (design D7). */
+const areaOf = (testId: string): Screen =>
+  testId === discoveryGarden.testId ? 'discovery' : testId.startsWith('quest-s') ? 'quest' : testId.startsWith('practice-') ? 'practice' : 'tests'
 const SECTION: Record<Section, Screen> = {
   Overview: 'overview', Results: 'history', 'Practice progress': 'progress', 'Quest report': 'report', 'Review plan': 'plan', Settings: 'settings', About: 'about',
 }
@@ -109,6 +115,9 @@ export function App() {
   useEffect(() => {
     if (screen === 'garden' || screen === 'welcome' || screen === 'players') setInHub(false)
   }, [screen])
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [screen]) // a new screen starts at its top, as in the prototypes
   useEffect(() => {
     if (screen === 'garden' || !player) fromAttempt.current = null
   }, [screen, player])
@@ -385,6 +394,10 @@ export function App() {
     const progress = cards ? `${cards.filter((x) => outcome(x, d.practice?.log[x.id])).length}/${cards.length} done` : `${totalProgress(c, d)}/${totalItems(c)} answered`
     return { title, progress }
   }
+  const practiceDone = (d: Draft) => {
+    const cards = (contentOf(d.testId) as PracticeRound).cards
+    return { done: cards.filter((x) => outcome(x, d.practice?.log[x.id])).length, total: cards.length }
+  }
   const today = () =>
     todayOf({ drafts: Object.values(drafts), records: records(), reviews: reviews(), lessons, describe, now: Date.now(), together })
   /** Today's main button, a "See all" row or a plan step: each opens an activity that already exists (D3). */
@@ -407,14 +420,23 @@ export function App() {
 
   return (
     <>
-      <Backdrop variant="scene" />
+      <Backdrop variant={screen === 'garden' ? 'home' : 'scene'} />
       <header>
-        <div className="brand">
-          <Logo />
-          <span className="brand-name">
-            Little <em>Explorer</em>
-          </span>
-        </div>
+        {player ? (
+          <button type="button" className="brand" aria-label="Little Explorer home" onClick={() => setScreen('garden')}>
+            <Logo />
+            <span className="brand-name">
+              Little <em>Explorer</em>
+            </span>
+          </button>
+        ) : (
+          <div className="brand">
+            <Logo />
+            <span className="brand-name">
+              Little <em>Explorer</em>
+            </span>
+          </div>
+        )}
         <div className="row">
           <button
             type="button"
@@ -425,16 +447,15 @@ export function App() {
           >
             <Icon name={settings.effects ? 'sound' : 'off'} />
           </button>
-          {player ? (
-            <button type="button" className="profile" aria-haspopup="dialog" onClick={() => setMenu('player')}>
+          <button type="button" className="pill" aria-label="For parents" onClick={openGate}>
+            <Icon name="people" />
+            <span>For parents</span>
+          </button>
+          {player && (
+            <button type="button" className="profile" aria-haspopup="dialog" aria-label={player.displayName} onClick={() => setMenu('player')}>
               <Avatar id={player.avatarId} />
               <span className="name">{player.displayName}</span>
               <Icon name="down" />
-            </button>
-          ) : (
-            <button type="button" className="pill" onClick={openGate}>
-              <Icon name="people" />
-              <span>For parents</span>
             </button>
           )}
         </div>
@@ -452,7 +473,7 @@ export function App() {
       {quarantinedPlayers && <Notice>We couldn’t open the saved list of players. It has been kept safe.</Notice>}
       {status.quarantined.some((k) => k !== 'profiles') && <Notice>We couldn’t open some saved work. It has been kept safe.</Notice>}
 
-      <main className={screen}>
+      <main className={screen === 'garden' ? 'garden p5' : screen}>
         {screen === 'welcome' && (
           <Welcome
             profiles={profiles}
@@ -462,27 +483,35 @@ export function App() {
             onChoose={() => setScreen('players')}
           />
         )}
-        {screen === 'players' && <Players profiles={profiles} onEnter={enter} onAdd={() => setScreen('welcome')} />}
+        {screen === 'players' && <Players profiles={profiles} ephemeral={status.ephemeral} onEnter={enter} onAdd={() => setScreen('welcome')} />}
         {screen === 'garden' && player && (
+          <Home
+            player={player}
+            today={<Today today={today()} together={together} onTogether={setTogether} onStep={openStep} saved={!status.ephemeral} />}
+            garden={garden()}
+            onMyGarden={() => setScreen('my-garden')}
+            onLearn={() => setScreen('practice')}
+            onQuest={() => setScreen('quest')}
+            onTests={() => setScreen('tests')}
+          />
+        )}
+        {screen === 'discovery' && player && (
           <Garden
-            today={<Today today={today()} together={together} onTogether={setTogether} onStep={openStep} onParents={openGate} />}
             player={player}
             drafts={drafts}
             onOpen={openStage}
             onReview={() => {
-              select(tests[0].testId)
+              select(discoveryGarden.testId)
               setMenu('check')
             }}
             onHistory={() => setScreen('history')}
-            onPractice={() => setScreen('practice')}
-            onContinuePractice={continuePractice}
-            quest={quest && (({ finished, complete }) => ({ finished, complete }))(questNow()!)}
-            onQuest={openQuest}
-            onMyGarden={() => setScreen('my-garden')}
+            onHome={() => setScreen('practice')}
           />
         )}
+        {screen === 'tests' && player && <Tests player={player} drafts={drafts} onOpen={openStage} onHistory={() => setScreen('history')} onHome={() => setScreen('garden')} />}
         {screen === 'quest' && player && (
           <QuestMap
+            name={player.displayName}
             quest={quest}
             status={questNow()}
             error={questError}
@@ -490,9 +519,11 @@ export function App() {
             onStart={startQuest}
             onStage={openQuestStage}
             onHome={() => setScreen('garden')}
+            onHistory={() => setScreen('history')}
             onReview={() => setScreen('review')}
             onGarden={() => setScreen('my-garden')}
-            seeded={garden().seeded}
+            garden={garden()}
+            reviewCount={Object.values(reviewQueue(records(), reviews(), Date.now())).flat().length}
           />
         )}
         {screen === 'my-garden' && player && (
@@ -514,6 +545,11 @@ export function App() {
         )}
         {screen === 'practice' && player && (
           <PracticeGarden
+            name={player.displayName}
+            resume={latestPractice ? { title: describe(latestPractice).title, ...practiceDone(latestPractice) } : null}
+            discovery={totalProgress(discoveryGarden, drafts[discoveryGarden.testId] ?? null)}
+            discoveryTotal={totalItems(discoveryGarden)}
+            onDiscovery={() => setScreen('discovery')}
             drafts={drafts}
             submitted={submitted()}
             area={area}
@@ -546,7 +582,7 @@ export function App() {
           <PracticeCard round={contentOf(testId) as PracticeRound} draft={draft} act={act} onHome={() => setScreen(draft.quest ? 'quest' : 'practice')} onFinish={finish} />
         )}
         {screen === 'stage' && player && draft && (
-          <Stage content={content} draft={draft} act={act} onGarden={() => setScreen(draft.quest ? 'quest' : 'garden')} onCheck={() => setMenu('check')} />
+          <Stage content={content} draft={draft} act={act} onGarden={() => setScreen(draft.quest ? 'quest' : areaOf(testId))} onCheck={() => setMenu('check')} />
         )}
         {screen === 'results' && player && viewing?.record.cards && (
           <PracticeResults
@@ -571,7 +607,7 @@ export function App() {
             hasDraft={!!drafts[viewing.record.testId]}
             onSaveAgain={retryUnsaved}
             onHistory={() => setScreen('history')}
-            onHome={() => setScreen(inHub ? 'hub' : 'garden')}
+            onHome={() => setScreen(inHub ? 'hub' : viewing.record.quest ? 'garden' : areaOf(viewing.record.testId))}
             onMain={() => (returnTo ? setScreen(returnTo) : viewing.record.quest ? setScreen('quest') : drafts[viewing.record.testId] ? openStage(viewing.record.testId) : tryAgain())}
             seeded={!!viewing.record.quest && garden().seeded.has(viewing.record.attemptId)}
             mainLabel={returnTo ? RETURN[returnTo] : undefined}

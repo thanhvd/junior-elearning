@@ -27,7 +27,23 @@ const protoLogin = async (page) => {
 const appLogin = async (page) => {
   await page.getByLabel('What’s your name?').fill(NAME)
   await page.getByRole('button', { name: 'Let’s go!' }).click()
-  await page.getByRole('heading', { name: `Hi, ${NAME}!` }).waitFor()
+  await page.getByRole('heading', { name: `Hello, ${NAME}!` }).waitFor()
+}
+// App: Home → an area screen (p5-visual-shell).
+const appArea = async (page, tile) => {
+  await appLogin(page)
+  await page.getByRole('button', { name: new RegExp(`^${tile}`) }).click()
+  await page.waitForTimeout(200)
+}
+const appDiscovery = async (page) => {
+  await appArea(page, 'Learn')
+  await page.getByRole('button', { name: /^Discovery Garden/ }).click()
+}
+const protoGate = async (page) => {
+  await tap(page, '[data-action="parent"]')
+  await page.fill('#gateAnswer', '7')
+  await page.press('#gateAnswer', 'Enter')
+  await page.waitForTimeout(300)
 }
 const tap = (page, sel) => page.click(sel).then(() => page.waitForTimeout(300))
 
@@ -59,7 +75,7 @@ const SCREENS = {
   },
   discovery: {
     proto: { n: 1, steps: protoLogin },
-    app: { steps: appLogin },
+    app: { steps: appDiscovery },
     probe: [
       ...BASE_PROBE,
       ['grid', '.grid', '.grid'],
@@ -68,13 +84,15 @@ const SCREENS = {
       ['bar-fill', '.bar>div', '.bar>div'],
       ['lesson', '.lesson', '.lesson', BUTTON],
       ['action', '.banner .action', '.banner .action', BUTTON],
-      ['history', '.title .flat', '.title .push-end', BUTTON],
+      ['history', '.title .flat', '.title .flat', BUTTON],
+      ['avatar', '.title>.avatar', '.title>.avatar'],
+      ['lesson-art', '.lesson>svg:first-child', '.lesson>.art'],
       ['profile', 'header .profile', 'header .profile', BUTTON],
     ],
   },
   'game-match': {
     proto: { n: 1, steps: async (p) => (await protoLogin(p), await tap(p, '[data-do="stage:0"]')) },
-    app: { steps: async (p) => (await appLogin(p), await p.getByRole('button', { name: 'Start', exact: true }).click()) },
+    app: { steps: async (p) => (await appDiscovery(p), await p.getByRole('button', { name: 'Start', exact: true }).click()) },
     probe: [
       ...BASE_PROBE,
       ['num', '.num:not(.current):not(.done)', '.num:not([aria-current]):not(.done)', BUTTON],
@@ -91,7 +109,7 @@ const SCREENS = {
   },
   'game-spell': {
     proto: { n: 1, steps: async (p) => (await protoLogin(p), await tap(p, '[data-do="stage:2"]')) },
-    app: { steps: async (p) => (await appLogin(p), await p.getByRole('button', { name: /Spell the Word/ }).click()) },
+    app: { steps: async (p) => (await appDiscovery(p), await p.getByRole('button', { name: /Spell the Word/ }).click()) },
     probe: [
       ['tile', '.tile.letter:enabled', '.tile.letter:enabled', BUTTON],
       ['slot', '.tile.void', '.tile.empty'],
@@ -99,12 +117,12 @@ const SCREENS = {
   },
   'game-label': {
     proto: { n: 1, steps: async (p) => (await protoLogin(p), await tap(p, '[data-do="stage:3"]')) },
-    app: { steps: async (p) => (await appLogin(p), await p.getByRole('button', { name: /Label the Plant/ }).click()) },
+    app: { steps: async (p) => (await appDiscovery(p), await p.getByRole('button', { name: /Label the Plant/ }).click()) },
     probe: [['slot', '.dot:enabled', '.spot:enabled', BUTTON]],
   },
   'tests-ready': {
     proto: { n: 2, steps: async (p) => (await protoLogin(p), await tap(p, '[data-do="test:0"]')) },
-    app: { steps: async (p) => (await appLogin(p), await p.getByRole('button', { name: /Mock Test 1/ }).click()) },
+    app: { steps: async (p) => (await appArea(p, 'Practice Tests'), await p.getByRole('button', { name: /Mock Test 1/ }).click()) },
     probe: [
       ['dialog', 'dialog', 'dialog'],
       ['backdrop', 'dialog::backdrop', 'dialog::backdrop'],
@@ -123,7 +141,7 @@ const SCREENS = {
     },
     app: {
       steps: async (p) => {
-        await appLogin(p)
+        await appArea(p, 'Practice Tests')
         await p.getByRole('button', { name: /Mock Test 1/ }).click()
         await p.getByRole('button', { name: 'Test my sound' }).click()
         await p.getByRole('button', { name: 'Start test' }).click({ timeout: 20_000 })
@@ -138,6 +156,130 @@ const SCREENS = {
     ],
   },
 }
+
+// p5-visual-shell: header, players, Home, area screens
+Object.assign(SCREENS, {
+  'home-header': {
+    proto: { n: 5, steps: protoLogin },
+    app: { steps: appLogin },
+    clip: { x: 0, y: 0, width: 1, height: 120 },
+    probe: [
+      ['header', 'header', 'header'],
+      ['brand', '.brand', '.brand'],
+      ['logo', '.brand svg', '.brand svg'],
+      ['profile', 'header .profile', 'header .profile', BUTTON],
+      ['parents', 'header .ghost', 'header .pill', BUTTON],
+    ],
+  },
+  players: {
+    proto: { n: 1, steps: async (p) => (await protoLogin(p), await tap(p, '[data-do="switch"]')) },
+    app: { steps: async (p) => (await appLogin(p), await p.reload(), await p.waitForTimeout(300)) },
+    probe: [
+      ['h2', '.login h2', '.login h2'],
+      ['person', '.person', '.person', BUTTON],
+      ['action', '.login .action', '.login .action', BUTTON],
+      ['people', '.people', '.people'],
+    ],
+  },
+  home: {
+    proto: { n: 5, steps: protoLogin },
+    app: { steps: appLogin },
+    probe: [
+      ['main', 'main', 'main'],
+      ['today', '.today', '.today'],
+      ['h1', '.today h1', '.today h1'],
+      ['kicker', '.today .kicker', '.today .kicker'],
+      ['next', '.next', '.next'],
+      ['primary', '.next .primary', '.next .primary', BUTTON],
+      ['tag', '.tag', '.tag'],
+      ['garden', '.garden', '.garden-card'],
+      ['garden-art', '.garden-art', '.garden-art'],
+      ['stats', '.stats div', '.stats div'],
+      ['quick-h2', '.quick h2', '.quick h2'],
+      ['activity', '.activity', '.activity', BUTTON],
+      ['activity-icon', '.activity>span:first-child', '.activity>span:first-child'],
+    ],
+  },
+  'home-sample': {
+    proto: { n: 5, steps: async (p) => (await protoLogin(p), await protoGate(p), await tap(p, '[data-action="sample"]'), await tap(p, '[data-action="home"]')) },
+    app: {
+      steps: async (p) => {
+        await appDiscovery(p)
+        await p.getByRole('button', { name: 'Start', exact: true }).click()
+        await p.getByRole('button', { name: 'Home', exact: true }).click()
+        await p.getByRole('button', { name: 'Little Explorer home' }).click()
+      },
+    },
+    probe: [['next', '.next', '.next'], ['stats', '.stats div', '.stats div']],
+  },
+  tests: {
+    proto: { n: 2, steps: protoLogin },
+    app: { steps: (p) => appArea(p, 'Practice Tests') },
+    probe: [
+      ...BASE_PROBE,
+      ['testbook', '.testbook', '.testbook', BUTTON],
+      ['cover', '.testbook .cover', '.testbook .cover'],
+      ['book-b', '.testbook .body b', '.testbook .body b'],
+      ['get-ready', '.testbook .body>span:last-child', '.testbook .body>span:last-child'],
+      ['history', '.title .flat', '.title .flat', BUTTON],
+    ],
+  },
+  practice: {
+    proto: { n: 3, steps: protoLogin },
+    app: { steps: (p) => appArea(p, 'Learn') },
+    probe: [
+      ['h2', '.top h2', '.top h2'],
+      ['kicker', '.top .kicker', '.top .kicker'],
+      ['seeds', '.seeds', '.seeds'],
+      ['past', '.pill.past', '.pill.past', BUTTON],
+      ['tabs', '.tabs', '.tabs'],
+      ['tab', '.tab[aria-pressed=false]', '.tab[aria-selected=false]', BUTTON],
+      ['tab-on', '.tab[aria-pressed=true]', '.tab[aria-selected=true]', BUTTON],
+      ['feature', '.feature', '.feature'],
+      ['postcard', '.postcard', '.postcard'],
+      ['chip', '.shortcuts .flat', '.shortcuts .flat', BUTTON],
+      ['book', '.book', '.book', BUTTON],
+      ['thumb', '.thumb', '.thumb'],
+      ['shelf-h3', '.shelf h3', '.shelf h3'],
+    ],
+  },
+  'practice-english': {
+    proto: { n: 3, steps: async (p) => (await protoLogin(p), await tap(p, '[data-do="tab:1"]')) },
+    app: { steps: async (p) => (await appArea(p, 'Learn'), await p.getByRole('tab', { name: 'English' }).click()) },
+    probe: [['feature', '.feature', '.feature']],
+  },
+  'practice-science': {
+    proto: { n: 3, steps: async (p) => (await protoLogin(p), await tap(p, '[data-do="tab:2"]')) },
+    app: { steps: async (p) => (await appArea(p, 'Learn'), await p.getByRole('tab', { name: 'Science' }).click()) },
+    probe: [['feature', '.feature', '.feature']],
+  },
+  quest: {
+    proto: { n: 4, steps: protoLogin },
+    app: { steps: (p) => appArea(p, 'Garden Quest') },
+    probe: [
+      ['h2', '.top h2', '.top h2'],
+      ['kicker', '.top .kicker', '.top .kicker'],
+      ['results', '.resultsbtn', '.resultsbtn', BUTTON],
+      ['landscard', '.landscard', '.landscard'],
+      ['map', '.map', '.map'],
+      ['pct', '.pct', '.pct'],
+      ['node', '.node:not(.next)', '.node:not(.next)', BUTTON],
+      ['node-next', '.node.next', '.node.next'],
+      ['coin', '.node:not(.next) .coin', '.node:not(.next) .coin'],
+      ['coin-next', '.node.next .coin', '.node.next .coin'],
+      ['node-b', '.node:not(.next) b', '.node:not(.next) b'],
+      ['now', '.now', '.now'],
+      ['now-action', '.now .action', '.now .action', BUTTON],
+      ['gardenrow', '.gardenrow>div', '.gardenrow>div'],
+      ['queue', '.gardenStats .flat', '.gardenStats .flat', BUTTON],
+    ],
+  },
+  'quest-guide': {
+    proto: { n: 4, steps: async (p) => (await protoLogin(p), await tap(p, '[data-do="guide"]')) },
+    app: { steps: async (p) => (await appArea(p, 'Garden Quest'), await p.getByRole('button', { name: 'How to play' }).click()) },
+    probe: [['dialog', 'dialog', 'dialog'], ['dialog-action', 'dialog .action', 'dialog .action', BUTTON]],
+  },
+})
 
 const PROPS = [
   'transform', 'filter', 'boxShadow', 'backgroundColor', 'backgroundImage', 'color', 'opacity', 'outline',
@@ -225,12 +367,13 @@ try {
         await sc[side].steps(page)
         await page.waitForTimeout(400)
         if (sc[side].scroll) await page.locator(sc[side].scroll).first().scrollIntoViewIfNeeded()
-        shots.push(await page.screenshot())
+        shots.push(await page.screenshot(sc.clip ? { clip: { ...sc.clip, width } } : {}))
         if (doProbe && !suffix) report[side] = await probe(page, sc.probe.map(([l, p, a, s]) => [l, side === 'proto' ? p : a, s]))
         await ctx.close()
       }
-      const page = await browser.newPage({ viewport: { width: width * 2 + 30, height: height + 40 } })
-      const img = (b) => `<img src="data:image/png;base64,${b.toString('base64')}" width="${width}" height="${height}">`
+      const h = sc.clip?.height ?? height
+      const page = await browser.newPage({ viewport: { width: width * 2 + 30, height: h + 40 } })
+      const img = (b) => `<img src="data:image/png;base64,${b.toString('base64')}" width="${width}" height="${h}">`
       await page.setContent(
         `<body style="margin:0;display:flex;gap:30px;font:700 16px system-ui;background:#333;color:#fff">` +
           `<div>Prototype<br>${img(shots[0])}</div><div>App<br>${img(shots[1])}</div></body>`,

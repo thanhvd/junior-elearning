@@ -2,6 +2,7 @@
 // (page.clock, never the system clock), parent ratings, keyboard use. The quest score never changes.
 import { readFileSync } from 'node:fs'
 import { expect, test, type Page } from '@playwright/test'
+import { openQuest } from './helpers.ts'
 
 const sci = JSON.parse(readFileSync('src/content/science-mini-test.json', 'utf8'))
 const label = sci.groups.find((g: any) => g.id === 'S.A3')
@@ -14,7 +15,7 @@ async function newPlayer(page: Page, name = 'Mây') {
 }
 const button = (page: Page, name: string) => page.getByRole('button', { name, exact: true })
 const spot = (page: Page, id: string) => page.locator(`[data-spot="${id}"]`)
-const stop = (page: Page, name: string) => page.locator('.quest-stop').filter({ hasText: name })
+const stop = (page: Page, name: string) => page.locator('.node').filter({ hasText: name })
 const check = (page: Page) => page.getByRole('dialog', { name: 'Check your work' })
 const block = (page: Page, name: string) => page.getByRole('region', { name, exact: true })
 const rows = (page: Page, name: string) => block(page, name).locator('.review-row')
@@ -38,7 +39,7 @@ async function science(page: Page, boxes = ['box-1', 'box-2', 'box-3', 'box-4'])
   await expect(page.locator('.score')).toBeVisible()
 }
 async function toList(page: Page) {
-  await button(page, 'My review list').click()
+  await page.getByRole('button', { name: /^My review list/ }).click()
   await expect(page.getByRole('heading', { name: 'My review list' })).toBeVisible()
 }
 /** Opens the first card of a block, puts a word in box 1 and checks. */
@@ -55,6 +56,7 @@ test.beforeEach(async ({ page }) => {
 
 test('3.1: Science with box 1 wrong → one Try again card → fixed with a flower; the score stays 3/30', async ({ page }) => {
   await newPlayer(page)
+  await openQuest(page)
   await button(page, 'Start quest').click()
   await toList(page)
   await expect(page.getByText('Nothing to review yet.')).toBeVisible()
@@ -108,6 +110,7 @@ test('3.1: Science with box 1 wrong → one Try again card → fixed with a flow
   await page.locator('header .profile').click()
   await button(page, 'Add a player').click()
   await newPlayer(page, 'Nắng')
+  await openQuest(page)
   await button(page, 'Start quest').click()
   await toList(page)
   await expect(page.getByText('Nothing to review yet.')).toBeVisible()
@@ -119,6 +122,7 @@ test('3.2: memory check at +24 h on a mock clock, +72 h after a second right ans
   await page.clock.install({ time: new Date(2026, 11, 19, 18, 0) })
   await page.goto('/')
   await newPlayer(page)
+  await openQuest(page)
   await button(page, 'Start quest').click()
   await science(page, ['box-1'])
   await button(page, 'Back to map').click()
@@ -187,6 +191,7 @@ test('3.2: memory check at +24 h on a mock clock, +72 h after a second right ans
 
 test('3.3: keyboard only — Tab to the first card, Enter opens, Check with keys', async ({ page }) => {
   await newPlayer(page)
+  await openQuest(page)
   await button(page, 'Start quest').click()
   await science(page, ['box-1'])
   await button(page, 'Back to map').click()

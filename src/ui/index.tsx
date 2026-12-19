@@ -15,6 +15,10 @@ export function Icon({ name }: { name: IconName }) {
 
 // The SVG strings come from our own art.ts, never from user input.
 export const Logo = () => <span dangerouslySetInnerHTML={{ __html: logoSvg }} />
+/** A decorative picture from art.ts, hidden from screen readers; size it with `.art` + its own class. */
+export const Art = ({ svg, className = '' }: { svg: string; className?: string }) => (
+  <span className={`art ${className}`} aria-hidden="true" dangerouslySetInnerHTML={{ __html: svg }} />
+)
 
 export function Avatar({ id }: { id: AvatarId }) {
   const i = AVATARS.indexOf(id)

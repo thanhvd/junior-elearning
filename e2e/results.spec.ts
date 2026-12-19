@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { expect, test, type Page } from '@playwright/test'
+import { openDiscovery, openTests } from './helpers.ts'
 
 const content = JSON.parse(readFileSync('src/content/discovery-garden.json', 'utf8'))
 const group = (id: string) => content.groups.find((g: { id: string }) => g.id === id)
@@ -20,12 +21,14 @@ async function newPlayer(page: Page, name = 'Mây') {
 async function start(page: Page) {
   await page.goto('/')
   await newPlayer(page)
+  await openDiscovery(page)
   await page.getByRole('button', { name: 'Start', exact: true }).click()
 }
 /** Starts a round, puts these answers in its saved draft, reloads and opens the garden. */
 async function seeded(page: Page, answers: Answers, name = 'Mây') {
   await page.goto('/')
   await newPlayer(page, name)
+  await openDiscovery(page)
   await page.getByRole('button', { name: 'Start', exact: true }).click()
   await page.evaluate((answers) => {
     const k = Object.keys(localStorage).find((x) => x.includes(':draft:'))!
@@ -34,6 +37,7 @@ async function seeded(page: Page, answers: Answers, name = 'Mây') {
   }, answers)
   await page.reload()
   await page.getByRole('button', { name }).click()
+  await openDiscovery(page)
 }
 const stored = (page: Page, part: string) =>
   page.evaluate((part) => {
@@ -53,7 +57,7 @@ async function finish(page: Page) {
   await expect(page.getByText(/^Round \d+ ·/)).toBeVisible()
 }
 async function openGame(page: Page, title: string) {
-  await page.getByRole('button', { name: 'Home' }).click()
+  await page.getByRole('button', { name: 'Home', exact: true }).click()
   await page.getByRole('button', { name: new RegExp(title) }).click()
 }
 
@@ -72,7 +76,7 @@ async function reviewScript(page: Page) {
     await page.getByRole('button', { name: word, exact: true }).click()
     await spot(page, box).click()
   }
-  await page.getByRole('button', { name: 'Home' }).click()
+  await page.getByRole('button', { name: 'Home', exact: true }).click()
 }
 
 test.describe('Check your answers', () => {
@@ -110,7 +114,7 @@ test.describe('Check your answers', () => {
     await dialog(page).getByRole('button', { name: /Label the Plant/ }).click()
     await page.getByRole('button', { name: 'leaf', exact: true }).click()
     await spot(page, 'box-2').click()
-    await page.getByRole('button', { name: 'Home' }).click()
+    await page.getByRole('button', { name: 'Home', exact: true }).click()
     await finish(page)
     const [record] = await stored(page, ':attempt:')
     expect(record.answers.label['box-2']).toBe('leaf')
@@ -165,7 +169,7 @@ test.describe('My results', () => {
     await seeded(page, swapped)
     await finish(page)
     await page.getByRole('button', { name: 'Try again' }).click()
-    await page.getByRole('button', { name: 'Home' }).click()
+    await page.getByRole('button', { name: 'Home', exact: true }).click()
     await finish(page) // round 2: nothing answered
     await expect(page.locator('.score')).toHaveText('0/15')
 
@@ -177,9 +181,10 @@ test.describe('My results', () => {
     await expect(rows.nth(1)).toContainText('Round 1')
     await expect(rows.nth(1)).toContainText('2/15')
 
-    await page.getByRole('button', { name: 'Home' }).click()
+    await page.getByRole('button', { name: 'Home', exact: true }).click()
+    await openDiscovery(page)
     await page.getByRole('button', { name: 'Start', exact: true }).click() // a round in progress
-    await page.getByRole('button', { name: 'Home' }).click()
+    await page.getByRole('button', { name: 'Home', exact: true }).click()
     await page.getByRole('button', { name: 'My results' }).click()
     await rows.nth(1).click()
     await expect(page.locator('.score')).toHaveText('2/15')
@@ -190,11 +195,12 @@ test.describe('My results', () => {
     await page.locator('header .profile').click()
     await page.getByRole('button', { name: 'Add a player' }).click()
     await newPlayer(page, 'Nắng')
+    await openDiscovery(page)
     await page.getByRole('button', { name: 'My results' }).click()
     await expect(page.getByText('No scores yet. Finish a round to see your score here.')).toBeVisible()
     await expect(rows).toHaveCount(0)
-    await page.getByRole('button', { name: 'Home' }).click()
-    await expect(page.getByRole('heading', { name: 'Hi, Nắng!' })).toBeVisible()
+    await page.getByRole('button', { name: 'Home', exact: true }).click()
+    await expect(page.getByRole('heading', { name: 'Hello, Nắng!' })).toBeVisible()
   })
 })
 
@@ -208,6 +214,7 @@ test.describe('saving a round', () => {
     expect(await stored(page, ':attempt:')).toHaveLength(1)
     await page.reload()
     await page.getByRole('button', { name: 'Mây' }).click()
+    await openDiscovery(page)
     await expect(page.getByRole('button', { name: 'Start', exact: true })).toBeVisible()
     await expect(page.getByText('0/15', { exact: true })).toBeVisible()
     await page.getByRole('button', { name: 'My results' }).click()
@@ -219,6 +226,7 @@ test.describe('saving a round', () => {
     const other = await context.newPage()
     await other.goto('/')
     await other.getByRole('button', { name: 'Mây' }).click()
+    await openDiscovery(other)
     await review(other)
 
     await finish(page)
@@ -274,6 +282,7 @@ test.describe('saving a round', () => {
     })
     await page.reload()
     await page.getByRole('button', { name: 'Mây' }).click()
+    await openDiscovery(page)
     await page.getByRole('button', { name: 'My results' }).click()
     await expect(page.locator('.round')).toContainText('14/15')
     await page.locator('.round').click()
@@ -389,6 +398,7 @@ async function submitWith(page: Page, title: Title, plan: Plan, name = 'Mây') {
   )
   await page.reload()
   await page.getByRole('button', { name }).click()
+  await openTests(page)
   await card(page, title).click()
   await finishTest(page)
 }
@@ -403,6 +413,7 @@ async function editRecord(page: Page, edit: string) {
   }, edit)
   await page.reload()
   await page.getByRole('button', { name: 'Mây' }).click()
+  await openTests(page)
   await page.getByRole('button', { name: 'My results' }).click()
   await page.locator('.round').first().click()
 }
@@ -413,6 +424,7 @@ test.describe('Practice test results', () => {
   test.beforeEach(async ({ page }) => {
     await page.goto('/')
     await newPlayer(page)
+    await openTests(page)
   })
 
   test('§5.2 Mock Test 1: 39/48 with a practice score per part; T23 an old record reads back as saved', async ({ page }) => {
@@ -481,7 +493,7 @@ test.describe('Practice test results', () => {
     await expect(page.getByText('Speaking · Not assessed')).toBeVisible()
     await expect(page.locator('.score')).toHaveText('2/43')
 
-    await page.getByRole('button', { name: 'Home' }).click()
+    await page.getByRole('button', { name: 'Home', exact: true }).click()
     await submitWith(page, 'Mock Test 2', { 'M2.R3': '..W.W' })
     await expect(kicker(page)).toContainText('Mock Test 2 · Round 2')
     await open(page, 5)
@@ -501,7 +513,7 @@ test.describe('Practice test results', () => {
       await submitWith(page, 'Mock Test 1', plan)
       await expect(page.locator('.score')).toHaveText(score)
       await expect(page.getByText(rest)).toBeVisible()
-      await page.getByRole('button', { name: 'Home' }).click()
+      await page.getByRole('button', { name: 'Home', exact: true }).click()
     }
     await expect(page.getByText('Listening 10/10 · 10.0/10')).toHaveCount(0) // on the garden now
     const records = await stored(page, ':attempt:')
@@ -518,16 +530,17 @@ test.describe('My results across tests', () => {
   test('DG, then Mock Test 1 40 min time-up, then No timer: rounds per test, newest first (D3)', async ({ page }) => {
     await page.clock.install({ time: new Date('2026-12-19T09:00:00') })
     await start(page) // Discovery Garden, Mây
-    await page.getByRole('button', { name: 'Home' }).click()
+    await page.getByRole('button', { name: 'Home', exact: true }).click()
     await finish(page)
-    await page.getByRole('button', { name: 'Home' }).click()
+    await page.getByRole('button', { name: 'Home', exact: true }).click()
+    await openTests(page)
 
     await startTest(page, 'Mock Test 1', '40 min')
     await page.clock.fastForward('41:00')
     await expect(page.getByRole('heading', { name: 'Time’s up!' })).toBeVisible()
     await expect(kicker(page)).toContainText('Mock Test 1 · Round 1')
     await expect(page.getByText('40 min · Took 40 min')).toBeVisible()
-    await page.getByRole('button', { name: 'Home' }).click()
+    await page.getByRole('button', { name: 'Home', exact: true }).click()
 
     await startTest(page, 'Mock Test 1')
     await finishTest(page)
@@ -551,6 +564,7 @@ test.describe('My results across tests', () => {
     await page.locator('header .profile').click()
     await page.getByRole('button', { name: 'Add a player' }).click()
     await newPlayer(page, 'Nắng')
+    await openDiscovery(page)
     await page.getByRole('button', { name: 'My results' }).click()
     await expect(page.getByText('No scores yet. Finish a round to see your score here.')).toBeVisible()
     await expect(rows).toHaveCount(0)
@@ -571,6 +585,7 @@ test.describe('My results across tests', () => {
     })
     await page.reload()
     await page.getByRole('button', { name: 'Mây' }).click()
+    await openDiscovery(page)
     await page.getByRole('button', { name: 'My results' }).click()
     await expect(page.locator('.round')).toContainText('Discovery Garden · Round 1')
     await page.locator('.round').click()

@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
+import { openTests } from './helpers.ts'
 
 // Exam conditions: Get ready, the 40-minute clock (driven by page.clock) and the full-track player.
 const MIN = 60_000
@@ -6,7 +7,8 @@ const MIN = 60_000
 async function newPlayer(page: Page, name = 'Mây') {
   await page.getByLabel('What’s your name?').fill(name)
   await page.getByRole('button', { name: 'Let’s go!' }).click()
-  await expect(page.getByRole('heading', { name: `Hi, ${name}!` })).toBeVisible()
+  await expect(page.getByRole('heading', { name: `Hello, ${name}!` })).toBeVisible()
+  await openTests(page)
 }
 async function addPlayer(page: Page, from: string, to: string) {
   await page.getByRole('button', { name: from }).click()
@@ -17,6 +19,7 @@ async function switchTo(page: Page, from: string, to: string) {
   await page.getByRole('button', { name: from }).click()
   await page.getByRole('button', { name: 'Switch player' }).click()
   await page.getByRole('button', { name: to }).click()
+  await openTests(page)
 }
 const card = (page: Page, title: string) => page.getByRole('button', { name: new RegExp(title) })
 const ready = (page: Page) => page.getByRole('dialog', { name: 'Get ready' })
@@ -120,6 +123,7 @@ test.describe('Get ready', () => {
     await page.clock.install()
     await page.reload()
     await page.getByRole('button', { name: 'Mây' }).click()
+    await openTests(page)
     await page.route('**/task-1.mp3', () => {}) // no answer at all, as when iOS never loads the metadata
     await card(page, 'Mock Test 1').click()
     await ready(page).getByRole('button', { name: 'Test my sound' }).click()
@@ -139,7 +143,7 @@ test.describe('Get ready', () => {
     await expect(ready(page).getByRole('button', { name: 'Test my sound' })).toHaveCount(0)
     await ready(page).getByRole('button', { name: 'Start test' }).click()
     await expect(page.locator('.clock')).toHaveText('No timer')
-    await page.getByRole('button', { name: 'Home' }).click()
+    await page.getByRole('button', { name: 'Home', exact: true }).click()
     await card(page, 'Science Mini Test').click()
     await expect(page.getByRole('button', { name: 'All tasks' })).toBeVisible()
     await expect(ready(page)).toHaveCount(0)
@@ -175,7 +179,7 @@ test.describe('the 40-minute clock', () => {
     const d = await draft(page, 'mock-test-1')
     expect(d.deadlineAt - d.startedAt).toBe(40 * MIN)
     expect(await seconds(page)).toBeGreaterThan(39 * 60 + 50)
-    await page.getByRole('button', { name: 'Home' }).click()
+    await page.getByRole('button', { name: 'Home', exact: true }).click()
     await expect(card(page, 'Mock Test 1')).toContainText('0/48 answered · 40 min left')
     const at = await page.evaluate(() => Date.now())
     await page.clock.fastForward('00:15')
@@ -185,6 +189,7 @@ test.describe('the 40-minute clock', () => {
     await page.clock.fastForward('02:00')
     await page.reload()
     await page.getByRole('button', { name: 'Mây' }).click()
+    await openTests(page)
     await card(page, 'Mock Test 1').click()
     expect(await seconds(page)).toBeLessThanOrEqual(left - 120)
     expect((await draft(page, 'mock-test-1')).deadlineAt).toBe(d.deadlineAt)
@@ -196,6 +201,7 @@ test.describe('the 40-minute clock', () => {
     await page.clock.fastForward('02:00:00')
     await page.reload()
     await page.getByRole('button', { name: 'Mây' }).click()
+    await openTests(page)
     await expect(card(page, 'Mock Test 2')).toContainText('Continue')
     expect(await records(page)).toEqual([])
   })
@@ -229,7 +235,7 @@ test.describe('the 40-minute clock', () => {
 
   test('T17: a round that runs out under another player is submitted when its player comes back', async ({ page }) => {
     await start(page, 'Mock Test 1', '40 min')
-    await page.getByRole('button', { name: 'Home' }).click()
+    await page.getByRole('button', { name: 'Home', exact: true }).click()
     await addPlayer(page, 'Mây', 'Nắng')
     await page.clock.fastForward('41:00')
     await expect(card(page, 'Mock Test 1')).toContainText('48 questions')
@@ -252,6 +258,7 @@ test.describe('the 40-minute clock', () => {
     await later.clock.install({ time: new Date(d.deadlineAt + 60 * MIN) })
     await later.goto('/')
     await later.getByRole('button', { name: 'Mây' }).click()
+    await openTests(later)
     await expect(card(later, 'Mock Test 1')).toBeVisible()
     await expect(card(later, 'Mock Test 1')).not.toContainText('Continue')
     const list = await records(later)
@@ -298,7 +305,7 @@ test.describe('full-track player', () => {
     await task(page, 2)
     await expect(page.locator('.board img')).toHaveAttribute('src', /objects\.jpg/)
     await expect(player(page)).toHaveText('0:00 / 0:24')
-    await page.getByRole('button', { name: 'Home' }).click()
+    await page.getByRole('button', { name: 'Home', exact: true }).click()
     await start(page, 'Mock Test 2')
     await expect(page.locator('.board img')).toHaveAttribute('src', /classroom\.jpg/)
     await expect(player(page)).toHaveText('0:00 / 4:33')
@@ -368,6 +375,7 @@ test.describe('full-track player', () => {
     // A reload: the place is still there, Play goes on from it, never from 0:00 and never "Played".
     await page.reload()
     await page.getByRole('button', { name: 'Mây' }).click()
+    await openTests(page)
     await card(page, 'Mock Test 1').click()
     await expect(player(page)).toHaveText(/^1:0\d \/ 4:31$/)
     await page.getByRole('button', { name: 'Play' }).click()
@@ -420,7 +428,7 @@ test.describe('full-track player', () => {
     await seek(page, 60)
     await page.getByRole('button', { name: 'Pause' }).click()
     await expect(player(page)).toHaveText(/^1:0\d \/ 4:33$/)
-    await page.getByRole('button', { name: 'Home' }).click()
+    await page.getByRole('button', { name: 'Home', exact: true }).click()
     await addPlayer(page, 'Mây', 'Nắng')
     await start(page, 'Mock Test 2')
     await page.getByRole('button', { name: 'Play' }).click()
@@ -430,6 +438,7 @@ test.describe('full-track player', () => {
     expect((await audio(page))!.paused).toBe(true) // the menu is a dialog: stopped at once
     await page.getByRole('button', { name: 'Switch player' }).click()
     await page.getByRole('button', { name: 'Mây' }).click()
+    await openTests(page)
     await card(page, 'Mock Test 2').click()
     await expect(player(page)).toHaveText(/^1:0\d \/ 4:33$/)
     await switchTo(page, 'Mây', 'Nắng')

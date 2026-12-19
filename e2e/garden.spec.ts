@@ -2,6 +2,7 @@
 // and a damaged quest draft. Nothing about rewards is ever saved.
 import { readFileSync } from 'node:fs'
 import { expect, test, type Page } from '@playwright/test'
+import { openQuest } from './helpers.ts'
 
 const sci = JSON.parse(readFileSync('src/content/science-mini-test.json', 'utf8'))
 const label = sci.groups.find((g: any) => g.id === 'S.A3')
@@ -13,7 +14,7 @@ async function newPlayer(page: Page, name = 'Mây') {
 }
 const button = (page: Page, name: string) => page.getByRole('button', { name, exact: true })
 const spot = (page: Page, id: string) => page.locator(`[data-spot="${id}"]`)
-const stop = (page: Page, name: string) => page.locator('.quest-stop').filter({ hasText: name })
+const stop = (page: Page, name: string) => page.locator('.node').filter({ hasText: name })
 const bed = (page: Page, name: string) => page.locator('.bed').filter({ hasText: name })
 const check = (page: Page) => page.getByRole('dialog', { name: 'Check your work' })
 const block = (page: Page, name: string) => page.getByRole('region', { name, exact: true })
@@ -48,9 +49,9 @@ async function openHub(page: Page) {
   await gate.getByRole('button', { name: 'Open Parent Hub' }).click()
   await expect(button(page, 'Back to Garden')).toBeVisible()
 }
-/** From the quest map: Garden, Parent Hub, Quest report. */
+/** From the quest map: Home, Parent Hub, Quest report. */
 async function toReport(page: Page) {
-  await button(page, 'Garden').click()
+  await button(page, 'Home').click()
   await openHub(page)
   await button(page, 'Quest report').click()
 }
@@ -58,7 +59,7 @@ async function toReport(page: Page) {
 async function reportToMap(page: Page) {
   await button(page, 'Parent Hub').click()
   await button(page, 'Back to Garden').click()
-  await button(page, 'Continue quest').click()
+  await openQuest(page)
 }
 async function reenter(page: Page, name = 'Mây') {
   await page.reload()
@@ -103,7 +104,7 @@ test('1.2: seven empty beds; Science gives one seed that reloads never add to; a
   await expect(page.getByText('0 flowers')).toBeVisible()
   await expect(page.locator('.sticker')).toHaveCount(0)
   await button(page, 'Start quest').click()
-  await expect(page.locator('.quest-map')).toBeVisible()
+  await expect(page.locator('.map')).toBeVisible()
 
   await science(page)
   await expect(page.locator('.score')).toHaveText('3/30')
@@ -115,7 +116,7 @@ test('1.2: seven empty beds; Science gives one seed that reloads never add to; a
   // Reload and open the result again three times: still one seed.
   for (let i = 0; i < 3; i++) {
     await reenter(page)
-    await button(page, 'Continue quest').click()
+    await openQuest(page)
     await stop(page, 'Science').click()
     await expect(page.getByText('+1 seed')).toBeVisible()
     await button(page, 'Back to map').click()
@@ -159,6 +160,7 @@ test('1.2: seven empty beds; Science gives one seed that reloads never add to; a
 
 test('2.2: Report — empty first, then Science 3/30 and Speaking On my own, rows open the stage result; review list returns to itself', async ({ page }) => {
   await newPlayer(page)
+  await openQuest(page)
   await button(page, 'Start quest').click()
   await toReport(page)
   await expect(page.getByText('No quest results yet.')).toBeVisible()
@@ -186,10 +188,10 @@ test('2.2: Report — empty first, then Science 3/30 and Speaking On my own, row
   await button(page, 'Back to report').click()
   await expect(page.getByRole('heading', { name: 'Report' })).toBeVisible()
   await reportToMap(page)
-  await expect(page.locator('.quest-map')).toBeVisible()
+  await expect(page.locator('.map')).toBeVisible()
 
   // "See the quest result" from My review list comes back to the list.
-  await button(page, 'My review list').click()
+  await page.getByRole('button', { name: /^My review list/ }).click()
   await page.getByRole('region', { name: 'Try again', exact: true }).getByRole('button', { name: 'See the quest result' }).first().click()
   await expect(page.locator('.score')).toHaveText('3/30')
   await button(page, 'Back to my list').click()
@@ -199,6 +201,7 @@ test('2.2: Report — empty first, then Science 3/30 and Speaking On my own, row
 test('6.1 sticker: seven stages each with an answer → Quest complete! with a sticker in the map and the garden', async ({ page }) => {
   test.setTimeout(120_000)
   await newPlayer(page)
+  await openQuest(page)
   await button(page, 'Start quest').click()
   for (const name of ['Listening', 'Word Hunt', 'Sentence Lab', 'Story Time']) {
     await stop(page, name).click()
@@ -206,7 +209,7 @@ test('6.1 sticker: seven stages each with an answer → Quest complete! with a s
   }
   for (const k of [1, 2, 3, 4]) await setAnswers(page, `quest-s${k}`, await keysOf(page, k))
   await reenter(page)
-  await button(page, 'Continue quest').click()
+  await openQuest(page)
   for (const name of ['Listening', 'Word Hunt', 'Sentence Lab', 'Story Time']) {
     await stop(page, name).click()
     await finishStage(page)
@@ -232,6 +235,7 @@ test('6.1 sticker: seven stages each with an answer → Quest complete! with a s
 
 test('3.2 F13: a damaged quest draft is kept aside with a notice; the old stage result still opens; no key is deleted', async ({ page }) => {
   await newPlayer(page)
+  await openQuest(page)
   await button(page, 'Start quest').click()
   await science(page)
   const before = await keys(page)
@@ -241,6 +245,7 @@ test('3.2 F13: a damaged quest draft is kept aside with a notice; the old stage 
   })
   await reenter(page)
   await expect(page.getByText('We couldn’t open some saved work. It has been kept safe.')).toBeVisible()
+  await openQuest(page)
   await expect(button(page, 'Start quest')).toBeVisible()
   const after = await keys(page)
   expect(before.every((k) => after.includes(k))).toBe(true)
@@ -257,6 +262,7 @@ test('3.2 F13: a damaged quest draft is kept aside with a notice; the old stage 
 
 test('3.2 F13: a damaged stage record is kept aside once; garden and Report still open', async ({ page }) => {
   await newPlayer(page)
+  await openQuest(page)
   await button(page, 'Start quest').click()
   await page.evaluate(() => {
     const pid = Object.keys(localStorage).find((x) => x.endsWith(':draft:garden-quest'))!.split(':')[2]
@@ -277,13 +283,14 @@ test('3.2 F13: a damaged stage record is kept aside once; garden and Report stil
 test('3.1 F15: map, Listening, review list, garden and Report fit 360–1024 px; buttons ≥ 48 px; main buttons reached by keyboard', async ({ page }, info) => {
   test.setTimeout(120_000)
   await newPlayer(page)
+  await openQuest(page)
   await button(page, 'Start quest').click()
   await science(page)
   await button(page, 'Back to map').click()
   const screens: [string, () => Promise<void>, () => ReturnType<Page['locator']>][] = [
-    ['map', async () => {}, () => page.locator('.banner .action')],
+    ['map', async () => {}, () => page.locator('.now .action')],
     ['listening', () => stop(page, 'Listening').click(), () => button(page, 'All tasks')],
-    ['review', () => button(page, 'My review list').click(), () => page.locator('.review-row .person').first()],
+    ['review', () => page.getByRole('button', { name: /^My review list/ }).click(), () => page.locator('.review-row .person').first()],
     ['garden', () => button(page, 'My garden').click(), () => button(page, 'Continue quest')],
     ['report', () => toReport(page), () => page.locator('.report-row').first()],
   ]
@@ -311,7 +318,7 @@ test('3.1 F15: map, Listening, review list, garden and Report fit 360–1024 px;
       await page.screenshot({ path: info.outputPath(`${name}-${width}.png`), fullPage: true })
       if (name === 'report') await reportToMap(page)
       else if (name !== 'map') await button(page, name === 'garden' ? 'Continue quest' : 'Map').click()
-      await expect(page.locator('.quest-map')).toBeVisible()
+      await expect(page.locator('.map')).toBeVisible()
     }
   }
 })

@@ -20,7 +20,7 @@ for (; ; end++) {
 }
 const decks = JSON.parse(html.slice(start, end + 1))
 
-// Not used by any bank card: b15 (the U1D picture shows the answer "water"), lesson covers b24, b28.
+// Not used by any bank card: b15 (the U1D picture shows the answer "water"). b24, b28 are only lesson covers (named below).
 const skip = new Set(['b15'])
 // Decks that borrow pictures from other decks name them last, so a picture is named after its own exercise.
 const borrowers = ['P4', 'P4R', 'P5B', 'EA', 'EU']
@@ -30,6 +30,11 @@ for (const d of [...decks].sort((a, b) => borrowers.includes(a.code) - borrowers
     const pics = [].concat(q.pic || [])
     pics.forEach((k, i) => { if (k && !skip.has(k)) names[k] ??= q.id.toLowerCase() + (new Set(pics).size > 1 ? `-${i + 1}` : '') })
   }
+
+// Lesson covers (decks[].cover, p5-visual-shell D10): a cover no card uses is named after its lesson.
+for (const d of decks) if (d.cover && !names[d.cover] && !skip.has(d.cover)) names[d.cover] = `${d.code.toLowerCase()}-cover`
+/** Decks of the prototype that are not lessons of the app. */
+const notInApp = new Set(['EM'])
 
 const hash = (b) => createHash('sha1').update(b).digest('hex')
 const existing = {}
@@ -41,20 +46,24 @@ for (const f of readdirSync('public/content', { recursive: true })) {
 const out = 'public/content/practice'
 mkdirSync(out, { recursive: true })
 const firstOf = {}
+const fileOf = {} // media key → its file
 let internal = 0, old = 0, unused = 0, written = 0, bytes = 0
 for (const [key, { ext, bytes: b }] of Object.entries(media)) {
   const h = hash(b)
-  if (firstOf[h]) { internal++; console.log(`${key}  = ${firstOf[h]}`); continue }
-  if (existing[h]) { old++; firstOf[h] = existing[h]; console.log(`${key}  = ${existing[h]} (already in public/content)`); continue }
+  if (firstOf[h]) { internal++; fileOf[key] = firstOf[h]; console.log(`${key}  = ${firstOf[h]}`); continue }
+  if (existing[h]) { old++; firstOf[h] = fileOf[key] = existing[h]; console.log(`${key}  = ${existing[h]} (already in public/content)`); continue }
   if (!names[key]) { unused++; console.log(`${key}  not used by a card, skipped`); continue }
   const file = `/content/practice/${names[key]}.${ext}`
-  firstOf[h] = file
+  firstOf[h] = fileOf[key] = file
   writeFileSync(`public${file}`, b)
   written++
   bytes += b.length
   const { width, height } = size(b)
   console.log(`${key}  ${file}  ${width}x${height}  ${b.length} bytes`)
 }
+const covers = Object.fromEntries(decks.filter((d) => d.cover && !notInApp.has(d.code)).map((d) => [d.code, fileOf[d.cover]]))
+writeFileSync('src/content/practice/covers.json', JSON.stringify(covers, null, 2) + '\n')
+console.log(`covers ${Object.keys(covers).length} → src/content/practice/covers.json`)
 console.log(`keys ${Object.keys(media).length}, byte-equal inside the prototype ${internal}, already in public/content ${old}, unused ${unused}, written ${written} (${(bytes / 1e6).toFixed(1)} MB)`)
 
 function size(b) {

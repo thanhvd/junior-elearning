@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { expect, test, type Page } from '@playwright/test'
+import { openTests } from './helpers.ts'
 
 // Keys come straight from the content files; the taps are worked out here, not by app code.
 const load = (f: string) => JSON.parse(readFileSync(`src/content/${f}.json`, 'utf8'))
@@ -12,12 +13,14 @@ const cap = (s: string) => s[0].toUpperCase() + s.slice(1)
 async function newPlayer(page: Page, name = 'Mây') {
   await page.getByLabel('What’s your name?').fill(name)
   await page.getByRole('button', { name: 'Let’s go!' }).click()
-  await expect(page.getByRole('heading', { name: `Hi, ${name}!` })).toBeVisible()
+  await expect(page.getByRole('heading', { name: `Hello, ${name}!` })).toBeVisible()
+  await openTests(page)
 }
 async function switchTo(page: Page, from: string, to: string) {
   await page.getByRole('button', { name: from }).click()
   await page.getByRole('button', { name: 'Switch player' }).click()
   await page.getByRole('button', { name: to }).click()
+  await openTests(page)
 }
 const card = (page: Page, title: string) => page.getByRole('button', { name: new RegExp(title) })
 /** A new round starts through Get ready: No timer, and the sound check when the test has listening. */
@@ -146,7 +149,7 @@ test.describe('Practice tests on the garden', () => {
     // step 4: d, u, then another player
     await task(page, 4)
     for (const l of 'du') await page.getByRole('group', { name: 'Letters' }).getByRole('button', { name: l, exact: true }).click()
-    await page.getByRole('button', { name: 'Home' }).click()
+    await page.getByRole('button', { name: 'Home', exact: true }).click()
     await expect(card(page, 'Mock Test 1')).toContainText('2/48 answered')
     await page.getByRole('button', { name: 'Mây' }).click()
     await page.getByRole('button', { name: 'Add a player' }).click()
@@ -159,18 +162,18 @@ test.describe('Practice tests on the garden', () => {
     await expect(page.getByRole('group', { name: 'Your word' }).getByRole('button', { name: /^Remove letter/ })).toHaveText(['d', 'u'])
     for (const l of 'ck') await page.getByRole('group', { name: 'Letters' }).getByRole('button', { name: l, exact: true }).click()
     // T20: two more tests in progress
-    await page.getByRole('button', { name: 'Home' }).click()
+    await page.getByRole('button', { name: 'Home', exact: true }).click()
     await open(page, 'Mock Test 2')
     await task(page, 5)
     await question(page, 3).click()
     await choices(page).getByRole('button', { name: 'Cross' }).click()
     await question(page, 5).click()
     await choices(page).getByRole('button', { name: 'Tick' }).click()
-    await page.getByRole('button', { name: 'Home' }).click()
+    await page.getByRole('button', { name: 'Home', exact: true }).click()
     await open(page, 'Science Mini Test')
     await task(page, 3)
     for (let i = 0; i < 4; i++) await answer(page, group(sci, 'S.A3'), i)
-    await page.getByRole('button', { name: 'Home' }).click()
+    await page.getByRole('button', { name: 'Home', exact: true }).click()
     await expect(card(page, 'Mock Test 1')).toContainText('3/48 answered')
     await expect(card(page, 'Mock Test 2')).toContainText('2/43 answered')
     await expect(card(page, 'Science Mini Test')).toContainText('4/30 answered')
@@ -178,10 +181,10 @@ test.describe('Practice tests on the garden', () => {
     await open(page, 'Mock Test 2')
     await expect(kicker(page)).toHaveText('Mock Test 2 · Reading & Writing · Task 3')
     await expect(question(page, 5)).toHaveAttribute('aria-current', 'step')
-    await page.getByRole('button', { name: 'Home' }).click()
+    await page.getByRole('button', { name: 'Home', exact: true }).click()
     await open(page, 'Science Mini Test')
     await expect(page.getByRole('heading', { name: 'Label the plant.' })).toBeVisible()
-    await page.getByRole('button', { name: 'Home' }).click()
+    await page.getByRole('button', { name: 'Home', exact: true }).click()
 
     // step 5: check, confirm, go back, then finish
     await open(page, 'Mock Test 1')
@@ -219,14 +222,14 @@ test.describe('Test screen', () => {
     await task(page, 5)
     await expect(kicker(page)).toHaveText('Mock Test 2 · Reading & Writing · Task 3')
     await expect(page.getByText('0/43 answered')).toBeVisible()
-    await page.getByRole('button', { name: 'Home' }).click()
+    await page.getByRole('button', { name: 'Home', exact: true }).click()
 
     await open(page, 'Mock Test 1')
     await task(page, 3)
     await page.getByRole('button', { name: 'Back' }).click()
     await expect(kicker(page)).toHaveText('Mock Test 1 · Listening · Task 2')
     await expect(question(page, 5)).toHaveAttribute('aria-current', 'step')
-    await page.getByRole('button', { name: 'Home' }).click()
+    await page.getByRole('button', { name: 'Home', exact: true }).click()
 
     await open(page, 'Science Mini Test')
     await task(page, 8)
@@ -315,7 +318,7 @@ test.describe('Choice', () => {
         await expect(page.locator(`img[src*="${other}"]`)).toHaveCount(0)
         await expect(page.getByRole('button', { name: 'Zoom in' })).toBeVisible()
       }
-      await page.getByRole('button', { name: 'Home' }).click()
+      await page.getByRole('button', { name: 'Home', exact: true }).click()
     }
   })
 
@@ -341,6 +344,7 @@ test.describe('Write', () => {
     await input.pressSequentially('o')
     await page.reload()
     await page.getByRole('button', { name: 'Mây' }).click()
+    await openTests(page)
     await open(page, 'Mock Test 1')
     await expect(page.locator('.mask')).toHaveText('b o _ t s')
     await expect(input).toHaveValue('o')
@@ -402,7 +406,7 @@ test.describe('Spell', () => {
     await word.getByRole('button', { name: 'Remove letter t' }).first().click()
     await letters.getByRole('button', { name: 't', exact: true, disabled: false }).click()
     await expect(word.getByRole('button', { name: /^Remove letter/ })).toHaveText(['e', 'n', 't', 't'])
-    await page.getByRole('button', { name: 'Home' }).click()
+    await page.getByRole('button', { name: 'Home', exact: true }).click()
 
     await open(page, 'Mock Test 2')
     await task(page, 4)
@@ -552,6 +556,8 @@ for (const [width, height] of [[360, 800], [390, 844], [768, 1024], [1366, 768]]
   test(`layout ${width}x${height}: one item of each new kind fits`, async ({ page }, info) => {
     await page.setViewportSize({ width, height })
     const fits = async (name: string) => {
+      await page.mouse.move(1, 1) // no hover lift half-way through its transition while the boxes are measured
+      await page.waitForTimeout(200)
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true)
       const small = await page.evaluate(() =>
         [...document.querySelectorAll('button, summary')].filter((b) => {

@@ -2,11 +2,12 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { audioSrc, audioState, speak, stopAudio, subscribeAudio } from '../audio.ts'
 import type { AttemptRecord, CardRow } from '../attempts.ts'
-import { cardRange, lessonRounds, lessons } from '../content/practice.ts'
+import { cardRange, coverOf, lessonRounds, lessons } from '../content/practice.ts'
 import type { Lesson, OralCard, PracticeRound, QuestRound } from '../content/types.ts'
 import { itemStatus } from '../scoring.ts'
 import { outcome, type Action, type ClosedLog, type Draft, type Level, type OralLog, type Outcome } from '../session.ts'
-import { Dialog, Icon, ZoomPicture } from '../ui/index.tsx'
+import { Art, Avatar, Dialog, Icon, ZoomPicture } from '../ui/index.tsx'
+import { gameArt, seedIcon } from '../ui/art.ts'
 import { Game } from './games.tsx'
 import { sourceText, type Progress, type ProgressRow, type Ratio } from '../progress.ts'
 import { when } from './Results.tsx'
@@ -37,12 +38,6 @@ export function scienceTalk(round: PracticeRound): Lesson | undefined {
 export const seedText = (n: number) => `${n} seed${n === 1 ? '' : 's'}`
 export const rangeText = ([a, b]: [number, number]) => `Cards ${a}–${b}`
 const cardsDone = (r: PracticeRound, d: Draft) => r.cards.filter((c) => outcome(c, d.practice!.log[c.id])).length
-const firstImage = (l: Lesson) => {
-  for (const c of l.cards) {
-    const src = c.kind === 'oral' ? [c.image ?? []].flat()[0] : (c.group.items[0] as { image?: string }).image
-    if (src) return src
-  }
-}
 /** "4 first try · 1 corrected": the outcomes of a round, in the order of LABEL, without zeros. */
 export const tallyText = (cards: CardRow[]) =>
   (Object.keys(LABEL) as Outcome[])
@@ -51,106 +46,183 @@ export const tallyText = (cards: CardRow[]) =>
     .map(([n, label]) => `${n} ${label}`)
     .join(' · ')
 
+/** "Try this first" of each tab (PHASE-3): its lesson, the line under it and the label on the postcard. */
+const FEATURE: Record<Area, [string, string, string]> = {
+  speaking: ['P6', 'Look at a picture. Say one or two sentences.', 'Let’s talk!'],
+  english: ['E2', 'Tap the letters to make a word.', 'A B C'],
+  science: ['S1C', 'Look at each picture. Is it an animal or a plant?', 'Look!'],
+}
+/** Topic chips of each tab (PHASE-3 jump links): label, topic, the tab the topic is in. Science talk in the Science tab is the banner. */
+const JUMPS: Record<Area, [string, string, Area][]> = {
+  speaking: [['About Me', 'Talk about yourself', 'speaking'], ['Picture words', 'Look and Say', 'speaking'], ['Questions', 'Ask and Answer', 'speaking'], ['Science talk', TALK_TOPIC, 'speaking']],
+  english: [['Picture words', 'Picture words', 'english'], ['Sentences', 'Say a sentence', 'english'], ['Workbook games', 'Workbook games', 'english']],
+  science: [['Living things', 'Living things', 'science'], ['Sound', 'Sound', 'science'], ['Materials', 'Materials', 'science']],
+}
+const TAB_ART: Record<Area, string> = { speaking: gameArt[0], english: gameArt[2], science: gameArt[3] }
+const topicId = (area: Area, topic: string) => `topic-${area}-${topic.toLowerCase().replace(/[^a-z]+/g, '-')}`
+
+/** A lesson card's picture: the design cover, its first picture, or the design's stand-in (fox, paint, "12", tab icon). */
+function Thumb({ lesson }: { lesson: Lesson }) {
+  const src = coverOf(lesson)
+  if (src) return <img src={src} alt="" loading="lazy" />
+  if (lesson.id === 'P1') return <Avatar id="fox" />
+  if (lesson.id === 'P2C') return <i className="paint" />
+  if (lesson.id === 'P2N') return <b>12</b>
+  return <Art svg={TAB_ART[lesson.area]} />
+}
+
 /** Lessons of one area by topic. No lesson is ever locked. */
 export function PracticeGarden(props: {
+  name: string
   drafts: Record<string, Draft>
   submitted: Set<string>
   area: Area
   onArea: (a: Area) => void
   onLesson: (l: Lesson) => void
+  /** The practice round touched last, to go on with; null when there is none. */
+  resume: { title: string; done: number; total: number } | null
   onContinue: (() => void) | null
   onHome: () => void
   seeds: number
   onProgress: () => void
+  /** Discovery Garden's answered items, out of `discoveryTotal`. */
+  discovery: number
+  discoveryTotal: number
+  onDiscovery: () => void
 }) {
   const topics = [...new Set(lessons.filter((l) => l.area === props.area).map((l) => l.topic))]
-  const talk = useRef<HTMLHeadingElement>(null)
-  const jump = useRef(false)
+  const [target, setTarget] = useState<{ topic: string; at: number } | null>(null)
   useEffect(() => {
-    if (jump.current) talk.current?.focus() // focus scrolls it into view
-    jump.current = false
-  }, [props.area])
+    if (target) document.getElementById(topicId(props.area, target.topic))?.focus() // focus scrolls it into view
+  }, [target, props.area])
+  const jump = (topic: string, area: Area) => {
+    if (area !== props.area) props.onArea(area)
+    setTarget({ topic, at: Date.now() })
+  }
+  const [featureId, featureLine, postcard] = FEATURE[props.area]
+  const feature = lessonOf(featureId)
   return (
-    <section className="card stack">
-      <div className="between">
+    <div className="home-wide">
+      <div className="between top">
         <div>
-          <h2>Practice Garden</h2>
-          <p className="seeds">
-            <Icon name="leaf" /> {seedText(props.seeds)}
-          </p>
+          <div className="kicker">Practice Garden</div>
+          <h2>Hello, {props.name}!</h2>
         </div>
         <div className="row wrap">
-          <button type="button" className="flat" onClick={props.onProgress}>
-            <Icon name="people" /> Progress
+          <span className="seeds">
+            <Art svg={seedIcon} />
+            {seedText(props.seeds)}
+          </span>
+          <button type="button" className="pill past" onClick={props.onProgress}>
+            <Icon name="clock" /> Progress
           </button>
           <button type="button" className="ghost" onClick={props.onHome}>
             <Icon name="home" /> Home
           </button>
         </div>
       </div>
-      {props.onContinue && (
-        <div className="banner">
-          <b>You have a round to finish.</b>
-          <button type="button" className="action" onClick={props.onContinue}>
-            Continue <Icon name="arr" />
-          </button>
+      <section className="card practice-garden">
+        {props.resume && props.onContinue && (
+          <div className="banner">
+            <div>
+              <h3>{props.resume.title}</h3>
+              <small>
+                {props.resume.done} of {props.resume.total} cards done
+              </small>
+              <div className="bar" aria-hidden="true">
+                <div style={{ width: `${(props.resume.done * 100) / props.resume.total}%` }} />
+              </div>
+            </div>
+            <button type="button" className="action" onClick={props.onContinue}>
+              <Icon name="play" /> Continue
+            </button>
+          </div>
+        )}
+        <button type="button" className="banner discovery-banner" onClick={props.onDiscovery}>
+          <Art svg={gameArt[0]} className="banner-art" />
+          <span>
+            <b>Discovery Garden</b>
+            <small>
+              Four games · {props.discovery}/{props.discoveryTotal}
+            </small>
+          </span>
+          <Icon name="arr" />
+        </button>
+        <div className="tabs" role="tablist" aria-label="Practice areas">
+          {AREAS.map(([a, name]) => (
+            <button key={a} type="button" className="tab" role="tab" aria-selected={a === props.area} onClick={() => props.onArea(a)}>
+              <Art svg={TAB_ART[a]} />
+              {name}
+            </button>
+          ))}
         </div>
-      )}
-      <div className="tabs" role="tablist" aria-label="Practice areas">
-        {AREAS.map(([a, name]) => (
-          <button key={a} type="button" className="tab" role="tab" aria-selected={a === props.area} onClick={() => props.onArea(a)}>
-            {name}
-          </button>
-        ))}
-      </div>
-      {props.area === 'science' && (
-        <div className="banner">
-          <b>Talk about science with a grown-up.</b>
-          <button type="button" className="action" onClick={() => ((jump.current = true), props.onArea('speaking'))}>
-            Science talk <Icon name="arr" />
-          </button>
-        </div>
-      )}
-      {topics.map((topic) => (
-        <div key={topic} className="stack">
-          <h3 ref={topic === TALK_TOPIC ? talk : undefined} tabIndex={topic === TALK_TOPIC ? -1 : undefined} className="card-head">
-            {topic}
-          </h3>
-          <div className="grid">
-            {lessons
-              .filter((l) => l.area === props.area && l.topic === topic)
-              .map((l) => {
-                const rounds = lessonRounds(l)
-                const open = rounds.filter((r) => props.drafts[r.testId]).sort((a, b) => props.drafts[b.testId].updatedAt - props.drafts[a.testId].updatedAt)[0]
-                const img = firstImage(l)
-                return (
-                  <button key={l.id} type="button" className="lesson practice-lesson" onClick={() => props.onLesson(l)}>
-                    {img ? (
-                      <img src={img} alt="" loading="lazy" />
-                    ) : (
-                      <span className="lesson-icon">
-                        <Icon name={l.area === 'speaking' ? 'sound' : 'edit'} />
-                      </span>
-                    )}
-                    <div>
-                      <b>{l.title}</b>
-                      <small>
-                        {l.cards.length} cards · {rounds.filter((r) => props.submitted.has(r.testId)).length}/{rounds.length} rounds done
-                      </small>
-                      {open && (
-                        <small>
-                          {cardsDone(open, props.drafts[open.testId])} of {open.cards.length} cards done
-                        </small>
-                      )}
-                    </div>
-                    {open ? <span className="go">Continue</span> : <Icon name="arr" />}
-                  </button>
-                )
-              })}
+        <div className={`feature t${AREAS.findIndex(([a]) => a === props.area)}`}>
+          <div>
+            <div className="kicker">Try this first</div>
+            <h2>{feature.title}</h2>
+            <p>{featureLine}</p>
+            <button type="button" className="action" onClick={() => props.onLesson(feature)}>
+              Play now <Icon name="arr" />
+            </button>
+          </div>
+          <div className="postcard" aria-hidden="true">
+            <img src={coverOf(feature) ?? ''} alt="" />
+            <span>{postcard}</span>
           </div>
         </div>
-      ))}
-    </section>
+        <div className="group shortcuts">
+          {JUMPS[props.area].map(([label, topic, area]) => (
+            <button key={label} type="button" className="flat" onClick={() => jump(topic, area)}>
+              {label}
+              <Icon name="down" />
+            </button>
+          ))}
+        </div>
+        {props.area === 'science' && (
+          <div className="banner">
+            <b>Talk about science with a grown-up.</b>
+            <button type="button" className="action" onClick={() => jump(TALK_TOPIC, 'speaking')}>
+              Science talk <Icon name="arr" />
+            </button>
+          </div>
+        )}
+        {topics.map((topic) => (
+          <section key={topic} className="shelf">
+            <h3 id={topicId(props.area, topic)} tabIndex={-1} className="card-head">
+              {topic}
+            </h3>
+            <div className="library">
+              {lessons
+                .filter((l) => l.area === props.area && l.topic === topic)
+                .map((l) => {
+                  const rounds = lessonRounds(l)
+                  const open = rounds.filter((r) => props.drafts[r.testId]).sort((a, b) => props.drafts[b.testId].updatedAt - props.drafts[a.testId].updatedAt)[0]
+                  const done = rounds.filter((r) => props.submitted.has(r.testId)).length
+                  return (
+                    <button key={l.id} type="button" className="book practice-lesson" onClick={() => props.onLesson(l)}>
+                      <span className="thumb" aria-hidden="true">
+                        <Thumb lesson={l} />
+                      </span>
+                      <span>
+                        <b>{l.title}</b>
+                        <small>
+                          {l.cards.length} cards · {done}/{rounds.length} rounds done
+                        </small>
+                        {open && (
+                          <small>
+                            {cardsDone(open, props.drafts[open.testId])} of {open.cards.length} cards done
+                          </small>
+                        )}
+                      </span>
+                      {open ? <span className="go">Continue</span> : <Icon name={done === rounds.length ? 'check' : 'arr'} />}
+                    </button>
+                  )
+                })}
+            </div>
+          </section>
+        ))}
+      </section>
+    </div>
   )
 }
 

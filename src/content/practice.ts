@@ -4,6 +4,7 @@
 import en from './practice/english.json'
 import sc from './practice/science.json'
 import sp from './practice/speaking.json'
+import cv from './practice/covers.json'
 import { spellOrder } from './check.ts'
 import type { ChoiceGroup, ChoiceItem, ClosedCard, Lesson, OralCard, PracticeCard, PracticeRound, Source, SpellGroup, WriteGroup } from './types.ts'
 
@@ -338,6 +339,18 @@ sci('S3A', 'Materials', 'Science words', 'Say what the word means.', words(['U3A
 { const m = meta('S3G', 'Materials', 'Reuse and recycle', 'Choose the material.'); sci(m.id, m.topic, m.title, m.instruction, [...pick(m, 'S3G'), talkCard('S3G-05')]) }
 
 export { lessons }
+
+/** Lesson covers chosen in the design (design D10; presentation only, never an answer). */
+export const covers = cv as Record<string, string>
+/** The picture on a lesson card: its design cover, else its first picture, else null (the card shows an icon). */
+export function coverOf(l: Lesson): string | null {
+  if (covers[l.id]) return covers[l.id]
+  for (const c of l.cards) {
+    const src = c.kind === 'oral' ? [c.image ?? []].flat()[0] : (c.group.items[0] as { image?: string }).image
+    if (src) return src
+  }
+  return null
+}
 
 /**
  * Test task → practice lessons by skill; the first is where "Practise this skill" goes (design D3).

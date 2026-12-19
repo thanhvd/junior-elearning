@@ -1,4 +1,5 @@
 import { expect, test, type Locator, type Page } from '@playwright/test'
+import { openDiscovery, openTests } from './helpers.ts'
 
 // p5-visual-theme: interaction states, toast, backdrop and reduced motion, measured as computed styles (Chromium).
 test.skip(({ browserName }) => browserName !== 'chromium', 'Computed styles are checked in Chromium')
@@ -15,6 +16,7 @@ async function hover(page: Page, l: Locator) {
 async function listenAndMatch(page: Page) {
   await page.getByLabel('What’s your name?').fill('Mây')
   await go(page).click()
+  await openDiscovery(page)
   await button(page, 'Start').click()
   await expect(page.getByRole('heading', { name: 'Listen and Match' })).toBeVisible()
 }
@@ -71,6 +73,7 @@ test('Listen and Match: names light up on hover, the open question is dark, a hi
 test('a disabled button does not move on hover', async ({ page }) => {
   await page.getByLabel('What’s your name?').fill('Mây')
   await go(page).click()
+  await openTests(page)
   await page.getByRole('button', { name: /Mock Test 1/ }).click()
   const start = page.getByRole('dialog', { name: 'Get ready' }).getByRole('button', { name: 'Start test' })
   await expect(start).toBeDisabled()
@@ -89,7 +92,7 @@ test('the background picture is hidden, cannot be focused and never blocks a tap
   await expect(page.getByRole('heading', { name: 'Hello, explorer!' })).toBeVisible()
   await page.getByLabel('What’s your name?').fill('Mây')
   await go(page).click()
-  await expect(page.getByRole('heading', { name: 'Hi, Mây!' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Hello, Mây!' })).toBeVisible()
 })
 
 test('reduced motion from the device: no lift and no transition', async ({ page }) => {

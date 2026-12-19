@@ -80,3 +80,5 @@ Không rollback bằng cách checkout commit cũ trong checkout deploy: lần pu
 ## Privacy
 
 Site công khai cho ai có link, có `noindex` + `robots.txt`. Bundle chứa đáp án của nội dung đã đóng gói và các ảnh/MP3 app dùng. `docs/` không bao giờ nằm trong bản build. Khi một phase thêm nội dung (ví dụ Phase 2 với đủ 4 MP3), xem lại quyết định công khai này.
+
+`p5-visual-shell` thêm 2 ảnh bìa bài luyện lấy từ prototype PHASE-3 (không chứa đáp án): `content/practice/s2d-cover.jpg` (45,915 B) và `content/practice/s3a-cover.jpg` (156,704 B); các bìa khác dùng lại ảnh đã có. Danh sách bìa: `src/content/practice/covers.json`.

@@ -1,6 +1,25 @@
 import { useState, type FormEvent } from 'react'
 import { cleanName, createProfile, NAME_MAX, sameName, type AvatarId, type Profile } from '../profiles.ts'
-import { Avatar, AvatarPicker, Dialog, Icon } from '../ui/index.tsx'
+import { Art, Avatar, AvatarPicker, Dialog, Icon } from '../ui/index.tsx'
+import { heroSvg } from '../ui/art.ts'
+
+/** The PHASE-1 landing: the title and the fox with its map, beside the card. */
+const Hero = () => (
+  <div className="hero">
+    <h1>
+      Let’s learn
+      <br />
+      <b>and explore!</b>
+    </h1>
+    <Art svg={heroSvg} className="hero-art" />
+  </div>
+)
+const SavedHint = ({ ephemeral }: { ephemeral: boolean }) => (
+  <p className="hint">
+    <Icon name="shield" />
+    {ephemeral ? 'Your work is only kept on this page.' : 'Your work is saved on this device.'}
+  </p>
+)
 
 /** Name + buddy form, shared by Welcome and "Change my name or buddy". */
 export function ProfileForm(props: {
@@ -72,13 +91,7 @@ export function Welcome(props: {
 
   return (
     <div className="landing">
-      <div className="hero">
-        <h1>
-          Let’s learn
-          <br />
-          <b>and explore!</b>
-        </h1>
-      </div>
+      <Hero />
       <section className="card login stack">
         <h2>Hello, explorer!</h2>
         <ProfileForm submitLabel="Let’s go!" onSubmit={submit} />
@@ -87,10 +100,7 @@ export function Welcome(props: {
             Choose a player
           </button>
         )}
-        <p className="hint">
-          <Icon name="shield" />
-          {props.ephemeral ? 'Your work is only kept on this page.' : 'Your work is saved on this device.'}
-        </p>
+        <SavedHint ephemeral={props.ephemeral} />
       </section>
       {twins && (
         <Dialog title="Is this you?" onClose={() => setTwins(null)}>
@@ -115,20 +125,26 @@ export function Welcome(props: {
   )
 }
 
-export function Players(props: { profiles: Profile[]; onEnter: (p: Profile) => void; onAdd: () => void }) {
+export function Players(props: { profiles: Profile[]; ephemeral: boolean; onEnter: (p: Profile) => void; onAdd: () => void }) {
   return (
-    <section className="card login stack" style={{ margin: '0 auto' }}>
-      <h2>Who’s playing today?</h2>
-      {props.profiles.map((p) => (
-        <button key={p.profileId} type="button" className="person" onClick={() => props.onEnter(p)}>
-          <Avatar id={p.avatarId} />
-          <span>{p.displayName}</span>
-          <Icon name="arr" />
+    <div className="landing">
+      <Hero />
+      <section className="card login stack">
+        <h2>Who’s playing today?</h2>
+        <div className="people">
+          {props.profiles.map((p) => (
+            <button key={p.profileId} type="button" className="person" onClick={() => props.onEnter(p)}>
+              <Avatar id={p.avatarId} />
+              <span>{p.displayName}</span>
+              <Icon name="arr" />
+            </button>
+          ))}
+        </div>
+        <button type="button" className="action" onClick={props.onAdd}>
+          <Icon name="plus" /> Add a player
         </button>
-      ))}
-      <button type="button" className="action" onClick={props.onAdd}>
-        <Icon name="plus" /> Add a player
-      </button>
-    </section>
+        <SavedHint ephemeral={props.ephemeral} />
+      </section>
+    </div>
   )
 }

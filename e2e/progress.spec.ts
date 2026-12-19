@@ -1,6 +1,7 @@
 // p3-progress-links: progress rebuilt from records, seeds, My results filters, and links from test results to practice.
 import { readFileSync } from 'node:fs'
 import { expect, test, type Page } from '@playwright/test'
+import { myResults, openLearn, openTests } from './helpers.ts'
 
 const load = (f: string) => JSON.parse(readFileSync(`src/content/${f}.json`, 'utf8'))
 const science = load('science-mini-test')
@@ -13,13 +14,12 @@ async function newPlayer(page: Page, name = 'Mây') {
 const button = (page: Page, name: string) => page.getByRole('button', { name, exact: true })
 const kicker = (page: Page) => page.locator('main .kicker').first()
 const option = (page: Page, name: string) => page.getByRole('group', { name: 'Answers' }).getByRole('button', { name, exact: true })
-const block = (page: Page) => page.locator('.banner').filter({ hasText: 'Quick practice' })
 const seeds = (page: Page) => page.locator('.seeds')
 const records = (page: Page) =>
   page.evaluate(() => Object.keys(localStorage).filter((k) => k.includes(':attempt:')).map((k) => JSON.parse(localStorage.getItem(k)!).data))
 /** Garden → Practice Garden → tab → lesson (→ round). */
 async function open(page: Page, area: string, title: string, round?: string) {
-  if (await block(page).isVisible()) await block(page).getByRole('button', { name: 'Quick practice' }).click()
+  if (!(await page.getByRole('tab', { name: area }).isVisible())) await openLearn(page)
   await page.getByRole('tab', { name: area }).click()
   await page.locator('.practice-lesson').filter({ has: page.getByText(title, { exact: true }) }).click()
   if (round) await page.locator('.round').filter({ hasText: round }).click()
@@ -52,6 +52,7 @@ function answersFor(c: any, plan: Record<string, string>) {
 }
 /** A new round of a practice test with these answers in its draft, then Finish. Starts and ends on the garden's results. */
 async function submitTest(page: Page, c: any, plan: Record<string, string>) {
+  await openTests(page)
   await page.getByRole('button', { name: new RegExp(c.title) }).click()
   const ready = page.getByRole('dialog', { name: 'Get ready' })
   const sound = ready.getByRole('button', { name: 'Test my sound' })
@@ -67,6 +68,7 @@ async function submitTest(page: Page, c: any, plan: Record<string, string>) {
     [c.testId, answersFor(c, plan)] as const,
   )
   await reenter(page)
+  await openTests(page)
   await page.getByRole('button', { name: new RegExp(c.title) }).click()
   const dialog = page.getByRole('dialog', { name: 'Check your work' })
   await page.getByRole('button', { name: 'All tasks' }).click()
@@ -112,7 +114,7 @@ test('Progress lists a card whose answer was shown, with its source, and opens i
   await button(page, 'Back').click()
   await button(page, 'Home').click()
   for (let i = 0; i < 2; i++) {
-    await page.getByRole('button', { name: 'My results' }).click()
+    await myResults(page)
     await page.locator('.round').first().click()
     await expect(seeds(page)).toHaveText('+1 seed')
     await button(page, 'Home').click()
@@ -124,7 +126,7 @@ test('Progress lists a card whose answer was shown, with its source, and opens i
   // Take the record away by hand: everything is worked out again from what is left.
   await page.evaluate(() => Object.keys(localStorage).filter((k) => k.includes(':attempt:')).forEach((k) => localStorage.removeItem(k)))
   await reenter(page)
-  await block(page).getByRole('button', { name: 'Quick practice' }).click()
+  await openLearn(page)
   await expect(seeds(page)).toHaveText('0 seeds')
   await button(page, 'Progress').click()
   await expect(page.getByText('Nothing to practise yet.')).toBeVisible()
@@ -139,7 +141,7 @@ test('My results filters by tests and by area, from the keyboard too (3.1)', asy
   await open(page, 'Science', 'Living or non-living?')
   await skipAll(page)
 
-  await page.getByRole('button', { name: 'My results' }).click()
+  await myResults(page)
   const rows = page.locator('main .round')
   await expect(button(page, 'All')).toHaveAttribute('aria-pressed', 'true')
   await expect(rows).toHaveCount(3)
@@ -175,7 +177,7 @@ test('Practise this skill from the Science Mini Test links the new round and cha
   expect((await records(page)).find((r) => r.lessonId === 'S1D').sourceAttemptId).toBeUndefined()
 
   // A new round from the link carries the test round's id.
-  await page.getByRole('button', { name: 'My results' }).click()
+  await myResults(page)
   await page.locator('.round').filter({ hasText: 'Science Mini Test' }).click()
   await expect(page.getByText('Practice from this test')).toHaveCount(0)
   await page.getByRole('button', { name: 'Practise this skill: Label the plant.' }).click()
@@ -184,7 +186,7 @@ test('Practise this skill from the Science Mini Test links the new round and cha
   const linked = (await records(page)).filter((r) => r.sourceAttemptId === testId)
   expect(linked).toHaveLength(1)
 
-  await page.getByRole('button', { name: 'My results' }).click()
+  await myResults(page)
   await page.locator('.round').filter({ hasText: 'Science Mini Test' }).click()
   await expect(page.locator('.score')).toHaveText(score!)
   await expect(page.getByRole('heading', { name: 'Practice from this test' })).toBeVisible()
@@ -208,7 +210,7 @@ test('Practise speaking from Mock Test 2 keeps Speaking not assessed (4.2, QA13)
   await button(page, 'See my results').click()
   await button(page, 'Home').click()
   await button(page, 'Home').click()
-  await page.getByRole('button', { name: 'My results' }).click()
+  await myResults(page)
   await page.locator('.round').filter({ hasText: 'Mock Test 2' }).click()
   await expect(page.getByText('Speaking · Not assessed')).toBeVisible()
   await expect(page.locator('.score')).toHaveText('0/43')
@@ -231,12 +233,12 @@ test('another player with the same name never shows in this player’s test resu
   }, testId)
   await page.reload()
   await page.getByRole('button', { name: 'Mây' }).nth(1).click()
-  await page.getByRole('button', { name: 'My results' }).click()
+  await myResults(page)
   await expect(page.locator('.round')).toHaveText([/^Plant parts/]) // the second Mây has only their own round
   await page.locator('header .profile').click()
   await page.getByRole('button', { name: 'Switch player' }).click()
   await page.getByRole('button', { name: 'Mây' }).first().click()
-  await page.getByRole('button', { name: 'My results' }).click()
+  await myResults(page)
   await page.locator('.round').filter({ hasText: 'Science Mini Test' }).click()
   await expect(page.getByRole('button', { name: /^Practise this skill/ })).toHaveCount(1)
   await expect(page.getByText('Practice from this test')).toHaveCount(0)
@@ -257,7 +259,7 @@ test('Progress, filters and test links fit a small phone with big buttons (QA14)
   await fits()
   await button(page, 'Back').click()
   await button(page, 'Home').click()
-  await page.getByRole('button', { name: 'My results' }).click()
+  await myResults(page)
   await fits()
   await page.locator('.round').filter({ hasText: 'Science Mini Test' }).click()
   await expect(page.getByText('Practice from this test')).toBeVisible()

@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { expect, test, type Page } from '@playwright/test'
+import { myResults, openLearn } from './helpers.ts'
 
 const english = JSON.parse(readFileSync('src/content/practice/english.json', 'utf8'))
 const speaking = JSON.parse(readFileSync('src/content/practice/speaking.json', 'utf8'))
@@ -9,14 +10,19 @@ async function newPlayer(page: Page, name = 'Mây') {
   await page.getByLabel('What’s your name?').fill(name)
   await page.getByRole('button', { name: 'Let’s go!' }).click()
 }
-const block = (page: Page) => page.locator('.banner').filter({ hasText: 'Quick practice' })
+const block = (page: Page) => page.locator('.practice-garden > .banner:not(.discovery-banner)').first()
+/** Practice Garden → Continue on the round touched last. */
+async function resume(page: Page) {
+  if (!(await block(page).isVisible())) await openLearn(page)
+  await block(page).getByRole('button', { name: 'Continue' }).click()
+}
 const kicker = (page: Page) => page.locator('.kicker').first()
 const answers = (page: Page) => page.getByRole('group', { name: 'Answers' })
 const option = (page: Page, name: string) => answers(page).getByRole('button', { name, exact: true })
 const button = (page: Page, name: string) => page.getByRole('button', { name, exact: true })
 /** Garden → Practice Garden → tab → lesson (→ round). */
 async function open(page: Page, area: string, title: string, round?: string) {
-  if (await block(page).isVisible()) await block(page).getByRole('button', { name: 'Quick practice' }).click()
+  if (!(await page.getByRole('tab', { name: area }).isVisible())) await openLearn(page)
   await page.getByRole('tab', { name: area }).click()
   await page.locator('.practice-lesson').filter({ has: page.getByText(title, { exact: true }) }).click()
   if (round) await page.locator('.round').filter({ hasText: round }).click()
@@ -54,14 +60,14 @@ test.beforeEach(async ({ page }) => {
 
 test.describe('Practice Garden and rounds', () => {
   test('Quick practice opens Speaking; lessons, rounds and one-round lessons', async ({ page }) => {
+    await openLearn(page)
     await expect(block(page).getByRole('button', { name: 'Continue' })).toHaveCount(0)
-    await block(page).getByRole('button', { name: 'Quick practice' }).click()
-    await expect(page.getByRole('heading', { name: 'Practice Garden' })).toBeVisible()
+    await expect(page.locator('main .kicker').first()).toHaveText('Practice Garden')
     await expect(page.getByRole('tab', { name: 'Speaking' })).toHaveAttribute('aria-selected', 'true')
 
     await page.getByRole('tab', { name: 'English' }).click()
     await expect(page.locator('.practice-lesson')).toHaveCount(15)
-    await expect(page.locator('h3')).toHaveText(['Picture words', 'Say a sentence', 'Phonics', 'Workbook games'])
+    await expect(page.locator('.shelf h3')).toHaveText(['Picture words', 'Say a sentence', 'Phonics', 'Workbook games'])
     await expect(page.locator('.practice-lesson').filter({ hasText: 'Spell the word' })).toContainText('10 cards · 0/2 rounds done')
 
     await page.getByRole('tab', { name: 'Speaking' }).click()
@@ -83,7 +89,7 @@ test.describe('Practice Garden and rounds', () => {
     await button(page, 'Home').click()
     await expect(page.locator('.practice-lesson').filter({ has: page.getByText('Animals', { exact: true }) })).toContainText('1 of 6 cards done')
     await button(page, 'Home').click()
-    await block(page).getByRole('button', { name: 'Continue' }).click()
+    await resume(page)
     await expect(kicker(page)).toHaveText('Animals · Card 2/6')
   })
 
@@ -127,7 +133,7 @@ test.describe('Practice Garden and rounds', () => {
     await expect(button(page, 'With help')).toHaveAttribute('aria-pressed', 'true')
     await button(page, 'Home').click()
     await button(page, 'Home').click()
-    await page.getByRole('button', { name: 'My results' }).click()
+    await myResults(page)
     await expect(page.getByText('No scores yet. Finish a round to see your score here.')).toBeVisible()
   })
 })
@@ -227,7 +233,7 @@ test.describe('Saving', () => {
     await button(page, 'Home').click()
     await page.reload()
     await page.getByRole('button', { name: 'Mây' }).click()
-    await block(page).getByRole('button', { name: 'Continue' }).click()
+    await resume(page)
     await expect(kicker(page)).toHaveText('Spell the word · Card 5/5')
     await expect(page.getByRole('group', { name: 'Your word' }).locator('.placed')).toHaveText(['g', 'l', 'a', 's', 's'])
     const tiles: string[] = (await draftOf(page, 'practice-E2-r1')).answers['g:E2-05']['E2-05']
@@ -278,7 +284,7 @@ test.describe('Finishing a round', () => {
     await expect(robot).toContainText('It’s a robot. It’s got two arms.')
     await expect(robot.getByText('With help', { exact: true })).toBeVisible()
     await expect(robot.getByText('Rated by Parent', { exact: true })).toBeVisible()
-    await page.getByRole('button', { name: 'My results' }).click()
+    await myResults(page)
     await expect(page.locator('.round').first()).toContainText('Describe the Picture · Cards 1–5 · Round 1')
     await expect(page.locator('.round').first()).toContainText('2 on my own · 1 with help · 1 not assessed · 1 skipped')
   })
@@ -299,7 +305,7 @@ test.describe('Finishing a round', () => {
     expect(all).toHaveLength(2)
     const second = all.find((r: { attemptId: string }) => r.attemptId !== first.attemptId)
     expect(second.parentAttemptId).toBe(first.attemptId)
-    await page.getByRole('button', { name: 'My results' }).click()
+    await myResults(page)
     await expect(page.locator('.round')).toHaveCount(2)
     await page.locator('.round').nth(1).click()
     await expect(page.locator('.kicker')).toContainText('Round 1')
@@ -314,7 +320,7 @@ test.describe('Finishing a round', () => {
     await expect(page.getByText('Speaking · Not assessed')).toHaveCount(0)
     const r = (await stored(page, ':attempt:'))[0]
     expect(r.cards[0]).toMatchObject({ id: 'E8-01', first: 'is', final: 'are', answer: 'are', outcome: 'corrected' })
-    await page.getByRole('button', { name: 'My results' }).click()
+    await myResults(page)
     await expect(page.locator('.round').first()).toContainText('Is or are? · Cards 1–5 · Round 1')
     await expect(page.locator('.round').first()).toContainText('4 first try · 1 corrected')
     await expect(page.locator('.round').first()).not.toContainText('/5')
@@ -331,7 +337,7 @@ test.describe('Finishing a round', () => {
     const other = await context.newPage()
     await other.goto('/')
     await other.getByRole('button', { name: 'Mây' }).click()
-    await block(other).getByRole('button', { name: 'Continue' }).click()
+    await resume(other)
     await expect(button(other, 'See my results')).toBeVisible()
 
     await button(page, 'See my results').dblclick()
@@ -421,7 +427,7 @@ test('an open round and a closed round, to the end, on two players (milestone 3.
     await playE8(page)
     await button(page, 'See my results').click()
     await expect(page.locator('.tally li').first()).toHaveText('4 First try')
-    await page.getByRole('button', { name: 'My results' }).click()
+    await myResults(page)
     await expect(page.locator('.round')).toHaveCount(2)
     await button(page, 'Home').click()
   }

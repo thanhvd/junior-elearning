@@ -51,6 +51,19 @@ Bìa: Mock 1 `beach.jpg`, Mock 2 `farm.jpg` (có sẵn trong `public/content`), 
 ### D12. Copy
 Chữ trong spec giữ nguyên; kicker/tiêu đề trình bày theo prototype (audit mục 8). Bỏ "Speak together · 5 cards" và dòng "Full activities open in the companion previews." (chỉ có nghĩa trong prototype).
 
+### Quyết định khi áp (apply)
+- 51 bài có bìa trong `covers.json` (không phải 52): bìa `EM` của prototype không ứng với bài nào trong app; 8 bài không có bìa (P1, P2C, P2N, P2T, E1, E6, E7, E8) dùng tranh đầu tiên / hình thay thế.
+- Đầu trang giữ kiểu P1 ở mọi màn (nút loa `.square` + pill "For parents" + `.profile`), lấy viền trắng 3px và bóng của P5 cho `.profile`; dưới 760px pill chỉ còn icon (giữ `aria-label`), dưới 650px `.profile` chỉ còn avatar (tên ở `aria-label`). Chữ Large/Extra large dưới 480px: logo chỉ còn dấu (ẩn chữ) để đầu trang không cuộn ngang.
+- "View progress"/"See results" ở thẻ chặng mở/đóng danh sách tóm tắt quest đang có (mặc định mở như trước, không thêm màn mới).
+- Chip nhảy chủ đề của tab Science bỏ "Science talk" vì banner Science talk ngay dưới đã có nút đó.
+- Kết quả chặng quest "Home" vẫn về Home; "Home" ở My results về Home; Hub "Back to Garden" về Home.
+- Đổi màn thì cuộn lên đầu trang (như prototype).
+- Đoạn cuối "How to play" thay bằng "Your work is saved on this device." (đoạn prototype nói về bản xem trước).
+- "On my own"/"With a grown-up" của Today là hai pill `.toggle` `aria-pressed` (PHASE-5), giữ nhóm "Who is playing?".
+- Banner Discovery Garden ở Practice Garden là một nút cả banner (vùng chạm lớn, một hành động).
+- Trên điện thoại (≤699px) nhãn trạng thái dưới mỗi điểm bản đồ ẩn, thay bằng danh sách 7 chặng ngay dưới bản đồ (`aria-hidden`; tên nút điểm vẫn đọc đủ trạng thái) để nhãn không chồng nhau.
+- Tiến độ quest ở Home không còn dòng "n of 7 stages finished" (ô Garden Quest theo PHASE-5 chỉ có câu cố định); số chặng xong xem ở "n / 7 stages" trên bản đồ — e2e chuyển assertion sang đó.
+
 ## Risks / Trade-offs
 
 - [Nhiều e2e bắt đầu bằng "Hi, {tên}!" và bấm thẻ trò/đề ở màn chính] → helper chung trong `e2e/helpers.ts` (`newPlayer` chờ "Hello, {tên}!"; `openDiscovery`, `openTests`, `openLearn`, `openQuest`); chỉ sửa bước điều hướng, assertion giữ nguyên; đếm số `expect(` mỗi tệp trước/sau bằng nhau.
