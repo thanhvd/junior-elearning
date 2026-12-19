@@ -30,15 +30,19 @@ Màn Practice Garden SHALL có kicker "Practice Garden", lời chào "Hello, {t�
 - **THEN** thẻ P3 dùng bìa của thiết kế (không phải tranh đầu tiên của bài), thẻ P1 dùng avatar cáo, và mọi bìa có `alt=""`
 
 ### Requirement: Chọn lượt
-Chạm bài có một lượt SHALL mở thẳng lượt đó (tiếp tục bản nháp nếu có). Chạm bài nhiều lượt MUST mở màn chọn lượt liệt kê từng lượt theo khoảng thẻ ("Cards 1–6"), với nút "Continue" khi lượt có bản nháp, "Play again" khi lượt đã chốt ít nhất một lần, ngược lại "Start".
+Chạm bài có một lượt SHALL mở thẳng lượt đó (tiếp tục bản nháp nếu có). Chạm bài nhiều lượt MUST mở hộp chọn lượt trên Practice Garden (tiêu đề là tên bài) liệt kê từng lượt theo khoảng thẻ ("Cards 1–6"), với nút "Continue" khi lượt có bản nháp, "Play again" khi lượt đã chốt ít nhất một lần, ngược lại "Start". Đóng hộp (nút "Close" hoặc Escape) MUST trả tiêu điểm về thẻ bài vừa chạm và không tạo lượt.
 
 #### Scenario: Ba lượt Animals
 - **WHEN** bé chạm bài PW01
-- **THEN** màn chọn lượt hiện "Cards 1–6", "Cards 7–12", "Cards 13–19", mỗi dòng có "Start"
+- **THEN** hộp chọn lượt "Animals" hiện "Cards 1–6", "Cards 7–12", "Cards 13–19", mỗi dòng có "Start"
 
 #### Scenario: Bài một lượt
 - **WHEN** bé chạm bài E7 lần đầu
-- **THEN** thẻ đầu tiên của E7 mở ra, không qua màn chọn lượt
+- **THEN** thẻ đầu tiên của E7 mở ra, không qua hộp chọn lượt
+
+#### Scenario: Đóng hộp
+- **WHEN** bé mở hộp chọn lượt của PW01 rồi bấm Escape
+- **THEN** hộp đóng, tiêu điểm ở thẻ Animals và không có khóa bản nháp mới
 
 ### Requirement: Bản nháp theo lượt
 Mỗi lượt SHALL có tối đa một bản nháp cho mỗi hồ sơ; một hồ sơ MUST có thể có nhiều lượt dở cùng lúc. Bản nháp MUST đóng băng `contentVersion`, danh sách thẻ và vị trí thẻ đang mở, và MUST được lưu ngay sau mỗi thao tác đã xác nhận: chọn hoặc bỏ chọn phương án, đặt hoặc gỡ thẻ chữ, gõ chữ, Check, Skip, mở mẫu, đánh giá, đổi người đánh giá, chuyển thẻ.
