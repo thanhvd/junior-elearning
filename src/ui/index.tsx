@@ -63,6 +63,7 @@ export function Dialog({ title, onClose, children }: { title: string; onClose: (
     // No close() on cleanup: it fires onClose, which StrictMode's re-run would turn into an instant close.
     stopAudio()
     if (!ref.current!.open) ref.current!.showModal()
+    ref.current!.querySelector<HTMLElement>('[data-autofocus]')?.focus() // React's autoFocus runs before showModal, which moves focus to Close
   }, [])
   return (
     <dialog ref={ref} aria-label={title} onClose={onClose} onCancel={(e) => (e.preventDefault(), onClose())}>

@@ -40,7 +40,7 @@ export function Gate(props: { onPass: () => void; onClose: () => void }) {
           <span className="label">
             What is {a} × {b}?
           </span>
-          <input inputMode="numeric" autoComplete="off" value={value} aria-invalid={wrong} onChange={(e) => setValue(e.target.value)} />
+          <input inputMode="numeric" autoComplete="off" data-autofocus value={value} aria-invalid={wrong} onChange={(e) => setValue(e.target.value)} />
         </label>
         {wrong && (
           <p className="error" role="alert">

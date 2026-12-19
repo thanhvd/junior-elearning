@@ -42,6 +42,21 @@ describe('storage', () => {
     expect(s.status().stale).toBe(true)
   })
 
+  it('settings are last write wins: another tab changing them never makes this page out of date', () => {
+    const b = fakeBackend()
+    const s = createStore(b)
+    s.read('p1:draft:t')
+    expect(s.write('settings', { text: 'normal' })).toBe('ok')
+    b.data.set(PREFIX + 'settings', env(7, { text: 'large' })) // the grown-up's tab
+    s.externalChange(PREFIX + 'settings')
+    expect(s.status().stale).toBe(false)
+    expect(s.read('settings')).toEqual({ text: 'large' })
+    b.data.set(PREFIX + 'settings', env(8, { text: 'xlarge' })) // no event yet
+    expect(s.write('settings', { text: 'normal' })).toBe('ok')
+    expect(JSON.parse(b.data.get(PREFIX + 'settings')!)).toEqual({ v: 1, rev: 9, data: { text: 'normal' } })
+    expect(s.write('p1:draft:t', 'answer')).toBe('ok') // the child's work still saves
+  })
+
   it('moves unreadable data aside, keeps the original text, and carries on', () => {
     const b = fakeBackend({ [PREFIX + 'p1:draft:t']: '{broken', [PREFIX + 'p2:draft:t']: env(1, 'fine') })
     const s = createStore(b, () => 123)

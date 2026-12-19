@@ -3,6 +3,9 @@
 
 export const PREFIX = 'hk1:v1:'
 
+/** Browser-wide preferences, last write wins: another tab changing them never makes this page out of date (p5-today-parent-hub). */
+const LOOSE = new Set(['settings'])
+
 export type Backend = Pick<Storage, 'getItem' | 'setItem' | 'key' | 'length'>
 export type WriteResult = 'ok' | 'stale' | 'failed'
 export interface StoreStatus {
@@ -92,9 +95,14 @@ export function createStore(backend: Backend | null, now: () => number = Date.no
   }
 
   function write(key: string, data: unknown): WriteResult {
-    if (status.stale) return 'stale'
+    const loose = LOOSE.has(key)
+    if (status.stale && !loose) return 'stale'
     if (!memory.has(key) && !persisted.has(key)) read(key)
     const got = locked.has(key) ? 'error' : load(key)
+    if (got !== 'error' && loose) {
+      memory.delete(key) // last write wins: build on what is on the device now
+      persisted.set(key, got.env?.rev ?? 0)
+    }
     if (got !== 'error') {
       const onDevice = got.env?.rev ?? 0
       if (onDevice !== (persisted.get(key) ?? 0)) {
@@ -125,7 +133,14 @@ export function createStore(backend: Backend | null, now: () => number = Date.no
   function externalChange(fullKey: string | null) {
     if (fullKey === null) return // another tab cleared storage: nothing of ours is overwritten
     if (!fullKey.startsWith(PREFIX)) return
-    if (persisted.has(fullKey.slice(PREFIX.length)) && !status.stale) {
+    const key = fullKey.slice(PREFIX.length)
+    if (LOOSE.has(key)) {
+      // Forget this page's copy; the next read takes the other tab's value.
+      memory.delete(key)
+      persisted.delete(key)
+      return changed()
+    }
+    if (persisted.has(key) && !status.stale) {
       status.stale = true
       changed()
     }

@@ -82,8 +82,9 @@ test.beforeEach(async ({ page }) => {
 test('3.1: the grown-up check — wrong, Escape, right; no player → only Settings and About; asked again after leaving', async ({ page }) => {
   await button(page, 'For parents').click()
   await expect(gate(page)).toContainText('This is not a password.')
-  await gate(page).getByRole('textbox').fill('7') // never a product of 3–9
-  await gate(page).getByRole('button', { name: 'Open Parent Hub' }).click()
+  await expect(gate(page).getByRole('textbox')).toBeFocused() // keyboard: type the answer, then Enter
+  await page.keyboard.type('7') // never a product of 3–9
+  await page.keyboard.press('Enter')
   await expect(gate(page).getByRole('alert')).toHaveText('That’s not right. Try again.')
   await expect(gate(page)).toBeVisible()
   await page.keyboard.press('Escape')
@@ -157,6 +158,9 @@ test('3.2: Overview — empty first; then Mock Test 2 finished + E8 in progress;
   await button(page, 'Overview').click()
   await row.click()
   await expect(page.locator('main .kicker').first()).toContainText('Mock Test 2')
+  await button(page, 'Back to Overview').click() // not "Try again": a new round never starts from the Hub
+  await expect(page.getByRole('heading', { name: 'Overview' })).toBeVisible()
+  await row.click()
   await button(page, 'Home').click()
   await expect(page.getByRole('heading', { name: 'Mây' })).toBeVisible() // back in the Hub, not asked again
 
@@ -274,4 +278,82 @@ test('3.4: the quest map at 360×740 has three buttons at the top and no sideway
   await button(page, 'Start quest').click()
   await expect(page.locator('main .card > .between button')).toHaveText(['My review list', 'My garden', 'Garden'])
   expect(await noSideScroll(page)).toBe(true)
+})
+
+/** Every picture target is hit where it is painted: the middle of each one is that target (CSS zoom must not shift taps). */
+const spotsHitTrue = (page: Page) =>
+  page.locator('[data-spot]').evaluateAll((els) =>
+    els.every((el) => {
+      const r = el.getBoundingClientRect()
+      el.scrollIntoView({ block: 'center' })
+      const s = el.getBoundingClientRect()
+      return r.width > 0 && document.elementFromPoint(s.left + s.width / 2, s.top + s.height / 2)?.closest('[data-spot]') === el
+    }),
+  )
+
+test('3.3: Extra large — every target of a colour picture and a listening match picture is hit where it is painted', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 800 })
+  await page.evaluate(() => localStorage.setItem('hk1:v1:settings', JSON.stringify({ v: 1, rev: 1, data: { text: 'xlarge', motion: 'device', effects: true } })))
+  await page.reload()
+  await newPlayer(page)
+  expect(await page.evaluate(() => document.documentElement.dataset.text)).toBe('xlarge')
+
+  await page.getByRole('button', { name: /Listen and Colour/ }).click()
+  await expect.poll(() => page.locator('.board img').evaluate((i: HTMLImageElement) => i.naturalWidth)).toBeGreaterThan(0)
+  expect(await spotsHitTrue(page)).toBe(true)
+  await button(page, 'Blue').click()
+  await page.locator('[data-spot="between"]').click()
+  await expect(page.locator('[data-spot="between"]')).toContainText('Blue')
+  expect(await noSideScroll(page)).toBe(true)
+  await button(page, 'Home').click()
+
+  await page.getByRole('button', { name: /Mock Test 1/ }).click()
+  const ready = page.getByRole('dialog', { name: 'Get ready' })
+  const sound = ready.getByRole('button', { name: 'Test my sound' })
+  if (await sound.count()) await sound.click()
+  await ready.getByRole('button', { name: 'Start test' }).click({ timeout: 20_000 })
+  await expect.poll(() => page.locator('.board img').evaluate((i: HTMLImageElement) => i.naturalWidth)).toBeGreaterThan(0)
+  expect(await page.locator('[data-spot]').count()).toBeGreaterThan(3)
+  expect(await spotsHitTrue(page)).toBe(true)
+  await button(page, 'Alice').click()
+  await page.locator('[data-spot="red-dress-girl"]').click()
+  await expect(page.locator('[data-spot="red-dress-girl"]')).toHaveAccessibleName(/Alice/)
+  expect(await noSideScroll(page)).toBe(true)
+
+  // Long words in list buttons wrap instead of pushing the page sideways.
+  await button(page, 'Home').click()
+  await button(page, 'Quick practice').click()
+  await expect(page.getByRole('tablist', { name: 'Practice areas' })).toBeVisible()
+  expect(await noSideScroll(page)).toBe(true)
+  await button(page, 'Home').click()
+  await button(page, 'Start quest').click()
+  await expect(button(page, 'My review list')).toBeVisible()
+  expect(await noSideScroll(page)).toBe(true)
+})
+
+test('settings changed in another tab apply here at once and never stop a child in the middle of a test', async ({ page, context }) => {
+  await newPlayer(page)
+  await page.getByRole('button', { name: /Listen and Colour/ }).click()
+  await button(page, 'Blue').click()
+
+  const parent = await context.newPage()
+  await parent.goto('/')
+  await parent.getByRole('button', { name: 'Mây' }).click()
+  await openHub(parent)
+  await button(parent, 'Settings').click()
+  await button(parent, 'Large').click()
+  await button(parent, 'Off').click()
+
+  await expect.poll(() => page.evaluate(() => document.documentElement.dataset.text)).toBe('large')
+  await expect(button(page, 'Turn on sound effects')).toBeVisible()
+  await expect(page.getByText('This page is out of date.')).toHaveCount(0)
+  await page.locator('[data-spot="between"]').click() // the child's answer still saves
+  await expect(page.locator('[data-spot="between"]')).toContainText('Blue')
+  await button(page, 'Turn on sound effects').click() // the child's tab may change them back
+  await expect(page.getByText('This page is out of date.')).toHaveCount(0)
+  await reenter(page)
+  await expect(button(page, 'Turn off sound effects')).toBeVisible()
+  expect(await page.evaluate(() => document.documentElement.dataset.text)).toBe('large')
+  await page.getByRole('button', { name: /Listen and Colour/ }).click()
+  await expect(page.locator('[data-spot="between"]')).toContainText('Blue')
 })

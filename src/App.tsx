@@ -5,7 +5,7 @@ import type { Content, Lesson, PracticeRound } from './content/types.ts'
 import { editProfile, type Profile } from './profiles.ts'
 import { applyAction, createDraft, draftKey, expired, firstOpenQuestion, outcome, totalItems, totalProgress, upgradeDraft, type Action, type Draft } from './session.ts'
 import { isSubmitted, listAttempts, saveAgain, submit, type AttemptRecord } from './attempts.ts'
-import { browserBackend, createStore } from './storage.ts'
+import { browserBackend, createStore, PREFIX } from './storage.ts'
 import { stopAudio } from './audio.ts'
 import { Avatar, Dialog, Icon, Logo, Notice } from './ui/index.tsx'
 import { Players, Welcome, ProfileForm } from './screens/Welcome.tsx'
@@ -130,7 +130,10 @@ export function App() {
     return () => document.removeEventListener('visibilitychange', onShow)
   }, [])
   useEffect(() => {
-    const onStorage = (e: StorageEvent) => store.externalChange(e.key)
+    const onStorage = (e: StorageEvent) => {
+      store.externalChange(e.key)
+      if (e.key === PREFIX + 'settings') setSettingsState(readSettings(store)) // a grown-up changed them in another tab: apply here too
+    }
     window.addEventListener('storage', onStorage)
     return () => window.removeEventListener('storage', onStorage)
   }, [])
@@ -553,10 +556,10 @@ export function App() {
             onSaveAgain={retryUnsaved}
             onHistory={() => setScreen('history')}
             onHome={() => setScreen(inHub ? 'hub' : viewing.record.quest ? 'garden' : 'practice')}
-            onMain={() => (viewing.record.quest ? setScreen(returnTo ?? 'quest') : openRound(viewing.record.testId, viewing.record.attemptId))}
+            onMain={() => (returnTo ? setScreen(returnTo) : viewing.record.quest ? setScreen('quest') : openRound(viewing.record.testId, viewing.record.attemptId))}
             onScienceTalk={talk && (() => openLesson(talk))}
             seeded={(viewing.record.quest ? garden().seeded : progress().seededAttempts).has(viewing.record.attemptId)}
-            mainLabel={viewing.record.quest && returnTo ? RETURN[returnTo] : undefined}
+            mainLabel={returnTo ? RETURN[returnTo] : undefined}
           />
         )}
         {screen === 'results' && player && viewing && !viewing.record.cards && (
@@ -568,9 +571,9 @@ export function App() {
             onSaveAgain={retryUnsaved}
             onHistory={() => setScreen('history')}
             onHome={() => setScreen(inHub ? 'hub' : 'garden')}
-            onMain={() => (viewing.record.quest ? setScreen(returnTo ?? 'quest') : drafts[viewing.record.testId] ? openStage(viewing.record.testId) : tryAgain())}
+            onMain={() => (returnTo ? setScreen(returnTo) : viewing.record.quest ? setScreen('quest') : drafts[viewing.record.testId] ? openStage(viewing.record.testId) : tryAgain())}
             seeded={!!viewing.record.quest && garden().seeded.has(viewing.record.attemptId)}
-            mainLabel={viewing.record.quest && returnTo ? RETURN[returnTo] : undefined}
+            mainLabel={returnTo ? RETURN[returnTo] : undefined}
             practised={listAttempts(store, player.profileId).filter((x) => x.record.sourceAttemptId === viewing.record.attemptId)}
             onOpen={showRound}
             onPractise={(id) => practiseFrom(lessons.find((l) => l.id === id))}

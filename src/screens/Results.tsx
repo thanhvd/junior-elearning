@@ -240,7 +240,11 @@ const RATED = ['own', 'help', 'practice']
 /** Day filter (p5-today-parent-hub D5), by this device's clock and the time the round was finished. */
 const DAYS = ['All time', 'Last 7 days', 'Today'] as const
 type Days = (typeof DAYS)[number]
-const since = (d: Days, now: number) => (d === 'All time' ? -Infinity : new Date(now).setHours(0, 0, 0, 0) - (d === 'Today' ? 0 : 6 * 86_400_000))
+const since = (d: Days, now: number) => {
+  const day = new Date(now)
+  day.setDate(day.getDate() - (d === 'Today' ? 0 : 6)) // calendar days, so a clock change never moves the edge
+  return d === 'All time' ? -Infinity : day.setHours(0, 0, 0, 0)
+}
 
 export function History(props: { list: Listed[]; onOpen: (i: number) => void; onHome: () => void; homeLabel?: string }) {
   const [filter, setFilter] = useState<Filter>('All')

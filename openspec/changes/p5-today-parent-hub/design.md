@@ -87,6 +87,14 @@ interface Settings { text: 'normal' | 'large' | 'xlarge'; motion: 'device' | 're
 - Report bỏ nút lớn "Open the map" khi trống; chỉ còn nút "Parent Hub" ở đầu (spec parent-report).
 - `zoom` nhân cả đơn vị `vw`/`svh`: chiều rộng `dialog`, `.profile` và `min-height` của `body` chia lại cho `--z` để không tràn ngang ở Extra large.
 
+### Quyết định khi verify
+
+- **`hk1:v1:settings` không qua kiểm tra revision** (sửa lỗi tìm thấy khi verify). Trước đó cài đặt đi qua `store` như dữ liệu học: bố mẹ đổi cỡ chữ ở tab khác → sự kiện `storage` → tab của bé "This page is out of date" và mọi lần lưu câu trả lời bị chặn giữa bài thi. Cài đặt là sở thích của trình duyệt, không có gì để mất khi ghi đè, nên `storage.ts` giữ một tập khóa "last write wins" (`LOOSE`, hiện chỉ có `settings`; nhật ký lỗi của `p5-device-offline` nên vào đây): ghi không so revision và vẫn ghi được khi trang đã cũ; sự kiện `storage` của khóa này chỉ bỏ bản trong bộ nhớ, không đánh dấu cũ; `App` đọc lại và áp dụng ngay. Lỗi ghi vẫn giữ trong phiên + cảnh báo như cũ. Thay thế: ghi thẳng `localStorage` ngoài `store` — mất đường "giữ trong phiên khi không lưu được" sẵn có. E2e: hai tab, tab bố mẹ đổi "Large" và tắt âm, tab bé đổi ngay, không có thông báo cũ, câu trả lời vẫn lưu.
+- Kết quả mở từ Overview / Review plan (mọi loại bản ghi, không chỉ chặng quest) có nút chính "Back to Overview" / "Back to Review plan", để từ Hub không bấm nhầm "Try again"/"Play again" mà bắt đầu một lượt mới cho bé.
+- Ô trả lời của cổng được focus sau `showModal` (`data-autofocus` trong `Dialog`): gõ số rồi Enter là xong bằng bàn phím.
+- `overflow-wrap: normal` chỉ cho `.action` (nút chính), không cho mọi `button`: ở Extra large 360 px, nút bài của Practice Garden và điểm của bản đồ quest có từ dài nên đẩy trang cuộn ngang. Nút danh sách giữ `anywhere` của `body`. E2e quét Practice Garden và bản đồ ở Extra large, và mọi vùng chạm của tranh Listen and Colour và Mock Test 1 task 1 (`elementFromPoint` giữa vùng = chính vùng đó).
+- "Last 7 days" lùi 6 ngày theo lịch (`setDate`) rồi về nửa đêm giờ máy, không trừ 6 × 24 giờ, để không lệch khi đổi giờ mùa hè.
+
 ## Risks / Trade-offs
 
 - [Locator e2e cũ trùng tên với nút mới ("Continue", "For parents")] → khối Today là `region` tên "Today"; e2e cũ dùng `getByRole('button', { name: 'Continue' })` có thể khớp hai nút: sửa các locator đó bằng `exact: true` hoặc phạm vi khối, ghi trong task.
