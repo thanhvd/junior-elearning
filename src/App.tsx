@@ -284,7 +284,7 @@ export function App() {
       )}
       {menu === 'parents' && (
         <Dialog title="For parents" onClose={() => setMenu(null)}>
-          <p>Your child picks their player, then chooses a game. There are four games and 15 questions.</p>
+          <p>Your child picks their player, then chooses a game or a practice test. There are four games and three practice tests: Mock Test 1, Mock Test 2 and the Science Mini Test.</p>
           <p>Work is saved in this browser on this device. Use the same web address each time.</p>
           <p>Safari may clear saved work if this site is not opened for 7 days.</p>
           <p>Choosing a player is not a password. Anyone using this device can open any player.</p>

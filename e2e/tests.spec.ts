@@ -548,5 +548,8 @@ for (const [width, height] of [[360, 800], [390, 844], [768, 1024], [1366, 768]]
       expect(small).toBe(0)
       await page.screenshot({ path: info.outputPath(`${name}.png`), fullPage: true })
     }
+    // Nine tasks: Finish test must still be on screen without scrolling.
+    await page.getByRole('button', { name: 'All tasks' }).click()
+    await expect(dialog(page).getByRole('button', { name: 'Finish test' })).toBeInViewport({ ratio: 1 })
   })
 }

@@ -151,7 +151,7 @@ h3 { font-size: 22px; font-weight: 900; }
 .item-picture { padding: 8px; }
 .item-picture img { margin: 0 auto; max-height: 50vh; width: auto; max-width: 100%; }
 .choices { display: grid; gap: 10px; }
-.choice { justify-content: flex-start; text-align: left; min-height: 60px; font-size: 20px; }
+.choice { justify-content: flex-start; text-align: left; min-height: 60px; padding-block: 10px; font-size: 20px; }
 .choice small { display: block; color: var(--soft); font-size: 14px; }
 .mask { font-size: 34px; letter-spacing: 0.08em; color: var(--ink); font-family: ui-monospace, monospace; }
 .bank { display: flex; flex-wrap: wrap; gap: 8px 16px; padding: 10px 14px; border: 2px dashed var(--border); border-radius: 14px; font-size: 20px; }
@@ -175,6 +175,8 @@ summary b { margin-left: auto; color: var(--green); }
 
 dialog { border: 0; border-radius: 28px; padding: 28px; width: min(92vw, 520px); color: var(--ink); }
 dialog::backdrop { background: #183a5380; }
+/* Long task lists (Mock Test 1 has 9): Finish test stays on screen. Sticky offsets count from inside the dialog padding, so -28px puts it on the edge. */
+.dialog-foot { position: sticky; bottom: -28px; display: grid; gap: 12px; background: #fff; padding: 12px 0 28px; margin-bottom: -28px; }
 
 @media (min-width: 900px) {
   .landing { grid-template-columns: 1.06fr 1fr; min-height: calc(100svh - 120px); }

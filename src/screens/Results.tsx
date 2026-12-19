@@ -55,12 +55,14 @@ export function CheckAnswers(props: { content: Content; draft: Draft; onOpen: (s
         </button>
       ))}
       <p>{left === 0 ? 'All done! Ready to finish?' : `${left} left. Tap a task to go back.`}</p>
-      <button type="button" className="action" onClick={() => setConfirm(true)}>
-        Finish test <Icon name="arr" />
-      </button>
-      <button type="button" className="ghost" onClick={props.onBack}>
-        Back
-      </button>
+      <div className="dialog-foot">
+        <button type="button" className="action" onClick={() => setConfirm(true)}>
+          Finish test <Icon name="arr" />
+        </button>
+        <button type="button" className="ghost" onClick={props.onBack}>
+          Back
+        </button>
+      </div>
     </>
   )
 }
