@@ -17,7 +17,7 @@
 | CSP trong `dist/index.html`: `script-src 'self'` (không inline, không nguồn ngoài), `worker-src 'self'`, `object-src 'none'`, `base-uri 'none'`; không script inline; `dist/sw.js` có | Pass |
 | `npx playwright test` (chromium, webkit, offline = bản build qua `vite preview`, có CSP) | Pass: 390 passed, 0 failed, 21 skipped (chromium 201, webkit 180 + 21 ca chỉ-Chromium bỏ qua có chủ ý, offline 9 gồm ca CSP) |
 | `openspec validate --all --strict` | Pass: 42/42 |
-| `scripts/deploy.sh --check https://junior-elearning.thanhvu.work` sau deploy | @@LIVE@@ |
+| `scripts/deploy.sh --check https://junior-elearning.thanhvu.work` sau deploy | Pass: 24/24 (gồm CSP), 19/12/2026 sau push `4636a2a`; site chạy build `a4a28448b30a`, trùng `dist/` local |
 
 ## 2. Ca kỹ thuật (PHASE-5 §12)
 
@@ -186,7 +186,7 @@ Các lệnh đúng ở `deploy/README.md` → "Release" và "Stop and roll back"
 | # | Bước | Từ | Pass/Fail | Ghi chú |
 |---|---|---|---|---|
 | Srv-1 | Trước mỗi deploy: "Export all family data" trên từng thiết bị | release-gate 4.1 | | |
-| Srv-2 | Deploy (push `main` → tự deploy); `scripts/deploy.sh --check https://junior-elearning.thanhvu.work` mọi dòng PASS (gồm CSP, PWA). Trên thiết bị: tải lại → Device check "Version 1.0.0-rc.1" và đúng build; mở một bài dở, một kết quả, phát một bản nghe. Phần tự động: @@LIVE@@ | release-gate 4.1 · p4-garden-report 4.1 · p3-progress-links 6.4 | | |
+| Srv-2 | Deploy (push `main` → tự deploy); `scripts/deploy.sh --check https://junior-elearning.thanhvu.work` mọi dòng PASS (gồm CSP, PWA). Trên thiết bị: tải lại → Device check "Version 1.0.0-rc.1" và đúng build; mở một bài dở, một kết quả, phát một bản nghe. Phần tự động: 24/24 PASS ngày 19/12/2026 (build `a4a28448b30a`) | release-gate 4.1 · p4-garden-report 4.1 · p3-progress-links 6.4 | | |
 | Srv-3 | Thiết bị thật: tạo hồ sơ thử, nộp một bài, nghe một đoạn MP3; sau một lần deploy mới và tải lại: hồ sơ và bài đã nộp còn, âm phát đúng đoạn | deploy-static-host 4.3 | | |
 | Srv-4 | Diễn tập rollback trên server: `git checkout --detach <commit-trước>` → `scripts/deploy.sh` → thiết bị (có mạng) Device check ghi build cũ, hồ sơ thử/bài dở/kết quả còn → `git checkout main` → `scripts/deploy.sh` → build mới, dữ liệu còn. Không xoá localStorage | release-gate 4.4 | | |
 | Srv-5 | Khi mục 3 đạt: đổi `package.json` sang `1.0.0`, push, kiểm lại Srv-2; ký mục 8; tạo tag `v1.0.0` trên commit đó | release-gate 4.5 | | |
