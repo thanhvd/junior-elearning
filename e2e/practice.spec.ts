@@ -378,6 +378,34 @@ test('fits small and large screens; buttons are big enough; keys work (QA14)', a
   await expect(button(page, 'Parent')).toHaveAttribute('aria-pressed', 'true')
 })
 
+test('a closed round and a spoken round with keys only; focus never drops to the page', async ({ page }) => {
+  /** Tab to the control with this name, then press Enter. */
+  const press = async (name: string) => {
+    for (let k = 0; k < 40; k++) {
+      await page.keyboard.press('Tab')
+      if ((await page.evaluate(() => document.activeElement?.textContent?.trim())) === name) return page.keyboard.press('Enter')
+    }
+    throw new Error(`No ${name}`)
+  }
+  const focusKept = async () => expect(await page.evaluate(() => document.activeElement !== document.body)).toBe(true)
+  await open(page, 'English', 'Is or are?', 'Cards 1–5')
+  for (const key of e8keys.slice(0, 5)) {
+    await press(key)
+    await press('Check')
+    await expect(page.getByText('Well done!')).toBeVisible()
+    await focusKept()
+    await page.keyboard.press('Enter') // Next, or See my results on the last card
+  }
+  await expect(page.getByText('You finished the round!')).toBeVisible()
+  await button(page, 'Home').click()
+  await open(page, 'Speaking', 'Describe the Picture')
+  for (let k = 0; k < 4; k++) await press('On my own')
+  await press('Skip')
+  await focusKept()
+  await press('See my results')
+  await expect(page.getByText('On my own 4/4 rated')).toBeVisible()
+})
+
 test('an open round and a closed round, to the end, on two players (milestone 3.2)', async ({ page }) => {
   for (const name of ['Mây', 'Nắng']) {
     if (name === 'Nắng') {

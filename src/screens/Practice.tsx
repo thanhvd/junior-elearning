@@ -157,7 +157,13 @@ export function PracticeCard(props: { round: PracticeRound; draft: Draft; act: (
   const all = round.cards.every((c) => outcome(c, p.log[c.id]))
   const [busy, setBusy] = useState(false)
   const head = useRef<HTMLHeadingElement>(null)
-  useEffect(() => head.current?.focus(), [i])
+  const shown = useRef(-1)
+  useEffect(() => {
+    // A new card, or the focused button went away or turned off (Skip or a rating on the last card): focus the card heading.
+    const at = document.activeElement as HTMLButtonElement | null
+    if (shown.current !== i || !at || at === document.body || at.disabled) head.current?.focus()
+    shown.current = i
+  }, [i, out])
 
   /** The next card; from the last card, the first one not done yet. */
   function forward() {
