@@ -41,7 +41,8 @@ export function Game({ g, draft, act, locked, alt }: GameProps<Group>) {
 }
 
 export function ListenButton({ src, clip, n }: { src: string; clip: Clip; n: number }) {
-  const state = useSyncExternalStore(subscribeAudio, audioState)
+  useSyncExternalStore(subscribeAudio, () => `${audioState()}:${audioSrc()}`) // redraw when another sound (or the voice) takes over
+  const state = audioSrc() === src ? audioState() : 'idle'
   const busy = state === 'playing' || state === 'loading'
   return (
     <div className="stack">
