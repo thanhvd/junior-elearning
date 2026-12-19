@@ -140,6 +140,16 @@ Lý do: một chỗ duy nhất quy đổi kết quả → "yếu"; Phase 3 `prog
 
 Phase 4 không thêm tranh hay MP3: Listening dùng 4 MP3 đã public từ Phase 2, tranh từ M1/M2/S/Phase 3 đã bundle. Thêm vào bundle chỉ `quest.json` (mã nguồn + chữ 8 nhiệm vụ). Quyết định public + `noindex` của CLAUDE.md giữ nguyên; ghi lại trong `CLAUDE.md` ở change cuối.
 
+### D13. Quyết định khi áp (apply)
+
+- `options` trong bản chụp là **mã ý** theo thứ tự đáp án, không phải chữ đáp án (spec cấm lưu khóa trong bản chụp); `stageContent` đổi mã thành đáp án đã bỏ tiền tố.
+- Chống trùng đáp án trong ô chỉ áp khi đáp án là từ riêng của ý (spell, write, choice có phương án riêng từng ý); ô dùng phương án chung (✓/✗, YES/NO, a/e/u, is/are, Yes/No, chữ cái tranh E5) không áp, vì đáp án chung lặp là bình thường.
+- Ý "dùng được" = `checkContent` của nhóm nguồn chỉ chứa ý đó trả rỗng (khóa, tranh, âm thanh); gói nghe và Science kiểm cả nhóm. Dùng chung cho `buildQuest` và `checkQuest`.
+- `questSources`, `usableItem`, `usableOral`, `QUEST_SIZES`, `checkQuest` đặt trong `check.ts` (nhận ngân hàng làm tham số, tránh vòng import với `practice.ts`); `spoil` chuyển từ `content.test.ts` sang `check.ts` cạnh `keyAnswers` để test quest dùng lại.
+- Tiêu chí LAB: "Does each step as in the example." (D7 ghi "Does each step like the example." — sửa ngữ pháp).
+- Tranh LAB-1 dùng cả `s1e-01.jpg` và `s1e-02.jpg` (câu hỏi có cây khỏe); LAB-2 dùng `s2b-03` (radio), `s2b-01` (bell), `s2b-07` (phone) — đều là vật nêu trong yêu cầu; LAB-4 không tranh.
+- Nguồn thẻ ghép: các trường đơn kiểm gồm `big`, `swatch`, `tip`, `ipa`, `starters`, `captions`.
+
 ## Risks / Trade-offs
 
 - [Chữ LAB từ prototype không phải câu nguyên văn booklet] → nguồn ghi rõ từng nhiệm vụ; task thủ công phụ huynh duyệt 8 đoạn; sửa chỉ đổi JSON.

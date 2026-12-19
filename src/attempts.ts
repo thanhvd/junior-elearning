@@ -6,6 +6,8 @@ import { draftKey, outcome, type ClosedLog, type Draft, type OralLog, type Outco
 import { PREFIX, type Store } from './storage.ts'
 
 export interface ReviewRow {
+  /** The item id, since Phase 4. Older records have none. */
+  id?: string
   label: string
   /** What the child gave, as text; null when blank. */
   given: string | null
@@ -67,6 +69,7 @@ const cap = (s: string) => s[0].toUpperCase() + s.slice(1)
 /** Text for each item, frozen at submit time. */
 function rows(g: Group, answer: GroupAnswer | undefined, statuses: Status[]): ReviewRow[] {
   const row = (i: number, given: string | null, key: string, prompt?: string): ReviewRow => ({
+    id: g.items[i].id,
     label: prompt ? `${i + 1}. ${prompt}` : `Question ${i + 1}`,
     given: statuses[i] === 'blank' ? null : given,
     answer: key,
@@ -90,7 +93,7 @@ function rows(g: Group, answer: GroupAnswer | undefined, statuses: Status[]): Re
       label = g.slots.find((s) => s.id === ref)?.label ?? ref
       text = (v) => g.labels.find((l) => l.id === v)?.word ?? v
     }
-    return { label, given: given === undefined ? null : text(given), answer: text(g.key[ref]), status: statuses[i] }
+    return { id: it.id, label, given: given === undefined ? null : text(given), answer: text(g.key[ref]), status: statuses[i] }
   })
 }
 

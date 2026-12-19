@@ -12,6 +12,7 @@ Family-use static web app so a Grade 1 child can revise English, Speaking and Sc
 | `docs/PHASE-1..5.md` | Per-phase spec (Vietnamese): scope, screens, data contracts, task estimates, acceptance cases, exit criteria. |
 | `docs/PHASE-1..5.html` | Standalone clickable prototypes. 2–15 MB each (base64 images + audio embedded). **Never read whole** — grep or `sed -n` small ranges. |
 | `docs/*.pdf`, `docs/*.docx`, `docs/mock-test-*/` | Original source material (worksheets, mock tests, 4 MP3s). Contains answer keys. |
+| `src/content/quest.json` | Phase 4 Garden Quest blueprint `mixed-v1` (7 stages, 24 groups, sources, 8 Try It Out tasks, 9 Speaking cards). Generator, stage builder and checks in `src/quest.ts`; evidence in `src/evidence.ts`. |
 | `openspec/` | OpenSpec (spec-driven). Use `/opsx:propose`, `/opsx:apply`, etc. for changes. `specs/` is empty so far. |
 
 Source codes used everywhere: **E** = English PDF, **P** = Speaking DOCX, **S** = Science booklet, **M1/M2** = mock tests, **M1-L1, M1-L2, M2-L1, M2-L2** = the 4 listening tracks (M2-L2 file is named "Part 4" but is Task 2).

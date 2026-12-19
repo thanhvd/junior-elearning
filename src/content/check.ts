@@ -1,4 +1,4 @@
-import type { Content, Group, GroupAnswer, Lesson, PracticeRound, SpellGroup, SpellItem, Spot } from './types.ts'
+import type { Content, Group, GroupAnswer, Item, MapAnswer, SpellAnswer, Lesson, OralCard, PracticeRound, QuestBanks, QuestBlueprint, SpellGroup, SpellItem, Spot } from './types.ts'
 import { blanks, joinTiles, pickMany } from '../scoring.ts'
 
 /** Every file a content set uses: group pictures, item pictures, audio, sound check, and the pictures of a practice round's speaking cards. */
@@ -193,6 +193,22 @@ export function keyAnswers(c: Content): Record<string, GroupAnswer> {
   return out
 }
 
+/** Makes the given items wrong: another option, wrong letters, tiles reversed. For tests and dev tools. */
+export function spoil(c: Content, answers: Record<string, GroupAnswer>, itemIds: string[]) {
+  const out = structuredClone(answers)
+  for (const id of itemIds) {
+    const g = c.groups.find((x) => x.items.some((it) => it.id === id))!
+    const it = g.items.find((x) => x.id === id)!
+    const map = out[g.id] as MapAnswer
+    if (g.type === 'match') map[it.ref!] = g.people.find((p) => p.id !== g.key[it.ref!])!.id
+    else if (g.type === 'colour') map[it.ref!] = g.colours.find((x) => x !== g.key[it.ref!])!
+    else if (g.type === 'label') map[it.ref!] = g.labels.find((l) => l.id !== g.key[it.ref!])!.id
+    else if (g.type === 'choice') map[id] = (g.items.find((x) => x.id === id)!.options ?? g.options)!.find((o) => o !== map[id])!
+    else if (g.type === 'write') map[id] = map[id].replace(/./g, 'z')
+    else (out[g.id] as SpellAnswer)[id].reverse()
+  }
+  return out
+}
 /**
  * Test → practice links (design D3, D5): every task of every test has a lesson and every link exists; every test-only word
  * names a real task, points at a real bank entry and/or a lesson that uses it, and appears once per task.
@@ -220,6 +236,105 @@ export function checkLinks(
     if (w.lesson && !lesson(w.lesson)) errors.push(`${at}: no lesson ${w.lesson}`)
     if (w.entry && w.lesson && lesson(w.lesson) && !lesson(w.lesson)!.cards.some((c) => c.bank.includes(w.entry!)))
       errors.push(`${at}: lesson ${w.lesson} has no card for ${w.entry}`)
+  }
+  return errors
+}
+
+// ---------- Garden Quest (p4-quest-generator) ----------
+
+/** Items per group, stage by stage: 5, 5 / 4, 2, 3, 3, 3 / 3, 2, 3, 2, 2 / 3, 3 / Science 3, 2, 4, 7, 4, 4, 4, 2 / 8 tasks / 9 cards (PHASE-4 §10.1). */
+export const QUEST_SIZES = [5, 5, 4, 2, 3, 3, 3, 3, 2, 3, 2, 2, 3, 3, 3, 2, 4, 7, 4, 4, 4, 2, 8, 9]
+export const QUEST_LABELS = ['Listening', 'Word Hunt', 'Sentence Lab', 'Story Time', 'Science', 'Try It Out', 'Speaking']
+/** Fields a joined Speaking card can take from one card only. */
+export const SINGLE_FIELDS = ['big', 'swatch', 'tip', 'ipa', 'starters', 'captions'] as const
+
+/** Blueprint source names → a test task's items, a lesson's cards (closed cards also as items), or one card. Unknown names go to `missing`. */
+export function questSources(names: string[], banks: QuestBanks) {
+  const items: { group: Group; item: Item }[] = []
+  const cards: Lesson['cards'] = []
+  const missing: string[] = []
+  const tasks = banks.tests.flatMap((t) => t.groups)
+  for (const n of names) {
+    const g = tasks.find((x) => x.id === n)
+    if (g) { items.push(...g.items.map((item) => ({ group: g, item }))); continue }
+    const lesson = banks.lessons.find((l) => l.id === n)
+    const found = lesson ? lesson.cards : banks.lessons.flatMap((l) => l.cards).filter((c) => c.id === n)
+    if (!lesson && !found.length) missing.push(n)
+    for (const c of found) {
+      cards.push(c)
+      if (c.kind === 'closed') items.push({ group: c.group, item: c.group.items[0] })
+    }
+  }
+  return { items, cards, missing }
+}
+
+/** An item can be asked alone: it has a valid key and its pictures and audio exist. */
+export const usableItem = (group: Group, item: Item, fileExists: (src: string) => boolean) =>
+  checkContent({ testId: 'q', title: '', contentVersion: 'q', groups: [{ ...group, items: [item] } as Group] }, fileExists).length === 0
+export const usableOral = (c: OralCard, fileExists: (src: string) => boolean) =>
+  !!c.example.trim() && !!c.criterion.trim() && [c.image ?? []].flat().every(fileExists)
+
+/**
+ * Blueprint check before every build (spec "Kiểm blueprint chặn build"): stages in order, every source exists, every slot
+ * has enough usable candidates, every task and card picture exists, joined cards never set one single field twice,
+ * the item counts are QUEST_SIZES and add up to 90 = 73 scored + 17 rated.
+ */
+export function checkQuest(bp: QuestBlueprint, banks: QuestBanks, fileExists: (src: string) => boolean): string[] {
+  const errors: string[] = []
+  const tasks = banks.tests.flatMap((t) => t.groups)
+  const sizes: Record<'odd' | 'even', number[]> = { odd: [], even: [] }
+  const both = (n: number) => { sizes.odd.push(n); sizes.even.push(n) }
+  if (bp.stages.map((s) => s.label).join() !== QUEST_LABELS.join()) errors.push(`stages must be ${QUEST_LABELS.join(', ')}`)
+  for (const st of bp.stages) {
+    for (const slot of st.slots ?? []) {
+      const at = `${bp.blueprintId} ${slot.id}`
+      if (slot.bundle || slot.fixed) {
+        const sets = slot.bundle ? (['odd', 'even'] as const).map((k) => [k, slot.bundle![k]] as const) : [['odd', [slot.fixed!]] as const, ['even', [slot.fixed!]] as const]
+        for (const [k, names] of sets)
+          for (const n of names) {
+            const groups = slot.fixed ? banks.tests.find((t) => t.testId === n)?.groups : tasks.filter((g) => g.id === n)
+            if (!groups?.length) { errors.push(`${at}: no task "${n}"`); continue }
+            for (const g of groups) {
+              sizes[k].push(g.items.length)
+              for (const e of checkContent({ testId: n, title: '', contentVersion: 'q', groups: [g] }, fileExists)) errors.push(`${at}: ${e}`)
+            }
+          }
+        continue
+      }
+      const take = slot.take ?? 0
+      both(take)
+      const sets = slot.pick ? [[slot.pick.odd], [slot.pick.even]] : [slot.from ?? []]
+      for (const names of sets) {
+        const { items, missing } = questSources(names, banks)
+        for (const n of missing) errors.push(`${at}: no source "${n}"`)
+        const ok = items.filter((x) => usableItem(x.group, x.item, fileExists)).length
+        if (ok < take) errors.push(`${at}: needs ${take} items from ${names.join(' + ')}, has ${ok}`)
+      }
+    }
+    for (const t of st.tasks ?? []) {
+      for (const src of t.image ?? []) if (!fileExists(src)) errors.push(`${t.id}: missing file ${src}`)
+      for (const l of t.lessons) if (!banks.lessons.some((x) => x.id === l)) errors.push(`${t.id}: no lesson "${l}"`)
+      if (!t.prompt.trim() || !t.example.trim()) errors.push(`${t.id}: needs a prompt and an example`)
+    }
+    if (st.tasks) both(st.tasks.length)
+    for (const c of st.cards ?? []) {
+      const pools = c.parts.map((part) => {
+        const { cards, missing } = questSources(part, banks)
+        for (const n of missing) errors.push(`${c.id}: no source "${n}"`)
+        const oral = cards.filter((x): x is OralCard => x.kind === 'oral')
+        for (const o of oral) for (const src of [o.image ?? []].flat()) if (!fileExists(src)) errors.push(`${c.id}: ${o.id}: missing file ${src}`)
+        if (!oral.some((o) => usableOral(o, fileExists))) errors.push(`${c.id}: no usable speaking card in ${part.join(' + ')}`)
+        return oral
+      })
+      for (const f of SINGLE_FIELDS)
+        if (pools.filter((pool) => pool.some((o) => o[f] !== undefined)).length > 1) errors.push(`${c.id}: two parts set "${f}"`)
+    }
+    if (st.cards) both(st.cards.length)
+  }
+  for (const k of ['odd', 'even'] as const) {
+    if (sizes[k].join() !== QUEST_SIZES.join()) errors.push(`${k} quests have items ${sizes[k].join(', ')}, expected ${QUEST_SIZES.join(', ')}`)
+    const sum = (a: number[]) => a.reduce((x, y) => x + y, 0)
+    if (sum(sizes[k].slice(0, -2)) !== 73 || sum(sizes[k].slice(-2)) !== 17) errors.push(`${k} quests must have 73 scored + 17 rated items`)
   }
   return errors
 }

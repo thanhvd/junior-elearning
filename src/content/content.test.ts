@@ -1,9 +1,10 @@
 import { existsSync, readdirSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { discoveryGarden, mockTest1, mockTest2, scienceMiniTest, tests } from './index.ts'
-import { checkContent, contentFiles, keyAnswers } from './check.ts'
+import { checkContent, checkQuest, contentFiles, keyAnswers, spoil } from './check.ts'
 import { allRounds } from './practice.ts'
-import type { ChoiceGroup, Content, Group, GroupAnswer, MapAnswer, SpellAnswer, SpellGroup, WriteGroup } from './types.ts'
+import type { ChoiceGroup, Content, Group, QuestBlueprint, SpellGroup, WriteGroup } from './types.ts'
+import { questBanks, questBlueprint } from '../quest.ts'
 import { score } from '../scoring.ts'
 
 const onDisk = (src: string) => existsSync(`public${src}`)
@@ -92,22 +93,6 @@ describe('checkContent rejects broken data', () => {
   it('material that is not in the word bank', () => expect(broken((c) => { byId<WriteGroup>(c, 'S.C1').items[0].key = 'plastic' }, scienceMiniTest)).toMatch('S.C1.01: key "plastic" is not in the word bank'))
 })
 
-/** Makes the given items wrong: another option, wrong letters, tiles reversed. */
-function spoil(c: Content, answers: Record<string, GroupAnswer>, itemIds: string[]) {
-  const out = structuredClone(answers)
-  for (const id of itemIds) {
-    const g = c.groups.find((x) => x.items.some((it) => it.id === id))!
-    const it = g.items.find((x) => x.id === id)!
-    const map = out[g.id] as MapAnswer
-    if (g.type === 'match') map[it.ref!] = g.people.find((p) => p.id !== g.key[it.ref!])!.id
-    else if (g.type === 'colour') map[it.ref!] = g.colours.find((x) => x !== g.key[it.ref!])!
-    else if (g.type === 'label') map[it.ref!] = g.labels.find((l) => l.id !== g.key[it.ref!])!.id
-    else if (g.type === 'choice') map[id] = (g.items.find((x) => x.id === id)!.options ?? g.options)!.find((o) => o !== map[id])!
-    else if (g.type === 'write') map[id] = map[id].replace(/./g, 'z')
-    else (out[g.id] as SpellAnswer)[id].reverse()
-  }
-  return out
-}
 /** The first n item ids of a section. */
 const first = (c: Content, section: string, n: number) => c.groups.filter((g) => g.section === section).flatMap((g) => g.items.map((it) => it.id)).slice(0, n)
 
@@ -271,4 +256,29 @@ describe('content files', () => {
       .map((f) => `${f.parentPath.slice('public'.length)}/${f.name}`)
     expect(all.filter((f) => !used.has(f))).toEqual([])
   })
+})
+
+describe('Garden Quest blueprint mixed-v1 (spec "Kiểm blueprint chặn build")', () => {
+  const broken = (edit: (b: QuestBlueprint) => void) => {
+    const b = structuredClone(questBlueprint)
+    edit(b)
+    return checkQuest(b, questBanks, onDisk).join('\n')
+  }
+  const slot = (b: QuestBlueprint, id: string) => b.stages.flatMap((s) => s.slots ?? []).find((x) => x.id === id)!
+
+  it('passes every check: 7 stages, 24 groups, 90 = 73 + 17', () => {
+    expect(checkQuest(questBlueprint, questBanks, onDisk)).toEqual([])
+    const st = questBlueprint.stages
+    expect(st.map((s) => s.label)).toEqual(['Listening', 'Word Hunt', 'Sentence Lab', 'Story Time', 'Science', 'Try It Out', 'Speaking'])
+    expect(st.map((s) => (s.slots ?? [0]).length)).toEqual([1, 5, 5, 2, 1, 1, 1])
+    expect(st[5].tasks!.map((t) => t.id)).toEqual(['LAB-1', 'LAB-2', 'LAB-3', 'LAB-4', 'LAB-5', 'LAB-6', 'LAB-7', 'LAB-8'])
+    expect(st[6].cards!.map((c) => c.title)).toEqual(['About me', 'Count and name the colour', 'First sounds', 'One or many?', 'Take turns', 'Look and speak', 'Living things', 'Sound', 'Materials'])
+  })
+
+  it('names a source that does not exist', () => expect(broken((b) => { slot(b, 'tick-cross').from = ['M1.R3', 'M2.R9'] })).toMatch('no source "M2.R9"'))
+  it('asks for more items than the pool has', () => expect(broken((b) => { slot(b, 'find-picture').take = 6 })).toMatch('find-picture: needs 6 items from E5, has 5'))
+  it('loses its listening track', () => expect(checkQuest(questBlueprint, questBanks, (f) => !f.endsWith('track-10.mp3') && onDisk(f)).join()).toMatch('listening: M2.L2: missing file /content/discovery-garden/track-10.mp3'))
+  it('points a task at a missing picture', () => expect(broken((b) => { b.stages[5].tasks![0].image = ['/nope.jpg'] })).toMatch('LAB-1: missing file /nope.jpg'))
+  it('joins two cards that both set the big text', () => expect(broken((b) => { b.stages[6].cards![1].parts = [['P2N'], ['P5M']] })).toMatch('count-colour: two parts set "big"'))
+  it('drops a group', () => expect(broken((b) => { b.stages[3].slots!.pop() })).toMatch('expected 5, 5, 4'))
 })

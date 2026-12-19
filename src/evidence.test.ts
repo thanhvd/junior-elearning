@@ -1,0 +1,81 @@
+import { describe, expect, it } from 'vitest'
+import { buildRecord, type AttemptRecord, type CardRow } from './attempts.ts'
+import { mockTest1, mockTest2, scienceMiniTest } from './content/index.ts'
+import type { Content } from './content/types.ts'
+import { itemEvents, seenIndex } from './evidence.ts'
+import { applyAction, createDraft, type Outcome } from './session.ts'
+
+const tests = [mockTest1, mockTest2, scienceMiniTest]
+const DAY = 86_400_000
+
+/** A submitted test with the given choice answers (item id → option). */
+function testRecord(content: Content, picks: Record<string, string>, at: number, id = `t${at}`): AttemptRecord {
+  let d = { ...createDraft('p1', content, 0), attemptId: id }
+  for (const [itemId, value] of Object.entries(picks)) {
+    const g = content.groups.find((x) => x.items.some((it) => it.id === itemId))!
+    d = applyAction(d, { type: 'set', groupId: g.id, key: itemId, value }, content, 1)
+  }
+  return buildRecord(d, content, at)
+}
+/** A practice round: only the fields evidence reads. */
+const practice = (cards: [string, Outcome][], at: number, id = `p${at}`) =>
+  ({ attemptId: id, profileId: 'p1', submittedAt: at, groups: [], cards: cards.map(([cid, outcome]) => ({ id: cid, outcome }) as CardRow) }) as unknown as AttemptRecord
+const seenOf = (records: AttemptRecord[]) => seenIndex(itemEvents(records, tests))
+
+describe('item evidence (design D9)', () => {
+  it('blank, Skipped and Not assessed never make an item seen nor clear an earlier result', () => {
+    const s = seenOf([
+      testRecord(mockTest1, { 'M1.R4.01': 'x' }, DAY),
+      practice([['E8-01', 'skipped'], ['P5W-03', 'help']], 2 * DAY),
+      practice([['P5W-03', 'not-assessed']], 3 * DAY),
+    ])
+    expect(s.has('M1.R4.02')).toBe(false)
+    expect(s.has('E8-01')).toBe(false)
+    expect(s.get('P5W-03')).toEqual({ at: 2 * DAY, weak: true })
+  })
+
+  it('wrong then First try on a later round: not weak, latest is the later round', () => {
+    const s = seenOf([practice([['E8-03', 'corrected']], 19 * DAY), practice([['E8-03', 'first-try']], 20 * DAY)])
+    expect(s.get('E8-03')).toEqual({ at: 20 * DAY, weak: false })
+  })
+
+  it('only items asked directly get events: never the distractors', () => {
+    const events = itemEvents([testRecord(mockTest1, { 'M1.R1.04': 'a goat' }, DAY)], tests)
+    expect(events.find((e) => e.itemId === 'M1.R1.04')).toMatchObject({ result: 'independent' })
+    const ids = new Set(mockTest1.groups.flatMap((g) => g.items.map((it) => it.id)))
+    expect(events.every((e) => ids.has(e.itemId))).toBe(true)
+    expect(events).toHaveLength(48)
+  })
+
+  it('a joined speaking card counts for each of its cards', () => {
+    const s = seenOf([practice([['P5M-02+P5W-03', 'help']], DAY)])
+    expect(s.get('P5M-02')).toEqual({ at: DAY, weak: true })
+    expect(s.get('P5W-03')).toEqual({ at: DAY, weak: true })
+  })
+
+  it('a Mock Test 2 record with no row ids takes ids by position', () => {
+    const r = testRecord(mockTest2, { 'M2.R3.03': '✓', 'M2.R3.04': '✓' }, DAY)
+    r.groups.forEach((g) => g.rows.forEach((row) => delete row.id))
+    const s = seenOf([r])
+    expect(s.get('M2.R3.03')).toEqual({ at: DAY, weak: true })
+    expect(s.get('M2.R3.04')).toEqual({ at: DAY, weak: false })
+  })
+
+  it('skips a group whose row count no longer matches, without error', () => {
+    const r = testRecord(mockTest2, { 'M2.R3.03': '✓' }, DAY)
+    const g = r.groups.find((x) => x.id === 'M2.R3')!
+    g.rows.forEach((row) => delete row.id)
+    g.rows.pop()
+    expect(seenOf([r]).has('M2.R3.03')).toBe(false)
+  })
+
+  it('does not depend on the order of the records', () => {
+    const list = [
+      testRecord(mockTest1, { 'M1.R3.01': '✗' }, DAY, 'b'),
+      testRecord(mockTest1, { 'M1.R3.01': '✓' }, DAY, 'a'),
+      practice([['E8-03', 'corrected'], ['P1-01', 'own']], 2 * DAY),
+    ]
+    expect(itemEvents([...list].reverse(), tests)).toEqual(itemEvents(list, tests))
+    expect(seenOf(list).get('M1.R3.01')).toEqual({ at: DAY, weak: true }) // same time: attempt id breaks the tie
+  })
+})

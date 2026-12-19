@@ -207,3 +207,70 @@ export interface PracticeRound extends Content {
   round: number
   cards: PracticeCard[]
 }
+
+/** Garden Quest blueprint slot (p4-quest-generator D1). One of: bundle (whole groups by odd/even quest), pick (a task by odd/even, then take items), from (take items from tasks, lessons or cards), fixed (a whole test). */
+export interface QuestSlot {
+  id: string
+  title?: string
+  bundle?: { odd: string[]; even: string[] }
+  pick?: { odd: string; even: string }
+  from?: string[]
+  take?: number
+  /** Question–answer match: the options are the keys of the picked items only, without the printed letter. */
+  pairs?: true
+  fixed?: string
+}
+
+/** A Try It Out task: done with a parent, rated, never scored. */
+export interface LabTask {
+  id: string
+  title: string
+  prompt: string
+  example: string
+  image?: string[]
+  /** Booklet unit and page. */
+  source: string
+  /** Phase 3 lessons it practises. */
+  lessons: string[]
+}
+
+/** A Speaking card: one Phase 3 card from each part's pool, joined. Entries are lesson ids or card ids. */
+export interface QuestCard {
+  id: string
+  title: string
+  parts: string[][]
+}
+
+export interface QuestStage {
+  stage: number
+  label: string
+  slots?: QuestSlot[]
+  tasks?: LabTask[]
+  cards?: QuestCard[]
+}
+
+export interface QuestBlueprint {
+  blueprintId: string
+  stages: QuestStage[]
+}
+
+/** What a generated quest stores: ids and order only, never text, pictures, audio or keys (D6). */
+export interface QuestSnapshot {
+  blueprintId: string
+  questNo: number
+  seed: number
+  contentVersion: string
+  stages: {
+    stage: number
+    /** `options`: question–answer match only, the item ids whose answers are the options, in option order. */
+    groups?: { id: string; slot: string; from: string[]; items: string[]; options?: string[] }[]
+    cards?: string[]
+  }[]
+}
+
+/** What the quest generator picks from: the fixed tests and the Phase 3 lessons. */
+export interface QuestBanks {
+  tests: Content[]
+  lessons: Lesson[]
+  practiceVersion: string
+}

@@ -32,11 +32,11 @@ describe('submitted record', () => {
   it('keeps the text of every question, answer and key', () => {
     const r = buildRecord(play([{ type: 'set', groupId: 'match', key: 'Anna', value: 'hand-up-boy' }], swapped), c, 5)
     const rows = (id: string) => r.groups.find((g) => g.id === id)!.rows
-    expect(rows('match')[0]).toEqual({ label: 'Question 1', given: 'Anna · Boy with his hand up', answer: 'Anna · Girl writing on the board', status: 'wrong' })
-    expect(rows('match')[1]).toEqual({ label: 'Question 2', given: null, answer: 'Lucy · Teacher', status: 'blank' })
+    expect(rows('match')[0]).toEqual({ id: 'M2-L1-01', label: 'Question 1', given: 'Anna · Boy with his hand up', answer: 'Anna · Girl writing on the board', status: 'wrong' })
+    expect(rows('match')[1]).toEqual({ id: 'M2-L1-02', label: 'Question 2', given: null, answer: 'Lucy · Teacher', status: 'blank' })
     expect(rows('colour')[0]).toMatchObject({ given: null, answer: 'Blue · Lorry between the boy and the girl' })
     expect(rows('spell')[0]).toMatchObject({ given: null, answer: 'goat', status: 'blank' })
-    expect(rows('label')[1]).toEqual({ label: 'Box 2', given: 'stem', answer: 'leaf', status: 'wrong' })
+    expect(rows('label')[1]).toEqual({ id: 'S-A3-2', label: 'Box 2', given: 'stem', answer: 'leaf', status: 'wrong' })
     expect(r.score).toMatchObject({ correct: 2, wrong: 3, blank: 10, total: 15 })
     expect(r.score.sections?.Science).toEqual({ correct: 2, total: 4 })
     expect(r).toMatchObject({ attemptId: swapped.attemptId, profileId: 'p1', contentVersion: c.contentVersion, startedAt: 0, submittedAt: 5 })
@@ -78,6 +78,22 @@ describe('snapshot for reading back without the content (D1)', () => {
     expect(JSON.stringify(r)).not.toMatch(/base64|data:/)
     expect(buildRecord(swapped, c, 5)).toMatchObject({ title: 'Discovery Garden' })
     expect(buildRecord(swapped, c, 5).notAssessed).toBeUndefined()
+  })
+})
+
+describe('item id on every row (p4-quest-generator D10)', () => {
+  it('keeps the item id next to the row', () => {
+    const rowOf = (r: AttemptRecord, id: string) => r.groups.find((g) => g.id === id)!.rows[0]
+    expect(rowOf(buildRecord(createDraft('p1', mockTest1, 0), mockTest1, 5), 'M1.R4').id).toBe('M1.R4.01')
+    expect(rowOf(buildRecord(createDraft('p1', scienceMiniTest, 0), scienceMiniTest, 5), 'S.A3').id).toBe('S.A3.01')
+  })
+
+  it('still lists an older record with no row ids', () => {
+    const { store } = device()
+    const old = buildRecord(createDraft('p1', scienceMiniTest, 0), scienceMiniTest, 5)
+    old.groups.forEach((g) => g.rows.forEach((row) => delete row.id))
+    store.write(attemptKey('p1', old.attemptId), old)
+    expect(listAttempts(store, 'p1').map((x) => x.record.groups[0].rows.length)).toEqual([3])
   })
 })
 

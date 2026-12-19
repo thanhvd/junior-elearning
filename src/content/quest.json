@@ -1,0 +1,50 @@
+{
+  "blueprintId": "mixed-v1",
+  "stages": [
+    { "stage": 1, "label": "Listening", "slots": [
+      { "id": "listening", "title": "Listen", "bundle": { "odd": ["M1.L1", "M1.L2"], "even": ["M2.L1", "M2.L2"] } }
+    ] },
+    { "stage": 2, "label": "Word Hunt", "slots": [
+      { "id": "choose-word", "title": "Choose the word", "from": ["M1.R1", "M2.R1"], "take": 4 },
+      { "id": "odd-one-out", "title": "Odd one out", "from": ["E1"], "take": 2 },
+      { "id": "make-word", "title": "Make the word", "from": ["M1.R2", "M2.R2"], "take": 3 },
+      { "id": "fill-gaps", "title": "Fill the gaps", "from": ["M1.R4", "M2.R4"], "take": 3 },
+      { "id": "vowel", "title": "Choose a, e or u", "from": ["E4"], "take": 3 }
+    ] },
+    { "stage": 3, "label": "Sentence Lab", "slots": [
+      { "id": "tick-cross", "title": "Tick or cross", "from": ["M1.R3", "M2.R3"], "take": 3 },
+      { "id": "find-picture", "title": "Find the picture", "from": ["E5"], "take": 2 },
+      { "id": "match-answers", "title": "Match the answers", "pick": { "odd": "M1.R6", "even": "M2.R5" }, "take": 3, "pairs": true },
+      { "id": "build-sentence", "title": "Build a sentence", "from": ["M1.R5"], "take": 2 },
+      { "id": "is-are", "title": "Is or are?", "from": ["E8"], "take": 2 }
+    ] },
+    { "stage": 4, "label": "Story Time", "slots": [
+      { "id": "big-picture", "title": "Look and read", "pick": { "odd": "M1.R7", "even": "M2.R6" }, "take": 3 },
+      { "id": "on-the-farm", "title": "On the farm", "from": ["E9"], "take": 3 }
+    ] },
+    { "stage": 5, "label": "Science", "slots": [
+      { "id": "science", "title": "Science Mini Test", "fixed": "science-mini-test" }
+    ] },
+    { "stage": 6, "label": "Try It Out", "tasks": [
+      { "id": "LAB-1", "title": "Help a plant", "prompt": "Look at the covered plant. What does it need? Find the healthy plant. What do roots do?", "example": "The covered plant needs light. The middle plant looks healthy. Roots take in water.", "image": ["/content/practice/s1e-01.jpg", "/content/practice/s1e-02.jpg"], "source": "U1C–D · p4–5", "lessons": ["S1D", "S1E"] },
+      { "id": "LAB-2", "title": "Make a sound", "prompt": "Which use electricity to make sound? A radio, a handbell, a mobile phone or a drum? Name a classroom sound. Mime tapping, shaking and blowing.", "example": "A radio and a mobile phone. I can hear a bell. Tap a desk, shake a shaker and blow into a whistle.", "image": ["/content/practice/s2b-03.jpg", "/content/practice/s2b-01.jpg", "/content/practice/s2b-07.jpg"], "source": "U2A–B · p6–7", "lessons": ["S2B", "S2C"] },
+      { "id": "LAB-3", "title": "Near and far", "prompt": "Where does the drum sound louder? How can we protect our ears? Ben cannot hear the radio. What can he do?", "example": "It sounds louder near the drum. Turn loud music down. Ben can move closer to the radio.", "image": ["/content/practice/s2e-01.jpg"], "source": "U2D · p9", "lessons": ["S2E"] },
+      { "id": "LAB-4", "title": "Draw a sound", "prompt": "Draw a loud sound source and a quiet sound source on paper. Tell a grown-up about them.", "example": "A drum can be loud. A ticking clock can be quiet.", "source": "U2C · p8", "lessons": ["S2D"] },
+      { "id": "LAB-5", "title": "Sort the objects", "prompt": "Point to two objects in each group. Find wood, plastic, metal and paper or cardboard.", "example": "Wood · block and spoon. Plastic · bottle and pot. Metal · spoon and keys. Paper or cardboard · sheet and box.", "image": ["/content/practice/s3d-01.jpg"], "source": "U3E.1 · p14", "lessons": ["S3D"] },
+      { "id": "LAB-6", "title": "Water test", "prompt": "Which keeps water out? Which soaks it up? How can you test if a ruler is flexible?", "example": "An umbrella is waterproof. A sponge is absorbent. Bend the ruler gently.", "image": ["/content/practice/s3e-01.jpg"], "source": "U3E.2–3 · p14", "lessons": ["S3E"] },
+      { "id": "LAB-7", "title": "Changing shapes", "prompt": "Show bend, twist, stretch and compress with your hands. Is a rubber band elastic?", "example": "Make a curve, turn the ends, pull longer and press smaller. Yes, it goes back to its old shape.", "image": ["/content/practice/s3f-05.jpg"], "source": "U3F · p15", "lessons": ["S3F"] },
+      { "id": "LAB-8", "title": "Reuse and recycle", "prompt": "Sort a glass bottle, a metal can, a newspaper and a plastic bottle. Finish the sentence. I can reuse … to make …", "example": "Glass, metal, paper and plastic. I can reuse a box to make a robot.", "image": ["/content/practice/s3g-05.jpg"], "source": "U3G · p16", "lessons": ["S3G"] }
+    ] },
+    { "stage": 7, "label": "Speaking", "cards": [
+      { "id": "about-me", "title": "About me", "parts": [["P1"]] },
+      { "id": "count-colour", "title": "Count and name the colour", "parts": [["P2C"], ["P2N"]] },
+      { "id": "first-sounds", "title": "First sounds", "parts": [["P5B"]] },
+      { "id": "one-or-many", "title": "One or many?", "parts": [["P5M"], ["P5W"]] },
+      { "id": "take-turns", "title": "Take turns", "parts": [["P4R-01", "P4R-02", "P4R-03"]] },
+      { "id": "look-speak", "title": "Look and speak", "parts": [["P6", "P5D-01", "P5D-02"]] },
+      { "id": "living", "title": "Living things", "parts": [["PC1"]] },
+      { "id": "sound", "title": "Sound", "parts": [["PC2"]] },
+      { "id": "materials", "title": "Materials", "parts": [["PC3"]] }
+    ] }
+  ]
+}
