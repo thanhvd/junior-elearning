@@ -18,11 +18,15 @@ App SHALL được phục vụ tại `https://junior-elearning.thanhvu.work/` v�
 - **THEN** máy chủ trả chuyển hướng 301 hoặc 308 sang địa chỉ `https://` tương ứng
 
 ### Requirement: Bản deploy mới có hiệu lực ngay
-Tài liệu HTML gốc (`/` và `/index.html`) MUST được trả với `Cache-Control: no-cache` để lần tải lại sau khi deploy luôn nhận bản mới.
+Tài liệu HTML gốc (`/` và `/index.html`), `/sw.js`, `/asset-manifest.json` và `/manifest.webmanifest` MUST được trả với `Cache-Control: no-cache`, và trang HTML MUST được lấy từ mạng trước bản lưu offline, để lần tải lại có mạng sau khi deploy luôn nhận bản mới.
 
 #### Scenario: Tải lại sau deploy
 - **WHEN** một bản build mới được deploy và thiết bị tải lại trang
 - **THEN** trang tham chiếu các asset có hash của bản build mới
+
+#### Scenario: Tải lại sau deploy khi đã cài offline
+- **WHEN** thiết bị đã "Ready offline" với bản cũ, một bản mới được deploy và thiết bị tải lại trang khi có mạng
+- **THEN** trang chạy bản mới; khi không có mạng, trang chạy bản đã lưu
 
 ### Requirement: Asset có hash được cache lâu dài
 File trong `/assets/` (tên có hash nội dung) MUST được trả với `Cache-Control` có `max-age` ít nhất 1 năm và `immutable`.
@@ -73,3 +77,10 @@ Origin của site MUST giữ nguyên (cùng scheme, host, không cổng) giữa 
 #### Scenario: Deploy bản mới
 - **WHEN** bé đã có profile và một bài đã nộp, rồi một bản build mới được deploy
 - **THEN** sau khi tải lại, profile và bài đã nộp vẫn hiện như trước
+
+### Requirement: Tệp PWA đúng kiểu
+`/manifest.webmanifest` MUST được trả với `Content-Type: application/manifest+json`, `/sw.js` với kiểu JavaScript, và `/asset-manifest.json` với `application/json`; cả ba MUST có header chung (`X-Robots-Tag`).
+
+#### Scenario: Kiểm tra sau deploy
+- **WHEN** chạy `scripts/deploy.sh --check https://junior-elearning.thanhvu.work`
+- **THEN** có các dòng PASS cho kiểu và `no-cache` của ba tệp trên, và lệnh kết thúc mã 0
