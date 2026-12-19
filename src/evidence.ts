@@ -87,11 +87,11 @@ export interface Schedule {
   latestAt: number
 }
 
-/** Pure (D3): one item's events, oldest first. 'none' changes nothing. The caller compares `due` with its own now. */
+/** Pure (D3): one item's events, in any order (same-time events keep theirs). 'none' changes nothing. The caller compares `due` with its own now. */
 export function schedule(events: ItemEvent[]): Schedule {
   let streak = 0, lastOwn = 0, latestAt = 0
   let latest: Result | null = null
-  for (const e of events) {
+  for (const e of [...events].sort((a, b) => a.at - b.at)) {
     if (e.result === 'none') continue
     latest = e.result
     latestAt = e.at

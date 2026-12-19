@@ -93,6 +93,7 @@ describe('schedule (p4-review-queue D3)', () => {
     const last = schedule(ev(steps))
     expect(last).toMatchObject({ streak: 0, mastered: false, latest: 'help', latestAt: at(23, 19) })
     expect(last.due).toBeUndefined()
+    expect(schedule(ev(steps).reverse())).toEqual(last) // order of events does not matter
   })
 
   it('blank, Skipped and Not assessed keep the streak and the due time', () => {

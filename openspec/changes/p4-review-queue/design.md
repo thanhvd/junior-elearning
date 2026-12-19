@@ -90,3 +90,4 @@ Vitest truyền `now`; Playwright dùng `page.clock.install()`/`fastForward()` �
 - After a parent rating the list opens again with "Saved · {level}" (+ flower / next check) in a status line; items show the result on the card with "Back to my list".
 - The header Map button is hidden on the empty list so "Nothing to review yet." has exactly the two buttons (Map, Quick practice).
 - `newQuest` takes the profile's review records too, so a fix in the review list counts as evidence for the next quest.
+- Verify fix: a card's source is the newest quest record with a counted result for the item (the newest holding it when there is none), so a later blank does not move "Wrong answer", "See the quest result" or the flower key to a record where the item was skipped. `schedule` sorts its events itself.

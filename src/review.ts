@@ -12,7 +12,8 @@ export interface QueueRow {
   itemId: string
   kind: ReviewRecord['kind']
   group: ReviewGroup
-  /** The newest quest stage record holding the item: opened read-only from the list, and the key of its flower. */
+  /** The newest quest stage record with a counted result for the item (else the newest holding it): opened read-only
+   *  from the list, and the key of its flower. */
   source: AttemptRecord
   /** The latest counted result, else the latest one. */
   previous: Tag
@@ -43,7 +44,10 @@ export function reviewQueue(records: AttemptRecord[], reviews: ReviewRecord[], n
     list.forEach(([id, result, tag], i) => {
       const was = items.get(id)
       const event = { itemId: id, at: r.submittedAt, attemptId: r.attemptId, result, tag }
-      items.set(id, { kind: r.cards ? 'card' : 'item', source: r, order: r.quest!.stage * 1000 + i, events: [...(was?.events ?? []), event] })
+      // A later blank keeps the record that holds the item's latest result: its reason and flower belong there.
+      const keep = was && result === 'none' && was.events.some((e) => e.result !== 'none')
+      const at = keep ? was : { kind: r.cards ? 'card' as const : 'item' as const, source: r, order: r.quest!.stage * 1000 + i }
+      items.set(id, { kind: at.kind, source: at.source, order: at.order, events: [...(was?.events ?? []), event] })
     })
   }
   for (const v of reviews) items.get(v.itemId)?.events.push({ itemId: v.itemId, at: v.at, attemptId: v.reviewId, result: v.outcome, tag: reviewTag(v) })

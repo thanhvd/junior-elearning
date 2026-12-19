@@ -84,6 +84,14 @@ describe('reviewQueue (D2, D4)', () => {
     expect(q['try-again'][0].source.attemptId).toBe(b.attemptId)
   })
 
+  it('wrong, then blank in a later quest → source stays the record with the wrong answer', () => {
+    const a = science(q1, T0)
+    const c = questStage(quest(9, q1), 5) as Content
+    const b = buildRecord(createDraft('p1', c, T0 + 48 * HOUR), c, T0 + 48 * HOUR)
+    const row = reviewQueue([b, a], [], T0 + 49 * HOUR)['try-again'].find((r) => r.itemId === 'S.A3.01')!
+    expect(row).toMatchObject({ reason: 'Wrong answer', source: { attemptId: a.attemptId } })
+  })
+
   it('only quest records: test and practice records are left out', () => {
     let d = createDraft('p1', mockTest1, 0)
     d = applyAction(d, { type: 'set', groupId: 'M1.R4', key: 'M1.R4.01', value: 'x' }, mockTest1, 0)
