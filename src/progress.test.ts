@@ -77,6 +77,8 @@ describe('progressOf (1.1)', () => {
     const before = structuredClone(list)
     expect(p(list).toPractise.map((x) => x.cardId)).toEqual(['E8-01'])
     expect(list).toEqual(before)
+    // A card dropped from a lesson that is still there: listed, but Seen stays within the area's total.
+    expect(p([rec('b', 2, 'E8', [['E8-99', 'help']])]).areas.english.seen.done).toBe(0)
   })
 
   it('names the source of the With help card of P6 (QA15)', () => {

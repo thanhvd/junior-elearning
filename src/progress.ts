@@ -50,7 +50,8 @@ export function progressOf(records: AttemptRecord[], lessons: Lesson[]): Progres
       const lesson = home?.lesson ?? lessons.find((l) => l.id === r.lessonId)
       if (!lesson) continue // its lesson is gone: the record stays, the card is not counted
       area.set(c.id, lesson.area)
-      if (c.outcome !== 'skipped' || c.first !== undefined) seen.add(c.id)
+      // Seen only counts cards still in the catalogue, so it never goes past the area's total.
+      if (home && (c.outcome !== 'skipped' || c.first !== undefined)) seen.add(c.id)
       if (c.kind === 'closed' && c.first !== undefined && !checked.has(c.id)) checked.set(c.id, c.outcome === 'first-try')
       if (c.outcome === 'corrected') corrected.add(c.id)
       if (c.rater && RATED.includes(c.outcome)) rated[c.rater].set(c.id, c.outcome)

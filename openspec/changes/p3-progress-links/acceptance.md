@@ -36,4 +36,4 @@ Ngày 19/12/2026, nội dung `contentVersion` của ngân hàng luyện tập hi
 
 ## Lần chạy cuối
 
-`npm test`: 10 tệp, 192 test đạt · `npx tsc -b`: sạch · `npm run build`: đạt; `dist/` chỉ có `index.html`, `robots.txt`, `assets/` và `content/` (mọi tệp trong `content/` được nội dung dùng — test `ships only files some content or practice round uses`; không PDF, DOCX, MP3 thừa, không khóa `littleExplorer:p3`) · `npx playwright test`: 255 đạt, 11 bỏ qua (bỏ qua có sẵn từ trước, theo dự án), Chromium + WebKit.
+`npm test`: 10 tệp, 193 test đạt · `npx tsc -b`: sạch · `npm run build`: đạt; `dist/` chỉ có `index.html`, `robots.txt`, `assets/` và `content/` (mọi tệp trong `content/` được nội dung dùng — test `ships only files some content or practice round uses`; không PDF, DOCX, MP3 thừa, không khóa `littleExplorer:p3`) · `npx playwright test`: 255 đạt, 11 bỏ qua (bỏ qua có sẵn từ trước, theo dự án), Chromium + WebKit.
