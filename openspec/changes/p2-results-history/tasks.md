@@ -28,5 +28,5 @@
 ## Ghi chú 4.3 · Deploy (19/12/2026)
 
 - Đã rà `dist/content/`: 77 tệp, khớp đúng các đường dẫn nội dung dùng, không có gì từ `docs/`. `CLAUDE.md` đã cập nhật Status và Privacy.
-- `scripts/deploy.sh` thất bại vì hạ tầng: `network proxy-net declared as external, but could not be found` (Docker context `colima` không có `nginx-proxy-manager`/`proxy-net`). Chưa deploy; task 4.3 để mở tới khi chạy lại được `scripts/deploy.sh` và `--check` trên URL công khai (cùng `/content/mock-test-1/task-1.mp3` 200 `audio/mpeg`, 206 với `Range`).
+- `scripts/deploy.sh` không chạy được trên máy này: host công khai (junior-elearning.thanhvu.work → 15.235.167.42) là server riêng, máy dev không có `proxy-net`/`nginx-proxy-manager` (`network proxy-net declared as external, but could not be found`). Chưa deploy; task 4.3 để mở. **Deploy from the server:** `git pull && scripts/deploy.sh && scripts/deploy.sh --check https://junior-elearning.thanhvu.work` (rồi kiểm `/content/mock-test-1/task-1.mp3` 200 `audio/mpeg`, 206 với `Range`).
 - `scripts/deploy.sh --check https://junior-elearning.thanhvu.work` hiện 13/13 PASS cho bản Phase 1 đang chạy; `task-1.mp3` của Mock 1 còn 404.

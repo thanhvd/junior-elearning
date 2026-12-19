@@ -48,5 +48,5 @@ Ngày chạy tự động: 19/12/2026, nhánh `main` (change `p2-results-history
 ## Phát hành
 
 - `dist/content/` có đúng 77 tệp, khớp từng đường dẫn mà bốn tệp nội dung dùng (`discovery-garden/`, `mock-test-1/`, `mock-test-2/`, `science-mini-test/`, `sound-check.mp3`); không có tệp thừa, không PDF/DOCX/MD, không gì từ `docs/`. `robots.txt` chặn tất cả.
-- `scripts/deploy.sh` (19/12/2026): **không chạy được** — `network proxy-net declared as external, but could not be found`. Docker đang dùng context `colima`, không có container `nginx-proxy-manager` hay mạng `proxy-net`; context `default` không có daemon. Không sửa vòng: cần phụ huynh bật lại stack proxy (hoặc chọn đúng Docker context) rồi chạy lại `scripts/deploy.sh`.
+- `scripts/deploy.sh` (19/12/2026): **chưa deploy** — host công khai (15.235.167.42) là server riêng, không phải máy dev (máy dev không có `proxy-net`/`nginx-proxy-manager`). Deploy from the server: `git pull && scripts/deploy.sh && scripts/deploy.sh --check https://junior-elearning.thanhvu.work`.
 - `scripts/deploy.sh --check https://junior-elearning.thanhvu.work`: 13/13 PASS, nhưng là bản cũ (Phase 1): `/content/mock-test-1/task-1.mp3` trả 404, nên kiểm tra 200 `audio/mpeg` và 206 cho tệp này chưa đạt. Chạy lại sau khi deploy được.
