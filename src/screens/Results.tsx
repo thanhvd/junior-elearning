@@ -59,7 +59,7 @@ export function CheckAnswers(props: { content: Content; draft: Draft; onOpen: (s
               {i + 1}. {g.title}
             </span>
             <b>
-              {progress(g, draft.answers[g.id])}/{g.items.length}
+              {progress(g, draft)}/{g.items.length}
             </b>
           </button>
         ))}

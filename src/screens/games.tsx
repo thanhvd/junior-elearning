@@ -230,7 +230,7 @@ function Match({ g, draft, act }: GameProps<MatchGroup>) {
         still={draft.testId !== 'discovery-garden'}
         targets={g.people.map((x, i) => {
           const who = owner(x.id)
-          return { id: x.id, at: x.at, text: letters[i], done: !!who, current: !!who && who === g.items[q].ref, label: `Person ${letters[i]}${who ? `, ${who}` : ''}` }
+          return { id: x.id, at: x.at, text: letters[i], done: !!who, current: draft.testId === 'discovery-garden' && !!who && who === g.items[q].ref, label: `Person ${letters[i]}${who ? `, ${who}` : ''}` }
         })}
         lines={Object.entries(map).map(([, id]) => {
           const x = g.people.find((y) => y.id === id)!

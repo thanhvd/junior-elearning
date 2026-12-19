@@ -455,6 +455,25 @@ test.describe('Listening pictures', () => {
     await expect(page.locator('.spot.filled')).toHaveCount(1)
   })
 
+  test('a coloured lorry never shows which question it belongs to before submit', async ({ page }) => {
+    await newPlayer(page)
+    await open(page, 'Mock Test 2')
+    await task(page, 2)
+    const ref = group(m2, 'M2.L2').items[2].ref // question 3's lorry
+    await page.getByRole('button', { name: 'Blue', exact: true }).click()
+    await spot(page, ref).click()
+    // Only the count shows: question 1 lights up, the real question does not
+    await expect(page.getByRole('button', { name: 'Question 1, answered' })).toBeVisible()
+    await expect(page.getByRole('button', { name: 'Question 3, answered' })).toHaveCount(0)
+    await expect(page.locator('.num.done')).toHaveCount(1)
+    // The lorry in the tree belongs to no question, and still counts
+    await spot(page, 'in-tree').click()
+    await expect(page.locator('.num.done')).toHaveCount(2)
+    await expect(page.getByRole('button', { name: 'Question 2, answered' })).toBeVisible()
+    await page.getByRole('button', { name: 'All tasks' }).click()
+    await expect(dialog(page).locator('.person').nth(1)).toContainText('2/5')
+  })
+
   test('T08: street targets stay on their people after zoom and rotation', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 })
     await newPlayer(page)

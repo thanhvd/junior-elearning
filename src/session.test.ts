@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { discoveryGarden as c, mockTest1, mockTest2, scienceMiniTest } from './content/index.ts'
 import type { Content, PracticeRound } from './content/types.ts'
 import { practiceRound } from './content/practice.ts'
-import { applyAction, createDraft, expired, firstOpenQuestion, outcome, progress, totalProgress, upgradeDraft, type Action, type Draft } from './session.ts'
+import { applyAction, createDraft, expired, firstOpenQuestion, outcome, progress, shownAnswered, totalProgress, upgradeDraft, type Action, type Draft } from './session.ts'
 
 const run = (actions: Action[], d: Draft = createDraft('p1', c, 0)) => actions.reduce((x, a) => applyAction(x, a, c, 1), d)
 const g = (id: string) => c.groups.find((x) => x.id === id)!
@@ -28,7 +28,7 @@ describe('session', () => {
   it('does not count a half-spelt word, but keeps the tiles in order', () => {
     const d = run(['tile-g', 'tile-o'].map((tileId): Action => ({ type: 'place-tile', groupId: 'spell', itemId: W, tileId })))
     expect(d.answers.spell).toEqual({ [W]: ['tile-g', 'tile-o'] })
-    expect(progress(g('spell'), d.answers.spell)).toBe(0)
+    expect(progress(g('spell'), d)).toBe(0)
   })
 
   it('uses each tile once and takes tiles back', () => {
@@ -62,13 +62,13 @@ describe('session', () => {
       { type: 'set', groupId: 'match', key: 'Dan', value: 'board-girl' },
       { type: 'set', groupId: 'colour', key: 'in-tree', value: 'blue' },
     ])
-    expect(progress(g('match'), d.answers.match)).toBe(0)
-    expect(progress(g('colour'), d.answers.colour)).toBe(0)
+    expect(progress(g('match'), d)).toBe(0)
+    expect(progress(g('colour'), d)).toBe(0)
   })
 
   it('counts a wrong answer as done', () => {
     const d = run([{ type: 'set', groupId: 'match', key: 'Anna', value: 'teacher' }])
-    expect(progress(g('match'), d.answers.match)).toBe(1)
+    expect(progress(g('match'), d)).toBe(1)
   })
 
   it('clears an answer', () => {
@@ -77,6 +77,21 @@ describe('session', () => {
       { type: 'clear', groupId: 'label', key: 'box-1' },
     ])
     expect(d.answers.label).toEqual({})
+  })
+
+  it('in a test, shows how many things are filled, never which question they belong to', () => {
+    const colour = mockTest2.groups.find((x) => x.id === 'M2.L2')!
+    const match = mockTest2.groups.find((x) => x.id === 'M2.L1')!
+    const d = { testId: 'mock-test-2', answers: { 'M2.L2': { 'on-wall': 'red' }, 'M2.L1': { Dan: 'window-boy' } } } as unknown as Draft
+    // on-wall is question 5, Dan and the lorry in the tree belong to no question: only the count shows
+    expect(shownAnswered(colour, d)).toEqual([true, false, false, false, false])
+    expect(shownAnswered(match, d)).toEqual([true, false, false, false, false])
+    expect(firstOpenQuestion(colour, d)).toBe(1)
+    const more = { ...d, answers: { 'M2.L2': { 'on-wall': 'red', 'in-tree': 'blue' } } } as unknown as Draft
+    expect(progress(colour, more)).toBe(2)
+    expect(totalProgress(mockTest2, more)).toBe(2)
+    // Discovery Garden (PHASE-1) keeps per-item progress
+    expect(shownAnswered(g('colour'), run([{ type: 'set', groupId: 'colour', key: 'in-tree', value: 'blue' }]))).not.toContain(true)
   })
 
   it('opens a stage at its first empty question', () => {

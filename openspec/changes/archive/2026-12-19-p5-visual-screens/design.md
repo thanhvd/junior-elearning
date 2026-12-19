@@ -89,3 +89,11 @@ Luồng fill (D1) trong `scripts/compare-screens.mjs` chạy được trên cả
 ## Migration Plan
 
 Không đổi dữ liệu. Deploy như thường; rollback bằng bản trước.
+
+### Sau archive: lộ câu hỏi qua dấu "answered" (sửa riêng, trước p5-backup-restore)
+
+- Colour, Match và Label lưu đáp án theo đồ vật/tên/ô, không theo câu. Trước khi nộp, số câu chỉ hiện **số lượng**: có n thứ đã tô/gắn thì n số đầu sáng (`shownAnswered` trong `src/session.ts`; `scoring.ts` giữ nguyên, điểm không đổi). Áp cho thanh số câu, ô mở chặng (`firstOpenQuestion`), "n/N" của từng task trong Check your work / All tasks, "n left" trước khi nộp, thanh tiến độ, thẻ bài (Tests, Today, bản đồ Quest).
+- Đếm **mọi** thứ đã tô/gắn, kể cả thứ không thuộc câu nào (Dan, Bill, xe trong cây), tối đa bằng số câu: nếu không, tô xe trong cây mà số đếm không tăng cũng là gợi ý. Hệ quả: "All questions answered" có thể hiện khi một câu thật còn trống; điều đó chỉ lộ ra sau khi nộp (được phép).
+- Áp cho đề gốc (Mock 1, Mock 2, Science) và các chặng Garden Quest. Discovery Garden (PHASE-1) giữ tiến độ theo ý vì PHASE-1 §"Tách tiến độ và điểm" định nghĩa "tiến độ là số ý có câu trả lời" và có e2e P07; Practice Garden không dùng Stage (thẻ có phản hồi riêng).
+- Listen and Match: vòng `current` chỉ còn ở Discovery Garden. Ở đề, vòng chỉ hiện khi tên đã gắn trùng `items[q].ref`, tức là cho biết tên nào thuộc câu đang làm (thay quyết định "Match giữ vòng" ở trên).
+- Kết quả sau khi nộp giữ nguyên (đúng/sai/trống theo từng câu). e2e `tests.spec.ts` ("a coloured lorry never shows which question it belongs to before submit"), Vitest `session.test.ts`.

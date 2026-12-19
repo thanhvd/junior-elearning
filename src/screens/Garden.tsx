@@ -48,7 +48,7 @@ export function Garden(props: {
       </div>
       <div className="grid cols">
         {content.groups.map((g, i) => {
-          const n = draft ? progress(g, draft.answers[g.id]) : 0
+          const n = draft ? progress(g, draft) : 0
           return (
             <button key={g.id} type="button" className="lesson" style={{ ['--tint' as string]: tints[i] }} onClick={() => props.onOpen(content.testId, g.id)}>
               <Art svg={gameArt[i]} />

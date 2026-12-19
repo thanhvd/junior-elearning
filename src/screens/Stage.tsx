@@ -1,8 +1,7 @@
 import { useEffect, useRef } from 'react'
 import type { Content, Group } from '../content/types.ts'
 import { stopAudio } from '../audio.ts'
-import { questionCount, totalItems, totalProgress, type Action, type Draft } from '../session.ts'
-import { answered } from '../scoring.ts'
+import { questionCount, shownAnswered, totalItems, totalProgress, type Action, type Draft } from '../session.ts'
 import { Icon } from '../ui/index.tsx'
 import { subjectName } from './Garden.tsx'
 import { Game } from './games.tsx'
@@ -15,7 +14,7 @@ export function Stage(props: { content: Content; draft: Draft; act: (a: Action) 
   const g = content.groups[index]
   const q = draft.question
   const count = questionCount(g)
-  const done = answered(g, draft.answers[g.id])
+  const done = shownAnswered(g, draft)
   // Clips stop on question change; a full recording plays on across its task. Both stop on stage change and leaving.
   useEffect(() => stopAudio, [g.id, g.items.some((it) => it.clip) ? q : 0])
 

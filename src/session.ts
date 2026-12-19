@@ -240,16 +240,29 @@ function toggled(g: Group, d: Draft, a: Extract<Action, { type: 'toggle' }>): Gr
 /** How many questions the stage navigator shows. Label is one screen; every other item is one question. */
 export const questionCount = (g: Group) => (g.type === 'label' ? 1 : g.items.length)
 
-/** Items with an answer, right or wrong, by the scoring rule for blank. */
-export const progress = (g: Group, answer: GroupAnswer | undefined) => answered(g, answer).filter(Boolean).length
+/**
+ * Which question numbers show as answered before submit. Colour, Match and Label answers are kept per thing (lorry, name, box),
+ * not per question, so a test shows only how many things are filled: n filled → the first n numbers. Otherwise a child could fill
+ * one thing at a time and see which question it belongs to, or that it belongs to none (Dan, the lorry in the tree).
+ * Discovery Garden (PHASE-1) keeps per-item progress: "progress is the number of items with an answer".
+ */
+export function shownAnswered(g: Group, d: Pick<Draft, 'testId' | 'answers'>): boolean[] {
+  const answer = d.answers[g.id]
+  if (d.testId === 'discovery-garden' || (g.type !== 'colour' && g.type !== 'match' && g.type !== 'label')) return answered(g, answer)
+  const n = Object.keys(answer ?? {}).length
+  return g.items.map((_, i) => i < n)
+}
+
+/** Answered questions of one task, as shown before submit (see shownAnswered). Scores come from scoring.ts, never from this. */
+export const progress = (g: Group, d: Pick<Draft, 'testId' | 'answers'>) => shownAnswered(g, d).filter(Boolean).length
 
 export const totalItems = (c: Content) => c.groups.reduce((n, g) => n + g.items.length, 0)
 export const totalProgress = (c: Content, d: Draft | null) =>
-  d ? c.groups.reduce((n, g) => n + progress(g, d.answers[g.id]), 0) : 0
+  d ? c.groups.reduce((n, g) => n + progress(g, d), 0) : 0
 
 /** Where a stage card opens: the first question without an answer, else the first. */
 export function firstOpenQuestion(g: Group, d: Draft): number {
   if (questionCount(g) === 1) return 0
-  const open = answered(g, d.answers[g.id]).indexOf(false)
+  const open = shownAnswered(g, d).indexOf(false)
   return open < 0 ? 0 : open
 }
