@@ -1,0 +1,101 @@
+// Offline use (p5-device-offline D4): "Save for offline use" and the "Ready offline" check, from the page with the Cache API.
+// The service worker (public/sw.js) saves the app shell itself; pictures and MP3s are saved only here, after a grown-up taps.
+import { sha256 } from './backup.ts'
+import { logEvent } from './log.ts'
+
+export interface Entry {
+  url: string
+  size: number
+  sha256: string
+}
+export interface AssetManifest {
+  build: string
+  shell: Entry[]
+  content: Entry[]
+}
+export type Readiness = { ready: true } | { ready: false; reason: string }
+
+export const CONTENT_CACHE = 'le-content'
+/** The build of the page running now (index.html, set by scripts/build-offline.mjs); 'dev' under the Vite dev server. */
+export function runningBuild(): string {
+  const b = globalThis.document?.querySelector<HTMLMetaElement>('meta[name="app-build"]')?.content ?? ''
+  return /^[0-9a-f]{12}$/.test(b) ? b : 'dev'
+}
+
+/** Pure: is everything this build needs saved, with the right hashes? */
+export function readiness(m: AssetManifest, now: { build: string; controlled: boolean; shell: Set<string> | null; saved: Map<string, string> }): Readiness {
+  if (!now.controlled) return { ready: false, reason: 'Reload the page once to finish setting up.' }
+  if (m.build !== now.build) return { ready: false, reason: 'A new version is ready. Reload the page.' }
+  if (!now.shell || m.shell.some((e) => !now.shell!.has(e.url))) return { ready: false, reason: 'The app isn’t saved yet. Reload the page.' }
+  const left = m.content.filter((e) => now.saved.get(e.url) !== e.sha256).length
+  if (left) return { ready: false, reason: `${left} of ${m.content.length} pictures and recordings to save.` }
+  return { ready: true }
+}
+
+export const supported = () => typeof navigator !== 'undefined' && 'serviceWorker' in navigator && typeof caches !== 'undefined'
+
+async function loadManifest(): Promise<AssetManifest | null> {
+  try {
+    const m = await (await fetch('/asset-manifest.json', { cache: 'no-store' })).json()
+    return m && Array.isArray(m.shell) && Array.isArray(m.content) ? m : null
+  } catch {
+    return null // dev server, or offline before anything was saved
+  }
+}
+
+/** url path → x-sha256 of every saved picture and MP3. */
+async function savedContent(): Promise<Map<string, string>> {
+  const cache = await caches.open(CONTENT_CACHE)
+  const out = new Map<string, string>()
+  for (const req of await cache.keys()) {
+    const res = await cache.match(req)
+    out.set(new URL(req.url).pathname, res?.headers.get('x-sha256') ?? '')
+  }
+  return out
+}
+
+/** Checked for real every time (the browser may clear Cache Storage); never stored as a flag. Never throws. */
+export async function offlineStatus(): Promise<'unsupported' | Readiness> {
+  if (!supported()) return 'unsupported'
+  try {
+    const m = await loadManifest()
+    if (!m) return { ready: false, reason: 'The list of files didn’t load.' }
+    const build = runningBuild()
+    const name = 'le-shell-' + build
+    const shell = (await caches.has(name)) ? new Set((await (await caches.open(name)).keys()).map((r) => new URL(r.url).pathname)) : null
+    return readiness(m, { build, controlled: !!navigator.serviceWorker.controller, shell, saved: await savedContent() })
+  } catch {
+    return { ready: false, reason: 'This browser didn’t answer. Try again later.' }
+  }
+}
+
+const hex = (b: Uint8Array) => [...b].map((x) => x.toString(16).padStart(2, '0')).join('')
+const digest = async (buf: ArrayBuffer) => hex(crypto.subtle ? new Uint8Array(await crypto.subtle.digest('SHA-256', buf)) : sha256(new Uint8Array(buf)))
+
+/**
+ * Downloads every picture and MP3 not yet saved with the right hash, one at a time, checks its SHA-256 and saves it.
+ * A file with the wrong hash is never saved and is logged. Returns how many files could not be saved.
+ */
+export async function saveForOffline(onProgress: (done: number, total: number) => void): Promise<number> {
+  const m = await loadManifest()
+  if (!m || !supported()) return 1
+  const cache = await caches.open(CONTENT_CACHE)
+  const saved = await savedContent()
+  let failed = 0
+  for (const [i, e] of m.content.entries()) {
+    onProgress(i + 1, m.content.length)
+    if (saved.get(e.url) === e.sha256) continue
+    try {
+      if (saved.has(e.url)) await cache.delete(e.url) // an older copy: the service worker would answer with it
+      const res = await fetch(e.url, { cache: 'no-store' })
+      const buf = res.ok ? await res.arrayBuffer() : null
+      if (!buf || (await digest(buf)) !== e.sha256) throw new Error('hash')
+      const type = res.headers.get('content-type') ?? 'application/octet-stream'
+      await cache.put(e.url, new Response(buf, { headers: { 'content-type': type, 'x-sha256': e.sha256 } }))
+    } catch {
+      failed++
+      logEvent('offline-save', e.url)
+    }
+  }
+  return failed
+}

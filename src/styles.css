@@ -1050,3 +1050,26 @@ dialog .checklist .round { min-height: 58px; }
 .backup-players li > div { min-width: 0; }
 .backup-players small { display: block; }
 @media (max-width: 760px) { .drop { padding: 9px; } .drop button, .preview .row button { width: 100%; } }
+
+/* Parent Hub · Device check (PHASE-5 p5-d-10) */
+.device-row { display: flex; align-items: center; gap: 14px; border: 2px solid var(--line); border-radius: 18px; padding: 14px; margin: 11px 0; background: #fff; }
+.device-row > div { flex: 1 1 0; min-width: 0; overflow-wrap: anywhere; }
+.device-row p { color: var(--muted); }
+.device-row .state { margin-left: auto; white-space: nowrap; }
+.state { border-radius: 20px; padding: 5px 10px; font-size: .8rem; font-weight: 700; }
+.state.pass { background: #ddf7e8; color: #086a49; }
+.state.manual { background: #fff0c9; color: #76500b; }
+.state.fail { background: #ffe3dd; color: #9d392d; }
+.device-actions { margin-top: 14px; gap: 14px; }
+.device-section { margin-top: 25px; }
+.device-section > h3 { margin-bottom: 10px; }
+.recording { padding: 14px; background: #f3f8fd; border-radius: 18px; min-width: 0; display: grid; gap: 10px; align-content: start; }
+.recording img { width: 100%; height: 150px; object-fit: contain; mix-blend-mode: multiply; border-radius: 12px; }
+.recording .row button { flex: 1 1 auto; min-width: 0; padding-inline: 6px; white-space: nowrap; }
+.checks { display: flex; flex-wrap: wrap; gap: 6px; }
+.log-list { margin: 0 0 12px; padding-left: 22px; font-size: .9rem; color: var(--muted); overflow-wrap: anywhere; }
+@media (max-width: 650px) {
+  .device-row { align-items: flex-start; flex-wrap: wrap; }
+  .device-row > div { flex-basis: 170px; }
+  .device-row .state { margin-left: 34px; }
+}

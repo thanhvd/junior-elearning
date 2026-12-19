@@ -17,7 +17,7 @@ import { LABEL, tallyText } from './Practice.tsx'
 import { when } from './Results.tsx'
 import { mainLabel } from './Today.tsx'
 
-export type Section = 'Overview' | 'Results' | 'Practice progress' | 'Quest report' | 'Review plan' | 'Backup' | 'Settings' | 'About'
+export type Section = 'Overview' | 'Results' | 'Practice progress' | 'Quest report' | 'Review plan' | 'Backup' | 'Device check' | 'Settings' | 'About'
 
 /** Stops a tap by mistake, not a person: a times-table question a Grade 1 child has not learnt yet (D4). */
 export function Gate(props: { onPass: () => void; onClose: () => void }) {
@@ -68,14 +68,14 @@ export function Head(props: { title: string; note?: string }) {
 }
 
 const EMOJI: Record<Section, string> = {
-  Overview: '📊', Results: '📝', 'Practice progress': '🌱', 'Quest report': '🗺️', 'Review plan': '🌼', Backup: '💾', Settings: '⚙️', About: 'ℹ️',
+  Overview: '📊', Results: '📝', 'Practice progress': '🌱', 'Quest report': '🗺️', 'Review plan': '🌼', Backup: '💾', 'Device check': '🔊', Settings: '⚙️', About: 'ℹ️',
 }
 
 /** Parent Hub as one screen (D6): a side nav of sections and a panel with the open one. Changing section never asks the check again. */
 export function HubShell(props: { player: Profile | null; section: Section; onSection: (s: Section) => void; onBack: () => void; children: ReactNode }) {
   const list: Section[] = props.player
-    ? ['Overview', 'Results', 'Practice progress', 'Quest report', 'Review plan', 'Backup', 'Settings', 'About']
-    : ['Backup', 'Settings', 'About']
+    ? ['Overview', 'Results', 'Practice progress', 'Quest report', 'Review plan', 'Backup', 'Device check', 'Settings', 'About']
+    : ['Backup', 'Device check', 'Settings', 'About']
   return (
     <div className="parent-shell">
       <nav className="side card" aria-label="Parent Hub">
@@ -214,6 +214,7 @@ const CHOICES: { name: string; note: string; key: keyof Settings; options: [Sett
   { name: 'Text size', note: 'Make labels and questions easier to read.', key: 'text', options: [['normal', 'Normal'], ['large', 'Large'], ['xlarge', 'Extra large']] },
   { name: 'Motion', note: 'Reduce movement and reward animations.', key: 'motion', options: [['device', 'Follow this device'], ['reduce', 'Reduce motion']] },
   { name: 'Sound effects', note: 'Extra sounds only. Listening tracks and Listen buttons still play.', key: 'effects', options: [[true, 'On'], [false, 'Off']] },
+  { name: 'Technical log', note: 'Keep a short list of errors on this device, to help fix problems. No names or answers. Nothing is sent.', key: 'log', options: [[true, 'On'], [false, 'Off']] },
 ]
 
 export function SettingsScreen(props: { settings: Settings; onChange: (s: Settings) => void }) {

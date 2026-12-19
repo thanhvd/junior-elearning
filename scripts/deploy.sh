@@ -45,6 +45,22 @@ check() {
   grep -qi '^content-type: audio/mpeg' <<<"$h" && pass "MP3 is audio/mpeg" || fail "MP3 is audio/mpeg"
   grep -qi '^x-robots-tag: noindex, nofollow' <<<"$h" && pass "content has X-Robots-Tag" || fail "content has X-Robots-Tag"
 
+  # Offline (PWA) files: never cached long, right types, shared headers.
+  h="$(headers "$base/sw.js")"
+  grep -q '^HTTP/[0-9.]* 200' <<<"$h" && grep -qi '^cache-control: no-cache' <<<"$h" && pass "sw.js is 200 and no-cache" || fail "sw.js is 200 and no-cache"
+  grep -qiE '^content-type: (application|text)/javascript' <<<"$h" && pass "sw.js is JavaScript" || fail "sw.js is JavaScript"
+  grep -qi '^x-robots-tag: noindex, nofollow' <<<"$h" && pass "sw.js has X-Robots-Tag" || fail "sw.js has X-Robots-Tag"
+  h="$(headers "$base/asset-manifest.json")"
+  grep -q '^HTTP/[0-9.]* 200' <<<"$h" && grep -qi '^cache-control: no-cache' <<<"$h" && pass "asset-manifest.json is 200 and no-cache" || fail "asset-manifest.json is 200 and no-cache"
+  grep -qi '^content-type: application/json' <<<"$h" && pass "asset-manifest.json is application/json" || fail "asset-manifest.json is application/json"
+  grep -qi '^x-robots-tag: noindex, nofollow' <<<"$h" && pass "asset-manifest.json has X-Robots-Tag" || fail "asset-manifest.json has X-Robots-Tag"
+  curl -s "$base/asset-manifest.json" | grep -q '"/content/mock-test-1/task-1.mp3"' \
+    && pass "asset-manifest.json lists the recordings" || fail "asset-manifest.json lists the recordings"
+  h="$(headers "$base/manifest.webmanifest")"
+  grep -q '^HTTP/[0-9.]* 200' <<<"$h" && grep -qi '^cache-control: no-cache' <<<"$h" && pass "manifest.webmanifest is 200 and no-cache" || fail "manifest.webmanifest is 200 and no-cache"
+  grep -qi '^content-type: application/manifest+json' <<<"$h" && pass "manifest.webmanifest is application/manifest+json" || fail "manifest.webmanifest is application/manifest+json"
+  grep -qi '^x-robots-tag: noindex, nofollow' <<<"$h" && pass "manifest.webmanifest has X-Robots-Tag" || fail "manifest.webmanifest has X-Robots-Tag"
+
   local robots
   robots="$(curl -s "$base/robots.txt")"
   grep -q '^User-agent: \*' <<<"$robots" && grep -q '^Disallow: /$' <<<"$robots" \

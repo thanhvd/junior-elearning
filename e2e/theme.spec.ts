@@ -173,7 +173,7 @@ for (const [width, height] of [[390, 844], [360, 740]]) {
     const [, a, b] = (await gate.getByText(/What is \d × \d\?/).innerText()).match(/(\d) × (\d)/)!
     await gate.getByRole('textbox').fill(String(Number(a) * Number(b)))
     await gate.getByRole('button', { name: 'Open Parent Hub' }).click()
-    for (const name of ['Overview', 'Results', 'Practice progress', 'Quest report', 'Review plan', 'Backup', 'Settings', 'About']) {
+    for (const name of ['Overview', 'Results', 'Practice progress', 'Quest report', 'Review plan', 'Backup', 'Device check', 'Settings', 'About']) {
       await page.getByRole('navigation', { name: 'Parent Hub' }).getByRole('button', { name }).click()
       await fits(`Parent Hub ${name}`)
     }

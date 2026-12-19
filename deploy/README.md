@@ -1,6 +1,6 @@
 # Deploy — junior-elearning.thanhvu.work
 
-Bản build tĩnh được phục vụ bởi container `little-explorer` (`nginx:alpine`) trên mạng Docker `proxy-net`, phía sau `nginx-proxy-manager` (TLS). Server chính là máy này (`15.235.167.42`). Code được viết ở máy dev, push lên GitHub; **mỗi push vào `main` tự deploy**.
+Bản build tĩnh được phục vụ bởi container `little-explorer` (`nginx:alpine`) trên mạng Docker `proxy-net`, phía sau `nginx-proxy-manager` (TLS). Server là máy công khai `15.235.167.42` (không phải máy dev). Code được viết ở máy dev, push lên GitHub; **mỗi push vào `main` tự deploy**.
 
 ```
 git push main --> GitHub Actions (.github/workflows/deploy.yml)
@@ -19,9 +19,28 @@ Internet --> nginx-proxy-manager (:80/:443) --proxy-net--> little-explorer:80 --
 | `scripts/auto-deploy.sh` | Forced command của deploy key: khoá, fast-forward, build, publish, kiểm tra; log ở `~/deploy/auto-deploy.log` |
 | `scripts/deploy.sh` | Build + đồng bộ + chạy container; `--check` kiểm tra site. Chỉ chạy publish được từ checkout đang phục vụ container |
 | `deploy/docker-compose.yml` | Container `little-explorer`, mount `www/` + cấu hình nginx read-only |
-| `deploy/nginx.conf` | Cache: `index.html` no-cache, `/assets/` 1 năm immutable, `/content/` 7 ngày; 404 cho đường dẫn lạ và file ẩn |
+| `deploy/nginx.conf` | Cache: `index.html`, `sw.js`, `asset-manifest.json`, `manifest.webmanifest` no-cache, `/assets/` 1 năm immutable, `/content/` 7 ngày; 404 cho đường dẫn lạ và file ẩn |
 | `deploy/headers.conf` | Header chung (`X-Robots-Tag`, `nosniff`, `Referrer-Policy`) cho mọi location |
 | `deploy/www/` | Nội dung đang phục vụ (gitignore, do script tạo) |
+
+### Tệp offline (PWA, `p5-device-offline`)
+
+| Tệp | Sinh ra từ | Cache | Ghi chú |
+|---|---|---|---|
+| `/sw.js` | `public/sw.js`, `__BUILD__` thay bằng mã build | `no-cache` (`location /`), `application/javascript` | Service worker viết tay; mã build đổi khi bất kỳ tệp nào đổi nên trình duyệt thấy bản mới |
+| `/asset-manifest.json` | `scripts/build-offline.mjs` sau `vite build` | `no-cache`, `application/json` | Mã build + đường dẫn, kích thước, SHA-256 của khung app và mọi tệp `/content/` |
+| `/manifest.webmanifest` | `public/manifest.webmanifest` | `no-cache`, `application/manifest+json` (khai báo riêng trong `nginx.conf`) | Tên, `start_url`, biểu tượng `/icons/*.png` |
+
+Service worker không bao giờ đụng localStorage. Tranh/MP3 chỉ vào Cache Storage của trình duyệt khi bố mẹ bấm "Save for offline use" trong Device check (≈ 25 MB). `--check` kiểm cả ba tệp trên.
+
+**Gỡ service worker khẩn cấp** (khi SW làm hỏng trang): thay `public/sw.js` bằng đúng nội dung dưới rồi push. Trang HTML luôn lấy mạng trước, nên lần mở có mạng kế tiếp sẽ nhận `sw.js` này; dữ liệu localStorage giữ nguyên.
+
+```js
+self.addEventListener('install', () => self.skipWaiting())
+self.addEventListener('activate', (e) => e.waitUntil(caches.keys().then((k) => Promise.all(k.map((n) => caches.delete(n)))).then(() => self.registration.unregister())))
+```
+
+(`scripts/build-offline.mjs` cần chuỗi `__BUILD__` trong `sw.js`: thêm dòng `// __BUILD__` vào bản gỡ.)
 
 **Checkout deploy:** `~/deploy/junior-elearning` (bản clone riêng, chỉ để deploy — không sửa file trong đó). `~/projects/junior-elearning` là chỗ làm việc; `scripts/deploy.sh` ở đó sẽ từ chối publish.
 

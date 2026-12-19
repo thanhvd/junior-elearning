@@ -1,10 +1,13 @@
-// Device storage for hk1:v1:* keys. Never deletes data (only `discard`, for the keys a failed restore just wrote);
+// Device storage for hk1:v1:* keys. Never deletes data (only `discard`, for the keys a failed restore just wrote, and `probeStorage`, for its own test key);
 // never overwrites a newer revision written by another tab; keeps working in memory when the browser refuses to save.
+import { logEvent } from './log.ts'
 
 export const PREFIX = 'hk1:v1:'
 
 /** Browser-wide preferences, last write wins: another tab changing them never makes this page out of date (p5-today-parent-hub). */
 const LOOSE = new Set(['settings'])
+/** Device keys this page never reads through the store: the technical log and Device check's test value (p5-device-offline D7). */
+const OUTSIDE = new Set(['log', 'device-check'])
 
 export type Backend = Pick<Storage, 'getItem' | 'setItem' | 'removeItem' | 'key' | 'length'>
 export type WriteResult = 'ok' | 'stale' | 'failed'
@@ -38,6 +41,7 @@ export function createStore(backend: Backend | null, now: () => number = Date.no
   /** Keys that must never be written to the device (moving them aside failed). */
   const locked = new Set<string>()
   const status: StoreStatus = { ephemeral: !backend, stale: false, quarantined: [] }
+  let failLogged = false
   const listeners = new Set<() => void>()
   const changed = () => listeners.forEach((l) => l())
 
@@ -70,6 +74,7 @@ export function createStore(backend: Backend | null, now: () => number = Date.no
       locked.add(key) // could not keep a copy, so never write over the original
     }
     status.quarantined.push(key)
+    logEvent('damaged-data', key.split(':')[1] ?? key) // the record type only: never the profileId
     changed()
   }
 
@@ -122,6 +127,10 @@ export function createStore(backend: Backend | null, now: () => number = Date.no
         /* quota or blocked */
       }
     }
+    if (!failLogged) {
+      failLogged = true
+      logEvent('storage-failed')
+    }
     if (!status.ephemeral) {
       status.ephemeral = true
       changed()
@@ -134,6 +143,7 @@ export function createStore(backend: Backend | null, now: () => number = Date.no
     if (fullKey === null) return // another tab cleared storage: nothing of ours is overwritten
     if (!fullKey.startsWith(PREFIX)) return
     const key = fullKey.slice(PREFIX.length)
+    if (OUTSIDE.has(key)) return
     if (LOOSE.has(key)) {
       // Forget this page's copy; the next read takes the other tab's value.
       memory.delete(key)
@@ -191,3 +201,25 @@ export function createStore(backend: Backend | null, now: () => number = Date.no
 }
 
 export type Store = ReturnType<typeof createStore>
+
+/**
+ * Device check (p5-device-offline D6): writes, reads back and removes its own test value at hk1:v1:device-check.
+ * That key is the only one it removes; it touches no other key. True when the value read back was the one written.
+ */
+export function probeStorage(backend: Backend | null = browserBackend()): boolean {
+  if (!backend) return false
+  const key = PREFIX + 'device-check'
+  const value = String(Math.random())
+  try {
+    backend.setItem(key, value)
+    return backend.getItem(key) === value
+  } catch {
+    return false
+  } finally {
+    try {
+      backend.removeItem(key)
+    } catch {
+      /* blocked: it was never written */
+    }
+  }
+}

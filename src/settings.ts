@@ -5,6 +5,8 @@ export interface Settings {
   text: 'normal' | 'large' | 'xlarge'
   motion: 'device' | 'reduce'
   effects: boolean
+  /** Technical log on this device (p5-device-offline D7). */
+  log: boolean
 }
 const TEXT: Settings['text'][] = ['normal', 'large', 'xlarge']
 const MOTION: Settings['motion'][] = ['device', 'reduce']
@@ -16,6 +18,7 @@ export function readSettings(store: Store): Settings {
     text: TEXT.includes(s.text!) ? s.text! : 'normal',
     motion: MOTION.includes(s.motion!) ? s.motion! : 'device',
     effects: typeof s.effects === 'boolean' ? s.effects : true,
+    log: typeof s.log === 'boolean' ? s.log : true,
   }
 }
 

@@ -32,12 +32,14 @@ import { Today } from './screens/Today.tsx'
 import { About, Gate, HubShell, Overview, ReviewPlan, SettingsScreen, type Section } from './screens/ParentHub.tsx'
 import { cardRange } from './content/practice.ts'
 import { BackupScreen, saveFamily } from './screens/Backup.tsx'
+import { DeviceCheck } from './screens/DeviceCheck.tsx'
+import { setLogScreen } from './log.ts'
 
 const store = createStore(browserBackend())
 const rounds = new Map(allRounds().map((r) => [r.testId, r]))
 /** 'garden' is Home (app-shell); 'discovery', 'tests', 'practice' and 'quest' are the area screens it opens. */
 type Screen = 'welcome' | 'players' | 'garden' | 'discovery' | 'tests' | 'stage' | 'results' | 'history' | 'practice' | 'play' | 'progress' | 'quest' | 'review' | 'my-garden' | 'report'
-  | 'overview' | 'plan' | 'backup' | 'settings' | 'about'
+  | 'overview' | 'plan' | 'backup' | 'device' | 'settings' | 'about'
 type Menu = null | 'player' | 'edit' | 'gate' | 'check' | 'rounds'
 /** Where a result opened from goes back to with its main button (quest stages), and that button's words. */
 const RETURN = { review: 'Back to my list', report: 'Back to report', overview: 'Back to Overview', plan: 'Back to Review plan', history: 'Back to Results' } as const
@@ -46,7 +48,7 @@ type ReturnTo = keyof typeof RETURN | null
 const areaOf = (testId: string): Screen =>
   testId === discoveryGarden.testId ? 'discovery' : testId.startsWith('quest-s') ? 'quest' : testId.startsWith('practice-') ? 'practice' : 'tests'
 const SECTION: Record<Section, Screen> = {
-  Overview: 'overview', Results: 'history', 'Practice progress': 'progress', 'Quest report': 'report', 'Review plan': 'plan', Backup: 'backup', Settings: 'settings', About: 'about',
+  Overview: 'overview', Results: 'history', 'Practice progress': 'progress', 'Quest report': 'report', 'Review plan': 'plan', Backup: 'backup', 'Device check': 'device', Settings: 'settings', About: 'about',
 }
 
 export function App() {
@@ -117,6 +119,7 @@ export function App() {
 
   useEffect(() => store.subscribe(rerender), [])
   useEffect(() => applySettings(settings), [settings])
+  useEffect(() => setLogScreen(screen), [screen])
   useEffect(() => {
     if (screen === 'garden' || screen === 'welcome' || screen === 'players') setInHub(false)
   }, [screen])
@@ -642,6 +645,7 @@ export function App() {
               />
             )}
             {screen === 'backup' && <BackupScreen store={store} player={player} profiles={profiles} onRestored={() => setProfiles(store.read<Profile[]>('profiles') ?? [])} />}
+            {screen === 'device' && <DeviceCheck settings={settings} />}
             {screen === 'settings' && <SettingsScreen settings={settings} onChange={changeSettings} />}
             {screen === 'about' && <About />}
           </HubShell>

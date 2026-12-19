@@ -94,7 +94,7 @@ test('3.1: the grown-up check — wrong, Escape, right; no player → only Backu
 
   await openHub(page)
   await expect(page.getByRole('navigation', { name: 'Parent Hub' })).toBeVisible()
-  await expect(sections(page)).toHaveText(['Backup', 'Settings', 'About'])
+  await expect(sections(page)).toHaveText(['Backup', 'Device check', 'Settings', 'About'])
   await button(page, 'About').click()
   await expect(page.getByText('Choosing a player is not a password.')).toBeVisible()
   await button(page, 'Back').click()
@@ -107,7 +107,7 @@ test('3.1: the grown-up check — wrong, Escape, right; no player → only Backu
   await newPlayer(page, 'Minh Nguyệt')
   await openHub(page)
   await expect(page.locator('.panel .who')).toHaveText('Minh Nguyệt')
-  await expect(sections(page)).toHaveText(['Overview', 'Results', 'Practice progress', 'Quest report', 'Review plan', 'Backup', 'Settings', 'About'])
+  await expect(sections(page)).toHaveText(['Overview', 'Results', 'Practice progress', 'Quest report', 'Review plan', 'Backup', 'Device check', 'Settings', 'About'])
   for (const name of ['', 'Overview', 'Review plan', 'Backup', 'Settings', 'About']) {
     if (name) await button(page, name).click()
     expect((await page.locator('main').innerText()).replaceAll('Minh Nguyệt', '')).not.toMatch(VIET)
@@ -126,7 +126,7 @@ test('6.2: one Hub screen — opens at Settings without a player, at Overview wi
   const nav = page.getByRole('navigation', { name: 'Parent Hub' })
   await expect(nav.getByRole('button', { name: 'Settings' })).toHaveAttribute('aria-current', 'page')
   await expect(page.getByRole('heading', { name: 'Settings' })).toBeVisible()
-  await expect(sections(page)).toHaveCount(3)
+  await expect(sections(page)).toHaveCount(4)
   await expect(nav.getByRole('button', { name: 'Back', exact: true })).toBeVisible()
   await nav.getByRole('button', { name: 'Back', exact: true }).click()
 
@@ -243,7 +243,7 @@ test('3.3: Results day filter; Settings — Large stays after reload; Reduce mot
   await expect(page.getByText('Nothing here yet.')).toBeVisible()
   await button(page, 'Practice progress').click()
   await expect(page.getByRole('heading', { name: 'Practice progress' })).toBeVisible()
-  await expect(sections(page)).toHaveCount(8)
+  await expect(sections(page)).toHaveCount(9)
 
   await button(page, 'Settings').click()
   await button(page, 'Large').click()
@@ -367,7 +367,7 @@ test('settings changed in another tab apply here at once and never stop a child 
   await openHub(parent)
   await button(parent, 'Settings').click()
   await button(parent, 'Large').click()
-  await button(parent, 'Off').click()
+  await parent.getByRole('group', { name: 'Sound effects' }).getByRole('button', { name: 'Off', exact: true }).click()
 
   await expect.poll(() => page.evaluate(() => document.documentElement.dataset.text)).toBe('large')
   await expect(button(page, 'Turn on sound effects')).toBeVisible()

@@ -1,6 +1,7 @@
 // One audio element for the whole app: at most one clip plays at a time.
 // Clips are ranges inside the original MP3 (listening bundles stay whole).
 import type { Clip } from './content/types.ts'
+import { logEvent } from './log.ts'
 
 export type AudioState = 'idle' | 'loading' | 'playing' | 'error'
 
@@ -23,6 +24,9 @@ function set(next: AudioState) {
 function element(): HTMLAudioElement {
   if (el) return el
   el = new Audio()
+  // A CORS-mode request (same origin, so no headers needed) lets Chrome mix parts of a recording loaded from the network
+  // with parts the service worker answers from the offline copy (p5-device-offline); without it the file fails to play.
+  el.crossOrigin = 'anonymous'
   el.preload = 'auto'
   el.addEventListener('loadedmetadata', () => {
     if (clip && state === 'loading') el!.currentTime = clip.start
@@ -52,6 +56,7 @@ function element(): HTMLAudioElement {
 function fail() {
   el?.pause()
   clip = null
+  if (current) logEvent('audio-error', current)
   set('error')
 }
 
@@ -161,9 +166,10 @@ export function trackLength(src: string): Promise<number> {
         else reject(new Error(why))
       }
       const timer = setTimeout(() => done(NaN, 'timeout'), 15_000)
+      probe.crossOrigin = 'anonymous' // the same media cache entry as the player
       probe.preload = 'metadata'
       probe.onloadedmetadata = () => done(probe.duration)
-      probe.onerror = () => done(NaN)
+      probe.onerror = () => (logEvent('audio-error', src), done(NaN))
       probe.src = src
       probe.load() // iOS may ignore preload; inside a tap this asks for the file straight away
     })

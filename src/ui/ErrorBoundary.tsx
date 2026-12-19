@@ -1,9 +1,13 @@
 import { Component, type ReactNode } from 'react'
+import { logEvent } from '../log.ts'
 
 export class ErrorBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false }
   static getDerivedStateFromError() {
     return { failed: true }
+  }
+  componentDidCatch(error: unknown) {
+    logEvent('render-error', error instanceof Error ? error.name : 'Error') // the kind only: a message could hold typed text
   }
   render() {
     if (!this.state.failed) return this.props.children

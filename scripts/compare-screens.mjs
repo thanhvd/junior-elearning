@@ -614,6 +614,11 @@ Object.assign(SCREENS, {
     app: { steps: appHub('Backup') },
     probe: [...HUB_PROBE, ['warning', '.warning', '.warning'], ['drop', '.drop', '.drop'], ['export', '.panel .primary', '.panel .primary', BUTTON], ['export-2', '.panel .outline', '.panel .outline', BUTTON]],
   },
+  'hub-device': {
+    proto: { n: 5, steps: protoHub('Device check') },
+    app: { steps: appHub('Device check') },
+    probe: [...HUB_PROBE, ['row', '.device-row', '.device-row'], ['state', '.device-row .state', '.device-row .state'], ['sound', '.panel .primary', '.panel .primary', BUTTON], ['outline', '.panel .grid .outline', '.device-actions .outline', BUTTON], ['track', '.track', '.recording']],
+  },
   report: { proto: { n: 4, steps: async (p) => (await protoLogin(p), await tap(p, '[data-do="progress"]')) }, app: { steps: appHub('Quest report') } },
 })
 

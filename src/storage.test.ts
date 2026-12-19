@@ -42,6 +42,15 @@ describe('storage', () => {
     expect(s.status().stale).toBe(true)
   })
 
+  it('another tab writing the technical log or the Device check test value never makes this page out of date', () => {
+    const s = createStore(fakeBackend())
+    s.read('log') // even if something read them through the store
+    s.read('device-check')
+    s.externalChange(PREFIX + 'log')
+    s.externalChange(PREFIX + 'device-check')
+    expect(s.status().stale).toBe(false)
+  })
+
   it('settings are last write wins: another tab changing them never makes this page out of date', () => {
     const b = fakeBackend()
     const s = createStore(b)
