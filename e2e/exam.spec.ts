@@ -326,6 +326,39 @@ test.describe('full-track player', () => {
     expect((await draft(page, 'mock-test-1')).audio['M1.L2']).toMatchObject({ done: true })
   })
 
+  test('a timed round never loses unheard audio: a dialog, a hidden page or a reload resumes from the place', async ({ page }) => {
+    await start(page, 'Mock Test 1', '40 min')
+    await page.getByRole('button', { name: 'Play' }).click()
+    await expect(page.getByRole('button', { name: 'Pause' })).toBeVisible()
+    await seek(page, 60)
+    await expect.poll(async () => (await audio(page))!.time).toBeGreaterThan(60)
+    // An accidental tap on All tasks opens a dialog: the recording stops and keeps its place.
+    await page.getByRole('button', { name: 'All tasks' }).click()
+    expect((await audio(page))!.paused).toBe(true)
+    await check(page).getByRole('button', { name: 'Back' }).click()
+    await expect(player(page)).toHaveText(/^1:0\d \/ 4:31$/)
+    await expect(page.getByRole('button', { name: 'Start again' })).toHaveCount(0)
+    await page.getByRole('button', { name: 'Play' }).click()
+    await expect(page.getByRole('button', { name: 'Pause' })).toBeVisible()
+    expect((await audio(page))!.time).toBeGreaterThanOrEqual(60)
+    // The page is hidden (screen locked, another app): it stops and saves the place.
+    await page.evaluate(() => {
+      Object.defineProperty(document, 'hidden', { configurable: true, get: () => true })
+      document.dispatchEvent(new Event('visibilitychange'))
+    })
+    expect((await audio(page))!.paused).toBe(true)
+    const at = (await draft(page, 'mock-test-1')).audio['M1.L1'].at
+    expect(at).toBeGreaterThanOrEqual(60)
+    // A reload: the place is still there, Play goes on from it, never from 0:00 and never "Played".
+    await page.reload()
+    await page.getByRole('button', { name: 'Mây' }).click()
+    await card(page, 'Mock Test 1').click()
+    await expect(player(page)).toHaveText(/^1:0\d \/ 4:31$/)
+    await page.getByRole('button', { name: 'Play' }).click()
+    await expect(page.getByRole('button', { name: 'Pause' })).toBeVisible()
+    expect((await audio(page))!.time).toBeGreaterThanOrEqual(at - 0.5)
+  })
+
   test('No timer: Start again plays from the beginning', async ({ page }) => {
     await start(page, 'Mock Test 1')
     await task(page, 2)

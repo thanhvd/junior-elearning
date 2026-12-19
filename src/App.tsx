@@ -310,7 +310,14 @@ export function App() {
         </Dialog>
       )}
       {ready && player && (
-        <Ready content={contentOf(ready.testId)} onStart={(mode) => startRound(ready.testId, ready.parentAttemptId, mode)} onBack={() => setReady(null)} />
+        <Ready
+          content={contentOf(ready.testId)}
+          onStart={(mode) => startRound(ready.testId, ready.parentAttemptId, mode)}
+          onBack={() => {
+            stopAudio() // the speaker test, if it is still playing
+            setReady(null)
+          }}
+        />
       )}
       {menu === 'player' && player && (
         <Dialog title={player.displayName} onClose={() => setMenu(null)}>
