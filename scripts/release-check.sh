@@ -41,9 +41,8 @@ step "Speaking Coach flag (p6-inventory-compat D4)"
 [ -z "$(grep -rlE 'coach=1|\.get\(["'"'"']coach["'"'"']\)' dist)" ] || fail "dist/ has the dev-only ?coach=1 switch"
 pass "no VITE_COACH, no dev-only coach switch in dist/"
 
-step "Phase 1–5 plans unchanged (SHA-256 in openspec/changes/p6-inventory-compat/mapping.md)"
-SUMS="${DOCS_SUMS:-openspec/changes/p6-inventory-compat/mapping.md}"
-[ -f "$SUMS" ] || SUMS="$(ls -d openspec/changes/archive/*-p6-inventory-compat/mapping.md 2>/dev/null | tail -1 || true)"
+step "Phase 1–5 plans unchanged (SHA-256 in mapping.md of the archived p6-inventory-compat)"
+SUMS="${DOCS_SUMS:-$(ls -d openspec/changes/archive/*-p6-inventory-compat/mapping.md 2>/dev/null | tail -1 || true)}"
 if [ ! -d docs ]; then
   echo "SKIP  no docs/ on this machine"
 else

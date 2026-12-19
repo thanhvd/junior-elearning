@@ -22,7 +22,7 @@ Ngân hàng học liệu E, P, S và danh mục bài luyện của Practice Gard
 - **THEN** câu mẫu là "Yes, it is. / No, it isn’t." như trong nguồn
 
 ### Requirement: Danh mục bài theo ba khu vực
-Danh mục SHALL có 59 bài: Speaking 27, English 15, Science 17, tổng 624 thẻ (Speaking 319, English 174, Science 131). Mỗi bài MUST có mã (P1…PC3, EV1…E9, S1A…S3G), khu vực, nhóm chủ đề, tên tiếng Anh và danh sách thẻ theo thứ tự tài liệu. Số thẻ từng bài MUST đúng bảng ma trận trong design.
+Danh mục SHALL có 59 bài: Speaking 27, English 15, Science 17, tổng 625 thẻ (Speaking 320, English 174, Science 131). Mỗi bài MUST có mã (P1…PC3, EV1…E9, S1A…S3G), khu vực, nhóm chủ đề, tên tiếng Anh và danh sách thẻ theo thứ tự tài liệu. Số thẻ từng bài MUST đúng bảng ma trận trong design.
 
 #### Scenario: Ma trận số thẻ
 - **WHEN** đếm thẻ của các bài PW01–PW12
@@ -35,6 +35,10 @@ Danh mục SHALL có 59 bài: Speaking 27, English 15, Science 17, tổng 624 th
 #### Scenario: Không có bài EM
 - **WHEN** liệt kê bài English
 - **THEN** danh mục có EV1–EV4, EA, EU, E1–E9 và không có bài EM
+
+#### Scenario: Play together đủ năm lượt như thiết kế
+- **WHEN** đếm thẻ của bài P4R
+- **THEN** bài có 5 thẻ P4R-01…P4R-05; P4R-05 có lời nhắc "Ask a new question about an animal.", câu mẫu "Is it a cow? Yes, it is. / No, it isn’t." lấy từ hàng "Is it a cow?" của phần Ask and answer, nguồn P / 4 · Ask and answer / 2, và không có tranh
 
 ### Requirement: Thẻ dựng từ mẫu trên dữ liệu
 Mỗi thẻ SHALL được sinh bởi một mẫu trong danh mục mẫu cố định từ các trường của ngân hàng. Lời nhắc, câu mẫu, gợi ý và lời giải thích MUST là chữ nguồn nguyên văn hoặc một câu mẫu cố định điền bằng trường dữ liệu. Thẻ MUST NOT khẳng định một chi tiết của tranh khi chi tiết đó không có trong dữ liệu. Cùng ngân hàng MUST cho cùng danh sách thẻ.
