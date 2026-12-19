@@ -30,6 +30,7 @@ export function QuestMap(props: {
   onStage: (stage: number) => void
   onHistory: () => void
   onHome: () => void
+  onReview: () => void
 }) {
   const { quest, status: st } = props
   const next = st?.next !== undefined ? st.stages[st.next - 1] : undefined
@@ -42,6 +43,9 @@ export function QuestMap(props: {
           <h2>{st?.complete ? 'Quest complete!' : 'Garden Quest'}</h2>
         </div>
         <div className="row wrap">
+          <button type="button" onClick={props.onReview}>
+            <Icon name="undo" /> My review list
+          </button>
           <button type="button" onClick={props.onHistory}>
             <Icon name="clock" /> My results
           </button>

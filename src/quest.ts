@@ -7,8 +7,10 @@ import { mockTest1, mockTest2, scienceMiniTest } from './content/index.ts'
 import { contentVersion as practiceVersion, lessons } from './content/practice.ts'
 import { checkContent, QUEST_SIZES, questSources, SINGLE_FIELDS, usableItem, usableOral } from './content/check.ts'
 import type { ChoiceGroup, ChoiceItem, Content, Group, Item, OralCard, QuestBanks, QuestBlueprint, QuestRound, QuestSnapshot, QuestStage, QuestTag } from './content/types.ts'
-import { itemEvents, seenIndex, type Seen } from './evidence.ts'
+import { itemEvents, seenIndex, type ReviewRecord, type Seen } from './evidence.ts'
 import type { AttemptRecord } from './attempts.ts'
+
+type SnapGroup = NonNullable<QuestSnapshot['stages'][number]['groups']>[number]
 import type { Draft } from './session.ts'
 import type { Tally } from './scoring.ts'
 import { newId } from './profiles.ts'
@@ -161,27 +163,33 @@ export function stageContent(snap: QuestSnapshot, stage: number, banks: QuestBan
     })
     return error.length ? { error } : { cards }
   }
-  const groups = (sn.groups ?? []).map((sg): Group => {
-    const { items } = questSources(sg.from, banks)
-    const found = sg.items.map((id) => items.find((x) => x.item.id === id) ?? (error.push(id), null))
-    const task = banks.tests.flatMap((t) => t.groups).find((g) => g.id === sg.from[0])
-    const base = task ?? found.find(Boolean)?.group
-    if (!base || found.some((x) => !x)) return base as Group
-    // Items from another group (the other test, a Phase 3 card) keep their own options.
-    let list: Item[] = found.map((x) => (base.type === 'choice' && x!.group !== base && (x!.group as ChoiceGroup).options
-      ? { ...x!.item, options: (x!.item as ChoiceItem).options ?? (x!.group as ChoiceGroup).options }
-      : x!.item))
-    const extra: Partial<ChoiceGroup> = {}
-    if (sg.options) {
-      const key = (id: string) => unletter(keyOf(list.find((it) => it.id === id) ?? (error.push(id), { id } as Item)))
-      extra.options = sg.options.map(key).filter(Boolean) // an item with no key makes no option: checkContent reports it
-      list = list.map((it) => (keyOf(it) ? { ...it, key: unletter(keyOf(it)) } : it))
-      const ex = (base as ChoiceGroup).example
-      if (ex) extra.example = ex.replace(/→ [A-Z]\. /, '→ ')
-    }
-    return { ...base, ...extra, id: sg.id, section: st.label, items: list } as Group
-  })
+  const groups = (sn.groups ?? []).map((sg) => questGroup(sg, st.label, banks, error))
   return error.length ? { error } : { testId: `quest-s${stage}`, title: st.label, contentVersion: snap.contentVersion, groups }
+}
+
+/**
+ * One scored group of a snapshot stage, built from the banks: stageContent builds every group with it, a review card
+ * builds just the one holding its item (p4-review-queue D5). Ids no longer in the banks are pushed to `error`.
+ */
+export function questGroup(sg: SnapGroup, label: string, banks: QuestBanks, error: string[] = []): Group {
+  const { items } = questSources(sg.from, banks)
+  const found = sg.items.map((id) => items.find((x) => x.item.id === id) ?? (error.push(id), null))
+  const task = banks.tests.flatMap((t) => t.groups).find((g) => g.id === sg.from[0])
+  const base = task ?? found.find(Boolean)?.group
+  if (!base || found.some((x) => !x)) return base as Group
+  // Items from another group (the other test, a Phase 3 card) keep their own options.
+  let list: Item[] = found.map((x) => (base.type === 'choice' && x!.group !== base && (x!.group as ChoiceGroup).options
+    ? { ...x!.item, options: (x!.item as ChoiceItem).options ?? (x!.group as ChoiceGroup).options }
+    : x!.item))
+  const extra: Partial<ChoiceGroup> = {}
+  if (sg.options) {
+    const key = (id: string) => unletter(keyOf(list.find((it) => it.id === id) ?? (error.push(id), { id } as Item)))
+    extra.options = sg.options.map(key).filter(Boolean) // an item with no key makes no option: checkContent reports it
+    list = list.map((it) => (keyOf(it) ? { ...it, key: unletter(keyOf(it)) } : it))
+    const ex = (base as ChoiceGroup).example
+    if (ex) extra.example = ex.replace(/→ [A-Z]\. /, '→ ')
+  }
+  return { ...base, ...extra, id: sg.id, section: label, items: list } as Group
 }
 
 /**
@@ -232,11 +240,11 @@ export const stageLabel = (stage: number) => questBlueprint.stages[stage - 1].la
 /** Every picture and MP3 the app bundles is checked by content.test.ts before each build, so the page trusts them. */
 const bundled = () => true
 
-/** A new quest from this profile's own records. `prev` is the quest it replaces, so its number is never reused. */
-export function newQuest(profileId: string, records: AttemptRecord[], seed: number, now: number, prev?: QuestDraft | null): QuestDraft | { error: string } {
+/** A new quest from this profile's own records and reviews. `prev` is the quest it replaces, so its number is never reused. */
+export function newQuest(profileId: string, records: AttemptRecord[], seed: number, now: number, prev?: QuestDraft | null, reviews: ReviewRecord[] = []): QuestDraft | { error: string } {
   const mine = records.filter((r) => r.profileId === profileId)
   const questNo = Math.max(prev?.snapshot.questNo ?? 0, ...mine.map((r) => r.quest?.questNo ?? 0)) + 1
-  const seen = seenIndex(itemEvents(mine, questBanks.tests))
+  const seen = seenIndex(itemEvents(mine, questBanks.tests, reviews.filter((v) => v.profileId === profileId)))
   try {
     const snapshot = buildQuest({ blueprint: questBlueprint, banks: questBanks, questNo, seed, seen, fileExists: bundled })
     const errors = validateQuest(snapshot, questBanks, bundled)

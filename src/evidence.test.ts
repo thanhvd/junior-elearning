@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { buildRecord, type AttemptRecord, type CardRow } from './attempts.ts'
 import { mockTest1, mockTest2, scienceMiniTest } from './content/index.ts'
 import type { Content } from './content/types.ts'
-import { itemEvents, seenIndex } from './evidence.ts'
+import { itemEvents, schedule, seenIndex, type ItemEvent, type ReviewRecord, type Result } from './evidence.ts'
 import { applyAction, createDraft, type Outcome } from './session.ts'
 
 const tests = [mockTest1, mockTest2, scienceMiniTest]
@@ -77,5 +77,48 @@ describe('item evidence (design D9)', () => {
     ]
     expect(itemEvents([...list].reverse(), tests)).toEqual(itemEvents(list, tests))
     expect(seenOf(list).get('M1.R3.01')).toEqual({ at: DAY, weak: true }) // same time: attempt id breaks the tie
+  })
+})
+
+const at = (d: number, h: number, m = 0) => new Date(2026, 11, d, h, m).getTime()
+const ev = (list: [number, Result][]): ItemEvent[] => list.map(([t, result]) => ({ itemId: 'S.A3.01', at: t, attemptId: String(t), result }))
+
+describe('schedule (p4-review-queue D3)', () => {
+  it('PHASE-4 §6.2: wrong, fixed, right again, wrong', () => {
+    const steps: [number, Result][] = [[at(19, 18), 'help'], [at(19, 18, 10), 'independent'], [at(20, 19), 'independent'], [at(23, 19), 'help']]
+    expect(schedule(ev(steps.slice(0, 1)))).toMatchObject({ streak: 0, latest: 'help' })
+    expect(schedule(ev(steps.slice(0, 1))).due).toBeUndefined()
+    expect(schedule(ev(steps.slice(0, 2)))).toMatchObject({ streak: 1, due: at(20, 18, 10), mastered: false })
+    expect(schedule(ev(steps.slice(0, 3)))).toMatchObject({ streak: 2, due: at(23, 19), mastered: true })
+    const last = schedule(ev(steps))
+    expect(last).toMatchObject({ streak: 0, mastered: false, latest: 'help', latestAt: at(23, 19) })
+    expect(last.due).toBeUndefined()
+  })
+
+  it('blank, Skipped and Not assessed keep the streak and the due time', () => {
+    const s = schedule(ev([[at(19, 18, 10), 'independent'], [at(21, 9), 'none'], [at(22, 9), 'none']]))
+    expect(s).toMatchObject({ streak: 1, due: at(20, 18, 10), latest: 'independent', latestAt: at(19, 18, 10) })
+    expect(schedule(ev([[at(19, 9), 'none']]))).toMatchObject({ streak: 0, latest: null })
+  })
+
+  it('streak 3 and more → +168 hours', () => {
+    const s = schedule(ev([[at(1, 9), 'independent'], [at(2, 9), 'independent'], [at(5, 9), 'independent'], [at(12, 9), 'independent']]))
+    expect(s).toMatchObject({ streak: 4, due: at(19, 9), mastered: true })
+  })
+})
+
+describe('review records as evidence (p4-review-queue D1)', () => {
+  const review = (itemId: string, outcome: Result, t: number): ReviewRecord => ({
+    schemaVersion: 1, reviewId: `r${t}`, profileId: 'p1', sourceAttemptId: 'a', sourceStage: 5, questNo: 1, itemId,
+    kind: 'item', group: 'try-again', previous: 'wrong', answer: 'flower', outcome, at: t,
+  })
+  it('a fix in the review list is the latest result and clears weak; joined cards count per card', () => {
+    const s = seenIndex(itemEvents([practice([['E8-03', 'corrected']], DAY)], tests, [review('E8-03', 'independent', 2 * DAY), review('P1-01+P2-03', 'help', 3 * DAY)]))
+    expect(s.get('E8-03')).toEqual({ at: 2 * DAY, weak: false })
+    expect(s.get('P2-03')).toEqual({ at: 3 * DAY, weak: true })
+  })
+  it('a review older than a record sorts before it', () => {
+    const events = itemEvents([practice([['E8-03', 'first-try']], 5 * DAY)], tests, [review('E8-03', 'help', 2 * DAY)])
+    expect(events.map((e) => e.at)).toEqual([2 * DAY, 5 * DAY])
   })
 })

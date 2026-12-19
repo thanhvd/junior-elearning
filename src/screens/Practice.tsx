@@ -338,8 +338,8 @@ export function PracticeCard(props: { round: PracticeRound | QuestRound; draft: 
   )
 }
 
-/** A spoken card. The example stays out of the page until "Show an example" (or until the card is done). */
-function Spoken(props: { card: OralCard; log: OralLog | undefined; n: number; rater: 'self' | 'parent'; act: (a: Action) => void; onRated: () => void }) {
+/** A spoken card. The example stays out of the page until "Show an example" (or until the card is done). `fixed`: the rater can't change (review list). */
+export function Spoken(props: { card: OralCard; log: OralLog | undefined; n: number; rater: 'self' | 'parent'; act: (a: Action) => void; onRated: () => void; fixed?: boolean }) {
   const { card, log, n, act } = props
   const level = log?.level
   const imgs = [card.image ?? []].flat()
@@ -379,14 +379,15 @@ function Spoken(props: { card: OralCard; log: OralLog | undefined; n: number; ra
           <p>Listen for: {card.criterion}</p>
         </div>
       )}
-      <div className="row wrap" role="group" aria-label="Who is rating?">
+      {!props.fixed && <div className="row wrap" role="group" aria-label="Who is rating?">
         <span>Rated by</span>
         {(['self', 'parent'] as const).map((r) => (
           <button key={r} type="button" className="chip" aria-pressed={props.rater === r} onClick={() => act({ type: 'rater', rater: r })}>
             {r === 'self' ? 'Self' : 'Parent'}
           </button>
         ))}
-      </div>
+      </div>}
+      {props.fixed && <p>Rated by Parent</p>}
       <div className="choices levels" role="group" aria-label="How did it go?">
         {(['own', 'help', 'practice', 'not-assessed'] as Exclude<Level, 'skipped'>[]).map((l) => (
           <button key={l} type="button" className="chip choice" aria-pressed={level === l} disabled={!!level}

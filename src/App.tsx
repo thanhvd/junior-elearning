@@ -17,10 +17,13 @@ import { PracticeCard, PracticeGarden, PracticeResults, ProgressScreen, RoundPic
 import { progressOf } from './progress.ts'
 import { newQuest, QUEST_DRAFT, questBroken, questStage, questStatus, questTestId, type QuestDraft } from './quest.ts'
 import { QuestMap } from './screens/Quest.tsx'
+import { ReviewList } from './screens/Review.tsx'
+import { reviewKey, reviewQueue } from './review.ts'
+import type { ReviewRecord } from './evidence.ts'
 
 const store = createStore(browserBackend())
 const rounds = new Map(allRounds().map((r) => [r.testId, r]))
-type Screen = 'welcome' | 'players' | 'garden' | 'stage' | 'results' | 'history' | 'practice' | 'rounds' | 'play' | 'progress' | 'quest'
+type Screen = 'welcome' | 'players' | 'garden' | 'stage' | 'results' | 'history' | 'practice' | 'rounds' | 'play' | 'progress' | 'quest' | 'review'
 type Menu = null | 'player' | 'edit' | 'parents' | 'check'
 
 export function App() {
@@ -228,6 +231,18 @@ export function App() {
 
   const records = () => listAttempts(store, player!.profileId).map((x) => x.record)
   const questNow = () => quest && questStatus(quest, records(), drafts)
+  /** This player's review records (design D1): each saved once under its own key, never written over. */
+  const reviews = () =>
+    store
+      .keys(`${player!.profileId}:review:`)
+      .map((k) => store.read<ReviewRecord>(k))
+      .filter((v): v is ReviewRecord => v?.profileId === player!.profileId && typeof v.at === 'number' && typeof v.itemId === 'string')
+  function saveReview(r: ReviewRecord) {
+    const key = reviewKey(r.profileId, r.reviewId)
+    if (store.read(key)) return // ids are random: never write over a saved review
+    store.write(key, r) // 'failed' keeps it in this page, with the can't-save notice
+    rerender()
+  }
 
   /**
    * "Start quest" / "New quest" / "Start a new quest" (design D4). The seed is drawn once and saved with the snapshot
@@ -237,7 +252,7 @@ export function App() {
   function startQuest() {
     const pid = player!.profileId
     const old = questRef.current
-    const made = newQuest(pid, records(), crypto.getRandomValues(new Uint32Array(1))[0], Date.now(), old)
+    const made = newQuest(pid, records(), crypto.getRandomValues(new Uint32Array(1))[0], Date.now(), old, reviews())
     setScreen('quest')
     if ('error' in made) return setQuestError(made.error)
     setQuestError(null)
@@ -402,6 +417,17 @@ export function App() {
             onStage={openQuestStage}
             onHistory={() => setScreen('history')}
             onHome={() => setScreen('garden')}
+            onReview={() => setScreen('review')}
+          />
+        )}
+        {screen === 'review' && player && (
+          <ReviewList
+            queue={reviewQueue(records(), reviews(), Date.now())}
+            reviews={reviews()}
+            onSave={saveReview}
+            onResult={showRound}
+            onMap={() => setScreen('quest')}
+            onPractice={() => setScreen('practice')}
           />
         )}
         {screen === 'practice' && player && (

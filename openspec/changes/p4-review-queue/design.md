@@ -81,3 +81,12 @@ Vitest truyền `now`; Playwright dùng `page.clock.install()`/`fastForward()` �
 - [Memory check dài sau một hành trình (mọi ý đúng đều có hạn sau 24 giờ)] → bé chọn từng thẻ; không bắt làm hết; báo cáo hiện số đến hạn. Thêm "Quick review" 5 thẻ nếu gia đình thấy dài.
 - [Nhiều tab cùng ôn một thẻ] → mỗi lượt ôn có mã riêng nên không ghi đè; hoa có thể trùng `rewardId` ở hai tab → khi đếm hoa (change sau) dùng tập `rewardId` duy nhất.
 - [Ý nghe ôn lại phải phát cả MP3] → giữ gói nguyên (CLAUDE.md); `TrackPlayer` cho tua tới đoạn cần nghe.
+
+## Implementation decisions
+
+- Quest records keep only their own stage of the snapshot, so `reviewCard` rebuilds a one-stage snapshot (`stages: [record.quest.snapshot]`, record `contentVersion`) for `stageContent` / `questGroup`.
+- The answer text and key of a Check come from `buildRecord(draft, card.content)` on the one-item group (same frozen-text rules as records), not new code.
+- Map games show every spot, so the item card names the checked spot: "Box n" for labels, "Question n · {name}" for match; colour targets are not named (their label gives the answer away), the recording says which one.
+- After a parent rating the list opens again with "Saved · {level}" (+ flower / next check) in a status line; items show the result on the card with "Back to my list".
+- The header Map button is hidden on the empty list so "Nothing to review yet." has exactly the two buttons (Map, Quick practice).
+- `newQuest` takes the profile's review records too, so a fix in the review list counts as evidence for the next quest.

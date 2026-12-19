@@ -44,6 +44,7 @@ React + TypeScript + Vite. Content as JSON validated by schema at build time. Pi
 
 - `hk1:v1:profiles`, `hk1:v1:active`
 - `hk1:v1:{profileId}:attempt:{attemptId}`, `…:draft:{testId}`, `…:review:{reviewId}`, `…:progress` (progress must be rebuildable from attempts)
+- `…:review:{reviewId}` holds one Phase 4 review (a Check or parent rating in My review list): written once under a new random id, never overwritten; it never changes the source quest record. Review records count as item evidence.
 - Garden Quest: snapshot + seed at `…:draft:garden-quest` (saved before any stage opens), one draft per stage at `…:draft:quest-s{1..7}`; a quest replaced because it can't open is copied to `…:draft:garden-quest-{questId}` / `…:draft:quest-s{k}-{questId}`, never deleted.
 - Profile id is random, never the name. Name match = NFC, trim, collapse spaces, case-insensitive, **keep diacritics** ("Minh Nguyệt").
 - Save after every confirmed action. Revision check for multi-tab. On write failure: warn, keep in memory, never silently delete history.
