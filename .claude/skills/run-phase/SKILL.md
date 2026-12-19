@@ -5,7 +5,12 @@ description: Build a whole phase of Little Explorer (docs/PHASE-N.md + docs/PHAS
 
 # Run a phase as commander
 
-Argument: the phase number N, or a list of N. If no number is given, use the lowest `docs/PHASE-N.md` that has no archived `pN-*` changes in `openspec/changes/archive/`.
+Argument: what to build.
+- **A phase number N, or a list of them.** The plan is `docs/PHASE-N.md`, the design is `docs/PHASE-N.html`, and the changes are named `pN-<slug>`.
+- **A plan name, for example `PLAN-MOCK-TESTS-3-7`.** The plan is `docs/<name>.md`, the design is `docs/<name>.html` if that file exists, and the change prefix is a short slug of the name (for example `mt37-<slug>`).
+- **No argument.** Use the lowest `docs/PHASE-N.md` that has no archived `pN-*` changes in `openspec/changes/archive/`.
+
+If the plan has no HTML design, the approved look is the existing app screens and the PHASE-1..5 prototypes they match. New screens must reuse those components, tokens and interaction states exactly, and the plan's own UI section is followed item by item. If the plan lists open decisions, decide each one, record it, and report it.
 
 This session is the **commander**: it writes briefs, launches **one background sub-agent at a time**, reads each report, decides, and launches the next one. The commander does not edit app code itself.
 
