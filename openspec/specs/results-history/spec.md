@@ -48,7 +48,7 @@ Màn kết quả SHALL có nút về Garden. Nút chính MUST là "Continue" khi
 - **THEN** nút chính là "Try again" và bấm vào mở lượt Science mới ở task 1, bài dở Mock Test 2 không đổi
 
 ### Requirement: Màn My results
-Garden SHALL có nút "My results". Màn này MUST liệt kê các lượt đã nộp của mọi bài, mới nhất trước, mỗi dòng có tên bài, "Round N" đếm riêng trong từng bài, ngày giờ, chế độ với đề thi thử, "Time’s up" khi hết giờ, và điểm "x/tổng". Dòng của lượt luyện tập MUST ghi tên bài, khoảng thẻ ("Cards 1–6"), "Round N" đếm riêng theo lượt đó, ngày giờ và số thẻ theo trạng thái thay cho điểm. Chạm một dòng mở màn kết quả của lượt đó. Khi chưa có lượt nào, màn MUST hiện "No scores yet. Finish a round to see your score here." và đường về Garden.
+Garden SHALL có nút "My results". Màn này MUST liệt kê các lượt đã nộp của mọi bài, mới nhất trước, mỗi dòng có tên bài, "Round N" đếm riêng trong từng bài, ngày giờ, chế độ với đề thi thử, "Time’s up" khi hết giờ, và điểm "x/tổng". Dòng của lượt luyện tập MUST ghi tên bài, khoảng thẻ ("Cards 1–6"), "Round N" đếm riêng theo lượt đó, ngày giờ và số thẻ theo trạng thái thay cho điểm. Màn MUST có bộ lọc "All", "Tests", "Speaking", "English", "Science" (mặc định "All"); "Tests" gồm Discovery Garden và ba đề, ba bộ lọc còn lại gồm lượt luyện của khu vực đó. Chạm một dòng mở màn kết quả của lượt đó. Khi chưa có lượt nào, màn MUST hiện "No scores yet. Finish a round to see your score here." và đường về Garden.
 
 #### Scenario: Hai lượt
 - **WHEN** Mây đã nộp hai lượt Discovery Garden và mở "My results"
@@ -65,6 +65,10 @@ Garden SHALL có nút "My results". Màn này MUST liệt kê các lượt đã 
 #### Scenario: Lượt luyện tập trong My results
 - **WHEN** Mây chốt lượt 1 của E8 với 4 First try và 1 Corrected, rồi mở "My results"
 - **THEN** dòng đầu là "Is or are? · Cards 1–5 · Round 1" kèm "4 first try · 1 corrected", không có điểm "x/tổng"
+
+#### Scenario: Lọc theo khu vực
+- **WHEN** Mây có một lượt Mock Test 2, một lượt E8 và một lượt PW01, rồi chọn bộ lọc "Speaking"
+- **THEN** chỉ dòng PW01 hiện ra; chọn "Tests" thì chỉ dòng Mock Test 2 hiện ra
 
 ### Requirement: Chỉ lịch sử của hồ sơ đang chọn
 "My results" SHALL chỉ đọc bản ghi dưới khóa mang `profileId` của hồ sơ đang chọn và có `profileId` trùng với hồ sơ đó.
@@ -98,11 +102,15 @@ Với đề English, mỗi phần SHALL hiện thêm điểm quy đổi 10 × s�
 - **THEN** màn hiện 41/43, "Listening 9/10 · 9.0/10", "Reading & Writing 32/33 · 9.7/10"
 
 ### Requirement: Phần không chấm
-Phần có trên đề nhưng không có câu hỏi trong ứng dụng SHALL hiện "{phần} · Not assessed". Phần đó MUST NOT hiện điểm 0 và MUST NOT nằm trong tổng.
+Phần có trên đề nhưng không có câu hỏi trong ứng dụng SHALL hiện "{phần} · Not assessed". Phần đó MUST NOT hiện điểm 0 và MUST NOT nằm trong tổng. Với "Speaking · Not assessed", màn MUST có nút "Practise speaking" mở tab Speaking của Practice Garden; nút này MUST NOT tạo điểm Speaking cho lượt đề.
 
 #### Scenario: Speaking của Mock Test 2 (T19)
 - **WHEN** bé nộp Mock Test 2
 - **THEN** màn hiện "Speaking · Not assessed" và tổng vẫn trên 43
+
+#### Scenario: Luyện nói từ Mock Test 2 (QA13)
+- **WHEN** bé bấm "Practise speaking" ở kết quả Mock Test 2, chốt một lượt P4 rồi mở lại kết quả Mock Test 2
+- **THEN** kết quả đề vẫn ghi "Speaking · Not assessed", điểm vẫn trên 43 như cũ, và có dòng "Practice from this test: Questions and answers · Round 1"
 
 ### Requirement: Lượt có sự cố âm thanh
 Lượt có lỗi bài nghe đã ghi nhận SHALL hiện "There was a sound problem. This is not a standard test result." trên màn kết quả. Điểm và trạng thái từng câu MUST NOT bị đổi vì sự cố.
@@ -117,3 +125,14 @@ Trên màn kết quả, số đúng, số sai ("to practise") và số trống (
 #### Scenario: Làm một phần (T24)
 - **WHEN** bé nộp Mock Test 1 với 20 ý đúng, 10 ý sai và 18 ý trống
 - **THEN** màn hiện 20/48 và "10 to practise · 18 skipped", Listening có mẫu số 10 và Reading & Writing có mẫu số 38
+
+### Requirement: Luyện tiếp từ kết quả đề
+Trên màn kết quả của Discovery Garden và ba đề, mỗi task có ít nhất một ý sai hoặc trống SHALL có nút "Practise this skill" mở bài luyện đầu tiên được nối với task đó. Nút MUST chỉ có trên màn kết quả, không bao giờ trong khi đang làm đề.
+
+#### Scenario: Sai nhãn cây ở Science (QA13)
+- **WHEN** bé nộp Science Mini Test với ô rễ sai ở task Label the plant và bấm "Practise this skill" của task đó
+- **THEN** bài S1D Plant parts mở; quay lại kết quả đề thì điểm 30 ý và trạng thái từng ý không đổi
+
+#### Scenario: Task đúng hết
+- **WHEN** mọi ý của task M1.R5 đều đúng
+- **THEN** task đó không có nút "Practise this skill"
