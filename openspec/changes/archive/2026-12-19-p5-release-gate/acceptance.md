@@ -131,11 +131,11 @@ Dùng **hồ sơ thử** (ví dụ "Test") cho mọi thao tác cố ý sai; dữ
 
 | # | Bước | Từ | Pass/Fail | Ghi chú |
 |---|---|---|---|---|
-| Tab-1 | Speaking: nghe câu hỏi/câu mẫu giọng en-GB; xoay màn hình khi xem tranh lớn: tranh vẫn đủ | p3-speaking-voice 4.2 | | |
-| Tab-2 | Dọc và ngang, hồ sơ thử: bản đồ Garden Quest, một task nghe, My review list, My garden, Report. Điện thoại Android nếu có | p4-garden-report 4.3 | | |
-| Tab-3 | Nếu iPad là máy học chính của bé: lặp iP-8 (Start/Middle/End bốn bản) | release-gate 4.3b · §13.1 | | |
-| Tab-4 | Lặp iP-9 (Ready offline → chế độ máy bay → task nghe) | release-gate 4.3b | | |
-| Tab-5 | Extra large; Backup → Export rồi chọn tệp đó trong Restore (xem trước, Cancel) | release-gate 4.3 | | |
+| Tab-1 | Speaking: nghe câu hỏi/câu mẫu giọng en-GB; xoay màn hình khi xem tranh lớn: tranh vẫn đủ | p3-speaking-voice 4.2 | Pass | Phụ huynh test trên iPad, 2026-12-19 |
+| Tab-2 | Dọc và ngang, hồ sơ thử: bản đồ Garden Quest, một task nghe, My review list, My garden, Report. Điện thoại Android nếu có | p4-garden-report 4.3 | Pass | Phụ huynh test trên iPad, 2026-12-19 |
+| Tab-3 | Nếu iPad là máy học chính của bé: lặp iP-8 (Start/Middle/End bốn bản) | release-gate 4.3b · §13.1 | Pass | Phụ huynh test trên iPad, 2026-12-19 |
+| Tab-4 | Lặp iP-9 (Ready offline → chế độ máy bay → task nghe) | release-gate 4.3b | Pass | Phụ huynh test trên iPad, 2026-12-19 |
+| Tab-5 | Extra large; Backup → Export rồi chọn tệp đó trong Restore (xem trước, Cancel) | release-gate 4.3 | Pass | Phụ huynh test trên iPad, 2026-12-19 |
 
 ### 5.3. App màn hình chính (iPhone/iPad) — 15–20 phút
 
