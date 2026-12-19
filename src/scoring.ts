@@ -29,6 +29,9 @@ export function fillMask(mask: string, letters: string): string {
   return mask.replace(/_/g, () => letters[i++] ?? '_')
 }
 
+/** Pick many: the picked options in option order, joined by ' + ', so one set is always one string. '' when none. */
+export const pickMany = (options: string[], picked: string[]) => options.filter((o) => picked.includes(o)).join(' + ')
+
 export const blanks = (mask: string) => mask.split('_').length - 1
 
 export function itemStatus(g: Group, item: Item, answer: GroupAnswer | undefined): Status {
@@ -41,7 +44,7 @@ export function itemStatus(g: Group, item: Item, answer: GroupAnswer | undefined
   const map = (answer as MapAnswer | undefined) ?? {}
   if (g.type === 'choice') {
     const given = map[item.id]
-    if (given === undefined) return 'blank'
+    if (!given) return 'blank'
     return given === (item as ChoiceItem).key ? 'correct' : 'wrong'
   }
   if (g.type === 'write') {

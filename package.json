@@ -10,7 +10,8 @@
     "preview": "vite preview --host",
     "e2e": "playwright test",
     "extract-assets": "node scripts/extract-phase1-assets.mjs",
-    "extract-assets:p2": "node scripts/extract-phase2-assets.mjs"
+    "extract-assets:p2": "node scripts/extract-phase2-assets.mjs",
+    "extract-assets:p3": "node scripts/extract-phase3-assets.mjs"
   },
   "dependencies": {
     "react": "^19.3.1",

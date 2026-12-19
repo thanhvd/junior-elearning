@@ -2,6 +2,7 @@ import { existsSync, readdirSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { discoveryGarden, mockTest1, mockTest2, scienceMiniTest, tests } from './index.ts'
 import { checkContent, contentFiles, keyAnswers } from './check.ts'
+import { allRounds } from './practice.ts'
 import type { ChoiceGroup, Content, Group, GroupAnswer, MapAnswer, SpellAnswer, SpellGroup, WriteGroup } from './types.ts'
 import { score } from '../scoring.ts'
 
@@ -67,6 +68,27 @@ describe('checkContent rejects broken data', () => {
   it('key that is not an option', () => expect(broken((c) => { byId<ChoiceGroup>(c, 'M2.R3').items[2].key = 'X' }, mockTest2)).toMatch('M2.R3: M2.R3.03: key "X" is not an option'))
   it('unique answers with two equal keys', () => expect(broken((c) => { const g = byId<ChoiceGroup>(c, 'M1.R6'); g.items[1].key = g.items[0].key }, mockTest1)).toMatch('M1.R6: two items share the key "C. I’m making a puppet."'))
   it('mask that does not fit the key', () => expect(broken((c) => { byId<WriteGroup>(c, 'M1.R4').items[0].key = 'bats' }, mockTest1)).toMatch('M1.R4.01: mask "b__ts" does not fit key "bats"'))
+  it('pick-many key outside the options', () => {
+    const g: ChoiceGroup = {
+      id: 'g:S2C-01', type: 'choice', subject: 'science', section: 'Sound', title: 'Make a sound', instruction: 'Tap all the right ones.',
+      source: { doc: 'S', where: 'U2B/p7' }, options: ['radio', 'handbell', 'mobile phone', 'drum'], multi: true,
+      items: [{ id: 'S2C-01', source: { doc: 'S', where: 'U2B/p7' }, key: 'radio + mobile phone' }],
+    }
+    const c: Content = { testId: 't', title: 't', contentVersion: '1', groups: [g] }
+    expect(checkContent(c, onDisk)).toEqual([])
+    const bad = (key: string) => checkContent({ ...c, groups: [{ ...g, items: [{ ...g.items[0], key }] }] }, onDisk).join('\n')
+    expect(bad('radio + television')).toMatch('S2C-01: key "radio + television" must be two or more options')
+    expect(bad('radio')).toMatch('S2C-01: key "radio" must be two or more options')
+    expect(bad('mobile phone + radio')).toMatch('S2C-01: key "mobile phone + radio" must list each option once, in option order')
+  })
+  it('spell with 8 letter tiles (trousers) passes', () => {
+    const tiles = [...'srouters'].map((text, i) => ({ id: `t${i}`, text }))
+    const g: SpellGroup = {
+      id: 'g:E2-02', type: 'spell', subject: 'english', section: 'Spell', title: 'Spell', instruction: 'Make the word.', join: 'letters',
+      source: { doc: 'E', where: 'Page 5 · Exercise 2' }, items: [{ id: 'E2-02', source: { doc: 'E', where: 'Page 5 · Exercise 2' }, tiles, key: 'trousers' }],
+    }
+    expect(checkContent({ testId: 't', title: 't', contentVersion: '1', groups: [g] }, onDisk)).toEqual([])
+  })
   it('material that is not in the word bank', () => expect(broken((c) => { byId<WriteGroup>(c, 'S.C1').items[0].key = 'plastic' }, scienceMiniTest)).toMatch('S.C1.01: key "plastic" is not in the word bank'))
 })
 
@@ -242,8 +264,8 @@ describe('content files', () => {
     expect(tests.slice(1).reduce((n, c) => n + c.groups.reduce((m, g) => m + g.items.length, 0), 0)).toBe(121)
   })
 
-  it('ships only files some content uses', () => {
-    const used = new Set(tests.flatMap(contentFiles))
+  it('ships only files some content or practice round uses', () => {
+    const used = new Set([...tests, ...allRounds()].flatMap(contentFiles))
     const all = readdirSync('public/content', { recursive: true, withFileTypes: true })
       .filter((f) => f.isFile())
       .map((f) => `${f.parentPath.slice('public'.length)}/${f.name}`)

@@ -1,0 +1,1627 @@
+{
+ "contentVersion": "practice-1",
+ "about": [
+  {
+   "id": "P1-01",
+   "q": "What’s your name?",
+   "a": "My name’s Ben."
+  },
+  {
+   "id": "P1-02",
+   "q": "How old are you?",
+   "a": "I’m 7."
+  },
+  {
+   "id": "P1-03",
+   "q": "How are you today?",
+   "a": "I’m happy, thank you."
+  },
+  {
+   "id": "P1-04",
+   "q": "What food do you like?",
+   "a": "I like bananas."
+  },
+  {
+   "id": "P1-05",
+   "q": "Have you got a pet?",
+   "a": "Yes, I have. / No, I haven’t."
+  },
+  {
+   "id": "P1-06",
+   "q": "What can you do?",
+   "a": "I can run."
+  }
+ ],
+ "colours": [
+  {
+   "id": "P2C-01",
+   "text": "red",
+   "hex": "#ed4043"
+  },
+  {
+   "id": "P2C-02",
+   "text": "blue",
+   "hex": "#2486f4"
+  },
+  {
+   "id": "P2C-03",
+   "text": "yellow",
+   "hex": "#ffde27"
+  },
+  {
+   "id": "P2C-04",
+   "text": "green",
+   "hex": "#23b552"
+  },
+  {
+   "id": "P2C-05",
+   "text": "orange",
+   "hex": "#ff8a1a"
+  },
+  {
+   "id": "P2C-06",
+   "text": "purple",
+   "hex": "#8837ce"
+  },
+  {
+   "id": "P2C-07",
+   "text": "pink",
+   "hex": "#f78ac4"
+  },
+  {
+   "id": "P2C-08",
+   "text": "brown",
+   "hex": "#955831"
+  },
+  {
+   "id": "P2C-09",
+   "text": "black",
+   "hex": "#171924"
+  },
+  {
+   "id": "P2C-10",
+   "text": "white",
+   "hex": "#ffffff"
+  },
+  {
+   "id": "P2C-11",
+   "text": "grey",
+   "hex": "#929aa0"
+  }
+ ],
+ "numbers": [
+  {
+   "n": 1,
+   "text": "one"
+  },
+  {
+   "n": 2,
+   "text": "two"
+  },
+  {
+   "n": 3,
+   "text": "three"
+  },
+  {
+   "n": 4,
+   "text": "four"
+  },
+  {
+   "n": 5,
+   "text": "five"
+  },
+  {
+   "n": 6,
+   "text": "six"
+  },
+  {
+   "n": 7,
+   "text": "seven"
+  },
+  {
+   "n": 8,
+   "text": "eight"
+  },
+  {
+   "n": 9,
+   "text": "nine"
+  },
+  {
+   "n": 10,
+   "text": "ten"
+  },
+  {
+   "n": 11,
+   "text": "eleven"
+  },
+  {
+   "n": 12,
+   "text": "twelve"
+  },
+  {
+   "n": 13,
+   "text": "thirteen"
+  },
+  {
+   "n": 14,
+   "text": "fourteen"
+  },
+  {
+   "n": 15,
+   "text": "fifteen"
+  },
+  {
+   "n": 16,
+   "text": "sixteen"
+  },
+  {
+   "n": 17,
+   "text": "seventeen"
+  },
+  {
+   "n": 18,
+   "text": "eighteen"
+  },
+  {
+   "n": 19,
+   "text": "nineteen"
+  },
+  {
+   "n": 20,
+   "text": "twenty"
+  }
+ ],
+ "yourTurn": [
+  {
+   "id": "P2T-01",
+   "q": "Find three things near you. Say their colours.",
+   "a": "My bag is green.",
+   "where": "1 · Colours"
+  },
+  {
+   "id": "P2T-02",
+   "q": "Count your pencils or crayons.",
+   "a": "I can see three pencils.",
+   "where": "1 · Your turn"
+  },
+  {
+   "id": "P2T-03",
+   "q": "Try: My favourite colour is …",
+   "where": "1 · Your turn"
+  },
+  {
+   "id": "P2T-04",
+   "q": "Try: I like ….",
+   "where": "1 · Your turn"
+  }
+ ],
+ "groups": [
+  {
+   "id": "PW01",
+   "name": "Animals",
+   "where": "2A · Animals",
+   "entries": [
+    {
+     "id": "PW01-01",
+     "text": "bee",
+     "image": "/content/practice/pw01-01.jpg"
+    },
+    {
+     "id": "PW01-02",
+     "text": "bird",
+     "image": "/content/practice/pw01-02.jpg"
+    },
+    {
+     "id": "PW01-03",
+     "text": "cat",
+     "image": "/content/practice/pw01-03.jpg"
+    },
+    {
+     "id": "PW01-04",
+     "text": "chicken",
+     "image": "/content/practice/pw01-04.jpg"
+    },
+    {
+     "id": "PW01-05",
+     "text": "cow",
+     "image": "/content/practice/pw01-05.jpg"
+    },
+    {
+     "id": "PW01-06",
+     "text": "dog",
+     "image": "/content/practice/pw01-06.jpg"
+    },
+    {
+     "id": "PW01-07",
+     "text": "donkey",
+     "image": "/content/practice/pw01-07.jpg"
+    },
+    {
+     "id": "PW01-08",
+     "text": "duck",
+     "image": "/content/practice/pw01-08.jpg"
+    },
+    {
+     "id": "PW01-09",
+     "text": "elephant",
+     "image": "/content/practice/pw01-09.jpg"
+    },
+    {
+     "id": "PW01-10",
+     "text": "fish",
+     "image": "/content/practice/pw01-10.jpg"
+    },
+    {
+     "id": "PW01-11",
+     "text": "frog",
+     "image": "/content/practice/pw01-11.jpg"
+    },
+    {
+     "id": "PW01-12",
+     "text": "goat",
+     "image": "/content/discovery-garden/goat.jpg"
+    },
+    {
+     "id": "PW01-13",
+     "text": "horse",
+     "image": "/content/practice/pw01-13.jpg"
+    },
+    {
+     "id": "PW01-14",
+     "text": "monkey",
+     "image": "/content/practice/pw01-14.jpg"
+    },
+    {
+     "id": "PW01-15",
+     "text": "mouse",
+     "image": "/content/practice/pw01-15.jpg"
+    },
+    {
+     "id": "PW01-16",
+     "text": "sheep",
+     "image": "/content/practice/pw01-16.jpg"
+    },
+    {
+     "id": "PW01-17",
+     "text": "snake",
+     "image": "/content/practice/pw01-17.jpg"
+    },
+    {
+     "id": "PW01-18",
+     "text": "spider",
+     "image": "/content/practice/pw01-18.jpg"
+    },
+    {
+     "id": "PW01-19",
+     "text": "tiger",
+     "image": "/content/practice/pw01-19.jpg"
+    }
+   ]
+  },
+  {
+   "id": "PW02",
+   "name": "Family and friends",
+   "where": "2A · Family and friends",
+   "entries": [
+    {
+     "id": "PW02-01",
+     "text": "baby",
+     "image": "/content/practice/pw02-01.jpg"
+    },
+    {
+     "id": "PW02-02",
+     "text": "boy",
+     "image": "/content/practice/pw02-02.jpg"
+    },
+    {
+     "id": "PW02-03",
+     "text": "girl",
+     "image": "/content/practice/pw02-03.jpg"
+    },
+    {
+     "id": "PW02-04",
+     "text": "brother",
+     "image": "/content/practice/pw02-04.jpg"
+    },
+    {
+     "id": "PW02-05",
+     "text": "sister",
+     "image": "/content/practice/pw02-05.jpg"
+    },
+    {
+     "id": "PW02-06",
+     "text": "mum / mother",
+     "image": "/content/practice/pw02-06.jpg"
+    },
+    {
+     "id": "PW02-07",
+     "text": "dad / father",
+     "image": "/content/practice/pw02-07.jpg"
+    },
+    {
+     "id": "PW02-08",
+     "text": "grandmother",
+     "image": "/content/practice/pw02-08.jpg"
+    },
+    {
+     "id": "PW02-09",
+     "text": "grandfather",
+     "image": "/content/practice/pw02-09.jpg"
+    },
+    {
+     "id": "PW02-10",
+     "text": "family",
+     "image": "/content/practice/pw02-10.jpg"
+    },
+    {
+     "id": "PW02-11",
+     "text": "friend",
+     "image": "/content/practice/pw02-11.jpg"
+    },
+    {
+     "id": "PW02-12",
+     "text": "pet",
+     "image": "/content/practice/pw02-12.jpg"
+    }
+   ]
+  },
+  {
+   "id": "PW03",
+   "name": "Rooms and places",
+   "where": "2A · Rooms and places",
+   "entries": [
+    {
+     "id": "PW03-01",
+     "text": "bedroom",
+     "image": "/content/practice/pw03-01.jpg"
+    },
+    {
+     "id": "PW03-02",
+     "text": "bathroom",
+     "image": "/content/practice/pw03-02.jpg"
+    },
+    {
+     "id": "PW03-03",
+     "text": "kitchen",
+     "image": "/content/practice/pw03-03.jpg"
+    },
+    {
+     "id": "PW03-04",
+     "text": "living room",
+     "image": "/content/practice/pw03-04.jpg"
+    },
+    {
+     "id": "PW03-05",
+     "text": "dining room",
+     "image": "/content/practice/pw03-05.jpg"
+    },
+    {
+     "id": "PW03-06",
+     "text": "hall",
+     "image": "/content/practice/pw03-06.jpg"
+    },
+    {
+     "id": "PW03-07",
+     "text": "garden",
+     "image": "/content/practice/pw03-07.jpg"
+    }
+   ]
+  },
+  {
+   "id": "PW04",
+   "name": "Things at home",
+   "where": "2A · Things at home",
+   "entries": [
+    {
+     "id": "PW04-01",
+     "text": "armchair",
+     "image": "/content/practice/pw04-01.jpg"
+    },
+    {
+     "id": "PW04-02",
+     "text": "bath",
+     "image": "/content/practice/pw04-02.jpg"
+    },
+    {
+     "id": "PW04-03",
+     "text": "bed",
+     "image": "/content/practice/pw04-03.jpg"
+    },
+    {
+     "id": "PW04-04",
+     "text": "bookcase",
+     "image": "/content/practice/pw04-04.jpg"
+    },
+    {
+     "id": "PW04-05",
+     "text": "box",
+     "image": "/content/practice/pw04-05.jpg"
+    },
+    {
+     "id": "PW04-06",
+     "text": "chair",
+     "image": "/content/practice/pw04-06.jpg"
+    },
+    {
+     "id": "PW04-07",
+     "text": "clock",
+     "image": "/content/practice/pw04-07.jpg"
+    },
+    {
+     "id": "PW04-08",
+     "text": "computer",
+     "image": "/content/practice/pw04-08.jpg"
+    },
+    {
+     "id": "PW04-09",
+     "text": "cupboard",
+     "image": "/content/practice/pw04-09.jpg"
+    },
+    {
+     "id": "PW04-10",
+     "text": "door",
+     "image": "/content/practice/pw04-10.jpg"
+    },
+    {
+     "id": "PW04-11",
+     "text": "floor",
+     "image": "/content/practice/pw04-11.jpg"
+    },
+    {
+     "id": "PW04-12",
+     "text": "lamp",
+     "image": "/content/practice/pw04-12.jpg"
+    },
+    {
+     "id": "PW04-13",
+     "text": "mat",
+     "image": "/content/practice/pw04-13.jpg"
+    },
+    {
+     "id": "PW04-14",
+     "text": "mirror",
+     "image": "/content/practice/pw04-14.jpg"
+    },
+    {
+     "id": "PW04-15",
+     "text": "phone",
+     "image": "/content/practice/pw04-15.jpg"
+    },
+    {
+     "id": "PW04-16",
+     "text": "picture",
+     "image": "/content/practice/pw04-16.jpg"
+    },
+    {
+     "id": "PW04-17",
+     "text": "radio",
+     "image": "/content/practice/pw04-17.jpg"
+    },
+    {
+     "id": "PW04-18",
+     "text": "rug",
+     "image": "/content/practice/pw04-18.jpg"
+    },
+    {
+     "id": "PW04-19",
+     "text": "sofa",
+     "image": "/content/practice/pw04-19.jpg"
+    },
+    {
+     "id": "PW04-20",
+     "text": "table",
+     "image": "/content/practice/pw04-20.jpg"
+    },
+    {
+     "id": "PW04-21",
+     "text": "television",
+     "image": "/content/practice/pw04-21.jpg"
+    },
+    {
+     "id": "PW04-22",
+     "text": "wall",
+     "image": "/content/practice/pw04-22.jpg"
+    },
+    {
+     "id": "PW04-23",
+     "text": "window",
+     "image": "/content/practice/pw04-23.jpg"
+    }
+   ]
+  },
+  {
+   "id": "PW05",
+   "name": "Clothes and body parts",
+   "where": "2A · Clothes and body parts",
+   "entries": [
+    {
+     "id": "PW05-01",
+     "text": "baseball cap",
+     "image": "/content/practice/pw05-01.jpg"
+    },
+    {
+     "id": "PW05-02",
+     "text": "boots",
+     "image": "/content/practice/pw05-02.jpg"
+    },
+    {
+     "id": "PW05-03",
+     "text": "dress",
+     "image": "/content/practice/pw05-03.jpg"
+    },
+    {
+     "id": "PW05-04",
+     "text": "hat",
+     "image": "/content/practice/pw05-04.jpg"
+    },
+    {
+     "id": "PW05-05",
+     "text": "jacket",
+     "image": "/content/practice/pw05-05.jpg"
+    },
+    {
+     "id": "PW05-06",
+     "text": "jeans",
+     "image": "/content/practice/pw05-06.jpg"
+    },
+    {
+     "id": "PW05-07",
+     "text": "shirt",
+     "image": "/content/practice/pw05-07.jpg"
+    },
+    {
+     "id": "PW05-08",
+     "text": "shoes",
+     "image": "/content/practice/pw05-08.jpg"
+    },
+    {
+     "id": "PW05-09",
+     "text": "shorts",
+     "image": "/content/practice/pw05-09.jpg"
+    },
+    {
+     "id": "PW05-10",
+     "text": "skirt",
+     "image": "/content/practice/pw05-10.jpg"
+    },
+    {
+     "id": "PW05-11",
+     "text": "socks",
+     "image": "/content/practice/pw05-11.jpg"
+    },
+    {
+     "id": "PW05-12",
+     "text": "trousers",
+     "image": "/content/practice/pw05-12.jpg"
+    },
+    {
+     "id": "PW05-13",
+     "text": "T-shirt",
+     "image": "/content/practice/pw05-13.jpg"
+    },
+    {
+     "id": "PW05-14",
+     "text": "bag",
+     "image": "/content/practice/pw05-14.jpg"
+    },
+    {
+     "id": "PW05-15",
+     "text": "glasses",
+     "image": "/content/practice/pw05-15.jpg"
+    },
+    {
+     "id": "PW05-16",
+     "text": "handbag",
+     "image": "/content/practice/pw05-16.jpg"
+    },
+    {
+     "id": "PW05-17",
+     "text": "watch",
+     "image": "/content/practice/pw05-17.jpg"
+    },
+    {
+     "id": "PW05-18",
+     "text": "arm",
+     "image": "/content/practice/pw05-18.jpg"
+    },
+    {
+     "id": "PW05-19",
+     "text": "body",
+     "image": "/content/practice/pw05-19.jpg"
+    },
+    {
+     "id": "PW05-20",
+     "text": "ear",
+     "image": "/content/practice/pw05-20.jpg"
+    },
+    {
+     "id": "PW05-21",
+     "text": "eye",
+     "image": "/content/practice/pw05-21.jpg"
+    },
+    {
+     "id": "PW05-22",
+     "text": "face",
+     "image": "/content/practice/pw05-22.jpg"
+    },
+    {
+     "id": "PW05-23",
+     "text": "foot",
+     "image": "/content/practice/pw05-23.jpg"
+    },
+    {
+     "id": "PW05-24",
+     "text": "hair",
+     "image": "/content/practice/pw05-24.jpg"
+    },
+    {
+     "id": "PW05-25",
+     "text": "hand",
+     "image": "/content/practice/pw05-25.jpg"
+    },
+    {
+     "id": "PW05-26",
+     "text": "head",
+     "image": "/content/practice/pw05-26.jpg"
+    },
+    {
+     "id": "PW05-27",
+     "text": "leg",
+     "image": "/content/practice/pw05-27.jpg"
+    },
+    {
+     "id": "PW05-28",
+     "text": "mouth",
+     "image": "/content/practice/pw05-28.jpg"
+    },
+    {
+     "id": "PW05-29",
+     "text": "nose",
+     "image": "/content/practice/pw05-29.jpg"
+    },
+    {
+     "id": "PW05-30",
+     "text": "tail",
+     "image": "/content/practice/pw05-30.jpg"
+    }
+   ]
+  },
+  {
+   "id": "PW06",
+   "name": "Toys and descriptions",
+   "where": "2A · Toys and descriptions",
+   "entries": [
+    {
+     "id": "PW06-01",
+     "text": "alien",
+     "image": "/content/practice/pw06-01.jpg"
+    },
+    {
+     "id": "PW06-02",
+     "text": "doll",
+     "image": "/content/practice/pw06-02.jpg"
+    },
+    {
+     "id": "PW06-03",
+     "text": "monster",
+     "image": "/content/practice/pw06-03.jpg"
+    },
+    {
+     "id": "PW06-04",
+     "text": "robot",
+     "image": "/content/practice/pw06-04.jpg"
+    },
+    {
+     "id": "PW06-05",
+     "text": "teddy bear",
+     "image": "/content/practice/pw06-05.jpg"
+    },
+    {
+     "id": "PW06-06",
+     "text": "toy",
+     "image": "/content/practice/pw06-06.jpg"
+    },
+    {
+     "id": "PW06-07",
+     "text": "big",
+     "image": "/content/practice/pw06-07.jpg"
+    },
+    {
+     "id": "PW06-08",
+     "text": "small",
+     "image": "/content/practice/pw06-08.jpg"
+    },
+    {
+     "id": "PW06-09",
+     "text": "long",
+     "image": "/content/practice/pw06-09.jpg"
+    },
+    {
+     "id": "PW06-10",
+     "text": "short",
+     "image": "/content/practice/pw06-10.jpg"
+    },
+    {
+     "id": "PW06-11",
+     "text": "happy",
+     "image": "/content/practice/pw06-11.jpg"
+    },
+    {
+     "id": "PW06-12",
+     "text": "sad",
+     "image": "/content/practice/pw06-12.jpg"
+    },
+    {
+     "id": "PW06-13",
+     "text": "old",
+     "image": "/content/practice/pw06-13.jpg"
+    },
+    {
+     "id": "PW06-14",
+     "text": "young",
+     "image": "/content/practice/pw06-14.jpg"
+    },
+    {
+     "id": "PW06-15",
+     "text": "funny",
+     "image": "/content/practice/pw06-15.jpg"
+    },
+    {
+     "id": "PW06-16",
+     "text": "scary",
+     "image": "/content/practice/pw06-16.jpg"
+    },
+    {
+     "id": "PW06-17",
+     "text": "beautiful",
+     "image": "/content/practice/pw06-17.jpg"
+    },
+    {
+     "id": "PW06-18",
+     "text": "ugly",
+     "image": "/content/practice/pw06-18.jpg"
+    }
+   ]
+  },
+  {
+   "id": "PW07",
+   "name": "Fruit and vegetables",
+   "where": "2B · Fruit and vegetables",
+   "entries": [
+    {
+     "id": "PW07-01",
+     "text": "apple",
+     "image": "/content/practice/pw07-01.jpg"
+    },
+    {
+     "id": "PW07-02",
+     "text": "banana",
+     "image": "/content/practice/pw07-02.jpg"
+    },
+    {
+     "id": "PW07-03",
+     "text": "coconut",
+     "image": "/content/practice/pw07-03.jpg"
+    },
+    {
+     "id": "PW07-04",
+     "text": "grapes",
+     "image": "/content/practice/pw07-04.jpg"
+    },
+    {
+     "id": "PW07-05",
+     "text": "kiwi",
+     "image": "/content/practice/pw07-05.jpg"
+    },
+    {
+     "id": "PW07-06",
+     "text": "lemon",
+     "image": "/content/practice/pw07-06.jpg"
+    },
+    {
+     "id": "PW07-07",
+     "text": "lime",
+     "image": "/content/practice/pw07-07.jpg"
+    },
+    {
+     "id": "PW07-08",
+     "text": "mango",
+     "image": "/content/practice/pw07-08.jpg"
+    },
+    {
+     "id": "PW07-09",
+     "text": "orange",
+     "image": "/content/practice/pw07-09.jpg"
+    },
+    {
+     "id": "PW07-10",
+     "text": "pear",
+     "image": "/content/practice/pw07-10.jpg"
+    },
+    {
+     "id": "PW07-11",
+     "text": "pineapple",
+     "image": "/content/practice/pw07-11.jpg"
+    },
+    {
+     "id": "PW07-12",
+     "text": "watermelon",
+     "image": "/content/practice/pw07-12.jpg"
+    },
+    {
+     "id": "PW07-13",
+     "text": "beans",
+     "image": "/content/practice/pw07-13.jpg"
+    },
+    {
+     "id": "PW07-14",
+     "text": "carrot",
+     "image": "/content/practice/pw07-14.jpg"
+    },
+    {
+     "id": "PW07-15",
+     "text": "onion",
+     "image": "/content/practice/pw07-15.jpg"
+    },
+    {
+     "id": "PW07-16",
+     "text": "peas",
+     "image": "/content/practice/pw07-16.jpg"
+    },
+    {
+     "id": "PW07-17",
+     "text": "potato",
+     "image": "/content/practice/pw07-17.jpg"
+    },
+    {
+     "id": "PW07-18",
+     "text": "tomato",
+     "image": "/content/practice/pw07-18.jpg"
+    }
+   ]
+  },
+  {
+   "id": "PW08",
+   "name": "Food and meals",
+   "where": "2B · Food and meals",
+   "entries": [
+    {
+     "id": "PW08-01",
+     "text": "bread",
+     "image": "/content/practice/pw08-01.jpg"
+    },
+    {
+     "id": "PW08-02",
+     "text": "burger",
+     "image": "/content/practice/pw08-02.jpg"
+    },
+    {
+     "id": "PW08-03",
+     "text": "chips",
+     "image": "/content/practice/pw08-03.jpg"
+    },
+    {
+     "id": "PW08-04",
+     "text": "egg",
+     "image": "/content/practice/pw08-04.jpg"
+    },
+    {
+     "id": "PW08-05",
+     "text": "meat",
+     "image": "/content/practice/pw08-05.jpg"
+    },
+    {
+     "id": "PW08-06",
+     "text": "meatballs",
+     "image": "/content/practice/pw08-06.jpg"
+    },
+    {
+     "id": "PW08-07",
+     "text": "pie",
+     "image": "/content/practice/pw08-07.jpg"
+    },
+    {
+     "id": "PW08-08",
+     "text": "rice",
+     "image": "/content/practice/pw08-08.jpg"
+    },
+    {
+     "id": "PW08-09",
+     "text": "sausages",
+     "image": "/content/practice/pw08-09.jpg"
+    },
+    {
+     "id": "PW08-10",
+     "text": "breakfast",
+     "image": "/content/practice/pw08-10.jpg"
+    },
+    {
+     "id": "PW08-11",
+     "text": "lunch",
+     "image": "/content/practice/pw08-11.jpg"
+    },
+    {
+     "id": "PW08-12",
+     "text": "dinner",
+     "image": "/content/practice/pw08-12.jpg"
+    }
+   ]
+  },
+  {
+   "id": "PW09",
+   "name": "School",
+   "where": "2B · School",
+   "entries": [
+    {
+     "id": "PW09-01",
+     "text": "board",
+     "image": "/content/practice/pw09-01.jpg"
+    },
+    {
+     "id": "PW09-02",
+     "text": "book",
+     "image": "/content/practice/pw09-02.jpg"
+    },
+    {
+     "id": "PW09-03",
+     "text": "computer",
+     "image": "/content/practice/pw09-03.jpg"
+    },
+    {
+     "id": "PW09-04",
+     "text": "crayon",
+     "image": "/content/practice/pw09-04.jpg"
+    },
+    {
+     "id": "PW09-05",
+     "text": "keyboard",
+     "image": "/content/practice/pw09-05.jpg"
+    },
+    {
+     "id": "PW09-06",
+     "text": "mouse",
+     "image": "/content/practice/pw09-06.jpg"
+    },
+    {
+     "id": "PW09-07",
+     "text": "page",
+     "image": "/content/practice/pw09-07.jpg"
+    },
+    {
+     "id": "PW09-08",
+     "text": "painting",
+     "image": "/content/practice/pw09-08.jpg"
+    },
+    {
+     "id": "PW09-09",
+     "text": "paper",
+     "image": "/content/practice/pw09-09.jpg"
+    },
+    {
+     "id": "PW09-10",
+     "text": "pen",
+     "image": "/content/practice/pw09-10.jpg"
+    },
+    {
+     "id": "PW09-11",
+     "text": "pencil",
+     "image": "/content/practice/pw09-11.jpg"
+    },
+    {
+     "id": "PW09-12",
+     "text": "poster",
+     "image": "/content/practice/pw09-12.jpg"
+    },
+    {
+     "id": "PW09-13",
+     "text": "rubber",
+     "image": "/content/practice/pw09-13.jpg"
+    },
+    {
+     "id": "PW09-14",
+     "text": "ruler",
+     "image": "/content/practice/pw09-14.jpg"
+    },
+    {
+     "id": "PW09-15",
+     "text": "teacher",
+     "image": "/content/practice/pw09-15.jpg"
+    },
+    {
+     "id": "PW09-16",
+     "text": "classroom",
+     "image": "/content/practice/pw09-16.jpg"
+    },
+    {
+     "id": "PW09-17",
+     "text": "school",
+     "image": "/content/practice/pw09-17.jpg"
+    },
+    {
+     "id": "PW09-18",
+     "text": "children",
+     "image": "/content/practice/pw09-18.jpg"
+    }
+   ]
+  },
+  {
+   "id": "PW10",
+   "name": "Sports and actions",
+   "where": "2B · Sports and actions",
+   "entries": [
+    {
+     "id": "PW10-01",
+     "text": "badminton",
+     "image": "/content/practice/pw10-01.jpg"
+    },
+    {
+     "id": "PW10-02",
+     "text": "baseball",
+     "image": "/content/practice/pw10-02.jpg"
+    },
+    {
+     "id": "PW10-03",
+     "text": "basketball",
+     "image": "/content/practice/pw10-03.jpg"
+    },
+    {
+     "id": "PW10-04",
+     "text": "football",
+     "image": "/content/practice/pw10-04.jpg"
+    },
+    {
+     "id": "PW10-05",
+     "text": "hockey",
+     "image": "/content/practice/pw10-05.jpg"
+    },
+    {
+     "id": "PW10-06",
+     "text": "table tennis",
+     "image": "/content/practice/pw10-06.jpg"
+    },
+    {
+     "id": "PW10-07",
+     "text": "tennis",
+     "image": "/content/practice/pw10-07.jpg"
+    },
+    {
+     "id": "PW10-08",
+     "text": "bounce",
+     "image": "/content/practice/pw10-08.jpg"
+    },
+    {
+     "id": "PW10-09",
+     "text": "catch",
+     "image": "/content/practice/pw10-09.jpg"
+    },
+    {
+     "id": "PW10-10",
+     "text": "hit",
+     "image": "/content/practice/pw10-10.jpg"
+    },
+    {
+     "id": "PW10-11",
+     "text": "kick",
+     "image": "/content/practice/pw10-11.jpg"
+    },
+    {
+     "id": "PW10-12",
+     "text": "ride",
+     "image": "/content/practice/pw10-12.jpg"
+    },
+    {
+     "id": "PW10-13",
+     "text": "run",
+     "image": "/content/practice/pw10-13.jpg"
+    },
+    {
+     "id": "PW10-14",
+     "text": "throw",
+     "image": "/content/practice/pw10-14.jpg"
+    },
+    {
+     "id": "PW10-15",
+     "text": "walk",
+     "image": "/content/practice/pw10-15.jpg"
+    },
+    {
+     "id": "PW10-16",
+     "text": "write",
+     "image": "/content/practice/pw10-16.jpg"
+    },
+    {
+     "id": "PW10-17",
+     "text": "sit",
+     "image": "/content/practice/pw10-17.jpg"
+    },
+    {
+     "id": "PW10-18",
+     "text": "stand",
+     "image": "/content/practice/pw10-18.jpg"
+    },
+    {
+     "id": "PW10-19",
+     "text": "sleep",
+     "image": "/content/practice/pw10-19.jpg"
+    },
+    {
+     "id": "PW10-20",
+     "text": "talk",
+     "image": "/content/practice/pw10-20.jpg"
+    }
+   ]
+  },
+  {
+   "id": "PW11",
+   "name": "Hobbies",
+   "where": "2B · Hobbies",
+   "entries": [
+    {
+     "id": "PW11-01",
+     "text": "playing board games",
+     "image": "/content/practice/pw11-01.jpg"
+    },
+    {
+     "id": "PW11-02",
+     "text": "drawing pictures",
+     "image": "/content/practice/pw11-02.jpg"
+    },
+    {
+     "id": "PW11-03",
+     "text": "painting",
+     "image": "/content/practice/pw11-03.jpg"
+    },
+    {
+     "id": "PW11-04",
+     "text": "doing sport",
+     "image": "/content/practice/pw11-04.jpg"
+    },
+    {
+     "id": "PW11-05",
+     "text": "flying a kite",
+     "image": "/content/practice/pw11-05.jpg"
+    },
+    {
+     "id": "PW11-06",
+     "text": "singing songs",
+     "image": "/content/practice/pw11-06.jpg"
+    },
+    {
+     "id": "PW11-07",
+     "text": "making cakes",
+     "image": "/content/practice/pw11-07.jpg"
+    },
+    {
+     "id": "PW11-08",
+     "text": "listening to music",
+     "image": "/content/practice/pw11-08.jpg"
+    },
+    {
+     "id": "PW11-09",
+     "text": "reading stories",
+     "image": "/content/practice/pw11-09.jpg"
+    },
+    {
+     "id": "PW11-10",
+     "text": "swimming",
+     "image": "/content/practice/pw11-10.jpg"
+    },
+    {
+     "id": "PW11-11",
+     "text": "fishing",
+     "image": "/content/practice/pw11-11.jpg"
+    },
+    {
+     "id": "PW11-12",
+     "text": "running",
+     "image": "/content/practice/pw11-12.jpg"
+    },
+    {
+     "id": "PW11-13",
+     "text": "jumping",
+     "image": "/content/practice/pw11-13.jpg"
+    },
+    {
+     "id": "PW11-14",
+     "text": "playing the piano",
+     "image": "/content/practice/pw11-14.jpg"
+    },
+    {
+     "id": "PW11-15",
+     "text": "playing the guitar",
+     "image": "/content/practice/pw11-15.jpg"
+    }
+   ]
+  },
+  {
+   "id": "PW12",
+   "name": "Daily routines",
+   "where": "2B · Daily routines",
+   "entries": [
+    {
+     "id": "PW12-01",
+     "text": "morning",
+     "image": "/content/practice/pw12-01.jpg"
+    },
+    {
+     "id": "PW12-02",
+     "text": "afternoon",
+     "image": "/content/practice/pw12-02.jpg"
+    },
+    {
+     "id": "PW12-03",
+     "text": "evening",
+     "image": "/content/practice/pw12-03.jpg"
+    },
+    {
+     "id": "PW12-04",
+     "text": "night",
+     "image": "/content/practice/pw12-04.jpg"
+    },
+    {
+     "id": "PW12-05",
+     "text": "have breakfast",
+     "image": "/content/practice/pw12-05.jpg"
+    },
+    {
+     "id": "PW12-06",
+     "text": "have dinner",
+     "image": "/content/practice/pw12-06.jpg"
+    },
+    {
+     "id": "PW12-07",
+     "text": "go to school",
+     "image": "/content/practice/pw12-07.jpg"
+    },
+    {
+     "id": "PW12-08",
+     "text": "have lessons",
+     "image": "/content/practice/pw12-08.jpg"
+    },
+    {
+     "id": "PW12-09",
+     "text": "play football",
+     "image": "/content/practice/pw12-09.jpg"
+    },
+    {
+     "id": "PW12-10",
+     "text": "walk in the park",
+     "image": "/content/practice/pw12-10.jpg"
+    },
+    {
+     "id": "PW12-11",
+     "text": "watch television",
+     "image": "/content/practice/pw12-11.jpg"
+    },
+    {
+     "id": "PW12-12",
+     "text": "listen to the radio",
+     "image": "/content/practice/pw12-12.jpg"
+    },
+    {
+     "id": "PW12-13",
+     "text": "read stories",
+     "image": "/content/practice/pw12-13.jpg"
+    },
+    {
+     "id": "PW12-14",
+     "text": "go to bed",
+     "image": "/content/practice/pw12-14.jpg"
+    },
+    {
+     "id": "PW12-15",
+     "text": "go to sleep",
+     "image": "/content/practice/pw12-15.jpg"
+    }
+   ]
+  }
+ ],
+ "describe": [
+  {
+   "id": "P3-01",
+   "label": "goat",
+   "image": "/content/practice/p3-01.png"
+  },
+  {
+   "id": "P3-02",
+   "label": "chair",
+   "image": "/content/practice/p3-02.png",
+   "example": "It’s a chair. It’s blue."
+  },
+  {
+   "id": "P3-03",
+   "label": "clock",
+   "image": "/content/practice/p3-03.png"
+  },
+  {
+   "id": "P3-04",
+   "label": "dress",
+   "image": "/content/practice/p3-04.png"
+  }
+ ],
+ "describeAsk": "What is it? What colour is it?",
+ "pointTo": [
+  "Say who is in your family.",
+  "Say what they are wearing.",
+  "Name the room you are in."
+ ],
+ "patterns": [
+  {
+   "line": 1,
+   "q": "What’s this?",
+   "a": "It’s a goat.",
+   "image": "PW01-12"
+  },
+  {
+   "line": 1,
+   "q": "What are these?",
+   "a": "They’re frogs."
+  },
+  {
+   "line": 2,
+   "q": "Is it a cow?",
+   "a": "Yes, it is. / No, it isn’t.",
+   "image": "PW01-05"
+  },
+  {
+   "line": 3,
+   "q": "Are they socks?",
+   "a": "Yes, they are. / No, they aren’t.",
+   "image": "PW05-11"
+  },
+  {
+   "line": 4,
+   "q": "Have you got a sister?",
+   "a": "Yes, I have. / No, I haven’t."
+  },
+  {
+   "line": 5,
+   "q": "Has he got short hair?",
+   "a": "Yes, he has. / No, he hasn’t."
+  },
+  {
+   "line": 6,
+   "q": "Has it got four legs?",
+   "a": "Yes, it has. / No, it hasn’t."
+  },
+  {
+   "line": 7,
+   "q": "Do you like mangoes?",
+   "a": "Yes, I do. / No, I don’t. I like mangoes. / I don’t like mangoes."
+  },
+  {
+   "line": 8,
+   "q": "Would you like some bread?",
+   "a": "Yes, please. / No, thank you."
+  },
+  {
+   "line": 9,
+   "q": "Can you swim?",
+   "a": "Yes, I can. / No, I can’t."
+  },
+  {
+   "line": 10,
+   "q": "What’s he doing?",
+   "a": "He’s drawing a picture."
+  },
+  {
+   "line": 11,
+   "q": "Is she running?",
+   "a": "Yes, she is. / No, she isn’t."
+  },
+  {
+   "line": 12,
+   "q": "What are they doing?",
+   "a": "They’re playing tennis."
+  },
+  {
+   "line": 13,
+   "q": "What are you wearing?",
+   "a": "I’m wearing shorts."
+  },
+  {
+   "line": 14,
+   "q": "What can you see?",
+   "a": "There is a chair. / There are two chairs.",
+   "image": "PW04-06"
+  },
+  {
+   "line": 15,
+   "q": "Is there a lamp?",
+   "a": "Yes, there is. / No, there isn’t."
+  },
+  {
+   "line": 15,
+   "q": "Are there two windows?",
+   "a": "Yes, there are. / No, there aren’t."
+  }
+ ],
+ "activities": [
+  {
+   "id": "P4R-01",
+   "q": "Food shop: Offer a friend a banana or a pear. Take turns saying Yes, please. or No, thank you.",
+   "a": "Yes, please. / No, thank you.",
+   "where": "2 · Mini speaking activities"
+  },
+  {
+   "id": "P4R-02",
+   "q": "Mime a hobby: Your friend guesses your action.",
+   "a": "You’re swimming!",
+   "where": "2 · Mini speaking activities"
+  },
+  {
+   "id": "P4R-03",
+   "q": "My day: Say one thing you do in the morning and one thing you do in the evening.",
+   "a": "I go to school in the morning. I watch television in the evening.",
+   "where": "2 · Mini speaking activities"
+  },
+  {
+   "id": "P4R-04",
+   "q": "Make your own questions. Change the food, action, animal or object. Practise both yes and no answers.",
+   "where": "4 · Ask and answer"
+  }
+ ],
+ "sounds": [
+  {
+   "letter": "B",
+   "words": [
+    "PW01-02",
+    "PW07-02",
+    "PW08-01"
+   ]
+  },
+  {
+   "letter": "F",
+   "words": [
+    "PW01-11",
+    "PW05-23"
+   ]
+  },
+  {
+   "letter": "P",
+   "words": [
+    "PW07-10",
+    "PW09-10"
+   ]
+  },
+  {
+   "letter": "S",
+   "words": [
+    "PW05-10",
+    "PW01-16"
+   ]
+  }
+ ],
+ "plurals": [
+  {
+   "one": "a frog",
+   "many": "frogs"
+  },
+  {
+   "one": "a foot",
+   "many": "feet"
+  },
+  {
+   "one": "a donkey",
+   "many": "donkeys"
+  },
+  {
+   "one": "a mouse",
+   "many": "mice"
+  },
+  {
+   "one": "a sheep",
+   "many": "sheep"
+  },
+  {
+   "one": "a fish",
+   "many": "fish"
+  },
+  {
+   "one": "a child",
+   "many": "children"
+  },
+  {
+   "one": "a shoe",
+   "many": "shoes"
+  }
+ ],
+ "positions": [
+  "on a table",
+  "in a pencil case",
+  "under a chair",
+  "next to a book",
+  "in front of a box",
+  "behind a box",
+  "between two books"
+ ],
+ "rubberAsk": "Where’s the rubber?",
+ "compare": [
+  {
+   "id": "P5D-01",
+   "q": "How many sheep are there in A? What about B?",
+   "a": "There is one sheep in A. There are two sheep in B.",
+   "images": [
+    "/content/practice/p5d-01-1.png",
+    "/content/practice/p5d-01-2.png"
+   ],
+   "captions": [
+    "A",
+    "B"
+   ]
+  },
+  {
+   "id": "P5D-02",
+   "q": "Which spider is sad? Which spider is happy?",
+   "a": "Spider C is happy. Spider D is sad.",
+   "images": [
+    "/content/practice/p5d-02-1.png",
+    "/content/practice/p5d-02-2.png"
+   ],
+   "captions": [
+    "C",
+    "D"
+   ]
+  },
+  {
+   "id": "P5D-03",
+   "q": "Find two objects of different colours or sizes. Say which is big or small. Say their colours.",
+   "listen": [
+    "PW06-07",
+    "PW06-08"
+   ]
+  },
+  {
+   "id": "P5D-04",
+   "q": "Try long/short with two pencils.",
+   "listen": [
+    "PW06-09",
+    "PW06-10"
+   ]
+  }
+ ],
+ "pictures": [
+  {
+   "id": "A",
+   "title": "Girl • horse",
+   "image": "/content/practice/p6-01.png",
+   "example": [
+    "She’s riding a horse.",
+    "The horse is brown."
+   ]
+  },
+  {
+   "id": "B",
+   "title": "Robot • arms",
+   "image": "/content/practice/p6-02.png",
+   "example": [
+    "It’s a robot.",
+    "It’s got two arms."
+   ]
+  },
+  {
+   "id": "C",
+   "title": "Boy • music",
+   "image": "/content/practice/p6-03.png",
+   "example": [
+    "He’s listening to music.",
+    "He’s wearing a red shirt."
+   ]
+  },
+  {
+   "id": "D",
+   "title": "Child • water",
+   "image": "/content/practice/p6-04.png",
+   "example": [
+    "The child is swimming.",
+    "The water is blue."
+   ]
+  }
+ ],
+ "newPicture": "Try with a new picture",
+ "starters": [
+  "It’s … / They’re …",
+  "There is … / There are …",
+  "He’s … / She’s …"
+ ]
+}

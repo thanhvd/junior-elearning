@@ -1,0 +1,1293 @@
+{
+ "words": [
+  {
+   "id": "EV1-01",
+   "text": "throw",
+   "ipa": "/θrəʊ/",
+   "image": "/content/practice/ev1-01.png",
+   "page": 1
+  },
+  {
+   "id": "EV1-02",
+   "text": "catch",
+   "ipa": "/kætʃ/",
+   "image": "/content/practice/ev1-02.png",
+   "page": 1
+  },
+  {
+   "id": "EV1-03",
+   "text": "roll",
+   "ipa": "/rəʊl/",
+   "image": "/content/practice/ev1-03.png",
+   "page": 1
+  },
+  {
+   "id": "EV1-04",
+   "text": "hit",
+   "ipa": "/hɪt/",
+   "image": "/content/practice/ev1-04.png",
+   "page": 1
+  },
+  {
+   "id": "EV1-05",
+   "text": "kick",
+   "ipa": "/kɪk/",
+   "image": "/content/practice/ev1-05.png",
+   "page": 1
+  },
+  {
+   "id": "EV1-06",
+   "text": "bounce",
+   "ipa": "/baʊns/",
+   "image": "/content/practice/ev1-06.png",
+   "page": 1
+  },
+  {
+   "id": "EV1-07",
+   "text": "foot",
+   "ipa": "/fʊt/",
+   "image": "/content/practice/ev1-07.png",
+   "page": 1
+  },
+  {
+   "id": "EV1-08",
+   "text": "toes",
+   "ipa": "/təʊz/",
+   "image": "/content/practice/ev1-08.png",
+   "page": 1
+  },
+  {
+   "id": "EV1-09",
+   "text": "knee",
+   "ipa": "/niː/",
+   "image": "/content/practice/ev1-09.png",
+   "page": 1
+  },
+  {
+   "id": "EV1-10",
+   "text": "ear",
+   "ipa": "/ɪə/",
+   "image": "/content/practice/ev1-10.png",
+   "page": 1
+  },
+  {
+   "id": "EV1-11",
+   "text": "nose",
+   "ipa": "/nəʊz/",
+   "image": "/content/practice/ev1-11.png",
+   "page": 1
+  },
+  {
+   "id": "EV1-12",
+   "text": "arm",
+   "ipa": "/ɑːm/",
+   "image": "/content/practice/ev1-12.png",
+   "page": 1
+  },
+  {
+   "id": "EV1-13",
+   "text": "a storm",
+   "ipa": "/ə stɔːm/",
+   "image": "/content/practice/ev1-13.png",
+   "page": 1
+  },
+  {
+   "id": "EV1-14",
+   "text": "a train",
+   "ipa": "/ə treɪn/",
+   "image": "/content/practice/ev1-14.png",
+   "page": 1
+  },
+  {
+   "id": "EV1-15",
+   "text": "a fire",
+   "ipa": "/ə faɪə/",
+   "image": "/content/practice/ev1-15.png",
+   "page": 1
+  },
+  {
+   "id": "EV1-16",
+   "text": "a lion",
+   "ipa": "/ə ˈlaɪən/",
+   "image": "/content/practice/ev1-16.png",
+   "page": 1
+  },
+  {
+   "id": "EV1-17",
+   "text": "a dress",
+   "ipa": "/ə dres/",
+   "image": "/content/practice/ev1-17.png",
+   "page": 1
+  },
+  {
+   "id": "EV1-18",
+   "text": "a shirt",
+   "ipa": "/ə ʃɜːt/",
+   "image": "/content/practice/ev1-18.png",
+   "page": 1
+  },
+  {
+   "id": "EV1-19",
+   "text": "trousers",
+   "ipa": "/ˈtraʊzəz/",
+   "image": "/content/practice/ev1-19.png",
+   "page": 1
+  },
+  {
+   "id": "EV2-01",
+   "text": "a jacket",
+   "ipa": "/ə ˈdʒækɪt/",
+   "image": "/content/practice/ev2-01.png",
+   "page": 2
+  },
+  {
+   "id": "EV2-02",
+   "text": "a skirt",
+   "ipa": "/ə skɜːt/",
+   "image": "/content/practice/ev2-02.png",
+   "page": 2
+  },
+  {
+   "id": "EV2-03",
+   "text": "shoes",
+   "ipa": "/ʃuːz/",
+   "image": "/content/practice/ev2-03.png",
+   "page": 2
+  },
+  {
+   "id": "EV2-04",
+   "text": "glasses",
+   "ipa": "/ˈɡlɑːsɪz/",
+   "image": "/content/practice/ev2-04.png",
+   "page": 2
+  },
+  {
+   "id": "EV2-05",
+   "text": "a hat",
+   "ipa": "/ə hæt/",
+   "image": "/content/practice/ev2-05.png",
+   "page": 2
+  },
+  {
+   "id": "EV2-06",
+   "text": "clown",
+   "ipa": "/klaʊn/",
+   "image": "/content/practice/ev2-06.png",
+   "page": 2
+  },
+  {
+   "id": "EV2-07",
+   "text": "princess",
+   "ipa": "/ˌprɪnˈses/",
+   "image": "/content/practice/ev2-07.png",
+   "page": 2
+  },
+  {
+   "id": "EV2-08",
+   "text": "king",
+   "ipa": "/kɪŋ/",
+   "image": "/content/practice/ev2-08.png",
+   "page": 2
+  },
+  {
+   "id": "EV2-09",
+   "text": "superhero",
+   "ipa": "/ˈsuːpəhɪərəʊ/",
+   "image": "/content/practice/ev2-09.png",
+   "page": 2
+  },
+  {
+   "id": "EV2-10",
+   "text": "pilot",
+   "ipa": "/ˈpaɪlət/",
+   "image": "/content/practice/ev2-10.png",
+   "page": 2
+  },
+  {
+   "id": "EV2-11",
+   "text": "cook",
+   "ipa": "/kʊk/",
+   "image": "/content/practice/ev2-11.png",
+   "page": 2
+  },
+  {
+   "id": "EV2-12",
+   "text": "tractor",
+   "ipa": "/ˈtræktə/",
+   "image": "/content/practice/ev2-12.png",
+   "page": 2
+  },
+  {
+   "id": "EV2-13",
+   "text": "cow",
+   "ipa": "/kaʊ/",
+   "image": "/content/practice/ev2-13.png",
+   "page": 2
+  },
+  {
+   "id": "EV2-14",
+   "text": "sheep",
+   "ipa": "/ʃiːp/",
+   "image": "/content/practice/ev2-14.png",
+   "page": 2
+  },
+  {
+   "id": "EV2-15",
+   "text": "hen",
+   "ipa": "/hen/",
+   "image": "/content/practice/ev2-15.png",
+   "page": 2
+  },
+  {
+   "id": "EV2-16",
+   "text": "horse",
+   "ipa": "/hɔːs/",
+   "image": "/content/practice/ev2-16.png",
+   "page": 2
+  },
+  {
+   "id": "EV2-17",
+   "text": "goat",
+   "ipa": "/ɡəʊt/",
+   "image": "/content/practice/ev2-17.png",
+   "page": 2
+  },
+  {
+   "id": "EV2-18",
+   "text": "on",
+   "ipa": "/ɒn/",
+   "image": "/content/practice/ev2-18.png",
+   "page": 2
+  },
+  {
+   "id": "EV2-19",
+   "text": "under",
+   "ipa": "/ˈʌndə/",
+   "image": "/content/practice/ev2-19.png",
+   "page": 2
+  },
+  {
+   "id": "EV2-20",
+   "text": "next to",
+   "ipa": "/nekst tə/",
+   "image": "/content/practice/ev2-20.png",
+   "page": 2
+  },
+  {
+   "id": "EV2-21",
+   "text": "stuck",
+   "ipa": "/stʌk/",
+   "image": "/content/practice/ev2-21.png",
+   "page": 2
+  },
+  {
+   "id": "EV2-22",
+   "text": "mud",
+   "ipa": "/mʌd/",
+   "image": "/content/practice/ev2-22.png",
+   "page": 2
+  },
+  {
+   "id": "EV3-01",
+   "text": "clap",
+   "ipa": "/klæp/",
+   "image": "/content/practice/ev3-01.png",
+   "page": 3
+  },
+  {
+   "id": "EV3-02",
+   "text": "cut",
+   "ipa": "/kʌt/",
+   "image": "/content/practice/ev3-02.png",
+   "page": 3
+  },
+  {
+   "id": "EV3-03",
+   "text": "jump",
+   "ipa": "/dʒʌmp/",
+   "image": "/content/practice/ev3-03.png",
+   "page": 3
+  },
+  {
+   "id": "EV3-04",
+   "text": "run",
+   "ipa": "/rʌn/",
+   "image": "/content/practice/ev3-04.png",
+   "page": 3
+  },
+  {
+   "id": "EV3-05",
+   "text": "flap",
+   "ipa": "/flæp/",
+   "image": "/content/practice/ev3-05.png",
+   "page": 3
+  },
+  {
+   "id": "EV3-06",
+   "text": "scary",
+   "ipa": "/ˈskeəri/",
+   "image": "/content/practice/ev3-06.png",
+   "page": 3
+  },
+  {
+   "id": "EV3-07",
+   "text": "a puppet",
+   "ipa": "/ə ˈpʌpɪt/",
+   "image": "/content/practice/ev3-07.png",
+   "page": 3
+  },
+  {
+   "id": "EV3-08",
+   "text": "a spoon",
+   "ipa": "/ə spuːn/",
+   "image": "/content/practice/ev3-08.png",
+   "page": 3
+  },
+  {
+   "id": "EV3-09",
+   "text": "gloves",
+   "ipa": "/ɡlʌvz/",
+   "image": "/content/practice/ev3-09.png",
+   "page": 3
+  },
+  {
+   "id": "EV3-10",
+   "text": "shorts",
+   "ipa": "/ʃɔːts/",
+   "image": "/content/practice/ev3-10.png",
+   "page": 3
+  },
+  {
+   "id": "EV3-11",
+   "text": "a raincoat",
+   "ipa": "/ə ˈreɪnkəʊt/",
+   "image": "/content/practice/ev3-11.png",
+   "page": 3
+  },
+  {
+   "id": "EV3-12",
+   "text": "a warm coat",
+   "ipa": "/ə wɔːm kəʊt/",
+   "image": "/content/practice/ev3-12.png",
+   "page": 3
+  },
+  {
+   "id": "EV3-13",
+   "text": "at the seaside",
+   "ipa": "/ət ðə ˈsiːsaɪd/",
+   "image": "/content/practice/ev3-13.png",
+   "page": 3
+  },
+  {
+   "id": "EV3-14",
+   "text": "in the rain",
+   "ipa": "/ɪn ðə reɪn/",
+   "image": "/content/practice/ev3-14.png",
+   "page": 3
+  },
+  {
+   "id": "EV3-15",
+   "text": "socks",
+   "ipa": "/sɒks/",
+   "image": "/content/practice/ev3-15.png",
+   "page": 3
+  },
+  {
+   "id": "EV3-16",
+   "text": "a crown",
+   "ipa": "/ə kraʊn/",
+   "image": "/content/practice/ev3-16.png",
+   "page": 3
+  },
+  {
+   "id": "EV3-17",
+   "text": "a jet",
+   "ipa": "/ə dʒet/",
+   "image": "/content/practice/ev3-17.png",
+   "page": 3
+  },
+  {
+   "id": "EV3-18",
+   "text": "a bridge",
+   "ipa": "/ə brɪdʒ/",
+   "image": "/content/practice/ev3-18.png",
+   "page": 3
+  },
+  {
+   "id": "EV3-19",
+   "text": "beautiful",
+   "ipa": "/ˈbjuːtɪfəl/",
+   "image": "/content/practice/ev3-19.png",
+   "page": 3
+  },
+  {
+   "id": "EV3-20",
+   "text": "gold",
+   "ipa": "/ɡəʊld/",
+   "image": "/content/practice/ev3-20.png",
+   "page": 3
+  },
+  {
+   "id": "EV3-21",
+   "text": "silver",
+   "ipa": "/ˈsɪlvə/",
+   "image": "/content/practice/ev3-21.png",
+   "page": 3
+  },
+  {
+   "id": "EV4-01",
+   "text": "a triangle",
+   "ipa": "/ə ˈtraɪæŋɡəl/",
+   "image": "/content/practice/ev4-01.png",
+   "page": 4
+  },
+  {
+   "id": "EV4-02",
+   "text": "a square",
+   "ipa": "/ə skweə/",
+   "image": "/content/practice/ev4-02.png",
+   "page": 4
+  },
+  {
+   "id": "EV4-03",
+   "text": "a diamond",
+   "ipa": "/ə ˈdaɪəmənd/",
+   "image": "/content/practice/ev4-03.png",
+   "page": 4
+  },
+  {
+   "id": "EV4-04",
+   "text": "a rectangle",
+   "ipa": "/ə ˈrektæŋɡəl/",
+   "image": "/content/practice/ev4-04.png",
+   "page": 4
+  },
+  {
+   "id": "EV4-05",
+   "text": "a star",
+   "ipa": "/ə stɑː/",
+   "image": "/content/practice/ev4-05.png",
+   "page": 4
+  },
+  {
+   "id": "EV4-06",
+   "text": "a tent",
+   "ipa": "/ə tent/",
+   "image": "/content/practice/ev4-06.png",
+   "page": 4
+  },
+  {
+   "id": "EV4-07",
+   "text": "put",
+   "ipa": "/pʊt/",
+   "image": "/content/practice/ev4-07.png",
+   "page": 4
+  },
+  {
+   "id": "EV4-08",
+   "text": "shoemaker",
+   "ipa": "/ˈʃuːmeɪkə/",
+   "image": "/content/practice/ev4-08.png",
+   "page": 4
+  },
+  {
+   "id": "EV4-09",
+   "text": "an elf",
+   "ipa": "/ən elf/",
+   "image": "/content/practice/ev4-09.png",
+   "page": 4
+  },
+  {
+   "id": "EV4-10",
+   "text": "boots",
+   "ipa": "/buːts/",
+   "image": "/content/practice/ev4-10.png",
+   "page": 4
+  },
+  {
+   "id": "EV4-11",
+   "text": "lovely",
+   "ipa": "/ˈlʌvli/",
+   "image": "/content/practice/ev4-11.png",
+   "page": 4
+  },
+  {
+   "id": "EV4-12",
+   "text": "sell",
+   "ipa": "/sel/",
+   "image": "/content/practice/ev4-12.png",
+   "page": 4
+  },
+  {
+   "id": "EV4-13",
+   "text": "pretty",
+   "ipa": "/ˈprɪti/",
+   "image": "/content/practice/ev4-13.png",
+   "page": 4
+  },
+  {
+   "id": "EV4-14",
+   "text": "feed",
+   "ipa": "/fiːd/",
+   "image": "/content/practice/ev4-14.png",
+   "page": 4
+  },
+  {
+   "id": "EV4-15",
+   "text": "lamb",
+   "ipa": "/læm/",
+   "image": "/content/practice/ev4-15.png",
+   "page": 4
+  }
+ ],
+ "phonics": {
+  "u": [
+   {
+    "text": "cup",
+    "image": "/content/practice/e4-06.png"
+   },
+   {
+    "text": "bug"
+   },
+   {
+    "text": "run",
+    "image": "/content/practice/ev3-04.png"
+   },
+   {
+    "text": "duck",
+    "image": "/content/practice/pw01-08.jpg"
+   },
+   {
+    "text": "stuck",
+    "image": "/content/practice/ev2-21.png"
+   },
+   {
+    "text": "fun"
+   }
+  ],
+  "e": [
+   {
+    "text": "egg",
+    "image": "/content/practice/pw08-04.jpg"
+   },
+   {
+    "text": "pen",
+    "image": "/content/practice/e4-05.png"
+   },
+   {
+    "text": "hen",
+    "image": "/content/practice/ev2-15.png"
+   },
+   {
+    "text": "bed",
+    "image": "/content/practice/e4-08.png"
+   }
+  ]
+ },
+ "structures": [
+  {
+   "id": "EA-01",
+   "q": "What can you do?",
+   "a": "I can kick a ball.",
+   "image": "EV1-05"
+  },
+  {
+   "id": "EA-02",
+   "q": "Can you bounce a ball?",
+   "a": "Yes, I can / No, I can’t",
+   "image": "EV1-06"
+  },
+  {
+   "id": "EA-03",
+   "q": "Where is the duck?",
+   "a": "It’s on/in/under the table."
+  },
+  {
+   "id": "EA-04",
+   "q": "What are you wearing?",
+   "a": "I’m wearing a T-shirt and trousers."
+  },
+  {
+   "id": "EA-05",
+   "q": "What is she/he wearing?",
+   "a": "She’s / He’s wearing …"
+  },
+  {
+   "id": "EA-06",
+   "q": "What are you making?",
+   "a": "I’m making a clown puppet.",
+   "image": "EV3-07"
+  },
+  {
+   "id": "EA-07",
+   "q": "Let’s + verb.",
+   "a": "Let’s make a tent.",
+   "image": "EV4-06"
+  },
+  {
+   "id": "EA-08",
+   "q": "What shape is it?",
+   "a": "It’s a square.",
+   "image": "EV4-02"
+  }
+ ],
+ "ex1": [
+  {
+   "n": 1,
+   "words": [
+    "throw",
+    "catch",
+    "knee",
+    "kick"
+   ],
+   "key": "knee",
+   "category": "actions"
+  },
+  {
+   "n": 2,
+   "words": [
+    "foot",
+    "nose",
+    "arm",
+    "spoon"
+   ],
+   "key": "spoon",
+   "category": "body parts"
+  },
+  {
+   "n": 3,
+   "words": [
+    "dress",
+    "shirt",
+    "lion",
+    "jacket"
+   ],
+   "key": "lion",
+   "category": "clothes"
+  },
+  {
+   "n": 4,
+   "words": [
+    "cow",
+    "tractor",
+    "sheep",
+    "goat"
+   ],
+   "key": "tractor",
+   "category": "farm animals"
+  },
+  {
+   "n": 5,
+   "words": [
+    "princess",
+    "king",
+    "crown",
+    "clown"
+   ],
+   "key": "crown",
+   "category": "people"
+  },
+  {
+   "n": 6,
+   "words": [
+    "triangle",
+    "square",
+    "rectangle",
+    "bridge"
+   ],
+   "key": "bridge",
+   "category": "shapes"
+  },
+  {
+   "n": 7,
+   "words": [
+    "socks",
+    "shoes",
+    "boots",
+    "puppet"
+   ],
+   "key": "puppet",
+   "category": "things for our feet"
+  },
+  {
+   "n": 8,
+   "words": [
+    "clap",
+    "jump",
+    "run",
+    "mud"
+   ],
+   "key": "mud",
+   "category": "actions"
+  },
+  {
+   "n": 9,
+   "words": [
+    "beautiful",
+    "lovely",
+    "pretty",
+    "princess"
+   ],
+   "key": "princess",
+   "category": "describing words"
+  },
+  {
+   "n": 10,
+   "words": [
+    "on",
+    "under",
+    "next to",
+    "roll"
+   ],
+   "key": "roll",
+   "category": "position words"
+  }
+ ],
+ "ex2": [
+  {
+   "n": 1,
+   "word": "EV1-02",
+   "tiles": [
+    "t",
+    "c",
+    "a",
+    "h",
+    "c"
+   ]
+  },
+  {
+   "n": 2,
+   "word": "EV1-19",
+   "tiles": [
+    "s",
+    "r",
+    "o",
+    "u",
+    "t",
+    "e",
+    "r",
+    "s"
+   ]
+  },
+  {
+   "n": 3,
+   "word": "EV2-12",
+   "tiles": [
+    "r",
+    "t",
+    "o",
+    "c",
+    "a",
+    "r",
+    "t"
+   ]
+  },
+  {
+   "n": 4,
+   "word": "EV2-07",
+   "tiles": [
+    "s",
+    "p",
+    "r",
+    "e",
+    "c",
+    "i",
+    "s",
+    "n"
+   ]
+  },
+  {
+   "n": 5,
+   "word": "EV2-04",
+   "tiles": [
+    "s",
+    "g",
+    "a",
+    "l",
+    "e",
+    "s",
+    "s"
+   ]
+  },
+  {
+   "n": 6,
+   "word": "EV2-14",
+   "tiles": [
+    "e",
+    "p",
+    "s",
+    "e",
+    "h"
+   ]
+  },
+  {
+   "n": 7,
+   "word": "EV3-16",
+   "tiles": [
+    "w",
+    "c",
+    "n",
+    "o",
+    "r"
+   ]
+  },
+  {
+   "n": 8,
+   "word": "EV4-01",
+   "tiles": [
+    "g",
+    "t",
+    "a",
+    "r",
+    "e",
+    "i",
+    "l",
+    "n"
+   ]
+  },
+  {
+   "n": 9,
+   "word": "EV3-11",
+   "tiles": [
+    "c",
+    "r",
+    "a",
+    "t",
+    "i",
+    "o",
+    "n",
+    "a"
+   ]
+  },
+  {
+   "n": 10,
+   "word": "EV2-10",
+   "tiles": [
+    "l",
+    "t",
+    "p",
+    "o",
+    "i"
+   ]
+  }
+ ],
+ "ex3": [
+  {
+   "n": 1,
+   "word": "EV1-01",
+   "mask": "t_r_w"
+  },
+  {
+   "n": 2,
+   "word": "EV1-05",
+   "mask": "k_c_"
+  },
+  {
+   "n": 3,
+   "word": "EV1-08",
+   "mask": "t__s"
+  },
+  {
+   "n": 4,
+   "word": "EV1-13",
+   "mask": "s_o_m"
+  },
+  {
+   "n": 5,
+   "word": "EV1-14",
+   "mask": "t_a_n"
+  },
+  {
+   "n": 6,
+   "word": "EV1-17",
+   "mask": "d_e_s"
+  },
+  {
+   "n": 7,
+   "word": "EV2-09",
+   "mask": "s_p_rh_r_"
+  },
+  {
+   "n": 8,
+   "word": "EV3-08",
+   "mask": "s_o_n"
+  },
+  {
+   "n": 9,
+   "word": "EV3-09",
+   "mask": "g_o_es"
+  },
+  {
+   "n": 10,
+   "word": "EV3-18",
+   "mask": "b_i_ge"
+  },
+  {
+   "n": 11,
+   "word": "EV4-04",
+   "mask": "r_ct_ng_e"
+  },
+  {
+   "n": 12,
+   "word": "EV4-06",
+   "mask": "t_n_"
+  }
+ ],
+ "ex4": [
+  {
+   "n": 1,
+   "word": "cat",
+   "image": "/content/practice/e4-01.png"
+  },
+  {
+   "n": 2,
+   "word": "hen",
+   "image": "/content/practice/ev2-15.png"
+  },
+  {
+   "n": 3,
+   "word": "sun",
+   "image": "/content/practice/e4-03.png"
+  },
+  {
+   "n": 4,
+   "word": "bag",
+   "image": "/content/practice/e4-04.png"
+  },
+  {
+   "n": 5,
+   "word": "pen",
+   "image": "/content/practice/e4-05.png"
+  },
+  {
+   "n": 6,
+   "word": "cup",
+   "image": "/content/practice/e4-06.png"
+  },
+  {
+   "n": 7,
+   "word": "cap",
+   "image": "/content/practice/e4-07.png"
+  },
+  {
+   "n": 8,
+   "word": "bed",
+   "image": "/content/practice/e4-08.png"
+  },
+  {
+   "n": 9,
+   "word": "bus",
+   "image": "/content/practice/e4-09.png"
+  }
+ ],
+ "ex5": {
+  "image": "/content/practice/e5-01.png",
+  "options": [
+   "a",
+   "b",
+   "c",
+   "d",
+   "e",
+   "f"
+  ],
+  "example": {
+   "sentence": "The ball is on the box.",
+   "key": "e"
+  },
+  "items": [
+   {
+    "n": 1,
+    "sentence": "The ball is under the chair.",
+    "key": "f"
+   },
+   {
+    "n": 2,
+    "sentence": "The box is next to the chair.",
+    "key": "a"
+   },
+   {
+    "n": 3,
+    "sentence": "The box is on the chair.",
+    "key": "d"
+   },
+   {
+    "n": 4,
+    "sentence": "The ball is next to the box.",
+    "key": "b"
+   },
+   {
+    "n": 5,
+    "sentence": "The box is under the chair.",
+    "key": "c"
+   }
+  ]
+ },
+ "ex6": {
+  "answers": {
+   "A": "It’s under the chair.",
+   "B": "Yes, I can.",
+   "C": "He is wearing a blue shirt.",
+   "D": "It’s a triangle.",
+   "E": "I’m wearing shorts.",
+   "F": "They are cows.",
+   "G": "She is wearing a pink dress.",
+   "H": "They’re in the bedroom.",
+   "I": "No, it isn’t.",
+   "J": "It’s a tractor."
+  },
+  "items": [
+   {
+    "n": 1,
+    "q": "What are you wearing?",
+    "key": "E"
+   },
+   {
+    "n": 2,
+    "q": "What is she wearing?",
+    "key": "G"
+   },
+   {
+    "n": 3,
+    "q": "Where is the duck?",
+    "key": "A"
+   },
+   {
+    "n": 4,
+    "q": "What is he wearing?",
+    "key": "C"
+   },
+   {
+    "n": 5,
+    "q": "Can you kick a ball?",
+    "key": "B"
+   },
+   {
+    "n": 6,
+    "q": "What shape is it?",
+    "key": "D"
+   },
+   {
+    "n": 7,
+    "q": "Where are your shoes?",
+    "key": "H"
+   },
+   {
+    "n": 8,
+    "q": "What are these?",
+    "key": "F"
+   },
+   {
+    "n": 9,
+    "q": "What is this?",
+    "key": "J"
+   },
+   {
+    "n": 10,
+    "q": "Is it a goat?",
+    "key": "I"
+   }
+  ]
+ },
+ "ex7": {
+  "example": {
+   "tiles": [
+    "wearing",
+    "am",
+    "I",
+    "a hat",
+    "."
+   ],
+   "key": "I am wearing a hat."
+  },
+  "items": [
+   {
+    "n": 1,
+    "tiles": [
+     "wearing",
+     "What",
+     "you",
+     "are",
+     "?"
+    ],
+    "key": "What are you wearing?"
+   },
+   {
+    "n": 2,
+    "tiles": [
+     "a dress",
+     "She",
+     "wearing",
+     "is",
+     "."
+    ],
+    "key": "She is wearing a dress."
+   },
+   {
+    "n": 4,
+    "tiles": [
+     "under",
+     "It",
+     "the chair",
+     "is",
+     "."
+    ],
+    "key": "It is under the chair."
+   },
+   {
+    "n": 5,
+    "tiles": [
+     "you",
+     "Can",
+     "a ball",
+     "kick",
+     "?"
+    ],
+    "key": "Can you kick a ball?"
+   },
+   {
+    "n": 6,
+    "tiles": [
+     "wearing",
+     "He",
+     "blue trousers",
+     "is",
+     "."
+    ],
+    "key": "He is wearing blue trousers."
+   },
+   {
+    "n": 7,
+    "tiles": [
+     "doing",
+     "What",
+     "they",
+     "are",
+     "?"
+    ],
+    "key": "What are they doing?"
+   },
+   {
+    "n": 8,
+    "tiles": [
+     "next to",
+     "The tractor",
+     "the tree",
+     "is",
+     "."
+    ],
+    "key": "The tractor is next to the tree."
+   }
+  ]
+ },
+ "ex8": {
+  "example": {
+   "sentence": "She ___ wearing a dress.",
+   "key": "is"
+  },
+  "items": [
+   {
+    "n": 1,
+    "sentence": "The children ___ playing.",
+    "key": "are"
+   },
+   {
+    "n": 2,
+    "sentence": "She ___ wearing a pink dress.",
+    "key": "is"
+   },
+   {
+    "n": 3,
+    "sentence": "The boy ___ kicking a ball.",
+    "key": "is"
+   },
+   {
+    "n": 4,
+    "sentence": "They ___ running.",
+    "key": "are"
+   },
+   {
+    "n": 5,
+    "sentence": "What ___ you wearing?",
+    "key": "are"
+   },
+   {
+    "n": 6,
+    "sentence": "He ___ wearing a blue shirt.",
+    "key": "is"
+   },
+   {
+    "n": 7,
+    "sentence": "What ___ she doing?",
+    "key": "is"
+   },
+   {
+    "n": 8,
+    "sentence": "We ___ wearing green hats.",
+    "key": "are"
+   },
+   {
+    "n": 9,
+    "sentence": "The girl ___ cutting paper.",
+    "key": "is"
+   },
+   {
+    "n": 10,
+    "sentence": "What ___ they doing?",
+    "key": "are"
+   }
+  ]
+ },
+ "ex9": {
+  "title": "On the farm",
+  "passage": [
+   "My name is Ben.",
+   "I am on a farm with my sister, Lucy.",
+   "I am wearing trousers, a shirt and boots.",
+   "Lucy is wearing a pretty dress and a hat.",
+   "There are cows, sheep, hens and goats on the farm.",
+   "I feed the lambs.",
+   "Lucy feeds the hens.",
+   "There is a red tractor next to a tree.",
+   "Oh no!",
+   "The tractor is stuck in the mud!"
+  ],
+  "items": [
+   {
+    "n": 1,
+    "sentence": "Ben is on a farm.",
+    "key": "Yes",
+    "evidence": 1
+   },
+   {
+    "n": 2,
+    "sentence": "Ben is wearing shorts.",
+    "key": "No",
+    "evidence": 2
+   },
+   {
+    "n": 3,
+    "sentence": "Lucy is wearing a pretty dress.",
+    "key": "Yes",
+    "evidence": 3
+   },
+   {
+    "n": 4,
+    "sentence": "Ben feeds the hens.",
+    "key": "No",
+    "evidence": 6
+   },
+   {
+    "n": 5,
+    "sentence": "The tractor is next to a tree.",
+    "key": "Yes",
+    "evidence": 7
+   },
+   {
+    "n": 6,
+    "sentence": "The tractor is stuck in the mud.",
+    "key": "Yes",
+    "evidence": 9
+   }
+  ]
+ }
+}

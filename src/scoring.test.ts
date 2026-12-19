@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest'
 import { discoveryGarden as c, mockTest1, mockTest2, scienceMiniTest } from './content/index.ts'
 import { keyAnswers } from './content/check.ts'
-import type { Content, GroupAnswer, SpellGroup } from './content/types.ts'
+import type { ChoiceGroup, Content, GroupAnswer, SpellGroup } from './content/types.ts'
 import { applyAction, createDraft, type Action } from './session.ts'
-import { joinTiles, practiceScore, score } from './scoring.ts'
+import { joinTiles, pickMany, practiceScore, score } from './scoring.ts'
 
 const tiles = (w: string) => ({ 'M2-RW2-02': [...w].map((l) => `tile-${l}`) })
 const allRight: Record<string, GroupAnswer> = {
@@ -132,6 +132,29 @@ describe('scoring the practice tests', () => {
     const k = (keyAnswers(mockTest1)['M1.R6'] as Record<string, string>)
     const s = score(mockTest1, { 'M1.R6': { ...k, 'M1.R6.04': k['M1.R6.05'], 'M1.R6.05': k['M1.R6.04'] } }).groups['M1.R6']
     expect(s).toEqual(['correct', 'correct', 'correct', 'wrong', 'wrong'])
+  })
+})
+
+describe('scoring pick many (QA07)', () => {
+  const options = ['radio', 'handbell', 'mobile phone', 'drum']
+  const g: ChoiceGroup = {
+    id: 'g:S2C-01', type: 'choice', subject: 'science', section: 'Make a sound', title: 'Make a sound', instruction: 'Tap all the right ones.',
+    source: { doc: 'S', where: 'U2B/p7', question: '2' }, options, multi: true,
+    items: [{ id: 'S2C-01', source: { doc: 'S', where: 'U2B/p7', question: '2' }, key: 'radio + mobile phone' }],
+  }
+  const content: Content = { testId: 'practice-S2C-r1', title: 'Make a sound', contentVersion: 'practice-1', groups: [g] }
+  const status = (picked: string[]) => score(content, { [g.id]: { 'S2C-01': pickMany(options, picked) } }).groups[g.id][0]
+
+  it('saves one set as one string, whatever the tap order', () => {
+    expect(pickMany(options, ['radio', 'mobile phone'])).toBe('radio + mobile phone')
+    expect(pickMany(options, ['mobile phone', 'radio'])).toBe('radio + mobile phone')
+  })
+  it('is right with exactly the key set, wrong with one missing or one extra, blank with none', () => {
+    expect(status(['mobile phone', 'radio'])).toBe('correct')
+    expect(status(['radio'])).toBe('wrong')
+    expect(status(['radio', 'mobile phone', 'drum'])).toBe('wrong')
+    expect(status([])).toBe('blank')
+    expect(score(content, {}).groups[g.id]).toEqual(['blank'])
   })
 })
 

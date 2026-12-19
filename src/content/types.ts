@@ -2,7 +2,7 @@
 export type Point = [x: number, y: number]
 
 export interface Source {
-  doc: 'M1' | 'M2' | 'P' | 'S'
+  doc: 'M1' | 'M2' | 'E' | 'P' | 'S'
   where: string
   question?: string
 }
@@ -87,6 +87,10 @@ export interface ChoiceGroup extends GroupBase {
   unique?: boolean
   /** The printed example as text: 'What’s your name? → D. My name’s Lucy.' */
   example?: string
+  /** Pick many: the key and the answer are the picked options in option order, joined by ' + '. */
+  multi?: true
+  /** A reading text shared by the group, one sentence per entry (E9). */
+  passage?: string[]
   items: ChoiceItem[]
 }
 
@@ -148,3 +152,58 @@ export type MapAnswer = Record<string, string>
 /** item id -> tile ids in slot order */
 export type SpellAnswer = Record<string, string[]>
 export type GroupAnswer = MapAnswer | SpellAnswer
+
+/** Practice Garden. A closed card is one scored group with one item: group.id = 'g:' + card id, item.id = card id. */
+export interface ClosedCard {
+  id: string
+  source: Source
+  kind: 'closed'
+  /** Ids of the bank entries the card is built from. */
+  bank: string[]
+  group: ChoiceGroup | SpellGroup | WriteGroup
+  /** Shown after the first wrong try. */
+  hint: string
+  /** Shown when the card is done. */
+  explain: string
+}
+
+/** A speaking card: never scored, the child or a parent rates it. */
+export interface OralCard {
+  id: string
+  source: Source
+  kind: 'oral'
+  /** Ids of the bank entries the card is built from. */
+  bank: string[]
+  prompt: string
+  image?: string | string[]
+  captions?: string[]
+  /** Big text shown instead of (or with) a picture: a number, a letter, a word. */
+  big?: string
+  /** CSS colour of the colour card. */
+  swatch?: string
+  /** The model answer, or what to listen for (joined by ' · '). */
+  example: string
+  ipa?: string
+  tip?: string
+  starters?: string[]
+  /** What the adult listens for. */
+  criterion: string
+}
+
+export type PracticeCard = ClosedCard | OralCard
+
+export interface Lesson {
+  id: string
+  area: 'speaking' | 'english' | 'science'
+  topic: string
+  title: string
+  instruction: string
+  cards: PracticeCard[]
+}
+
+/** One round of a lesson, as content: groups are the closed cards in order, cards are all cards. */
+export interface PracticeRound extends Content {
+  lessonId: string
+  round: number
+  cards: PracticeCard[]
+}

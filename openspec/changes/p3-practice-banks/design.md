@@ -197,6 +197,33 @@ Thay thế: chép gợi ý từng câu của nguyên mẫu ("Think about how it 
 
 Khuyến nghị: **giữ chính sách hiện tại** (công khai tại junior-elearning.thanhvu.work, `noindex` + `robots.txt`, chỉ đóng gói tệp app dùng). Phase 3 thêm ≈ 343 tranh cắt từ ba tài liệu ôn tập, khóa bài luyện E trang 5–8 và S trang 2–16, IPA; không thêm âm thanh. Cùng loại nội dung phụ huynh đã chấp nhận ở Phase 1–2 (tranh, khóa đề). Bảo vệ: test tệp thừa, không lưu nghĩa tiếng Việt, xem từng tranh để chắc không có logo trường hay chữ tiếng Việt (task 2.2). Phương án mạnh hơn nếu phụ huynh đổi ý: basic auth ở nginx-proxy-manager. Phụ huynh review cùng change.
 
+### D12. Quyết định khi làm (apply)
+
+- Script ghi **339** tệp, không phải 343: 23 bản trùng byte nội bộ (thêm e102 == e34), và b15/b24/b28 không thẻ nào dùng nên không ghi.
+- Tên tệp lấy theo thẻ đầu tiên trong nguyên mẫu dùng tranh đó; các bộ mượn tranh (P4, P4R, P5B, EA, EU) xếp sau cùng để không chiếm tên. Thẻ nhiều tranh thêm hậu tố `-1`/`-2`.
+- Mỗi thẻ ghi mục ngân hàng mình dùng qua trường `bank: string[]`; `checkPractice` dựa vào đó để báo mục thiếu thẻ.
+- Chữ ký: `checkPractice(lessons, rounds, fileExists, { ids, pictureWords })`.
+- Chỗ trống của nguồn: `___` trong đề, `…` trong câu mẫu.
+- Mẫu câu E: bỏ khoảng trắng trước `?`, bỏ dấu ngoặc; giữ nguyên "Yes, I can / No, I can’t".
+- Dùng dấu nháy cong (’) ở mọi nơi.
+- P4 đánh số theo thứ tự trong tài liệu ("What are these?" là P4-02); dòng 1 và dòng 15 tách làm hai thẻ.
+- "What are these?" không có tranh, vì tranh ếch chỉ có một con.
+- S2D-07 dùng mẫu listen-for (định nghĩa loud/quiet), không dùng qa, vì nguồn không có câu trả lời mẫu.
+- S2E-05: phương án là "closer" (khóa §6.1) và "far away" (lấy từ Remember), vì nguồn không in phương án.
+- S1E-03 dùng tranh b17, vì b15 lộ đáp án.
+- S3C-06 dùng tranh b7, giống docx.
+- S2E-05 và S3F-07 không có tranh, vì nguồn không có tranh ở đó.
+- Tiêu đề nhóm EU là "Phonics".
+- Bằng chứng E9 là chỉ số câu trong đoạn, đếm từ 0.
+- pointTo tách thành ba vế.
+- P4R-01 nối hai dòng của nguồn.
+- Kiểm tra "tranh có chữ trên thẻ" (`pictureWords`) áp cho mọi thẻ nói.
+- Đề S1D là "Box n"; đề S3D là "{row} row, picture n".
+- Phương án E6 giữ chữ cái đầu ("F. …").
+- Nhóm E1 là "things for our feet".
+- `pickMany` (trong `scoring.ts`) chuẩn hóa câu chọn nhiều theo thứ tự phương án, nối bằng " + "; checkContent bắt khóa chọn nhiều phải từ hai phương án trở lên và theo đúng thứ tự.
+- Giới hạn thẻ chữ của spell nâng từ 7 lên 10 (trousers, glasses).
+
 ## Risks / Trade-offs
 
 - [IPA chép từ ảnh PDF có thể sai ký tự] → chép ở 150–200 dpi, test kiểm mỗi IPA bắt đầu và kết thúc bằng `/`; đối chiếu bằng mắt là việc thủ công không chặn. IPA không dùng để chấm.

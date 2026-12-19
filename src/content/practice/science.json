@@ -1,0 +1,1299 @@
+{
+ "remember": [
+  {
+   "id": "U1A-living",
+   "word": "living / alive",
+   "meaning": "Something that is alive.",
+   "where": "U1A/p2"
+  },
+  {
+   "id": "U1A-non-living",
+   "word": "non-living",
+   "meaning": "Something that is not alive.",
+   "where": "U1A/p2"
+  },
+  {
+   "id": "U1A-animal",
+   "word": "animal",
+   "meaning": "A living thing, like a fish.",
+   "where": "U1A/p2"
+  },
+  {
+   "id": "U1A-plant",
+   "word": "plant",
+   "meaning": "A living thing, like a tree.",
+   "where": "U1A/p2"
+  },
+  {
+   "id": "U1A-grow",
+   "word": "grow",
+   "meaning": "Get bigger.",
+   "where": "U1A/p2"
+  },
+  {
+   "id": "U1C-roots",
+   "word": "roots",
+   "meaning": "Take in water from the soil.",
+   "where": "U1C/p4"
+  },
+  {
+   "id": "U1C-stem",
+   "word": "stem",
+   "meaning": "Holds the plant up.",
+   "where": "U1C/p4"
+  },
+  {
+   "id": "U1C-leaf",
+   "word": "leaf",
+   "meaning": "Makes food for the plant.",
+   "where": "U1C/p4"
+  },
+  {
+   "id": "U1C-flower",
+   "word": "flower",
+   "meaning": "Helps make seeds.",
+   "where": "U1C/p4"
+  },
+  {
+   "id": "U1D-light",
+   "word": "light",
+   "meaning": "Light helps plants make food.",
+   "where": "U1D/p5"
+  },
+  {
+   "id": "U1D-water",
+   "word": "water",
+   "meaning": "Roots take in water.",
+   "where": "U1D/p5"
+  },
+  {
+   "id": "U2A-sound",
+   "word": "sound",
+   "meaning": "Something we can hear.",
+   "where": "U2A/p6"
+  },
+  {
+   "id": "U2A-sound-source",
+   "word": "sound source",
+   "meaning": "Something that makes a sound.",
+   "where": "U2A/p6"
+  },
+  {
+   "id": "U2A-hear",
+   "word": "hear",
+   "meaning": "Use your ears to hear.",
+   "where": "U2A/p6"
+  },
+  {
+   "id": "U2A-loud",
+   "word": "loud",
+   "meaning": "A strong sound.",
+   "where": "U2A/p6"
+  },
+  {
+   "id": "U2A-quiet",
+   "word": "quiet",
+   "meaning": "A soft sound.",
+   "where": "U2A/p6"
+  },
+  {
+   "id": "U2A-near",
+   "word": "near",
+   "meaning": "Close.",
+   "where": "U2A/p6"
+  },
+  {
+   "id": "U2A-far-away",
+   "word": "far away",
+   "meaning": "Not close.",
+   "where": "U2A/p6"
+  },
+  {
+   "id": "U3A-wood",
+   "word": "wood",
+   "meaning": "A wooden block.",
+   "where": "U3A/p10"
+  },
+  {
+   "id": "U3A-plastic",
+   "word": "plastic",
+   "meaning": "A plastic bottle.",
+   "where": "U3A/p10"
+  },
+  {
+   "id": "U3A-metal",
+   "word": "metal",
+   "meaning": "A metal spoon.",
+   "where": "U3A/p10"
+  },
+  {
+   "id": "U3A-paper",
+   "word": "paper",
+   "meaning": "A sheet of paper.",
+   "where": "U3A/p10"
+  },
+  {
+   "id": "U3A-glass",
+   "word": "glass",
+   "meaning": "A glass cup.",
+   "where": "U3A/p10"
+  },
+  {
+   "id": "U3A-fabric",
+   "word": "fabric",
+   "meaning": "A cloth.",
+   "where": "U3A/p10"
+  },
+  {
+   "id": "U3A-rubber",
+   "word": "rubber",
+   "meaning": "A rubber ball.",
+   "where": "U3A/p10"
+  },
+  {
+   "id": "U3A-stone",
+   "word": "stone / rock",
+   "meaning": "A rock.",
+   "where": "U3A/p10"
+  },
+  {
+   "id": "U3C-hard",
+   "word": "hard",
+   "meaning": "Not easy to press. (rock)",
+   "where": "U3C/p12"
+  },
+  {
+   "id": "U3C-soft",
+   "word": "soft",
+   "meaning": "Easy to press. (cotton)",
+   "where": "U3C/p12"
+  },
+  {
+   "id": "U3C-rough",
+   "word": "rough",
+   "meaning": "Bumpy to touch. (rough cloth)",
+   "where": "U3C/p12"
+  },
+  {
+   "id": "U3C-smooth",
+   "word": "smooth",
+   "meaning": "Even, not bumpy. (smooth cloth)",
+   "where": "U3C/p12"
+  },
+  {
+   "id": "U3C-shiny",
+   "word": "shiny",
+   "meaning": "Reflects light. (spoon)",
+   "where": "U3C/p12"
+  },
+  {
+   "id": "U3C-dull",
+   "word": "dull",
+   "meaning": "Not shiny. (paper)",
+   "where": "U3C/p12"
+  },
+  {
+   "id": "U3D-flexible",
+   "word": "flexible",
+   "meaning": "Can bend.",
+   "where": "U3D/p13"
+  },
+  {
+   "id": "U3D-rigid",
+   "word": "rigid",
+   "meaning": "Does not bend easily.",
+   "where": "U3D/p13"
+  },
+  {
+   "id": "U3D-strong",
+   "word": "strong",
+   "meaning": "Hard to break.",
+   "where": "U3D/p13"
+  },
+  {
+   "id": "U3D-weak",
+   "word": "weak",
+   "meaning": "Easy to break.",
+   "where": "U3D/p13"
+  },
+  {
+   "id": "U3D-transparent",
+   "word": "transparent",
+   "meaning": "You can see through it.",
+   "where": "U3D/p13"
+  },
+  {
+   "id": "U3D-waterproof",
+   "word": "waterproof",
+   "meaning": "Keeps water out.",
+   "where": "U3D/p13"
+  },
+  {
+   "id": "U3D-absorbent",
+   "word": "absorbent",
+   "meaning": "Soaks up water.",
+   "where": "U3D/p13"
+  },
+  {
+   "id": "U3F-bend",
+   "word": "bend",
+   "meaning": "Make a curve.",
+   "where": "U3F/p15"
+  },
+  {
+   "id": "U3F-twist",
+   "word": "twist",
+   "meaning": "Turn the ends in different ways.",
+   "where": "U3F/p15"
+  },
+  {
+   "id": "U3F-stretch",
+   "word": "stretch",
+   "meaning": "Pull to make longer.",
+   "where": "U3F/p15"
+  },
+  {
+   "id": "U3F-compress",
+   "word": "compress",
+   "meaning": "Push to make smaller.",
+   "where": "U3F/p15"
+  },
+  {
+   "id": "U3F-elastic",
+   "word": "elastic",
+   "meaning": "Stretches, then goes back to its old shape.",
+   "where": "U3F/p15"
+  },
+  {
+   "id": "U3G-litter",
+   "word": "litter",
+   "meaning": "Waste left in the wrong place.",
+   "where": "U3G/p16"
+  },
+  {
+   "id": "U3G-reuse",
+   "word": "reuse",
+   "meaning": "Use something again.",
+   "where": "U3G/p16"
+  },
+  {
+   "id": "U3G-recycle",
+   "word": "recycle",
+   "meaning": "Make old materials into something new.",
+   "where": "U3G/p16"
+  }
+ ],
+ "facts": [
+  {
+   "id": "U1A",
+   "text": "Living things are alive. Non-living things are not alive.",
+   "where": "U1A/p2"
+  },
+  {
+   "id": "U1D",
+   "text": "Plants need light and water to grow well.",
+   "where": "U1D/p5"
+  },
+  {
+   "id": "U2A",
+   "text": "We hear sounds with our ears.",
+   "where": "U2A/p6"
+  },
+  {
+   "id": "U2C",
+   "text": "Very loud sounds can hurt our ears.",
+   "where": "U2C/p8"
+  },
+  {
+   "id": "U2D",
+   "text": "The same sound is usually louder near its source and quieter far away.",
+   "where": "U2D/p9"
+  },
+  {
+   "id": "U3A",
+   "text": "A material is what something is made of.",
+   "where": "U3A/p10"
+  },
+  {
+   "id": "U3C",
+   "text": "A property tells us what a material is like.",
+   "where": "U3C/p12"
+  }
+ ],
+ "say": [
+  {
+   "id": "S1A-SAY",
+   "text": "Look around you. Say: “This is alive.” “This is not alive.”",
+   "where": "U1A/p2"
+  },
+  {
+   "id": "S2C-SAY",
+   "text": "Say: “I can hear a sound.”",
+   "where": "U2A/p6"
+  },
+  {
+   "id": "S3B-SAY",
+   "text": "Say: “It is made of ___.”",
+   "where": "U3A/p10"
+  },
+  {
+   "id": "S3C-SAY",
+   "text": "Say: “It is hard.” “It is smooth.”",
+   "where": "U3C/p12"
+  }
+ ],
+ "exercises": {
+  "S1B": {
+   "where": "U1B/p3",
+   "question": "1",
+   "title": "Tick Living or Non-living.",
+   "mode": "fact",
+   "fact": "U1A",
+   "options": [
+    "Living",
+    "Non-living"
+   ],
+   "items": [
+    {
+     "n": 1,
+     "image": "/content/practice/s1b-01.jpg",
+     "key": "Living",
+     "ref": "U1A-living"
+    },
+    {
+     "n": 2,
+     "image": "/content/practice/s1b-02.jpg",
+     "key": "Non-living",
+     "ref": "U1A-non-living"
+    },
+    {
+     "n": 3,
+     "image": "/content/practice/s1b-03.jpg",
+     "key": "Living",
+     "ref": "U1A-living"
+    },
+    {
+     "n": 4,
+     "image": "/content/practice/s1b-04.jpg",
+     "key": "Non-living",
+     "ref": "U1A-non-living"
+    },
+    {
+     "n": 5,
+     "image": "/content/practice/s1b-05.jpg",
+     "key": "Living",
+     "ref": "U1A-living"
+    },
+    {
+     "n": 6,
+     "image": "/content/practice/s1b-06.jpg",
+     "key": "Non-living",
+     "ref": "U1A-non-living"
+    }
+   ]
+  },
+  "S1C": {
+   "where": "U1B/p3",
+   "question": "2",
+   "title": "Write A for animal or P for plant.",
+   "mode": "meaning",
+   "options": [
+    "A · Animal",
+    "P · Plant"
+   ],
+   "items": [
+    {
+     "n": 1,
+     "image": "/content/practice/s1c-01.jpg",
+     "key": "A · Animal",
+     "ref": "U1A-animal"
+    },
+    {
+     "n": 2,
+     "image": "/content/practice/s1c-02.jpg",
+     "key": "P · Plant",
+     "ref": "U1A-plant"
+    },
+    {
+     "n": 3,
+     "image": "/content/practice/s1c-03.jpg",
+     "key": "A · Animal",
+     "ref": "U1A-animal"
+    },
+    {
+     "n": 4,
+     "image": "/content/practice/s1c-04.jpg",
+     "key": "P · Plant",
+     "ref": "U1A-plant"
+    },
+    {
+     "n": 5,
+     "image": "/content/practice/s1b-05.jpg",
+     "key": "A · Animal",
+     "ref": "U1A-animal"
+    },
+    {
+     "n": 6,
+     "image": "/content/practice/s1b-03.jpg",
+     "key": "P · Plant",
+     "ref": "U1A-plant"
+    }
+   ]
+  },
+  "S1D": {
+   "where": "U1C/p4",
+   "question": "1",
+   "title": "Label this plant.",
+   "mode": "meaning",
+   "options": [
+    "roots",
+    "flower",
+    "leaf",
+    "stem"
+   ],
+   "items": [
+    {
+     "n": 1,
+     "image": "/content/practice/s1d-01.png",
+     "key": "flower",
+     "ref": "U1C-flower"
+    },
+    {
+     "n": 2,
+     "image": "/content/practice/s1d-01.png",
+     "key": "leaf",
+     "ref": "U1C-leaf"
+    },
+    {
+     "n": 3,
+     "image": "/content/practice/s1d-01.png",
+     "key": "stem",
+     "ref": "U1C-stem"
+    },
+    {
+     "n": 4,
+     "image": "/content/practice/s1d-01.png",
+     "key": "roots",
+     "ref": "U1C-roots"
+    }
+   ]
+  },
+  "S1E": {
+   "where": "U1D/p5",
+   "title": "What do plants need?",
+   "mode": "fact",
+   "fact": "U1D",
+   "items": [
+    {
+     "n": 1,
+     "prompt": "The plant under the box needs:",
+     "image": "/content/practice/s1e-01.jpg",
+     "options": [
+      "light",
+      "water"
+     ],
+     "key": "light",
+     "ref": "U1D-light",
+     "question": "1"
+    },
+    {
+     "n": 2,
+     "prompt": "Which plant looks healthy?",
+     "image": "/content/practice/s1e-02.jpg",
+     "options": [
+      "left",
+      "middle",
+      "right"
+     ],
+     "key": "middle",
+     "question": "2"
+    },
+    {
+     "n": 3,
+     "prompt": "Give a dry plant:",
+     "image": "/content/practice/s1e-02.jpg",
+     "options": [
+      "water",
+      "a toy"
+     ],
+     "key": "water",
+     "ref": "U1D-water",
+     "question": "2"
+    }
+   ]
+  },
+  "S2B": {
+   "where": "U2B/p7",
+   "question": "1",
+   "title": "Can it usually make a sound? Tick Yes or No.",
+   "mode": "ask",
+   "ask": "Can it usually make a sound?",
+   "ref": "U2A-sound-source",
+   "options": [
+    "Yes",
+    "No"
+   ],
+   "items": [
+    {
+     "n": 1,
+     "prompt": "bell",
+     "image": "/content/practice/s2b-01.jpg",
+     "key": "Yes"
+    },
+    {
+     "n": 2,
+     "prompt": "chair",
+     "image": "/content/practice/s2b-02.jpg",
+     "key": "No"
+    },
+    {
+     "n": 3,
+     "prompt": "radio",
+     "image": "/content/practice/s2b-03.jpg",
+     "key": "Yes"
+    },
+    {
+     "n": 4,
+     "prompt": "sun",
+     "image": "/content/practice/s1b-02.jpg",
+     "key": "No"
+    },
+    {
+     "n": 5,
+     "prompt": "piano",
+     "image": "/content/practice/s2b-05.jpg",
+     "key": "Yes"
+    },
+    {
+     "n": 6,
+     "prompt": "notebook",
+     "image": "/content/practice/s2b-06.jpg",
+     "key": "No"
+    },
+    {
+     "n": 7,
+     "prompt": "phone",
+     "image": "/content/practice/s2b-07.jpg",
+     "key": "Yes"
+    },
+    {
+     "n": 8,
+     "prompt": "rock",
+     "image": "/content/practice/s1b-04.jpg",
+     "key": "No"
+    },
+    {
+     "n": 9,
+     "prompt": "cat",
+     "image": "/content/practice/s1b-01.jpg",
+     "key": "Yes"
+    }
+   ]
+  },
+  "S2C": {
+   "where": "U2B/p7",
+   "question": "2",
+   "title": "Circle the things that use electricity to make sound.",
+   "mode": "ask",
+   "ask": "Circle the things that use electricity to make sound.",
+   "multi": true,
+   "options": [
+    "radio",
+    "handbell",
+    "mobile phone",
+    "drum"
+   ],
+   "items": [
+    {
+     "n": 1,
+     "key": "radio + mobile phone"
+    }
+   ]
+  },
+  "S2D": {
+   "where": "U2C/p8",
+   "question": "1",
+   "title": "Circle the usual sound.",
+   "mode": "meaning",
+   "options": [
+    "loud",
+    "quiet"
+   ],
+   "items": [
+    {
+     "n": 1,
+     "prompt": "Thunder",
+     "key": "loud",
+     "ref": "U2A-loud"
+    },
+    {
+     "n": 2,
+     "prompt": "A whisper",
+     "key": "quiet",
+     "ref": "U2A-quiet"
+    },
+    {
+     "n": 3,
+     "prompt": "A loud alarm",
+     "key": "loud",
+     "ref": "U2A-loud"
+    },
+    {
+     "n": 4,
+     "prompt": "Soft footsteps",
+     "key": "quiet",
+     "ref": "U2A-quiet"
+    },
+    {
+     "n": 5,
+     "prompt": "A big drum played loudly",
+     "key": "loud",
+     "ref": "U2A-loud"
+    },
+    {
+     "n": 6,
+     "prompt": "A quiet ticking clock",
+     "key": "quiet",
+     "ref": "U2A-quiet"
+    }
+   ]
+  },
+  "S2E": {
+   "where": "U2D/p9",
+   "title": "Sound moves",
+   "mode": "fact",
+   "fact": "U2D",
+   "items": [
+    {
+     "n": 1,
+     "prompt": "Near the drum:",
+     "image": "/content/practice/s2e-01.jpg",
+     "options": [
+      "louder",
+      "quieter"
+     ],
+     "key": "louder",
+     "question": "1a"
+    },
+    {
+     "n": 2,
+     "prompt": "Far from the drum:",
+     "image": "/content/practice/s2e-01.jpg",
+     "options": [
+      "louder",
+      "quieter"
+     ],
+     "key": "quieter",
+     "question": "1b"
+    },
+    {
+     "n": 3,
+     "prompt": "Very loud sounds can hurt our:",
+     "image": "/content/practice/s2e-03.jpg",
+     "options": [
+      "ears",
+      "feet"
+     ],
+     "key": "ears",
+     "fact": "U2C",
+     "question": "2"
+    },
+    {
+     "n": 4,
+     "prompt": "To be safe:",
+     "image": "/content/practice/s2e-03.jpg",
+     "options": [
+      "turn it down",
+      "turn it up very loud"
+     ],
+     "key": "turn it down",
+     "fact": "U2C",
+     "question": "2"
+    },
+    {
+     "n": 5,
+     "prompt": "Ben cannot hear the radio. What can he do? He can move ___ to the radio.",
+     "options": [
+      "closer",
+      "far away"
+     ],
+     "key": "closer",
+     "question": "3"
+    }
+   ]
+  },
+  "S3B": {
+   "where": "U3B/p11",
+   "question": "1",
+   "title": "Write the material under each picture.",
+   "mode": "fact",
+   "fact": "U3A",
+   "options": [
+    "wood",
+    "plastic",
+    "metal",
+    "paper",
+    "glass",
+    "fabric",
+    "rubber",
+    "stone"
+   ],
+   "items": [
+    {
+     "n": 1,
+     "prompt": "spoon",
+     "image": "/content/practice/s3b-01.jpg",
+     "key": "metal",
+     "ref": "U3A-metal"
+    },
+    {
+     "n": 2,
+     "prompt": "door",
+     "image": "/content/practice/s3b-02.jpg",
+     "key": "wood",
+     "ref": "U3A-wood"
+    },
+    {
+     "n": 3,
+     "prompt": "bottle",
+     "image": "/content/practice/s3b-03.jpg",
+     "key": "plastic",
+     "ref": "U3A-plastic"
+    },
+    {
+     "n": 4,
+     "prompt": "notebook",
+     "image": "/content/practice/s2b-06.jpg",
+     "key": "paper",
+     "ref": "U3A-paper"
+    },
+    {
+     "n": 5,
+     "prompt": "cup",
+     "image": "/content/practice/s3b-05.jpg",
+     "key": "glass",
+     "ref": "U3A-glass"
+    },
+    {
+     "n": 6,
+     "prompt": "clothes",
+     "image": "/content/practice/s3b-06.jpg",
+     "key": "fabric",
+     "ref": "U3A-fabric"
+    },
+    {
+     "n": 7,
+     "prompt": "band",
+     "image": "/content/practice/s3b-07.jpg",
+     "key": "rubber",
+     "ref": "U3A-rubber"
+    },
+    {
+     "n": 8,
+     "prompt": "rock",
+     "image": "/content/practice/s3b-08.jpg",
+     "key": "stone",
+     "ref": "U3A-stone"
+    }
+   ]
+  },
+  "S3C": {
+   "where": "U3C/p12",
+   "title": "Properties — look and feel",
+   "mode": "fact",
+   "fact": "U3C",
+   "items": [
+    {
+     "n": 1,
+     "prompt": "Cotton",
+     "image": "/content/practice/s3c-01.jpg",
+     "options": [
+      "hard",
+      "soft"
+     ],
+     "key": "soft",
+     "ref": "U3C-soft",
+     "where": "U3C/p12",
+     "question": "a"
+    },
+    {
+     "n": 2,
+     "prompt": "Cloth at top right",
+     "image": "/content/practice/s3c-01.jpg",
+     "options": [
+      "rough",
+      "smooth"
+     ],
+     "key": "rough",
+     "ref": "U3C-rough",
+     "where": "U3C/p12",
+     "question": "b"
+    },
+    {
+     "n": 3,
+     "prompt": "Metal spoon",
+     "image": "/content/practice/s3c-01.jpg",
+     "options": [
+      "shiny",
+      "dull"
+     ],
+     "key": "shiny",
+     "ref": "U3C-shiny",
+     "where": "U3C/p12",
+     "question": "c"
+    },
+    {
+     "n": 4,
+     "prompt": "clear glass",
+     "image": "/content/practice/s3c-04.jpg",
+     "options": [
+      "transparent",
+      "dull"
+     ],
+     "key": "transparent",
+     "ref": "U3D-transparent",
+     "where": "U3D/p13",
+     "question": "1.1"
+    },
+    {
+     "n": 5,
+     "prompt": "band",
+     "image": "/content/practice/s3b-07.jpg",
+     "options": [
+      "flexible",
+      "transparent"
+     ],
+     "key": "flexible",
+     "ref": "U3D-flexible",
+     "where": "U3D/p13",
+     "question": "1.2"
+    },
+    {
+     "n": 6,
+     "prompt": "rock",
+     "image": "/content/practice/s1b-04.jpg",
+     "options": [
+      "hard",
+      "soft"
+     ],
+     "key": "hard",
+     "ref": "U3C-hard",
+     "where": "U3D/p13",
+     "question": "1.3"
+    }
+   ]
+  },
+  "S3D": {
+   "where": "U3E/p14",
+   "question": "1",
+   "title": "Sort these things by material.",
+   "mode": "fact",
+   "fact": "U3A",
+   "options": [
+    "Wood",
+    "Plastic",
+    "Metal",
+    "Paper / cardboard"
+   ],
+   "items": [
+    {
+     "n": 1,
+     "row": "Top",
+     "col": 1,
+     "image": "/content/practice/s3d-01.jpg",
+     "key": "Wood",
+     "ref": "U3A-wood"
+    },
+    {
+     "n": 2,
+     "row": "Top",
+     "col": 2,
+     "image": "/content/practice/s3d-01.jpg",
+     "key": "Wood",
+     "ref": "U3A-wood"
+    },
+    {
+     "n": 3,
+     "row": "Top",
+     "col": 3,
+     "image": "/content/practice/s3d-01.jpg",
+     "key": "Plastic",
+     "ref": "U3A-plastic"
+    },
+    {
+     "n": 4,
+     "row": "Top",
+     "col": 4,
+     "image": "/content/practice/s3d-01.jpg",
+     "key": "Plastic",
+     "ref": "U3A-plastic"
+    },
+    {
+     "n": 5,
+     "row": "Bottom",
+     "col": 1,
+     "image": "/content/practice/s3d-01.jpg",
+     "key": "Metal",
+     "ref": "U3A-metal"
+    },
+    {
+     "n": 6,
+     "row": "Bottom",
+     "col": 2,
+     "image": "/content/practice/s3d-01.jpg",
+     "key": "Metal",
+     "ref": "U3A-metal"
+    },
+    {
+     "n": 7,
+     "row": "Bottom",
+     "col": 3,
+     "image": "/content/practice/s3d-01.jpg",
+     "key": "Paper / cardboard",
+     "ref": "U3A-paper"
+    },
+    {
+     "n": 8,
+     "row": "Bottom",
+     "col": 4,
+     "image": "/content/practice/s3d-01.jpg",
+     "key": "Paper / cardboard",
+     "ref": "U3A-paper"
+    }
+   ]
+  },
+  "S3E": {
+   "where": "U3E/p14",
+   "title": "Sort and test materials",
+   "mode": "meaning",
+   "items": [
+    {
+     "n": 1,
+     "prompt": "Umbrella:",
+     "image": "/content/practice/s3e-01.jpg",
+     "options": [
+      "waterproof",
+      "absorbent"
+     ],
+     "key": "waterproof",
+     "ref": "U3D-waterproof",
+     "question": "2"
+    },
+    {
+     "n": 2,
+     "prompt": "Sponge:",
+     "image": "/content/practice/s3e-01.jpg",
+     "options": [
+      "waterproof",
+      "absorbent"
+     ],
+     "key": "absorbent",
+     "ref": "U3D-absorbent",
+     "question": "2"
+    },
+    {
+     "n": 3,
+     "prompt": "How can you test if a ruler is flexible?",
+     "options": [
+      "bend it gently",
+      "smell it"
+     ],
+     "key": "bend it gently",
+     "ref": "U3D-flexible",
+     "question": "3"
+    }
+   ]
+  },
+  "S3F": {
+   "where": "U3F/p15",
+   "title": "Changing shapes",
+   "mode": "meaning",
+   "items": [
+    {
+     "n": 1,
+     "prompt": "Pull a rubber band:",
+     "options": [
+      "stretch",
+      "twist"
+     ],
+     "key": "stretch",
+     "ref": "U3F-stretch",
+     "question": "1"
+    },
+    {
+     "n": 2,
+     "prompt": "Squash a sponge:",
+     "options": [
+      "bend",
+      "compress"
+     ],
+     "key": "compress",
+     "ref": "U3F-compress",
+     "question": "1"
+    },
+    {
+     "n": 3,
+     "prompt": "Turn a towel at both ends:",
+     "options": [
+      "twist",
+      "bend"
+     ],
+     "key": "twist",
+     "ref": "U3F-twist",
+     "question": "1"
+    },
+    {
+     "n": 4,
+     "prompt": "Make a straw curve:",
+     "options": [
+      "bend",
+      "stretch"
+     ],
+     "key": "bend",
+     "ref": "U3F-bend",
+     "question": "1"
+    },
+    {
+     "n": 5,
+     "image": "/content/practice/s3f-05.jpg",
+     "options": [
+      "bent",
+      "twisted"
+     ],
+     "key": "twisted",
+     "ref": "U3F-twist",
+     "question": "2a"
+    },
+    {
+     "n": 6,
+     "image": "/content/practice/s3f-06.jpg",
+     "options": [
+      "bent",
+      "twisted"
+     ],
+     "key": "bent",
+     "ref": "U3F-bend",
+     "question": "2b"
+    },
+    {
+     "n": 7,
+     "prompt": "Is a rubber band elastic?",
+     "options": [
+      "Yes",
+      "No"
+     ],
+     "key": "Yes",
+     "ref": "U3F-elastic",
+     "question": "3"
+    }
+   ]
+  },
+  "S3G": {
+   "where": "U3G/p16",
+   "question": "1",
+   "title": "Which group? Write the material.",
+   "mode": "fact",
+   "fact": "U3A",
+   "options": [
+    "glass",
+    "metal",
+    "paper",
+    "plastic"
+   ],
+   "items": [
+    {
+     "n": 1,
+     "prompt": "Glass bottle",
+     "key": "glass",
+     "ref": "U3A-glass"
+    },
+    {
+     "n": 2,
+     "prompt": "Metal can",
+     "key": "metal",
+     "ref": "U3A-metal"
+    },
+    {
+     "n": 3,
+     "prompt": "Newspaper",
+     "key": "paper",
+     "ref": "U3A-paper"
+    },
+    {
+     "n": 4,
+     "prompt": "Plastic bottle",
+     "key": "plastic",
+     "ref": "U3A-plastic"
+    }
+   ]
+  }
+ },
+ "examples": {
+  "S2D": [
+   {
+    "text": "drill",
+    "key": "Loud"
+   },
+   {
+    "text": "quiet reading",
+    "key": "Quiet"
+   }
+  ]
+ },
+ "talk": [
+  {
+   "id": "S2C-02",
+   "q": "Name a sound source in your classroom.",
+   "a": "I can hear …",
+   "where": "U2B/p7"
+  },
+  {
+   "id": "S2C-03",
+   "q": "How can we make sounds?",
+   "a": "Tap a desk. Shake a shaker. Blow into a whistle.",
+   "where": "U2A/p6"
+  },
+  {
+   "id": "S2D-07",
+   "q": "Draw one loud sound source and one quiet sound source.",
+   "refs": [
+    "U2A-loud",
+    "U2A-quiet"
+   ],
+   "where": "U2C/p8"
+  },
+  {
+   "id": "S3G-05",
+   "q": "What can you make from used things?",
+   "a": "I can reuse … to make …",
+   "image": "/content/practice/s3g-05.jpg",
+   "where": "U3G/p16"
+  }
+ ],
+ "parentCheck": [
+  {
+   "id": "PC1-01",
+   "q": "Name one living thing and one non-living thing.",
+   "refs": [
+    "U1A-living",
+    "U1A-non-living"
+   ]
+  },
+  {
+   "id": "PC1-02",
+   "q": "Name one animal and one plant.",
+   "refs": [
+    "U1A-animal",
+    "U1A-plant"
+   ]
+  },
+  {
+   "id": "PC1-03",
+   "q": "Name four plant parts.",
+   "refs": [
+    "U1C-roots",
+    "U1C-stem",
+    "U1C-leaf",
+    "U1C-flower"
+   ]
+  },
+  {
+   "id": "PC1-04",
+   "q": "What do plants need to grow well?",
+   "refs": [
+    "U1D"
+   ]
+  },
+  {
+   "id": "PC1-05",
+   "q": "Which part takes in water?",
+   "refs": [
+    "U1C-roots"
+   ]
+  },
+  {
+   "id": "PC2-01",
+   "q": "Name two sound sources.",
+   "refs": [
+    "U2A-sound-source"
+   ]
+  },
+  {
+   "id": "PC2-02",
+   "q": "Name a loud sound and a quiet sound.",
+   "refs": [
+    "U2A-loud",
+    "U2A-quiet"
+   ]
+  },
+  {
+   "id": "PC2-03",
+   "q": "What do we use to hear?",
+   "refs": [
+    "U2A-hear",
+    "U2A"
+   ]
+  },
+  {
+   "id": "PC2-04",
+   "q": "What happens to sound as you move far away?",
+   "refs": [
+    "U2D"
+   ]
+  },
+  {
+   "id": "PC2-05",
+   "q": "How can we protect our ears?",
+   "refs": [
+    "U2C",
+    "S2E-04"
+   ]
+  },
+  {
+   "id": "PC3-01",
+   "q": "Name four materials.",
+   "refs": [
+    "U3A-wood",
+    "U3A-plastic",
+    "U3A-metal",
+    "U3A-paper",
+    "U3A-glass",
+    "U3A-fabric",
+    "U3A-rubber",
+    "U3A-stone"
+   ]
+  },
+  {
+   "id": "PC3-02",
+   "q": "What is your T-shirt made of?",
+   "refs": [
+    "U3A-fabric"
+   ]
+  },
+  {
+   "id": "PC3-03",
+   "q": "Name something hard and something soft.",
+   "refs": [
+    "U3C-hard",
+    "U3C-soft"
+   ]
+  },
+  {
+   "id": "PC3-04",
+   "q": "Show bend, twist, stretch and compress.",
+   "refs": [
+    "U3F-bend",
+    "U3F-twist",
+    "U3F-stretch",
+    "U3F-compress"
+   ]
+  },
+  {
+   "id": "PC3-05",
+   "q": "What does reuse mean?",
+   "refs": [
+    "U3G-reuse"
+   ]
+  }
+ ]
+}

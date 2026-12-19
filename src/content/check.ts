@@ -1,10 +1,52 @@
-import type { Content, Group, GroupAnswer, SpellGroup, SpellItem, Spot } from './types.ts'
-import { blanks, joinTiles } from '../scoring.ts'
+import type { Content, Group, GroupAnswer, Lesson, PracticeRound, SpellGroup, SpellItem, Spot } from './types.ts'
+import { blanks, joinTiles, pickMany } from '../scoring.ts'
 
-/** Every file a content set uses: group pictures, item pictures, audio, sound check. */
-export function contentFiles(c: Content): string[] {
+/** Every file a content set uses: group pictures, item pictures, audio, sound check, and the pictures of a practice round's speaking cards. */
+export function contentFiles(c: Content | PracticeRound): string[] {
   const files = c.groups.flatMap((g) => [g.image?.src, g.audio?.src, ...g.items.map((it) => (it as { image?: string }).image)])
-  return [...files, c.soundCheck].filter((f): f is string => !!f)
+  const oral = 'cards' in c ? c.cards.flatMap((card) => (card.kind === 'oral' ? [card.image ?? []].flat() : [])) : []
+  return [...files, ...oral, c.soundCheck].filter((f): f is string => !!f)
+}
+
+/**
+ * Practice Garden checks on top of checkContent for every round (design D8): one id per card in the whole catalogue,
+ * hint and explanation on closed cards, example and criterion on speaking cards, pictures that show a bank word only on
+ * cards that say that word, printed examples never used as cards, and every bank entry used by some card.
+ */
+export function checkPractice(
+  lessons: Lesson[], rounds: PracticeRound[], fileExists: (src: string) => boolean,
+  bank: { ids: string[]; pictureWords: Record<string, string[]> },
+): string[] {
+  const errors = rounds.flatMap((r) => checkContent(r, fileExists))
+  const seen = new Set<string>()
+  const used = new Set<string>()
+  const known = new Set(bank.ids)
+  const says = (text: string, w: string) => new RegExp(`\\b${w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`, 'i').test(text)
+  for (const l of lessons) {
+    const printed = l.cards.flatMap((c) => (c.kind === 'closed' && c.group.example ? c.group.example.split(' · ').map((e) => e.split(' → ')[0]) : []))
+    for (const c of l.cards) {
+      if (seen.has(c.id)) errors.push(`${c.id}: duplicate card id`)
+      seen.add(c.id)
+      for (const b of c.bank) if (known.has(b)) used.add(b); else errors.push(`${c.id}: unknown bank entry "${b}"`)
+      if (c.kind === 'closed') {
+        if (!c.hint.trim()) errors.push(`${c.id}: missing hint`)
+        if (!c.explain.trim()) errors.push(`${c.id}: missing explanation`)
+        if (c.group.items.length !== 1 || c.group.items[0].id !== c.id || c.group.id !== `g:${c.id}`) errors.push(`${c.id}: a closed card is one group with one item`)
+        const prompt = (c.group.items[0] as { prompt?: string }).prompt
+        if (prompt && printed.includes(prompt)) errors.push(`${c.id}: the printed example must not be a card`)
+        continue
+      }
+      if (!c.example.trim()) errors.push(`${c.id}: missing example`)
+      if (!c.criterion.trim()) errors.push(`${c.id}: missing criterion`)
+      for (const src of [c.image ?? []].flat()) {
+        if (!fileExists(src)) errors.push(`${c.id}: missing file ${src}`)
+        const ws = bank.pictureWords[src]
+        if (ws && !ws.some((w) => says(`${c.prompt} ${c.example}`, w))) errors.push(`${c.id}: the picture shows "${ws.join(' / ')}" but the card does not say it`)
+      }
+    }
+  }
+  for (const id of bank.ids) if (!used.has(id)) errors.push(`bank entry "${id}" is not used by any card`)
+  return errors
 }
 
 /** Returns one message per problem; empty means the content can ship. */
@@ -91,7 +133,13 @@ function checkKey(g: Group, spot: (where: string, s: Spot) => void): string[] {
       for (const it of g.items) {
         const opts = it.options ?? g.options ?? []
         if (opts.length < 2 || new Set(opts).size !== opts.length) errors.push(`${it.id}: needs two or more different options`)
-        if (!opts.includes(it.key)) errors.push(`${it.id}: key "${it.key}" is not an option`)
+        if (!g.multi) {
+          if (!opts.includes(it.key)) errors.push(`${it.id}: key "${it.key}" is not an option`)
+          continue
+        }
+        const parts = it.key.split(' + ')
+        if (parts.length < 2 || parts.some((k) => !opts.includes(k))) errors.push(`${it.id}: key "${it.key}" must be two or more options`)
+        else if (pickMany(opts, parts) !== it.key) errors.push(`${it.id}: key "${it.key}" must list each option once, in option order`)
       }
       const keys = g.items.map((it) => it.key)
       if (g.unique) for (const k of new Set(keys)) if (keys.filter((x) => x === k).length > 1) errors.push(`two items share the key "${k}"`)
@@ -110,7 +158,7 @@ function checkKey(g: Group, spot: (where: string, s: Spot) => void): string[] {
     case 'spell': {
       for (const it of g.items) {
         if (new Set(it.tiles.map((t) => t.id)).size !== it.tiles.length) errors.push(`${it.id}: duplicate tile id`)
-        if (it.tiles.length > 7) errors.push(`${it.id}: too many tiles`)
+        if (it.tiles.length > 10) errors.push(`${it.id}: too many tiles`)
         else if (!spellOrder(it, g.join)) errors.push(`${it.id}: tiles cannot make "${it.key}" exactly`)
       }
       break
