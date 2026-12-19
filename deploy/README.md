@@ -1,29 +1,50 @@
 # Deploy — junior-elearning.thanhvu.work
 
-Bản build tĩnh được phục vụ bởi container `little-explorer` (`nginx:alpine`) trên mạng Docker `proxy-net`, phía sau `nginx-proxy-manager` (TLS). Server chính là máy này.
+Bản build tĩnh được phục vụ bởi container `little-explorer` (`nginx:alpine`) trên mạng Docker `proxy-net`, phía sau `nginx-proxy-manager` (TLS). Server chính là máy này (`15.235.167.42`). Code được viết ở máy dev, push lên GitHub; **mỗi push vào `main` tự deploy**.
 
 ```
+git push main --> GitHub Actions (.github/workflows/deploy.yml)
+                    | ssh thanhvd@15.235.167.42 <sha>   (deploy key = forced command)
+                    v
+              ~/deploy/junior-elearning/scripts/auto-deploy.sh
+                    flock -> git fetch + merge --ff-only origin/main -> npm ci (nếu lock đổi)
+                    -> scripts/deploy.sh (vitest + tsc + build -> rsync -> compose up) -> --check HTTPS
+                    v
 Internet --> nginx-proxy-manager (:80/:443) --proxy-net--> little-explorer:80 --> deploy/www/ (read-only)
 ```
 
 | File | Vai trò |
 |---|---|
+| `.github/workflows/deploy.yml` | Chạy khi push `main` hoặc bấm tay; chỉ SSH vào server, mỗi lúc một lần |
+| `scripts/auto-deploy.sh` | Forced command của deploy key: khoá, fast-forward, build, publish, kiểm tra; log ở `~/deploy/auto-deploy.log` |
+| `scripts/deploy.sh` | Build + đồng bộ + chạy container; `--check` kiểm tra site. Chỉ chạy publish được từ checkout đang phục vụ container |
 | `deploy/docker-compose.yml` | Container `little-explorer`, mount `www/` + cấu hình nginx read-only |
 | `deploy/nginx.conf` | Cache: `index.html` no-cache, `/assets/` 1 năm immutable, `/content/` 7 ngày; 404 cho đường dẫn lạ và file ẩn |
 | `deploy/headers.conf` | Header chung (`X-Robots-Tag`, `nosniff`, `Referrer-Policy`) cho mọi location |
 | `deploy/www/` | Nội dung đang phục vụ (gitignore, do script tạo) |
-| `scripts/deploy.sh` | Build + đồng bộ + chạy container; `--check` kiểm tra site |
+
+**Checkout deploy:** `~/deploy/junior-elearning` (bản clone riêng, chỉ để deploy — không sửa file trong đó). `~/projects/junior-elearning` là chỗ làm việc; `scripts/deploy.sh` ở đó sẽ từ chối publish.
 
 ## Deploy / redeploy
 
-```bash
-npm ci                 # lần đầu, hoặc khi package-lock đổi
-scripts/deploy.sh      # vitest + tsc + vite build -> rsync dist/ -> deploy/www/ -> docker compose up -d
-scripts/deploy.sh --check                                   # kiểm tra container trực tiếp
-scripts/deploy.sh --check https://junior-elearning.thanhvu.work   # kiểm tra qua HTTPS (có cả http -> https)
-```
+- **Tự động:** push vào `main`. Xem kết quả ở tab **Actions** trên GitHub (đỏ = có lỗi, GitHub gửi email).
+- **Bấm tay:** GitHub → Actions → *Deploy* → **Run workflow** (nhánh `main`).
+- **Trên server:** `~/deploy/junior-elearning/scripts/auto-deploy.sh`
+- **Kiểm tra (chạy ở checkout nào cũng được):** `scripts/deploy.sh --check https://junior-elearning.thanhvu.work`
+- **Log trên server:** `tail -f ~/deploy/auto-deploy.log` (giữ ~2000 dòng cuối).
 
-Build hoặc test lỗi thì script dừng trước bước rsync: site đang chạy giữ nguyên. Không cần restart container — nginx đọc thẳng `deploy/www/`.
+Test/build lỗi thì script dừng trước bước rsync: site giữ nguyên, lần chạy đỏ. Nếu `--check` lỗi thì bản mới **đã** lên site; sửa hoặc rollback (dưới). Checkout deploy có thay đổi cục bộ hoặc `main` bị viết lại (không fast-forward được) → lần chạy đỏ, không đụng gì; sửa tay trong `~/deploy/junior-elearning`.
+
+## Deploy key và secret GitHub
+
+- Server: dòng trong `~/.ssh/authorized_keys`:
+  `command="/home/thanhvd/deploy/junior-elearning/scripts/auto-deploy.sh",restrict ssh-ed25519 … junior-elearning-deploy`
+  Key này chỉ chạy được lần deploy (không shell, không TTY, không forward cổng). Lệnh client gửi chỉ được là SHA 40 ký tự và chỉ dùng để ghi log.
+- GitHub → repo **Settings → Secrets and variables → Actions → New repository secret**:
+  - `DEPLOY_SSH_KEY`: private key (toàn bộ, gồm dòng `-----BEGIN…`/`-----END…`).
+  - `DEPLOY_KNOWN_HOSTS`: kết quả `ssh-keyscan -t ed25519 15.235.167.42` chạy trên server; fingerprint phải khớp `ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub`.
+- Private key không giữ trên server. Tạo lại key: `ssh-keygen -t ed25519 -N '' -C junior-elearning-deploy -f /tmp/k`, thay dòng trong `authorized_keys` bằng `/tmp/k.pub` (giữ phần `command=…,restrict`), dán `/tmp/k` vào secret, rồi xoá `/tmp/k*`.
+- **Thu hồi ngay:** xoá dòng `junior-elearning-deploy` trong `~/.ssh/authorized_keys`.
 
 ## Bước một lần trong nginx-proxy-manager
 
@@ -45,18 +66,16 @@ DNS A record của tên miền đã trỏ về `15.235.167.42`; cổng 80 phải
 ## Rollback
 
 ```bash
-git checkout <commit-cũ> && scripts/deploy.sh && git checkout main
+git revert <commit-lỗi> && git push   # ở máy dev; push vào main tự deploy lại
 ```
 
-Origin (`https://junior-elearning.thanhvu.work`) giữ nguyên nên profile và lịch sử trong localStorage của thiết bị không bị ảnh hưởng.
+Không rollback bằng cách checkout commit cũ trong checkout deploy: lần push sau sẽ đưa site về `main` ngay, nên lỗi phải được sửa trên `main`. Origin (`https://junior-elearning.thanhvu.work`) giữ nguyên nên profile và lịch sử trong localStorage của thiết bị không bị ảnh hưởng.
 
 ## Gỡ bỏ
 
-```bash
-docker compose -f deploy/docker-compose.yml down
-```
-
-rồi xoá proxy host trong UI cổng 81.
+1. Xoá dòng `junior-elearning-deploy` trong `~/.ssh/authorized_keys` (workflow sẽ đỏ, không làm gì được).
+2. `docker compose -f ~/deploy/junior-elearning/deploy/docker-compose.yml down`
+3. Xoá proxy host trong UI cổng 81; xoá hai secret trên GitHub.
 
 ## Privacy
 
