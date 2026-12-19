@@ -71,6 +71,15 @@ if [ "${1:-}" = "--check" ]; then
   exit 0
 fi
 
+# Only the checkout the running container serves may publish; otherwise two
+# checkouts would fight over the container. No container yet = first deploy.
+served="$(docker inspect -f '{{index .Config.Labels "com.docker.compose.project.working_dir"}}' "$CONTAINER" 2>/dev/null || true)"
+if [ -n "$served" ] && [ "$served" != "$ROOT/deploy" ]; then
+  echo "Refusing to deploy from $ROOT." >&2
+  echo "The site is served from ${served%/deploy}. Deploy there (scripts/auto-deploy.sh) or push to main." >&2
+  exit 1
+fi
+
 cd "$ROOT"
 npm run build
 mkdir -p deploy/www
