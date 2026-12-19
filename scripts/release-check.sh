@@ -24,7 +24,19 @@ const files = walk("dist/content").map((f) => "/" + path.relative("dist", f).spl
 const listed = JSON.parse(fs.readFileSync("dist/asset-manifest.json", "utf8")).content.map((e) => e.url).sort()
 if (JSON.stringify(files) !== JSON.stringify(listed)) { console.error("dist/content and asset-manifest.json differ"); process.exit(1) }
 console.log(`PASS  every dist/content file (${files.length}) is in asset-manifest.json and used by the content`)
+// Speaking Coach model pack (p6-model-spike D8): dist/models = the `speaking` group = speaking-models.lock.json, never in the shell.
+const m = JSON.parse(fs.readFileSync("dist/asset-manifest.json", "utf8"))
+const models = walk("dist/models").map((f) => "/" + path.relative("dist", f).split(path.sep).join("/")).sort()
+const lock = JSON.parse(fs.readFileSync("speaking-models.lock.json", "utf8"))
+const locked = [...lock.models.flatMap((x) => x.files.map((f) => `/models/${x.id}/${x.revision}/${f.path}`)), ...lock.runtime.files.map((f) => `/models/ort/${lock.runtime.version}/${f.path}`)].sort()
+if (JSON.stringify(models) !== JSON.stringify(m.speaking.map((e) => e.url).sort()) || JSON.stringify(models) !== JSON.stringify(locked)) { console.error("dist/models, the speaking group of asset-manifest.json and speaking-models.lock.json differ"); process.exit(1) }
+if (m.shell.some((e) => e.url.startsWith("/models/"))) { console.error("a model file is in the app shell"); process.exit(1) }
+console.log(`PASS  dist/models (${models.length} files) = the speaking group of asset-manifest.json = speaking-models.lock.json; none in the shell`)
 '
+[ -z "$(find dist -iname '*.wav' -o -iname '*.aiff' -o -path 'dist/bench*' -o -path 'dist/fixtures*' -o -path 'dist/test-results*')" ] || fail "dist/ has a voice fixture or the bench page"
+for d in dist/models/Xenova/*/*/; do [ -f "$d/LICENSE" ] && [ -f "$d/LICENSE-whisper" ] || fail "$d has no LICENSE + LICENSE-whisper"; done
+[ -f "$(ls -d dist/models/ort/*/ | head -1)LICENSE" ] || fail "dist/models/ort has no LICENSE"
+pass "no voice fixture or bench page in dist/; every model folder has its licences"
 
 step "Content-Security-Policy of the build"
 csp="$(grep -o 'http-equiv="Content-Security-Policy" content="[^"]*"' dist/index.html)" || fail "dist/index.html has no CSP meta"

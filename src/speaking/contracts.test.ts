@@ -7,7 +7,8 @@ import { fakeBackend } from '../fake-backend.ts'
 import { questBlueprint } from '../quest.ts'
 import { createStore } from '../storage.ts'
 import { itemPolicy, MANUAL_DRAFT } from './contracts.ts'
-import { coachEnabled, parsePolicy, policy, PolicyError } from './flag.ts'
+import { MIB, pack } from './asr/modelManifest.ts'
+import { coachEnabled, DEVICE_CLASSES, parsePolicy, policy, PolicyError } from './flag.ts'
 import { InventoryError, speakingInventory } from './inventory.ts'
 import raw from './policy.json'
 
@@ -53,9 +54,26 @@ describe('a backup from before Phase 6', () => {
 
 describe('feature flag', () => {
   it('is Off in policy.json, with no cohorts', () => {
-    expect(raw).toEqual({ enabled: false, policyVersion: 'p6-policy-0', cohorts: [] })
+    expect(raw).toMatchObject({ enabled: false, policyVersion: 'p6-policy-1', cohorts: [] })
+    expect(Object.keys(raw).sort()).toEqual(['cohorts', 'devicePolicy', 'enabled', 'policyVersion'])
     expect(policy.enabled).toBe(false)
     expect(coachEnabled('')).toBe(false)
+  })
+
+  it('has a device policy v1 for every device class, with pinned models that fit the class', () => {
+    expect(Object.keys(policy.devicePolicy).sort()).toEqual([...DEVICE_CLASSES].sort())
+    for (const c of DEVICE_CLASSES) {
+      const r = policy.devicePolicy[c]
+      const p = pack(r.model)
+      expect(p, `${c}: ${r.model} is in speaking-models.lock.json`).toBeDefined()
+      expect(p!.bytes / MIB).toBeLessThanOrEqual(r.maxDownloadMiB)
+      expect(r.warmTimeoutMs).toBe(15000)
+      expect(r.backends.includes('webgpu')).toBe(c.endsWith('-webgpu'))
+      expect(r.backends.at(-1)).toBe('wasm')
+    }
+    // Measured on the dev Mac only (synthetic voices): tablets and phones wait for the iPad bench (task 4.2).
+    expect(policy.devicePolicy['tablet-wasm'].auto).toBe(false)
+    expect(policy.devicePolicy['phone-wasm'].auto).toBe(false)
   })
 
   it('turns on with ?coach=1 only on the dev server', () => {
@@ -77,5 +95,19 @@ describe('feature flag', () => {
     expect(bad({ ...raw, cohorts: [{ modelId: 'm', rubricKind: 'guess', device: 'ipad' }] })).toBe('cohorts[0]')
     expect(bad({ ...raw, extra: 1 })).toBe('extra')
     expect(bad({ ...raw, cohorts: [{ modelId: 'm', rubricKind: 'number', device: 'ipad' }] })).toBeNull()
+    const dp = raw.devicePolicy
+    const rule = dp['desktop-wasm']
+    expect(bad({ ...raw, devicePolicy: undefined })).toBe('devicePolicy')
+    expect(bad({ ...raw, devicePolicy: [] })).toBe('devicePolicy')
+    expect(bad({ ...raw, devicePolicy: { ...dp, 'phone-wasm': undefined } })).toBe('devicePolicy.phone-wasm')
+    expect(bad({ ...raw, devicePolicy: { ...dp, 'watch-wasm': rule } })).toBe('devicePolicy.watch-wasm')
+    expect(bad({ ...raw, devicePolicy: { ...dp, 'desktop-wasm': { ...rule, backends: [] } } })).toBe('devicePolicy.desktop-wasm')
+    expect(bad({ ...raw, devicePolicy: { ...dp, 'desktop-wasm': { ...rule, backends: ['wasm', 'wasm'] } } })).toBe('devicePolicy.desktop-wasm')
+    expect(bad({ ...raw, devicePolicy: { ...dp, 'desktop-wasm': { ...rule, backends: ['webnn'] } } })).toBe('devicePolicy.desktop-wasm')
+    expect(bad({ ...raw, devicePolicy: { ...dp, 'desktop-wasm': { ...rule, auto: 'yes' } } })).toBe('devicePolicy.desktop-wasm')
+    expect(bad({ ...raw, devicePolicy: { ...dp, 'desktop-wasm': { ...rule, warmTimeoutMs: 0 } } })).toBe('devicePolicy.desktop-wasm')
+    expect(bad({ ...raw, devicePolicy: { ...dp, 'desktop-wasm': { ...rule, maxDownloadMiB: 300 } } })).toBe('devicePolicy.desktop-wasm')
+    expect(bad({ ...raw, devicePolicy: { ...dp, 'desktop-wasm': { ...rule, model: '' } } })).toBe('devicePolicy.desktop-wasm')
+    expect(bad({ ...raw, devicePolicy: { ...dp, 'desktop-wasm': { ...rule, cohort: 'x' } } })).toBe('devicePolicy.desktop-wasm')
   })
 })

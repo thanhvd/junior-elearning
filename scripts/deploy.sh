@@ -65,6 +65,19 @@ check() {
   list="$(curl -s "$base/asset-manifest.json")" # not piped into grep -q: with pipefail, curl's SIGPIPE would fail the check
   grep -q '"/content/mock-test-1/task-1.mp3"' <<<"$list" \
     && pass "asset-manifest.json lists the recordings" || fail "asset-manifest.json lists the recordings"
+  # Speaking Coach model pack (p6-model-spike): listed apart from the shell, served with long caching and the right types.
+  grep -q '"/models/' <<<"$(node -e 'const m = JSON.parse(require("fs").readFileSync(0, "utf8")); console.log(m.shell.map((e) => e.url).join("\n"))' <<<"$list")" \
+    && fail "asset-manifest.json keeps the model pack out of the shell" || pass "asset-manifest.json keeps the model pack out of the shell"
+  local ext want url size
+  for ext in onnx wasm mjs; do
+    case "$ext" in onnx) want='application/octet-stream' ;; wasm) want='application/wasm' ;; mjs) want='(text|application)/javascript' ;; esac
+    read -r url size <<<"$(node -e 'const m = JSON.parse(require("fs").readFileSync(0, "utf8")); const e = (m.speaking || []).find((e) => e.url.endsWith("." + process.argv[1])); console.log(e ? e.url + " " + e.size : "")' "$ext" <<<"$list")"
+    if [ -z "$url" ]; then fail "asset-manifest.json lists a .$ext model file"; continue; fi
+    h="$(headers -I "$base$url")"
+    grep -q '^HTTP/[0-9.]* 200' <<<"$h" && grep -qiE "^content-type: $want" <<<"$h" && grep -qi "^content-length: $size\$" <<<"$h" \
+      && grep -qi '^cache-control:.*max-age=31536000.*immutable' <<<"$h" && grep -qi '^x-robots-tag: noindex, nofollow' <<<"$h" \
+      && pass "$url is 200, $want, $size bytes, immutable, noindex" || fail "$url is 200, $want, $size bytes, immutable, noindex"
+  done
   h="$(headers "$base/manifest.webmanifest")"
   grep -q '^HTTP/[0-9.]* 200' <<<"$h" && grep -qi '^cache-control: no-cache' <<<"$h" && pass "manifest.webmanifest is 200 and no-cache" || fail "manifest.webmanifest is 200 and no-cache"
   grep -qi '^content-type: application/manifest+json' <<<"$h" && pass "manifest.webmanifest is application/manifest+json" || fail "manifest.webmanifest is application/manifest+json"

@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite --host",
     "test": "vitest run",
-    "build": "vitest run && tsc -b && vite build && node scripts/build-offline.mjs",
+    "build": "vitest run && node scripts/fetch-models.mjs && tsc -b && vite build && node scripts/build-offline.mjs",
+    "models": "node scripts/fetch-models.mjs",
     "preview": "vite preview --host",
     "e2e": "playwright test",
     "extract-assets": "node scripts/extract-phase1-assets.mjs",
@@ -17,6 +18,7 @@
     "release-check": "bash scripts/release-check.sh"
   },
   "dependencies": {
+    "@huggingface/transformers": "4.3.2",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },

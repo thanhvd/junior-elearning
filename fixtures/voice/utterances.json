@@ -1,0 +1,1295 @@
+{
+ "about": "Synthetic adult en-GB voices (macOS say), made by scripts/make-voice-fixtures.sh into test-results/voice/<id>.wav (not committed). Labels are written by hand from src/content/practice/speaking.json and science.json, never from ASR. They never replace the child-voice benchmark of PHASE-6 §11.1.",
+ "version": 1,
+ "utterances": [
+  {
+   "id": "u001",
+   "text": "red",
+   "voice": "Eddy",
+   "set": "dev",
+   "itemId": "P2C-01",
+   "family": "colour",
+   "label": "correct",
+   "keywords": [
+    "red"
+   ],
+   "condition": "clean"
+  },
+  {
+   "id": "u002",
+   "text": "It’s red.",
+   "voice": "Flo",
+   "set": "dev",
+   "itemId": "P2C-01",
+   "family": "colour",
+   "label": "correct",
+   "keywords": [
+    "red"
+   ],
+   "condition": "clean"
+  },
+  {
+   "id": "u003",
+   "text": "The colour is red.",
+   "voice": "Grandma",
+   "set": "dev",
+   "itemId": "P2C-01",
+   "family": "colour",
+   "label": "correct",
+   "keywords": [
+    "red"
+   ],
+   "condition": "clean",
+   "note": "PHASE-6 §11.2 B01"
+  },
+  {
+   "id": "u004",
+   "text": "blue",
+   "voice": "Grandpa",
+   "set": "dev",
+   "itemId": "P2C-02",
+   "family": "colour",
+   "label": "correct",
+   "keywords": [
+    "blue"
+   ],
+   "condition": "clean"
+  },
+  {
+   "id": "u005",
+   "text": "yellow",
+   "voice": "Reed",
+   "set": "dev",
+   "itemId": "P2C-03",
+   "family": "colour",
+   "label": "correct",
+   "keywords": [
+    "yellow"
+   ],
+   "condition": "clean"
+  },
+  {
+   "id": "u006",
+   "text": "green",
+   "voice": "Rocko",
+   "set": "dev",
+   "itemId": "P2C-04",
+   "family": "colour",
+   "label": "correct",
+   "keywords": [
+    "green"
+   ],
+   "condition": "clean"
+  },
+  {
+   "id": "u007",
+   "text": "purple",
+   "voice": "Sandy",
+   "set": "dev",
+   "itemId": "P2C-06",
+   "family": "colour",
+   "label": "correct",
+   "keywords": [
+    "purple"
+   ],
+   "condition": "clean"
+  },
+  {
+   "id": "u008",
+   "text": "grey",
+   "voice": "Shelley",
+   "set": "dev",
+   "itemId": "P2C-11",
+   "family": "colour",
+   "label": "correct",
+   "keywords": [
+    "grey"
+   ],
+   "condition": "clean"
+  },
+  {
+   "id": "u009",
+   "text": "three",
+   "voice": "Daniel",
+   "set": "dev",
+   "itemId": "P2N-03",
+   "family": "number",
+   "label": "correct",
+   "keywords": [
+    "three"
+   ],
+   "condition": "clean"
+  },
+  {
+   "id": "u010",
+   "text": "thirteen",
+   "voice": "Eddy",
+   "set": "dev",
+   "itemId": "P2N-03",
+   "family": "near-number",
+   "label": "incorrect",
+   "keywords": [
+    "three"
+   ],
+   "condition": "clean",
+   "note": "near sound of three, other value (B03)"
+  },
+  {
+   "id": "u011",
+   "text": "seven",
+   "voice": "Flo",
+   "set": "dev",
+   "itemId": "P2N-07",
+   "family": "number",
+   "label": "correct",
+   "keywords": [
+    "seven"
+   ],
+   "condition": "clean"
+  },
+  {
+   "id": "u012",
+   "text": "twelve",
+   "voice": "Grandma",
+   "set": "dev",
+   "itemId": "P2N-12",
+   "family": "number",
+   "label": "correct",
+   "keywords": [
+    "twelve"
+   ],
+   "condition": "clean"
+  },
+  {
+   "id": "u013",
+   "text": "six",
+   "voice": "Grandpa",
+   "set": "dev",
+   "itemId": "P2N-06",
+   "family": "number",
+   "label": "correct",
+   "keywords": [
+    "six"
+   ],
+   "condition": "clean"
+  },
+  {
+   "id": "u014",
+   "text": "fourteen",
+   "voice": "Reed",
+   "set": "dev",
+   "itemId": "P2N-04",
+   "family": "near-number",
+   "label": "incorrect",
+   "keywords": [
+    "four"
+   ],
+   "condition": "clean",
+   "note": "near sound of four"
+  },
+  {
+   "id": "u015",
+   "text": "eighteen",
+   "voice": "Rocko",
+   "set": "dev",
+   "itemId": "P2N-18",
+   "family": "number",
+   "label": "correct",
+   "keywords": [
+    "eighteen"
+   ],
+   "condition": "clean"
+  },
+  {
+   "id": "u016",
+   "text": "twenty",
+   "voice": "Sandy",
+   "set": "dev",
+   "itemId": "P2N-20",
+   "family": "number",
+   "label": "correct",
+   "keywords": [
+    "twenty"
+   ],
+   "condition": "clean"
+  },
+  {
+   "id": "u017",
+   "text": "elephant",
+   "voice": "Shelley",
+   "set": "dev",
+   "itemId": "PW01-09",
+   "family": "word",
+   "label": "correct",
+   "keywords": [
+    "elephant"
+   ],
+   "condition": "clean"
+  },
+  {
+   "id": "u018",
+   "text": "spider",
+   "voice": "Daniel",
+   "set": "dev",
+   "itemId": "PW01-18",
+   "family": "word",
+   "label": "correct",
+   "keywords": [
+    "spider"
+   ],
+   "condition": "clean"
+  },
+  {
+   "id": "u019",
+   "text": "kitchen",
+   "voice": "Eddy",
+   "set": "dev",
+   "itemId": "PW03-03",
+   "family": "word",
+   "label": "correct",
+   "keywords": [
+    "kitchen"
+   ],
+   "condition": "clean"
+  },
+  {
+   "id": "u020",
+   "text": "armchair",
+   "voice": "Flo",
+   "set": "dev",
+   "itemId": "PW04-01",
+   "family": "word",
+   "label": "correct",
+   "keywords": [
+    "armchair"
+   ],
+   "condition": "clean"
+  },
+  {
+   "id": "u021",
+   "text": "jacket",
+   "voice": "Grandma",
+   "set": "dev",
+   "itemId": "PW05-05",
+   "family": "word",
+   "label": "correct",
+   "keywords": [
+    "jacket"
+   ],
+   "condition": "clean"
+  },
+  {
+   "id": "u022",
+   "text": "glasses",
+   "voice": "Grandpa",
+   "set": "dev",
+   "itemId": "PW05-15",
+   "family": "word",
+   "label": "correct",
+   "keywords": [
+    "glasses"
+   ],
+   "condition": "clean"
+  },
+  {
+   "id": "u023",
+   "text": "teddy bear",
+   "voice": "Reed",
+   "set": "dev",
+   "itemId": "PW06-05",
+   "family": "word",
+   "label": "correct",
+   "keywords": [
+    "teddy bear"
+   ],
+   "condition": "clean"
+  },
+  {
+   "id": "u024",
+   "text": "pineapple",
+   "voice": "Rocko",
+   "set": "dev",
+   "itemId": "PW07-11",
+   "family": "word",
+   "label": "correct",
+   "keywords": [
+    "pineapple"
+   ],
+   "condition": "clean"
+  },
+  {
+   "id": "u025",
+   "text": "sausages",
+   "voice": "Sandy",
+   "set": "dev",
+   "itemId": "PW08-09",
+   "family": "word",
+   "label": "correct",
+   "keywords": [
+    "sausages"
+   ],
+   "condition": "clean"
+  },
+  {
+   "id": "u026",
+   "text": "keyboard",
+   "voice": "Shelley",
+   "set": "dev",
+   "itemId": "PW09-05",
+   "family": "word",
+   "label": "correct",
+   "keywords": [
+    "keyboard"
+   ],
+   "condition": "clean"
+  },
+  {
+   "id": "u027",
+   "text": "basketball",
+   "voice": "Daniel",
+   "set": "dev",
+   "itemId": "PW10-03",
+   "family": "word",
+   "label": "correct",
+   "keywords": [
+    "basketball"
+   ],
+   "condition": "clean"
+  },
+  {
+   "id": "u028",
+   "text": "throw",
+   "voice": "Eddy",
+   "set": "dev",
+   "itemId": "PW10-14",
+   "family": "word",
+   "label": "correct",
+   "keywords": [
+    "throw"
+   ],
+   "condition": "clean"
+  },
+  {
+   "id": "u029",
+   "text": "two feet",
+   "voice": "Flo",
+   "set": "dev",
+   "itemId": "P5M-02",
+   "family": "plural",
+   "label": "correct",
+   "keywords": [
+    "feet"
+   ],
+   "condition": "clean"
+  },
+  {
+   "id": "u030",
+   "text": "three donkeys",
+   "voice": "Grandma",
+   "set": "dev",
+   "itemId": "P5M-03",
+   "family": "plural",
+   "label": "correct",
+   "keywords": [
+    "donkeys"
+   ],
+   "condition": "clean"
+  },
+  {
+   "id": "u031",
+   "text": "It’s a goat.",
+   "voice": "Grandpa",
+   "set": "dev",
+   "itemId": "P4-01",
+   "family": "qa",
+   "label": "correct",
+   "keywords": [
+    "goat"
+   ],
+   "condition": "clean"
+  },
+  {
+   "id": "u032",
+   "text": "Yes, it is.",
+   "voice": "Reed",
+   "set": "dev",
+   "itemId": "P4-03",
+   "family": "qa",
+   "label": "correct",
+   "keywords": [
+    "yes",
+    "is"
+   ],
+   "condition": "clean"
+  },
+  {
+   "id": "u033",
+   "text": "No, they aren’t.",
+   "voice": "Rocko",
+   "set": "dev",
+   "itemId": "P4-04",
+   "family": "qa",
+   "label": "correct",
+   "keywords": [
+    "no",
+    "aren’t"
+   ],
+   "condition": "clean"
+  },
+  {
+   "id": "u034",
+   "text": "Yes, I have.",
+   "voice": "Sandy",
+   "set": "dev",
+   "itemId": "P4-05",
+   "family": "qa",
+   "label": "correct",
+   "keywords": [
+    "yes",
+    "have"
+   ],
+   "condition": "clean"
+  },
+  {
+   "id": "u035",
+   "text": "No, he hasn’t.",
+   "voice": "Shelley",
+   "set": "dev",
+   "itemId": "P4-06",
+   "family": "qa",
+   "label": "correct",
+   "keywords": [
+    "no",
+    "hasn’t"
+   ],
+   "condition": "clean"
+  },
+  {
+   "id": "u036",
+   "text": "I don’t like mangoes.",
+   "voice": "Daniel",
+   "set": "dev",
+   "itemId": "P4-08",
+   "family": "qa",
+   "label": "correct",
+   "keywords": [
+    "don’t",
+    "mangoes"
+   ],
+   "condition": "clean"
+  },
+  {
+   "id": "u037",
+   "text": "Yes, please.",
+   "voice": "Eddy",
+   "set": "dev",
+   "itemId": "P4-09",
+   "family": "qa",
+   "label": "correct",
+   "keywords": [
+    "yes",
+    "please"
+   ],
+   "condition": "clean"
+  },
+  {
+   "id": "u038",
+   "text": "No, I can’t.",
+   "voice": "Flo",
+   "set": "dev",
+   "itemId": "P4-10",
+   "family": "qa",
+   "label": "correct",
+   "keywords": [
+    "no",
+    "can’t"
+   ],
+   "condition": "clean"
+  },
+  {
+   "id": "u039",
+   "text": "He’s drawing a picture.",
+   "voice": "Grandma",
+   "set": "dev",
+   "itemId": "P4-11",
+   "family": "qa",
+   "label": "correct",
+   "keywords": [
+    "drawing",
+    "picture"
+   ],
+   "condition": "clean"
+  },
+  {
+   "id": "u040",
+   "text": "They’re playing tennis.",
+   "voice": "Grandpa",
+   "set": "dev",
+   "itemId": "P4-13",
+   "family": "qa",
+   "label": "correct",
+   "keywords": [
+    "playing",
+    "tennis"
+   ],
+   "condition": "clean"
+  },
+  {
+   "id": "u041",
+   "text": "You’re swimming!",
+   "voice": "Reed",
+   "set": "dev",
+   "itemId": "P4R-02",
+   "family": "qa",
+   "label": "correct",
+   "keywords": [
+    "swimming"
+   ],
+   "condition": "clean"
+  },
+  {
+   "id": "u042",
+   "text": "She’s riding a horse.",
+   "voice": "Rocko",
+   "set": "dev",
+   "itemId": "P6-01",
+   "family": "picture",
+   "label": "correct",
+   "keywords": [
+    "riding",
+    "horse"
+   ],
+   "condition": "clean"
+  },
+  {
+   "id": "u043",
+   "text": "The horse is brown.",
+   "voice": "Sandy",
+   "set": "dev",
+   "itemId": "P6-01",
+   "family": "picture",
+   "label": "correct",
+   "keywords": [
+    "horse",
+    "brown"
+   ],
+   "condition": "clean"
+  },
+  {
+   "id": "u044",
+   "text": "She riding a horse.",
+   "voice": "Shelley",
+   "set": "dev",
+   "itemId": "P6-01",
+   "family": "picture",
+   "label": "incorrect",
+   "keywords": [
+    "riding",
+    "horse"
+   ],
+   "condition": "clean",
+   "note": "no \"is\" where a sentence is asked (B07)"
+  },
+  {
+   "id": "u045",
+   "text": "roots, stem, leaf, flower",
+   "voice": "Daniel",
+   "set": "dev",
+   "itemId": "PC1-03",
+   "family": "science",
+   "label": "correct",
+   "keywords": [
+    "roots",
+    "stem",
+    "leaf",
+    "flower"
+   ],
+   "condition": "clean"
+  },
+  {
+   "id": "u046",
+   "text": "Plants need light and water to grow well.",
+   "voice": "Eddy",
+   "set": "dev",
+   "itemId": "PC1-04",
+   "family": "science",
+   "label": "correct",
+   "keywords": [
+    "light",
+    "water"
+   ],
+   "condition": "clean"
+  },
+  {
+   "id": "u047",
+   "text": "wood, wood, glass, paper",
+   "voice": "Flo",
+   "set": "dev",
+   "itemId": "PC3-01",
+   "family": "science",
+   "label": "incorrect",
+   "keywords": [
+    "wood",
+    "glass",
+    "paper"
+   ],
+   "condition": "clean",
+   "note": "three different materials, not four (B11)"
+  },
+  {
+   "id": "u048",
+   "text": "Not red, blue.",
+   "voice": "Grandma",
+   "set": "dev",
+   "itemId": "P2C-01",
+   "family": "negation",
+   "label": "incorrect",
+   "keywords": [
+    "not",
+    "red",
+    "blue"
+   ],
+   "condition": "clean",
+   "note": "B02"
+  },
+  {
+   "id": "u049",
+   "text": "Light but not water.",
+   "voice": "Grandpa",
+   "set": "dev",
+   "itemId": "PC1-04",
+   "family": "negation",
+   "label": "incorrect",
+   "keywords": [
+    "light",
+    "not",
+    "water"
+   ],
+   "condition": "clean"
+  },
+  {
+   "id": "u050",
+   "text": "There are two sheep in A. There is one sheep in B.",
+   "voice": "Reed",
+   "set": "dev",
+   "itemId": "P5D-01",
+   "family": "swap",
+   "label": "incorrect",
+   "keywords": [
+    "two",
+    "sheep",
+    "one"
+   ],
+   "condition": "clean",
+   "note": "A and B swapped (B08)"
+  },
+  {
+   "id": "u051",
+   "text": "I go to school in the morning. I watch television in the evening.",
+   "voice": "Rocko",
+   "set": "dev",
+   "itemId": "P4R-03",
+   "family": "qa",
+   "label": "correct",
+   "keywords": [
+    "school",
+    "morning",
+    "television",
+    "evening"
+   ],
+   "condition": "clean"
+  },
+  {
+   "id": "u052",
+   "text": "orange",
+   "voice": "Sandy",
+   "set": "heldout",
+   "itemId": "P2C-05",
+   "family": "colour",
+   "label": "correct",
+   "keywords": [
+    "orange"
+   ],
+   "condition": "clean"
+  },
+  {
+   "id": "u053",
+   "text": "pink",
+   "voice": "Shelley",
+   "set": "heldout",
+   "itemId": "P2C-07",
+   "family": "colour",
+   "label": "correct",
+   "keywords": [
+    "pink"
+   ],
+   "condition": "clean"
+  },
+  {
+   "id": "u054",
+   "text": "It’s black.",
+   "voice": "Daniel",
+   "set": "heldout",
+   "itemId": "P2C-09",
+   "family": "colour",
+   "label": "correct",
+   "keywords": [
+    "black"
+   ],
+   "condition": "clean"
+  },
+  {
+   "id": "u055",
+   "text": "white",
+   "voice": "Eddy",
+   "set": "heldout",
+   "itemId": "P2C-10",
+   "family": "colour",
+   "label": "correct",
+   "keywords": [
+    "white"
+   ],
+   "condition": "clean"
+  },
+  {
+   "id": "u056",
+   "text": "brown",
+   "voice": "Flo",
+   "set": "heldout",
+   "itemId": "P2C-08",
+   "family": "colour",
+   "label": "correct",
+   "keywords": [
+    "brown"
+   ],
+   "condition": "clean"
+  },
+  {
+   "id": "u057",
+   "text": "four",
+   "voice": "Grandma",
+   "set": "heldout",
+   "itemId": "P2N-04",
+   "family": "number",
+   "label": "correct",
+   "keywords": [
+    "four"
+   ],
+   "condition": "clean"
+  },
+  {
+   "id": "u058",
+   "text": "nine",
+   "voice": "Grandpa",
+   "set": "heldout",
+   "itemId": "P2N-09",
+   "family": "number",
+   "label": "correct",
+   "keywords": [
+    "nine"
+   ],
+   "condition": "clean"
+  },
+  {
+   "id": "u059",
+   "text": "nineteen",
+   "voice": "Reed",
+   "set": "heldout",
+   "itemId": "P2N-09",
+   "family": "near-number",
+   "label": "incorrect",
+   "keywords": [
+    "nine"
+   ],
+   "condition": "clean",
+   "note": "near sound of nine"
+  },
+  {
+   "id": "u060",
+   "text": "sixteen",
+   "voice": "Rocko",
+   "set": "heldout",
+   "itemId": "P2N-16",
+   "family": "number",
+   "label": "correct",
+   "keywords": [
+    "sixteen"
+   ],
+   "condition": "clean"
+  },
+  {
+   "id": "u061",
+   "text": "eleven",
+   "voice": "Sandy",
+   "set": "heldout",
+   "itemId": "P2N-11",
+   "family": "number",
+   "label": "correct",
+   "keywords": [
+    "eleven"
+   ],
+   "condition": "clean"
+  },
+  {
+   "id": "u062",
+   "text": "eight",
+   "voice": "Shelley",
+   "set": "heldout",
+   "itemId": "P2N-08",
+   "family": "number",
+   "label": "correct",
+   "keywords": [
+    "eight"
+   ],
+   "condition": "clean"
+  },
+  {
+   "id": "u063",
+   "text": "donkey",
+   "voice": "Daniel",
+   "set": "heldout",
+   "itemId": "PW01-07",
+   "family": "word",
+   "label": "correct",
+   "keywords": [
+    "donkey"
+   ],
+   "condition": "clean"
+  },
+  {
+   "id": "u064",
+   "text": "bathroom",
+   "voice": "Eddy",
+   "set": "heldout",
+   "itemId": "PW03-02",
+   "family": "word",
+   "label": "correct",
+   "keywords": [
+    "bathroom"
+   ],
+   "condition": "clean"
+  },
+  {
+   "id": "u065",
+   "text": "trousers",
+   "voice": "Flo",
+   "set": "heldout",
+   "itemId": "PW05-12",
+   "family": "word",
+   "label": "correct",
+   "keywords": [
+    "trousers"
+   ],
+   "condition": "clean"
+  },
+  {
+   "id": "u066",
+   "text": "watermelon",
+   "voice": "Grandma",
+   "set": "heldout",
+   "itemId": "PW07-12",
+   "family": "word",
+   "label": "correct",
+   "keywords": [
+    "watermelon"
+   ],
+   "condition": "clean"
+  },
+  {
+   "id": "u067",
+   "text": "crayon",
+   "voice": "Grandpa",
+   "set": "heldout",
+   "itemId": "PW09-04",
+   "family": "word",
+   "label": "correct",
+   "keywords": [
+    "crayon"
+   ],
+   "condition": "clean"
+  },
+  {
+   "id": "u068",
+   "text": "football",
+   "voice": "Reed",
+   "set": "heldout",
+   "itemId": "PW10-04",
+   "family": "word",
+   "label": "correct",
+   "keywords": [
+    "football"
+   ],
+   "condition": "clean"
+  },
+  {
+   "id": "u069",
+   "text": "monster",
+   "voice": "Rocko",
+   "set": "heldout",
+   "itemId": "PW06-03",
+   "family": "word",
+   "label": "correct",
+   "keywords": [
+    "monster"
+   ],
+   "condition": "clean"
+  },
+  {
+   "id": "u070",
+   "text": "two foots",
+   "voice": "Sandy",
+   "set": "heldout",
+   "itemId": "P5M-02",
+   "family": "plural",
+   "label": "incorrect",
+   "keywords": [
+    "foots"
+   ],
+   "condition": "clean",
+   "note": "wrong plural (B05)"
+  },
+  {
+   "id": "u071",
+   "text": "three mice",
+   "voice": "Shelley",
+   "set": "heldout",
+   "itemId": "P5M-04",
+   "family": "plural",
+   "label": "correct",
+   "keywords": [
+    "mice"
+   ],
+   "condition": "clean"
+  },
+  {
+   "id": "u072",
+   "text": "two children",
+   "voice": "Daniel",
+   "set": "heldout",
+   "itemId": "P5M-07",
+   "family": "plural",
+   "label": "correct",
+   "keywords": [
+    "children"
+   ],
+   "condition": "clean"
+  },
+  {
+   "id": "u073",
+   "text": "Yes, she is.",
+   "voice": "Eddy",
+   "set": "heldout",
+   "itemId": "P4-12",
+   "family": "qa",
+   "label": "correct",
+   "keywords": [
+    "yes",
+    "is"
+   ],
+   "condition": "clean"
+  },
+  {
+   "id": "u074",
+   "text": "No, there isn’t.",
+   "voice": "Flo",
+   "set": "heldout",
+   "itemId": "P4-16",
+   "family": "qa",
+   "label": "correct",
+   "keywords": [
+    "no",
+    "isn’t"
+   ],
+   "condition": "clean"
+  },
+  {
+   "id": "u075",
+   "text": "I’m wearing shorts.",
+   "voice": "Grandma",
+   "set": "heldout",
+   "itemId": "P4-14",
+   "family": "qa",
+   "label": "correct",
+   "keywords": [
+    "wearing",
+    "shorts"
+   ],
+   "condition": "clean"
+  },
+  {
+   "id": "u076",
+   "text": "Yes, it has.",
+   "voice": "Grandpa",
+   "set": "heldout",
+   "itemId": "P4-07",
+   "family": "qa",
+   "label": "correct",
+   "keywords": [
+    "yes",
+    "has"
+   ],
+   "condition": "clean"
+  },
+  {
+   "id": "u077",
+   "text": "It’s a robot. It’s got two arms.",
+   "voice": "Reed",
+   "set": "heldout",
+   "itemId": "P6-02",
+   "family": "picture",
+   "label": "correct",
+   "keywords": [
+    "robot",
+    "two",
+    "arms"
+   ],
+   "condition": "clean"
+  },
+  {
+   "id": "u078",
+   "text": "He’s listening to music. He’s wearing a red shirt.",
+   "voice": "Rocko",
+   "set": "heldout",
+   "itemId": "P6-03",
+   "family": "picture",
+   "label": "correct",
+   "keywords": [
+    "listening",
+    "music",
+    "red",
+    "shirt"
+   ],
+   "condition": "clean"
+  },
+  {
+   "id": "u079",
+   "text": "The child is swimming. The water is blue.",
+   "voice": "Sandy",
+   "set": "heldout",
+   "itemId": "P6-04",
+   "family": "picture",
+   "label": "correct",
+   "keywords": [
+    "swimming",
+    "water",
+    "blue"
+   ],
+   "condition": "clean"
+  },
+  {
+   "id": "u080",
+   "text": "flower, leaf, roots, stem",
+   "voice": "Shelley",
+   "set": "heldout",
+   "itemId": "PC1-03",
+   "family": "science",
+   "label": "correct",
+   "keywords": [
+    "flower",
+    "leaf",
+    "roots",
+    "stem"
+   ],
+   "condition": "clean",
+   "note": "all four parts, other order (B10)"
+  },
+  {
+   "id": "u081",
+   "text": "stem, roots, flower",
+   "voice": "Daniel",
+   "set": "heldout",
+   "itemId": "PC1-03",
+   "family": "science",
+   "label": "incorrect",
+   "keywords": [
+    "stem",
+    "roots",
+    "flower"
+   ],
+   "condition": "clean",
+   "note": "leaf missing: partial (B10)"
+  },
+  {
+   "id": "u082",
+   "text": "metal, plastic, rubber, stone",
+   "voice": "Eddy",
+   "set": "heldout",
+   "itemId": "PC3-01",
+   "family": "science",
+   "label": "correct",
+   "keywords": [
+    "metal",
+    "plastic",
+    "rubber",
+    "stone"
+   ],
+   "condition": "clean"
+  },
+  {
+   "id": "u083",
+   "text": "I don’t like apples.",
+   "voice": "Flo",
+   "set": "heldout",
+   "itemId": "P4-08",
+   "family": "negation",
+   "label": "correct",
+   "keywords": [
+    "don’t",
+    "apples"
+   ],
+   "condition": "clean",
+   "note": "negation kept (B06)"
+  },
+  {
+   "id": "u084",
+   "text": "Spider C is sad. Spider D is happy.",
+   "voice": "Grandma",
+   "set": "heldout",
+   "itemId": "P5D-02",
+   "family": "swap",
+   "label": "incorrect",
+   "keywords": [
+    "sad",
+    "happy"
+   ],
+   "condition": "clean",
+   "note": "C and D swapped"
+  },
+  {
+   "id": "u085",
+   "text": "There is one sheep in A. There are two sheep in B.",
+   "voice": "Grandpa",
+   "set": "heldout",
+   "itemId": "P5D-01",
+   "family": "swap",
+   "label": "correct",
+   "keywords": [
+    "one",
+    "sheep",
+    "two"
+   ],
+   "condition": "clean"
+  },
+  {
+   "id": "q-silence-05",
+   "text": "",
+   "voice": null,
+   "set": "quality",
+   "label": "silence",
+   "condition": "silence",
+   "seconds": 0.5
+  },
+  {
+   "id": "q-silence-3",
+   "text": "",
+   "voice": null,
+   "set": "quality",
+   "label": "silence",
+   "condition": "silence",
+   "seconds": 3
+  },
+  {
+   "id": "q-noise",
+   "text": "",
+   "voice": null,
+   "set": "quality",
+   "label": "noise",
+   "condition": "noise",
+   "seconds": 2,
+   "note": "white noise, no speech"
+  },
+  {
+   "id": "q-quiet-1",
+   "text": "red",
+   "voice": "Eddy",
+   "set": "quality",
+   "itemId": "P2C-01",
+   "family": "colour",
+   "label": "correct",
+   "keywords": [
+    "red"
+   ],
+   "condition": "quiet",
+   "from": "u001",
+   "note": "voice −30 dB"
+  },
+  {
+   "id": "q-quiet-2",
+   "text": "Yes, I have.",
+   "voice": "Sandy",
+   "set": "quality",
+   "itemId": "P4-05",
+   "family": "qa",
+   "label": "correct",
+   "keywords": [
+    "yes",
+    "have"
+   ],
+   "condition": "quiet",
+   "from": "u034",
+   "note": "voice −30 dB"
+  },
+  {
+   "id": "q-clipped-1",
+   "text": "three",
+   "voice": "Daniel",
+   "set": "quality",
+   "itemId": "P2N-03",
+   "family": "number",
+   "label": "correct",
+   "keywords": [
+    "three"
+   ],
+   "condition": "clipped",
+   "from": "u009",
+   "note": "gain +30 dB, hard clipped"
+  },
+  {
+   "id": "q-clipped-2",
+   "text": "They’re playing tennis.",
+   "voice": "Grandpa",
+   "set": "quality",
+   "itemId": "P4-13",
+   "family": "qa",
+   "label": "correct",
+   "keywords": [
+    "playing",
+    "tennis"
+   ],
+   "condition": "clipped",
+   "from": "u040",
+   "note": "gain +30 dB, hard clipped"
+  },
+  {
+   "id": "q-stereo44",
+   "text": "twelve",
+   "voice": "Grandma",
+   "set": "quality",
+   "itemId": "P2N-12",
+   "family": "number",
+   "label": "correct",
+   "keywords": [
+    "twelve"
+   ],
+   "condition": "stereo44",
+   "from": "u012",
+   "note": "44.1 kHz stereo (A04)"
+  },
+  {
+   "id": "q-stereo48",
+   "text": "I don’t like mangoes.",
+   "voice": "Daniel",
+   "set": "quality",
+   "itemId": "P4-08",
+   "family": "qa",
+   "label": "correct",
+   "keywords": [
+    "don’t",
+    "mangoes"
+   ],
+   "condition": "stereo48",
+   "from": "u036",
+   "note": "48 kHz stereo (A04)"
+  }
+ ]
+}

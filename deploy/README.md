@@ -19,7 +19,7 @@ Internet --> nginx-proxy-manager (:80/:443) --proxy-net--> little-explorer:80 --
 | `scripts/auto-deploy.sh` | Forced command của deploy key: khoá, fast-forward, build, publish, kiểm tra; log ở `~/deploy/auto-deploy.log` |
 | `scripts/deploy.sh` | Build + đồng bộ + chạy container; `--check` kiểm tra site. Chỉ chạy publish được từ checkout đang phục vụ container |
 | `deploy/docker-compose.yml` | Container `little-explorer`, mount `www/` + cấu hình nginx read-only |
-| `deploy/nginx.conf` | Cache: `index.html`, `sw.js`, `asset-manifest.json`, `manifest.webmanifest` no-cache, `/assets/` 1 năm immutable, `/content/` 7 ngày; 404 cho đường dẫn lạ và file ẩn |
+| `deploy/nginx.conf` | Cache: `index.html`, `sw.js`, `asset-manifest.json`, `manifest.webmanifest` no-cache, `/assets/` và `/models/` 1 năm immutable, `/content/` 7 ngày; 404 cho đường dẫn lạ và file ẩn |
 | `deploy/headers.conf` | Header chung (`X-Robots-Tag`, `nosniff`, `Referrer-Policy`) cho mọi location |
 | `deploy/www/` | Nội dung đang phục vụ (gitignore, do script tạo) |
 
@@ -41,6 +41,10 @@ self.addEventListener('activate', (e) => e.waitUntil(caches.keys().then((k) => P
 ```
 
 (`scripts/build-offline.mjs` cần chuỗi `__BUILD__` trong `sw.js`: thêm dòng `// __BUILD__` vào bản gỡ.)
+
+### Gói model Speaking Coach (`p6-model-spike`)
+
+`npm run build` chạy `scripts/fetch-models.mjs` trước `vite build`: đọc `speaking-models.lock.json`, tải model Whisper (tiny.en + base.en, q8) từ `https://huggingface.co/<id>/resolve/<revision>/…` (chuyển hướng sang CDN của Hugging Face, chỉ HTTPS ra ngoài như `npm ci`) vào `public/models/` của checkout deploy, copy runtime ONNX từ `node_modules`, kiểm SHA-256 từng tệp. `public/models/` bị gitignore nên **ở lại giữa các lần deploy**: chỉ lần đầu (hoặc khi lock đổi revision/phiên bản) mới tải ≈ 130 MiB; các lần sau chỉ băm lại (≈ 1 s). Tệp thừa (revision cũ) bị xoá để `dist/models` đúng bằng lock. Tải hỏng/sai hash → build thoát 1 nêu tên tệp, trước bước rsync: site cũ giữ nguyên, Actions đỏ. Nếu server không tới được huggingface.co: chạy `npm run models` ở máy dev rồi `rsync -a public/models/ <server>:~/deploy/junior-elearning/public/models/` và chạy lại deploy (script chỉ kiểm hash, không cần mạng khi đủ tệp). `nginx.conf` phục vụ `/models/` 1 năm immutable (đường dẫn chứa revision/phiên bản), `.mjs` là JavaScript, `.wasm` là `application/wasm`; `--check` kiểm một tệp `.onnx`, `.wasm`, `.mjs` (type, kích thước, cache, noindex) và việc model không nằm trong shell của service worker.
 
 **Checkout deploy:** `~/deploy/junior-elearning` (bản clone riêng, chỉ để deploy — không sửa file trong đó). `~/projects/junior-elearning` là chỗ làm việc; `scripts/deploy.sh` ở đó sẽ từ chối publish.
 

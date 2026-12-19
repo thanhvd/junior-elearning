@@ -4,7 +4,20 @@
 import raw from './policy.json'
 import type { AssessmentPolicy, SpeakingRubric } from './contracts.ts'
 
-export interface CoachPolicy extends AssessmentPolicy { enabled: boolean }
+/** p6-model-spike D7: device classes of the device policy (desktop/tablet/phone × best backend that starts). */
+export const DEVICE_CLASSES = ['desktop-webgpu', 'desktop-wasm', 'tablet-wasm', 'phone-wasm'] as const
+export type DeviceClass = (typeof DEVICE_CLASSES)[number]
+export interface DeviceRule {
+  /** A model id of speaking-models.lock.json. */
+  model: string
+  /** Tried in this order; WebGPU only after a real inference starts (PHASE-6 §5.1). */
+  backends: ('webgpu' | 'wasm')[]
+  /** false: no automatic verdict on this class (record, replay and the grown-up's rating still work). */
+  auto: boolean
+  warmTimeoutMs: number
+  maxDownloadMiB: number
+}
+export interface CoachPolicy extends AssessmentPolicy { enabled: boolean; devicePolicy: Record<DeviceClass, DeviceRule> }
 
 export class PolicyError extends Error {
   constructor(readonly field: string) {
@@ -26,7 +39,19 @@ export function parsePolicy(x: unknown): CoachPolicy {
     const o = (c ?? {}) as Record<string, unknown>
     if (!isStr(o.modelId) || !KINDS.includes(o.rubricKind as SpeakingRubric['kind']) || !isStr(o.device)) throw new PolicyError(`cohorts[${i}]`)
   })
-  const extra = Object.keys(p).find((k) => !['enabled', 'policyVersion', 'cohorts'].includes(k))
+  const dp = p.devicePolicy as Record<string, unknown> | undefined
+  if (typeof dp !== 'object' || dp === null || Array.isArray(dp)) throw new PolicyError('devicePolicy')
+  for (const k of new Set([...DEVICE_CLASSES, ...Object.keys(dp)])) {
+    const r = dp[k] as Record<string, unknown> | undefined
+    const b = r?.backends
+    const ok = (DEVICE_CLASSES as readonly string[]).includes(k) && typeof r === 'object' && r !== null && isStr(r.model) && typeof r.auto === 'boolean'
+      && Array.isArray(b) && b.length > 0 && new Set(b).size === b.length && b.every((x) => x === 'webgpu' || x === 'wasm')
+      && Number.isInteger(r.warmTimeoutMs) && (r.warmTimeoutMs as number) >= 1000 && (r.warmTimeoutMs as number) <= 60000
+      && typeof r.maxDownloadMiB === 'number' && r.maxDownloadMiB > 0 && r.maxDownloadMiB <= 250
+      && Object.keys(r).every((x) => ['model', 'backends', 'auto', 'warmTimeoutMs', 'maxDownloadMiB'].includes(x))
+    if (!ok) throw new PolicyError(`devicePolicy.${k}`)
+  }
+  const extra = Object.keys(p).find((k) => !['enabled', 'policyVersion', 'cohorts', 'devicePolicy'].includes(k))
   if (extra) throw new PolicyError(extra)
   return p as unknown as CoachPolicy
 }

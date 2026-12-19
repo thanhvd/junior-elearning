@@ -8,7 +8,7 @@ export default defineConfig({
   webServer: [
     { command: 'npx vite --port 5173 --strictPort', url: 'http://localhost:5173', reuseExistingServer: true },
     {
-      command: 'npx vite build && node scripts/build-offline.mjs && npx vite preview --port 4173 --strictPort --bypass-lock',
+      command: 'node scripts/fetch-models.mjs && npx vite build && node scripts/build-offline.mjs && npx vite preview --port 4173 --strictPort --bypass-lock',
       url: 'http://localhost:4173',
       reuseExistingServer: false,
       timeout: 180_000,

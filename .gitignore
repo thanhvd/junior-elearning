@@ -10,3 +10,5 @@ deploy/www/
 openspec/changes/**/evidence/
 # Prototype screenshots (docs/PHASE-6.html, kept out of git): regenerate, see p6-coach-ui-games/design-inventory.md
 openspec/changes/**/design-shots/
+# Speaking Coach model pack (scripts/fetch-models.mjs, from speaking-models.lock.json)
+public/models/

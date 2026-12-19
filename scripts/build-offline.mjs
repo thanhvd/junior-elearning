@@ -1,6 +1,8 @@
 // Runs after `vite build` (p5-device-offline D1). No dependencies.
 // 1. Fails the build when a picture or MP3 the content uses is missing from dist/content, or dist/content has one it doesn't use.
-// 2. Writes dist/asset-manifest.json: the build id and, for the app shell and every file under /content/, its path, size and SHA-256.
+// 2. Writes dist/asset-manifest.json: the build id and, for the app shell, every file under /content/ and every file under
+//    /models/ (group `speaking`, p6-model-spike D8: never in the shell, so the service worker never pre-caches ≈ 150 MiB),
+//    its path, size and SHA-256. Fails when dist/models is not exactly speaking-models.lock.json.
 // 3. Puts the build id into dist/sw.js and dist/index.html (in place of __BUILD__), so a new build means a new service worker.
 import { createHash } from 'node:crypto'
 import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs'
@@ -33,17 +35,31 @@ if (unused.length) {
   process.exit(1)
 }
 
-// 2. Shell = what the app needs to open; content = pictures and MP3s, saved only when a grown-up taps "Save for offline use".
+// 2. Shell = what the app needs to open; content = pictures and MP3s, saved only when a grown-up taps "Save for offline use";
+// speaking = the Speaking Coach model pack (/models/), fetched only when a grown-up downloads it (p6-local-inference).
 const SKIP = new Set(['/sw.js', '/asset-manifest.json', '/robots.txt'])
 const entry = (file) => ({ url: url(file) === '/index.html' ? '/' : url(file), size: statSync(file).size, sha256: sha(readFileSync(file)) })
 const files = walk(DIST).filter((f) => !SKIP.has(url(f)))
-const content = files.filter((f) => url(f).startsWith('/content/')).map(entry)
-const shell = files.filter((f) => !url(f).startsWith('/content/')).map(entry)
+const group = (f) => (url(f).startsWith('/content/') ? 'content' : url(f).startsWith('/models/') ? 'speaking' : 'shell')
 const byUrl = (a, b) => (a.url < b.url ? -1 : 1)
-content.sort(byUrl)
-shell.sort(byUrl)
+const [shell, content, speaking] = ['shell', 'content', 'speaking'].map((g) => files.filter((f) => group(f) === g).map(entry).sort(byUrl))
+
+// 2b. dist/models = the lock, file for file, hash for hash (scripts/fetch-models.mjs filled public/models from it).
+const lock = JSON.parse(readFileSync('speaking-models.lock.json', 'utf8'))
+const locked = new Map([
+  ...lock.models.flatMap((m) => m.files.map((f) => [`/models/${m.id}/${m.revision}/${f.path}`, f.sha256])),
+  ...lock.runtime.files.map((f) => [`/models/ort/${lock.runtime.version}/${f.path}`, f.sha256]),
+])
+const off = [
+  ...[...locked.keys()].filter((u) => !speaking.some((e) => e.url === u)).map((u) => `missing ${u}`),
+  ...speaking.filter((e) => locked.get(e.url) !== e.sha256).map((e) => (locked.has(e.url) ? `wrong SHA-256 ${e.url}` : `not in the lock ${e.url}`)),
+]
+if (off.length) {
+  console.error(`build-offline: ${DIST}/models differs from speaking-models.lock.json (run npm run models):\n  ${off.join('\n  ')}`)
+  process.exit(1)
+}
 // The id covers every file (index.html before the id is put in), so any change gives a new id.
-const build = sha([...shell, ...content].map((e) => `${e.url} ${e.sha256}`).join('\n')).slice(0, 12)
+const build = sha([...shell, ...content, ...speaking].map((e) => `${e.url} ${e.sha256}`).join('\n')).slice(0, 12)
 
 // 3. Put the id in, then hash index.html again as it is now served.
 for (const name of ['sw.js', 'index.html']) {
@@ -51,6 +67,6 @@ for (const name of ['sw.js', 'index.html']) {
   writeFileSync(file, readFileSync(file, 'utf8').replaceAll('__BUILD__', build))
 }
 Object.assign(shell.find((e) => e.url === '/'), entry(join(DIST, 'index.html')))
-writeFileSync(join(DIST, 'asset-manifest.json'), JSON.stringify({ build, shell, content }, null, 1) + '\n')
+writeFileSync(join(DIST, 'asset-manifest.json'), JSON.stringify({ build, shell, content, speaking }, null, 1) + '\n')
 const mb = (list) => (list.reduce((n, e) => n + e.size, 0) / 1048576).toFixed(1)
-console.log(`build-offline: build ${build} · shell ${shell.length} files ${mb(shell)} MB · content ${content.length} files ${mb(content)} MB`)
+console.log(`build-offline: build ${build} · shell ${shell.length} files ${mb(shell)} MB · content ${content.length} files ${mb(content)} MB · speaking ${speaking.length} files ${mb(speaking)} MB`)
