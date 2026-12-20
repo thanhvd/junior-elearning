@@ -97,13 +97,22 @@ test.describe('picture board', () => {
   test('targets stay on their people after rotating and zooming (P09)', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 })
     await start(page)
+    // The picture and every target are measured in one frame: measured one by one, a layout change in between (a scroll bar
+    // coming or going after the resize or zoom, ~15 px × the target's ratio) moved the picture but not the stale target box.
     const check = async () => {
-      const img = await page.locator('.board img').boundingBox()
-      for (const person of group('match').people) {
-        const b = (await spot(page, person.id).boundingBox())!
-        expect(Math.abs(b.x + b.width / 2 - (img!.x + person.at[0] * img!.width))).toBeLessThanOrEqual(2)
-        expect(Math.abs(b.y + b.height / 2 - (img!.y + person.at[1] * img!.height))).toBeLessThanOrEqual(2)
-      }
+      const people: { id: string; at: [number, number] }[] = group('match').people
+      const { img, spots } = await page.evaluate((ids) => {
+        const box = (e: Element) => {
+          const r = e.getBoundingClientRect()
+          return { x: r.x, y: r.y, width: r.width, height: r.height }
+        }
+        return { img: box(document.querySelector('.board img')!), spots: ids.map((id) => box(document.querySelector(`[data-spot="${id}"]`)!)) }
+      }, people.map((p) => p.id))
+      people.forEach((person, k) => {
+        const b = spots[k]
+        expect(Math.abs(b.x + b.width / 2 - (img.x + person.at[0] * img.width))).toBeLessThanOrEqual(2)
+        expect(Math.abs(b.y + b.height / 2 - (img.y + person.at[1] * img.height))).toBeLessThanOrEqual(2)
+      })
     }
     await expect.poll(() => page.locator('.board img').evaluate((i: HTMLImageElement) => i.naturalWidth)).toBeGreaterThan(0)
     await check()

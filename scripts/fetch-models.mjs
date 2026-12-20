@@ -13,7 +13,7 @@
 //   node scripts/fetch-models.mjs --write-lock  dev only: download, hash and write size + sha256 into the lock (checked
 //                                               against the Hugging Face API: size of every file, SHA-256 of LFS files)
 import { createHash } from 'node:crypto'
-import { createReadStream, createWriteStream, existsSync, lstatSync, mkdirSync, readdirSync, readFileSync, renameSync, rmdirSync, statSync, unlinkSync, writeFileSync } from 'node:fs'
+import { createReadStream, createWriteStream, existsSync, lstatSync, mkdirSync, readdirSync, readFileSync, renameSync, rmdirSync, rmSync, statSync, unlinkSync, writeFileSync } from 'node:fs'
 import { dirname, join, relative, resolve, sep } from 'node:path'
 import { Readable } from 'node:stream'
 import { pipeline } from 'node:stream/promises'
@@ -50,6 +50,35 @@ const checkEntry = (f, what) => {
   safePath(f.path, what)
   if (f.from !== undefined) safePath(f.from, `${what} from`)
   if (!writeLock && !(Number.isInteger(f.size) && f.size > 0 && /^[0-9a-f]{64}$/.test(f.sha256))) fail(`${what}: needs a size and a SHA-256`)
+}
+
+// One run at a time: Playwright starts two builds at once, and two runs would write the same .part files and prune each
+// other's. A lock folder (mkdir is atomic) outside public/ (so no build copies it), holding the owner's pid; a lock whose
+// process is gone is taken over. The second run then only checks what the first one fetched.
+const LOCK_DIR = 'node_modules/.fetch-models.lock'
+for (;;) {
+  try {
+    mkdirSync(LOCK_DIR)
+    writeFileSync(join(LOCK_DIR, 'pid'), String(process.pid))
+    process.on('exit', () => rmSync(LOCK_DIR, { recursive: true, force: true }))
+    break
+  } catch (e) {
+    if (e.code !== 'EEXIST') throw e
+  }
+  let pid = NaN
+  try {
+    pid = Number(readFileSync(join(LOCK_DIR, 'pid'), 'utf8'))
+  } catch {
+    /* the owner has not written its pid yet */
+  }
+  let alive = true
+  try {
+    if (Number.isInteger(pid)) process.kill(pid, 0)
+  } catch (e) {
+    alive = e.code === 'EPERM'
+  }
+  if (!alive) rmSync(LOCK_DIR, { recursive: true, force: true })
+  else await new Promise((r) => setTimeout(r, 500))
 }
 
 const ortVersion = JSON.parse(readFileSync(join(ORT, 'package.json'), 'utf8')).version
