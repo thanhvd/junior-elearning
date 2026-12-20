@@ -56,3 +56,41 @@ App không có chức năng xoá hồ sơ (chỉ `discard` của restore). §7.4
 
 - [Báo cáo quá nhiều số với phụ huynh] → 3 ô và dòng tóm tắt như thiết kế ở trên; bảng §7.3 đầy đủ nằm dưới, gập được bằng `<details>` "All speaking measures" (mở sẵn trên desktop).
 - [removeItem mới] → giới hạn đúng tiền tố `speak-text:` của một hồ sơ, test kiểm không khóa khác bị đụng.
+
+## Quyết định khi áp
+
+- `speakingAdapter` giữ ở `src/speaking/speakingAdapter.ts` (task 1.1 ghi `src/speaking/storage/`): file đã có từ 6.0 với test riêng, đổi chỗ không thêm gì. Thêm `attempts`, `rounds`, `marks`, `saveText`, `clearText`; `commitAttempt`/`finishRound` gặp khóa đã có → `ok` không ghi (C03); `StoredAttempt.processingMs` (median của Tech reliability, §7.3).
+- `summaryOf` chuyển từ `coachController.ts` sang `src/speaking/reports/speakingMetrics.ts` (re-export giữ đường cũ) để Round finished, Speaking report và preview đếm cùng một hàm; `STATUS_NAMES` cũng ở đó.
+- Speaking report là một mục trong panel Hub như Local Speaking Coach (L1: header Hub thay header Coach, panel hẹp hơn card prototype). Probe 1280 chỉ khác width/height: panel (L1), hàng cao hơn vì dòng "Model … · Rubric …" (D3), khối Privacy ngắn hơn vì chữ chế độ thật (L12), tag "For parents" không có " · demo" (L12).
+- Khi chưa có thẻ nào: ẩn hàng bộ lọc và "All speaking measures" (màn trống đúng S19 của prototype); có thẻ → hiện, `<details>` mở sẵn từ 851 px (dưới đó gập).
+- Hàng: tên + id lấy từ thẻ của vòng (`cards[].title`), thẻ Garden Quest stage 7 lấy tiêu đề stage; thẻ trong nháp stage Quest chưa xong không vào báo cáo (ponytail: vào khi stage xong).
+- Review `kind: 'speaking-parent'` để ngoài `reviews()` của Garden Quest (My review list/Report của Quest không đổi); "My review list" của Speaking = vòng "Review speaking" của Coach (`speakingReview().round`: partial, retry, uncertain như spec today-plan; Review plan vẫn tách uncertain vào "Needs a check") + hai khối "Speaking to practise" / "Needs a check" trong Review plan, đếm ở Today.
+- Practice progress: dòng "Answer checked by AI · {n}" chỉ khi flag bật; tách Parent/Self/AI của §7.3 nằm trong `speakingMetrics` (`parent`, `self`, `checkedByAi`), `src/report.ts` (Report của Quest) không đổi vì không có số Speaking.
+- "Answer remembered" sau `policy.json` `rememberedPolicy: false` (validate trong `flag.ts`); hàng không hiện khi cờ tắt.
+- "Save speaking text": hàng `.setting` ngay sau "Save recordings", nút `.secondary` "Clear saved speaking text" ngay dưới (L14); chữ đã lưu không hiện ở đâu trong app (chỉ có để xoá/backup). Chữ lưu = token đã chuẩn hoá nối bằng dấu cách, ≤ 80 ký tự; kiểm khi restore bằng `/^[a-z0-9' ]{1,80}$/`.
+- Backup: khôi phục bản sao đổi id mọi `attempt:`/`review:`/`speak:`/`speak-text:` và `attemptId`/`roundId`/`draft:speak-{roundId}` theo một bản đồ, giữ item id và quest id (thay p5 D4 vốn chỉ đổi profileId). Preview thêm " · N speaking tries" khi có.
+- Hợp đồng quay về (deploy/README, `e2e/release.spec.ts` "rollback contract"): bản ghi trên máy vẫn `v: 1`/`schemaVersion: 1`; tệp backup mới là `schemaVersion: 2` theo D6, nên bản ≤ 1.0.0-rc.1 từ chối tệp xuất sau change này ("newer version"). Ghi vào README phần Stop and roll back.
+- Lỗi lưu (2.3): dùng thông báo + "Save a backup file" sẵn có của Coach (6.3); e2e chặn `setItem` cho `:speak:` và kiểm không khóa cũ nào đổi, kết quả vẫn trong vòng và báo cáo của trang.
+
+- **So ảnh 3.4 + chạy lại toàn bộ p6 (build `VITE_COACH=1 VITE_COACH_FAKE=1` ở thư mục tạm, `vite preview` :4174, `APP_URL=http://localhost:4174 npm run compare -- … --probe`: 1280 có probe + 390, 44 màn, gồm p6-preview-report-marked/-setup/-setup-tiny/-alex ở cả 1280 và tất cả 15 màn `-real`):**
+
+  | Màn | Dòng probe khác | Lý do |
+  |---|---|---|
+  | p6-report-empty | 10 | chỉ width/height: panel Hub (L1), tag không " · demo" + khối Privacy ngắn hơn (L12) |
+  | p6-report, p6-report-marked | 11 | như trên + hàng cao hơn 21 px vì dòng "Model … · Rubric …" (D3); số và chữ trùng prototype (1/1/0, "1 of 2 checked · 1 skipped"; marked: "Parent: With help") |
+  | p6-setup, -off, -ready | 18 | chỉ width/height: panel Hub (L1), chữ chế độ thật; thêm hàng U18 "Save speaking text" + nút U19 (L14) ở cuối |
+  | p6-setup-tiny | 17 | như trên |
+  | p6-home, p6-summary, p6-preview-report-empty/-report/-report-marked, p6-preview-setup/-setup-tiny, p6-preview-alex | 1 | brand `min-height` 48 (L15); p6-summary hết khác rộng select |
+  | p6-ready … p6-together-done (14 màn preview) | 6 | brand + `.option` 48 px + `main` +20 px (L15) |
+  | p6-home-real | 1 | ô Talk to Me + "All 27 speaking decks" (L5) |
+  | p6-ready/-together/-setup-real, verified/-example, partial/-example, technical-real | 4 | `.option` (L15) |
+  | p6-recording-real, p6-checking-real | 6 | `.option` + đồng hồ/chữ thật (L6, L7) |
+  | p6-uncertain-real, p6-parent-check-real, p6-together-done-real | 6–7 | `.option`; "I heard" theo UI-D6 (L8); thẻ bank (L17); Hear myself tắt (L20) |
+  | p6-summary-real | 0 | — |
+
+  Không có hồi quy so với bảng của p6-coach-ui-games; ảnh 390 xem từng cặp (báo cáo xếp một cột, nút mức xuống dòng như prototype).
+- **Bundle (`VITE_COACH=1 VITE_COACH_FAKE=1`):** entry `index-*.js` 554.93 kB, gzip 158.79 kB (mốc 6.0: 151.57 → +7.22 kB); css gzip 15.79 kB (mốc 13.14 → +2.65 kB); tổng +9.87 kB < 10 kB. Chunk lười: SpeakingReport 4.13 kB (gzip 1.76). Phần entry tăng từ `speakingReview`, `aiChecked`, sticker Speaking (Today, Review plan, Practice progress, My garden đọc lúc mở) và backup v2.
+
+## Lệch so với design (cần user duyệt)
+
+- Hàng Card results thêm " · Language only" sau trạng thái AI khi lần nói chỉ được kiểm ngôn ngữ (`scope: 'language'`): §7.3 tách Language-only khỏi Checked by AI, prototype không có trường hợp này. Chỉ thêm chữ, cùng dòng `small`.
