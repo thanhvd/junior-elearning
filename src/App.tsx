@@ -307,8 +307,20 @@ export function App() {
     .sort((a, b) => b.updatedAt - a.updatedAt)[0]
   const continuePractice = latestPractice ? () => openRound(latestPractice.testId) : null
   const submitted = () => new Set(listAttempts(store, player!.profileId).map((x) => x.record.testId))
+  /**
+   * This player's Speaking tries while the Coach flag is on, or null when the player has none and no consent (p6-verification-pilot
+   * verify V1): a player the Coach was never turned on for sees Practice progress and Review plan as in PHASE-3/5.
+   */
+  const speakingTries = () => {
+    if (!coachEnabled()) return null
+    const tries = storeAdapter(store).attempts(player!.profileId)
+    return tries.length || readCoach(store, player!.profileId).enabled ? tries : null
+  }
   /** With the Coach on, Practice progress also counts "Answer checked by AI", apart from Parent and Self (item-evidence). */
-  const progress = () => progressOf(listAttempts(store, player!.profileId).map((x) => x.record), lessons, coachEnabled() ? aiChecked(storeAdapter(store).attempts(player!.profileId)) : undefined)
+  const progress = () => {
+    const tries = speakingTries()
+    return progressOf(listAttempts(store, player!.profileId).map((x) => x.record), lessons, tries ? aiChecked(tries) : undefined)
+  }
   /** From a test's results: the practice that follows links back to that round. */
   function practiseFrom(lesson?: Lesson) {
     fromAttempt.current = viewing!.record.attemptId
@@ -739,7 +751,7 @@ export function App() {
                 progress={progress()}
                 now={Date.now()}
                 onOpen={(id) => showRound(id, 'plan')}
-                speaking={coachEnabled() ? speakingReview(storeAdapter(store).attempts(player.profileId), storeAdapter(store).marks(player.profileId), Date.now()) : null}
+                speaking={speakingTries() ? speakingReview(speakingTries()!, storeAdapter(store).marks(player.profileId), Date.now()) : null}
               />
             )}
             {screen === 'backup' && <BackupScreen store={store} player={player} profiles={profiles} onRestored={() => setProfiles(store.read<Profile[]>('profiles') ?? [])} />}

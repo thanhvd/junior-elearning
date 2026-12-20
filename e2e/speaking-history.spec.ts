@@ -4,7 +4,7 @@
 // result there is "Needs a check", so the numbers are asserted per project.
 import { expect, test, type Page } from '@playwright/test'
 import { button, desktop, gate, keys, openCoach, speak, stubCoach } from './coach-helpers.ts'
-import { newPlayer } from './helpers.ts'
+import { newPlayer, openLearn } from './helpers.ts'
 
 test.beforeEach(({ page }) => stubCoach(page))
 
@@ -207,4 +207,31 @@ test('C01: with the flag Off there is no Speaking report or Coach section, and n
   await expect(page.getByText(/Answer checked by AI/)).toHaveCount(0)
   expect(await keys(page, ':speak')).toEqual([])
   expect(await keys(page, ':coach')).toEqual([])
+})
+
+// p6-verification-pilot verify V1: the flag is On live and consent is Off for every player. Such a player's Practice progress
+// (Learn and the Hub) and Review plan are the PHASE-3/5 screens; the AI lines come once a grown-up turns the Coach on.
+test('flag On, consent Off: Practice progress and Review plan have no AI lines; consent On adds them', async ({ page }) => {
+  await page.goto('/?coach=1') // the flag On (policy.json, or this dev-server switch after a rollback)
+  await newPlayer(page)
+  await openLearn(page)
+  await button(page, 'Progress').click()
+  await expect(page.getByRole('heading', { name: 'Progress' })).toBeVisible()
+  await expect(page.getByText(/Answer checked by AI/)).toHaveCount(0)
+  await page.getByRole('button', { name: 'For parents' }).click()
+  await solveGate(page)
+  await expect(hubNav(page).getByRole('button', { name: 'Local Speaking Coach' })).toBeVisible()
+  await hubNav(page).getByRole('button', { name: 'Practice progress' }).click()
+  await expect(page.getByText(/Answer checked by AI/)).toHaveCount(0)
+  await hubNav(page).getByRole('button', { name: 'Review plan' }).click()
+  await expect(page.getByRole('heading', { name: /^Speaking to practise/ })).toHaveCount(0)
+  await expect(page.getByRole('heading', { name: /^Needs a check/ })).toHaveCount(0)
+
+  await hubNav(page).getByRole('button', { name: 'Local Speaking Coach' }).click()
+  await page.getByRole('switch', { name: 'Enable local speaking' }).click()
+  await hubNav(page).getByRole('button', { name: 'Review plan' }).click()
+  await expect(page.getByRole('heading', { name: 'Speaking to practise · 0' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Needs a check · 0' })).toBeVisible()
+  await hubNav(page).getByRole('button', { name: 'Practice progress' }).click()
+  await expect(page.getByText('Answer checked by AI · 0')).toHaveCount(3)
 })

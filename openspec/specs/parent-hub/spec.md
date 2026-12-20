@@ -24,7 +24,14 @@ Cổng SHALL được hỏi lại mỗi lần mở Hub sau khi đã rời Hub, �
 - **THEN** cổng hỏi một phép nhân mới
 
 ### Requirement: Các mục của Hub
-Parent Hub SHALL có thanh mục (bên trái trên màn ngang, phía trên trên màn dọc) và bảng nội dung của mục đang chọn; mục đang chọn MUST được đánh dấu bằng nền, vạch và `aria-current`, không chỉ bằng màu. Khi đã chọn hồ sơ, thanh mục MUST có "Overview", "Results", "Practice progress", "Quest report", "Review plan", "Settings", "About", Hub mở ở "Overview" và tên người chơi ở đầu bảng. Khi chưa chọn hồ sơ, thanh mục MUST chỉ có "Settings", "About" và Hub mở ở "Settings". Thanh mục MUST có "Child home" về Home (hoặc "Back" khi chưa chọn hồ sơ). Đổi mục MUST NOT hỏi lại cổng.
+Parent Hub SHALL có thanh mục (bên trái trên màn ngang, phía trên trên màn dọc) và bảng nội dung của mục đang chọn; mục đang chọn MUST được đánh dấu bằng nền, vạch và `aria-current`, không chỉ bằng màu. Thanh mục MUST có "Child home" về Home (hoặc "Back" khi chưa chọn hồ sơ). Đổi mục MUST NOT hỏi lại cổng.
+
+#### Scenario: Đổi mục
+- **WHEN** bố mẹ ở "Overview" rồi chọn "Review plan"
+- **THEN** bảng hiện Review plan, mục "Review plan" có `aria-current="page"` và cổng không hỏi lại
+
+### Requirement: Thanh mục theo hồ sơ
+Khi đã chọn hồ sơ, thanh mục MUST có "Overview", "Results", "Practice progress", "Quest report", "Review plan", "Settings", "About", Hub mở ở "Overview" và tên người chơi ở đầu bảng. Khi chưa chọn hồ sơ, thanh mục MUST chỉ có "Settings", "About" và Hub mở ở "Settings".
 
 #### Scenario: Chưa chọn hồ sơ
 - **WHEN** ở màn chào, bố mẹ qua cổng
@@ -33,10 +40,6 @@ Parent Hub SHALL có thanh mục (bên trái trên màn ngang, phía trên trên
 #### Scenario: Đã chọn hồ sơ
 - **WHEN** Mây đang chơi, bố mẹ qua cổng
 - **THEN** Hub mở ở "Overview", đầu bảng ghi "Mây" và thanh mục có đủ bảy mục
-
-#### Scenario: Đổi mục
-- **WHEN** bố mẹ ở "Overview" rồi chọn "Review plan"
-- **THEN** bảng hiện Review plan, mục "Review plan" có `aria-current="page"` và cổng không hỏi lại
 
 ### Requirement: Overview
 Mục "Overview" SHALL hiện: việc tiếp theo của khối Today kèm lý do, danh sách bài dở với tiến độ, năm bản ghi nộp gần nhất (tên, ngày, điểm hoặc số thẻ theo trạng thái) mở được kết quả, và số hạt, hoa, sticker. Mọi số MUST tính lại từ bản ghi và lượt ôn; Overview MUST NOT cộng English, Science và Speaking thành một điểm.

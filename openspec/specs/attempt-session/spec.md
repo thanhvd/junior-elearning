@@ -18,7 +18,7 @@ Mỗi hồ sơ SHALL có tối đa một lượt đang làm cho mỗi `testId`. 
 - **THEN** `attemptId` của bản nháp không đổi
 
 ### Requirement: Màn Garden
-Màn Garden (Discovery Garden) SHALL mở từ banner "Discovery Garden" của Practice Garden và hiển thị lời chào "Hi, {tên}!", nút "My results", thanh tiến độ "x/15", nút chính và bốn thẻ chặng, mỗi thẻ có icon, tên, môn và số ý đã làm. Nút chính MUST là "Start" khi chưa có bản nháp, "Continue" khi có bản nháp chưa đủ 15 ý, và "Review my answers" khi bản nháp đủ 15 ý. Khi bản nháp chưa đủ 15 ý, Garden MUST có thêm một nút "Review my answers" phụ. Sau khi chọn hồ sơ, Home (đặc tả ở `app-shell`) mở ra; ở các spec khác, "vào Garden" hay "về Garden" chỉ Home, còn tiến độ "x/15", nút "Start"/"Continue"/"Review my answers" và thẻ chặng chỉ màn Garden này. Khối Today ở Home (`app-shell`, `today-plan`); thẻ đề ở màn chọn đề (`app-shell`); Garden Quest ở bản đồ (`garden-quest`); lượt luyện dở ở Practice Garden (`practice-round`).
+Màn Garden (Discovery Garden) SHALL mở từ banner "Discovery Garden" của Practice Garden và hiển thị lời chào "Hi, {tên}!", nút "My results", thanh tiến độ "x/15", nút chính và bốn thẻ chặng, mỗi thẻ có icon, tên, môn và số ý đã làm. Nút chính MUST là "Start" khi chưa có bản nháp, "Continue" khi có bản nháp chưa đủ 15 ý, và "Review my answers" khi bản nháp đủ 15 ý. Khi bản nháp chưa đủ 15 ý, Garden MUST có thêm một nút "Review my answers" phụ.
 
 #### Scenario: Garden lần đầu
 - **WHEN** hồ sơ mới mở Learn rồi "Discovery Garden"
@@ -43,6 +43,9 @@ Màn Garden (Discovery Garden) SHALL mở từ banner "Discovery Garden" của P
 #### Scenario: Icon thẻ chặng không lộ đáp án
 - **WHEN** màn Garden hiện bốn thẻ chặng
 - **THEN** icon của mỗi thẻ ẩn khỏi trình đọc màn hình và tên truy cập của thẻ gồm tên chặng, môn và số ý đã làm
+
+### Requirement: Home và các màn bắt đầu
+Sau khi chọn hồ sơ, Home (đặc tả ở `app-shell`) MUST mở ra; ở các spec khác, "vào Garden" hay "về Garden" chỉ Home, còn tiến độ "x/15", nút "Start"/"Continue"/"Review my answers" và thẻ chặng chỉ màn Garden này. Khối Today ở Home (`app-shell`, `today-plan`); thẻ đề ở màn chọn đề (`app-shell`); Garden Quest ở bản đồ (`garden-quest`); lượt luyện dở ở Practice Garden (`practice-round`).
 
 #### Scenario: Mở đề lần đầu
 - **WHEN** Mây chạm Mock Test 1 ở màn chọn đề khi chưa có bài dở rồi bấm "Start test" ở hộp Get ready
@@ -69,7 +72,7 @@ Màn Garden (Discovery Garden) SHALL mở từ banner "Discovery Garden" của P
 - **THEN** thẻ Today là phần đầu tiên của màn, phía trên ba ô hoạt động, và Discovery Garden, Garden Quest, Practice Garden, Practice tests vẫn mở được qua ba ô với đủ nút như trước
 
 ### Requirement: Khung màn chặng
-Mỗi màn chặng SHALL có dòng đầu (Discovery Garden: "Game n of 4 · môn"; đề thi thử: "tên đề · phần · Task n" theo số task in trên đề), tiến độ của cả bài, tên chặng, một câu hướng dẫn, dòng ví dụ khi đề có, bộ chuyển câu khi chặng có nhiều câu, nút "Back", "All tasks", "Next" và "Home". Câu đã có câu trả lời MUST được đánh dấu bằng ký hiệu và chữ, không chỉ bằng màu. "Next" ở câu cuối của chặng là "Next task"; ở câu cuối của bài, nút MUST là "Check my work" và mở màn soát bài, không tự nộp. Màn MUST NOT hiện đúng sai, gợi ý hay bản dịch.
+Mỗi màn chặng SHALL có dòng đầu (Discovery Garden: "Game n of 4 · môn"; đề thi thử: "tên đề · phần · Task n" theo số task in trên đề), tiến độ của cả bài, tên chặng, một câu hướng dẫn, dòng ví dụ khi đề có, bộ chuyển câu khi chặng có nhiều câu, nút "Back", "All tasks", "Next" và "Home". Câu đã có câu trả lời MUST được đánh dấu bằng ký hiệu và chữ, không chỉ bằng màu.
 
 #### Scenario: Về Garden giữ bài
 - **WHEN** Mây đang ở câu 3 Listen and Match và bấm "Home"
@@ -82,6 +85,9 @@ Mỗi màn chặng SHALL có dòng đầu (Discovery Garden: "Game n of 4 · mô
 #### Scenario: Back ở câu đầu của task
 - **WHEN** bé ở câu 1 task 3 của Mock Test 1 và bấm "Back"
 - **THEN** câu cuối của task 2 mở ra
+
+### Requirement: Nút cuối của chặng và của bài
+"Next" ở câu cuối của chặng là "Next task"; ở câu cuối của bài, nút MUST là "Check my work" và mở màn soát bài, không tự nộp. Màn MUST NOT hiện đúng sai, gợi ý hay bản dịch.
 
 #### Scenario: Câu cuối của bài
 - **WHEN** bé ở câu 5 task cuối của Science Mini Test và bấm "Check my work"

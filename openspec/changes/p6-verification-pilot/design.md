@@ -78,3 +78,40 @@ Dùng lại `coach-helpers.ts` (FAKE seam, micro tổng hợp, `openCoach`, `spe
 ### D12. So ảnh thiết kế (task 2.4)
 
 44 màn `p6-*` (preview + thật + Setup + Speaking report), 1280 và 390, `--probe`, trên dev server `?coach=1` ở `14f7867`. Mọi khác biệt probe thuộc lệch đã ghi: `.brand`/`.option` 48 px (L15), Setup và Speaking report trong panel Parent Hub (L2, HP D3), "Hear myself" tắt khi không có bản thu (L20), "I heard" chỉ ở thẻ an toàn (L8), chữ thật thay chữ giả lập (L6, L10–L12), thẻ theo bank (L17). Không có phần tử nào của prototype bị bỏ ngoài các lệch đó; không cần sửa. Bundle bản deploy (flag On): entry gzip 158.77 kB + css 15.79 kB, +9.85 kB so với mốc 6.0 (< 10 kB); change này không thêm gì vào entry nên không phải tải lười Backup.
+
+### D13. Chủ dự án duyệt archive trước các kiểm tay (2026-12-20)
+
+Coordinator chuyển lời chủ dự án ngày 2026-12-20: archive change này ngay, chủ dự án sẽ tự làm các kiểm tay sau rồi báo lỗi. (Lời dặn gọi mục này là "D12", nhưng D12 đã là so ảnh thiết kế nên ghi thành D13.) Các task thủ công 2.2, 3.1, 3.2, 4.2, 4.3, 4.4 vẫn **chưa tick**, mỗi task có dòng "manual — owner, after archive (2026-12-20 approval)". `acceptance.md` giữ nguyên Not run / Pilot insufficient cho mọi ô thủ công và giọng thật; nó nằm trong thư mục archive của change này (CLAUDE.md, `deploy/README.md` trỏ tới).
+
+## Verify (2026-12-20, agent verify, trên `8950a89`)
+
+Kiểm hoài nghi bản live (flag On) mà một bé 6 tuổi dùng. Bản so: `dist/` (deploy, `vite preview` :4174) và dev server `?coach=0` (flag Off, rollback).
+
+### Lỗi tìm được và sửa
+
+- **V1 (thật, bé/phụ huynh thấy với consent Off):** flag On làm *mọi* người chơi thấy "Answer checked by AI · 0" trong Practice progress (cả màn "For grown-ups · Progress" mở từ Learn, và Hub) và hai khối "Speaking to practise · 0" / "Needs a check · 0" trong Review plan, kể cả người chơi chưa bao giờ được bật Coach. Lệch so với PHASE-3/5 mà không có lý do: số đó chỉ có nghĩa khi người chơi có Coach. Sửa gốc ở `src/App.tsx` (`speakingTries`): các dòng đó chỉ hiện khi flag On **và** (người lớn đã bật Coach cho người chơi đó **hoặc** người chơi đã có lần nói nào), nên tắt consent sau khi dùng vẫn thấy lịch sử. Test: `speaking-history.spec.ts` › "flag On, consent Off: Practice progress and Review plan have no AI lines; consent On adds them" (đỏ trước khi sửa, Chromium + WebKit); `offline-prod.spec.ts` trên bản deploy: Practice progress không có dòng AI, thẻ Speaking không có nút "Speak with…".
+- **V2 (acceptance không trung thực):** dòng D01 ghi fixture "Extra large" nhưng không test nào chạy Coach ở Extra large. Thêm ca `coach.spec.ts` › "9.3 390×844, Extra large…" (không tràn, nút ≥ 48 px, focus ring; Chromium báo outline theo đơn vị zoom 3/1.3 px, vẽ vẫn 3 px), cập nhật evidence D01.
+- **V3 (rollback không đủ):** mô phỏng rollback trong một worktree tạm (không push): `policy.json` `enabled: false` + đúng các dòng test mà `deploy/README.md` "Release Phase 6" nêu → `npm run release-check` **đỏ** ngay ở Vitest: `contracts.test.ts` › "feature flag" còn khẳng định `enabled: true` lần thứ ba trong `toMatchObject` (README không nêu). Sửa: bỏ `enabled` khỏi `toMatchObject` (dòng `expect(policy.enabled)` ngay dưới vẫn khẳng định), README nêu rõ hai dòng của test đó (`policy.enabled`, `coachEnabled('')`). Chạy lại: mọi bước release-check PASS (build + Vitest 566, dist, CSP, Speaking release "enabled false, 5 cohorts", checksum docs), Playwright 586 passed / 1 failed / 33 skipped; ca đỏ `results.spec.ts` › "layout 768x1024…" (Chromium, lúc máy nặng) chạy lại 3/3 pass, không liên quan flag (màn Phase 2); bước OpenSpec không phụ thuộc flag. `coach-flag.spec.ts`, `offline-prod.spec.ts` (bản deploy flag Off: Hub không có mục Coach) và ca mới V1 đều xanh khi flag Off. Worktree đã xoá.
+- **V4 (công cụ, không phải app):** OpenSpec CLI được nâng lên 2.4.1 lúc 21:26 (Homebrew); `--strict` giờ coi cảnh báo "Requirement text is very long (> 500 characters)" là lỗi, nên `openspec validate --all --strict` (bước cuối của release-check) đỏ ở 11 requirement của 10 main spec (attempt-session ×2, content-catalog, device-storage, garden-quest, parent-hub, practice-round, results-history, speaking-coach, test-start, voice-capture). Sửa không đổi nghĩa: tách mỗi requirement dài thành hai (results-history: năm) theo câu, chữ giữ nguyên, kịch bản chia theo câu nó kiểm, tên cũ giữ cho phần đầu; speaking-coach chuyển liệt kê H01–H12 vào kịch bản "Mở khu Coach"; voice-capture chuyển ghi chú ngưỡng thành kịch bản "Ngưỡng là seed"; test-start "cho tới khi" → "tới khi"; content-catalog phần hai mở bằng "Kiểm tra nội dung đó MUST cũng thất bại khi"; "Home và các màn bắt đầu" thêm MUST. Kết quả 53/53.
+- Không phải lỗi, ghi lại: `fakeTranscribe` (Coach.tsx) còn trong chunk `Coach-*.js` của `dist/` dưới dạng code chết: `fakeAsr()` biên dịch thành `function(){return null}`, không có `__coachFakeAsr`, nên không đường nào tới được. Chuỗi `huggingface.co`/`cdn.jsdelivr.net` trong `asr.worker-*.js` là mặc định của Transformers.js; app đặt `allowRemoteModels = false` và mọi request trong `coach-release.spec.ts` cùng origin.
+
+### Đã kiểm, đạt
+
+- `dist/`: không có `VITE_COACH`, `VITE_COACH_FAKE`, `__coachFakeAsr`, `initial_prompt`, `"coach"` (nhánh `?coach=0`/`?coach=1` bị bỏ), không Web Speech recognition của app. Micro: `offline-prod` (bản deploy) 0 lời gọi qua Hub, Learn · Speaking, một đề; consent Off → không nút AI nào ở Learn/Today/chặng 7 (compare `quest-speaking` On = Off).
+- `coach-release.spec.ts` khẳng định thật: track đếm bằng bọc `getUserMedia` (thẻ 12 có đúng 1 track sống rồi 0 sau khi tắt Coach), worker đếm bằng bọc `Worker`, object URL tạo/thu hồi (=1 khi có bản nghe lại, 0 sau mỗi thẻ), mạng có `own.length > 0` (không pass vì rỗng) và ca model thật khẳng định gói tải từ origin này; mic giả phát tiếng bíp nên worker thật thực sự nhận dạng (made = 1).
+- Policy/benchmark: 5 cohort còn lại đúng bằng các họ "yes" ở **cả** Chromium và WebKit của model đó trong `benchmark.md` (base: language, number, picture; tiny: language, picture); base·colour (WebKit 3/5) và tiny·number (WebKit 4/6) bị bỏ; ngưỡng không đổi; mọi cohort `pilot`/`synthetic`, `allow` không có `retry`, `parsePolicy` chỉ nhận `evidence: "synthetic"` nên không thể có `family`. `tablet-wasm` và `phone-wasm` `autoEligible: false`; iPad nhận ra cả khi UA nói Macintosh (`formFactor`, touch > 1). Cohort thử của `coachController.test.ts` là hằng cục bộ trong tệp test, không import vào app.
+- Bundle: entry gzip 158.79 + 15.79 kB = 174.58 kB, +9.87 kB so với mốc 6.0 (151.57 + 13.14) < 10 kB (V1 thêm 0.02 kB; còn 0.13 kB).
+
+### So ảnh Phase 1–5 trên bản flag On (52 màn × 1280 `--probe` + 390)
+
+`APP_URL=http://localhost:4174` (deploy `dist/`) và `APP_URL=http://localhost:4174/?coach=0` (dev, flag Off), so nửa "App" từng pixel và probe của app:
+
+| Màn | On so với Off | Ghi chú |
+|---|---|---|
+| 38 màn: welcome, discovery, game-*, tests*, check-work, home*, players, practice*, quest, quest-guide, quest-lab, quest-seal, review, my-garden, test-*, result-*… | giống (0 px, probe giống) | — |
+| practice-progress | trước sửa: khác (3 dòng "Answer checked by AI · 0"); sau V1: giống | V1 |
+| hub-overview, hub-results, hub-settings, hub-backup, hub-device, hub-plan, report | side nav thêm "Local Speaking Coach" + "Speaking report"; Device check thêm dòng Speaking model; hub-plan trước V1 thêm hai khối Speaking | mục Hub được thiết kế cho phép (p6-local-inference D7, p6-history-parent-hub D3); hai khối Review plan: V1 |
+| quest-stage, quest-tick, quest-yesno, quest-speaking | khác nội dung thẻ | seed Garden Quest ngẫu nhiên mỗi lần chạy, không phải flag; chặng 7 consent Off không có nút AI |
+| gate, history, result-*, practice-result (≤ 210 px) | giờ/ngày, phép nhân của gate | không phải flag |
+
+Probe app so prototype ("rows differ") bằng nhau giữa On và Off ở mọi màn không thuộc Hub: không có lệch thiết kế mới do flag. Ảnh: `test-results/visual/` (gitignored, không commit).

@@ -54,7 +54,7 @@ describe('a backup from before Phase 6', () => {
 
 describe('feature flag', () => {
   it('is On in policy.json (1.1.0-rc.1); its cohorts are synthetic pilot cohorts on desktop WASM only (p6-coverage-evaluation 6.2)', () => {
-    expect(raw).toMatchObject({ enabled: true, policyVersion: 'p6-policy-3' })
+    expect(raw).toMatchObject({ policyVersion: 'p6-policy-3' }) // enabled: the one line below (rollback: deploy/README.md "Release Phase 6")
     expect(raw.cohorts.length).toBeGreaterThan(0)
     expect(raw.cohorts.every((c) => c.level === 'pilot' && c.evidence === 'synthetic' && c.device === 'desktop-wasm')).toBe(true)
     expect(Object.keys(raw).sort()).toEqual(['cohorts', 'devicePolicy', 'enabled', 'policyVersion', 'rememberedPolicy'])

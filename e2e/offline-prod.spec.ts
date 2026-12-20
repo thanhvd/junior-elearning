@@ -39,6 +39,10 @@ test('deploy build: Save for offline use → offline reload → a practice card 
   await gate(page).getByRole('textbox').fill(String(Number(a) * Number(b)))
   await gate(page).getByRole('button', { name: 'Open Parent Hub' }).click()
   await expect(nav(page).getByRole('button', { name: 'Local Speaking Coach' })).toHaveCount(policy.enabled ? 1 : 0) // the flag of this build
+  // Consent is Off for a new player (verify V1): Practice progress is the PHASE-3 screen, no AI line.
+  await nav(page).getByRole('button', { name: 'Practice progress' }).click()
+  await expect(page.getByText('Seen · 0/320')).toBeVisible()
+  await expect(page.getByText(/Answer checked by AI/)).toHaveCount(0)
   await nav(page).getByRole('button', { name: 'Device check' }).click()
   await page.getByRole('button', { name: 'Save for offline use' }).click()
   await expect(offlineRow(page)).toContainText('Ready offline', { timeout: 120_000 })
@@ -52,6 +56,7 @@ test('deploy build: Save for offline use → offline reload → a practice card 
     await page.locator('.practice-lesson').filter({ has: page.getByText('Animals', { exact: true }) }).click()
     await page.locator('.round').filter({ hasText: 'Cards 1–6' }).click()
     await loaded(page.locator('main img[src*="/content/practice/"]').first())
+    await expect(page.getByRole('button', { name: /^Speak with/ })).toHaveCount(0) // consent Off: no AI way in on a child screen
 
     await openTests(page)
     await page.getByRole('button', { name: /Mock Test 1/ }).click()

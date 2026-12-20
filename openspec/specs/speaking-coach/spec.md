@@ -6,11 +6,11 @@ Khu Speaking Coach của Phase 6 theo `docs/PHASE-6.html`: Speaking home và cá
 ## Requirements
 
 ### Requirement: Khu Speaking Coach theo PHASE-6.html
-Khi Coach dùng được cho người chơi (flag app bật, hồ sơ đã bật, model Ready, trình duyệt hỗ trợ), app MUST có khu Speaking Coach với thanh nav "Speaking · Play · For parents · Setup" và Speaking home gồm các phần tử H01–H12 của `design-inventory.md` (tiêu đề "Let’s talk, {name}!", "⚙ Speaking setup", khối "Continue speaking", ô Picture Detective, Colours & Numbers, Repeat After Me, Little Scientist, Speaking Challenge, Talk to Me, và lối tới cả 27 deck); "For parents" và "Setup" MUST đi qua cổng phụ huynh.
+Khi Coach dùng được cho người chơi (flag app bật, hồ sơ đã bật, model Ready, trình duyệt hỗ trợ), app MUST có khu Speaking Coach với thanh nav "Speaking · Play · For parents · Setup" và Speaking home gồm các phần tử H01–H12 của `design-inventory.md`; "For parents" và "Setup" MUST đi qua cổng phụ huynh.
 
 #### Scenario: Mở khu Coach
 - **WHEN** bé có Coach bật mở Speaking home
-- **THEN** màn có đủ phần tử H01–H12 và so ảnh `p6-home` chỉ khác prototype ở các lệch đã duyệt
+- **THEN** màn có đủ phần tử H01–H12 (tiêu đề "Let’s talk, {name}!", "⚙ Speaking setup", khối "Continue speaking", ô Picture Detective, Colours & Numbers, Repeat After Me, Little Scientist, Speaking Challenge, Talk to Me, và lối tới cả 27 deck) và so ảnh `p6-home` chỉ khác prototype ở các lệch đã duyệt
 
 #### Scenario: For parents
 - **WHEN** bé bấm "For parents"

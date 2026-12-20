@@ -313,10 +313,13 @@ const fits = async (page: Page, where: string) => {
     list.map((b) => [b.textContent!.trim(), { width: (b as HTMLElement).offsetWidth, height: (b as HTMLElement).offsetHeight }] as const).filter(([, r]) => r.height < 48 || r.width < 48).map(([t, r]) => `${t} ${Math.round(r.width)}×${Math.round(r.height)}`))
   expect(small, `${where}: buttons under 48 px`).toEqual([])
 }
-for (const [w, h] of [[390, 844], [320, 640], [820, 1180]])
-  test(`9.3 ${w}×${h}: home, every card state and the summary fit, buttons ≥ 48 px, Tab shows the focus ring, status is read`, async ({ page }) => {
+// Extra large text (Settings) on a phone: acceptance.md D01 (p6-verification-pilot verify).
+for (const [w, h, text] of [[390, 844, 'normal'], [320, 640, 'normal'], [820, 1180, 'normal'], [390, 844, 'xlarge']] as const)
+  test(`9.3 ${w}×${h}${text === 'xlarge' ? ', Extra large' : ''}: home, every card state and the summary fit, buttons ≥ 48 px, Tab shows the focus ring, status is read`, async ({ page }) => {
     await page.setViewportSize({ width: w, height: h })
+    if (text === 'xlarge') await page.addInitScript(() => localStorage.setItem('hk1:v1:settings', JSON.stringify({ v: 1, rev: 1, data: { text: 'xlarge', motion: 'device', effects: true } })))
     await openCoach(page)
+    expect(await page.evaluate(() => document.documentElement.dataset.text ?? 'normal')).toBe(text)
     await fits(page, 'home')
     await button(page, 'Continue →').click()
     await fits(page, 'ready')
@@ -325,7 +328,8 @@ for (const [w, h] of [[390, 844], [320, 640], [820, 1180]])
     for (let k = 0; k < 3; k++) {
       await page.keyboard.press('Tab')
       const ring = await page.evaluate(() => { const e = document.activeElement as HTMLElement; return e.tagName === 'BUTTON' ? getComputedStyle(e).outlineWidth : 'not a button' })
-      expect(ring).toBe('3px')
+      // Extra large is CSS zoom 1.3 (--z): Chromium gives the outline in zoomed units (3 / 1.3), drawn 3 px all the same.
+      expect(text === 'xlarge' ? ['3px', '2.30769px'] : ['3px']).toContain(ring)
     }
     await page.evaluate(() => ((window as unknown as { __replies: Record<string, string> }).__replies['P6-01'] = 'She’s riding a horse.'))
     await button(page, 'Tap to speak').click()

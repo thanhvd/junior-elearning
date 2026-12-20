@@ -60,7 +60,7 @@ Spell the Word SHALL có bốn thẻ chữ, mỗi thẻ một mã riêng, và đ
 - **THEN** ô 1 là flower, ô 2 là leaf, ô 3 là stem, ô 4 là roots
 
 ### Requirement: Kiểm tra nội dung chặn build
-Bước build SHALL chạy kiểm tra nội dung (ba đề, Discovery Garden và mọi lượt dựng từ ngân hàng luyện tập) và MUST thất bại khi có mã trùng, thiếu tệp tranh hoặc âm thanh, tọa độ ngoài 0..1, đoạn audio có `start` ≥ `end`, đáp án tham chiếu mã không tồn tại, ví dụ được tính điểm, một ý đóng không có đúng một đáp án, phương án đáp án không nằm trong các phương án hiển thị, ý chọn nhiều có một phần khóa không nằm trong phương án hoặc có ít hơn hai phần, mẫu chữ thiếu không khớp đáp án, thẻ không ghép được đúng đáp án, một tệp trong thư mục tài nguyên nội dung không được bộ nội dung hay ngân hàng luyện tập nào dùng, hoặc Discovery Garden thiếu một trong bốn dạng bài.
+Bước build SHALL chạy kiểm tra nội dung (ba đề, Discovery Garden và mọi lượt dựng từ ngân hàng luyện tập) và MUST thất bại khi có mã trùng, thiếu tệp tranh hoặc âm thanh, tọa độ ngoài 0..1, đoạn audio có `start` ≥ `end`, đáp án tham chiếu mã không tồn tại, ví dụ được tính điểm, một ý đóng không có đúng một đáp án.
 
 #### Scenario: Thiếu tệp tranh
 - **WHEN** bộ nội dung tham chiếu một tranh không có trong thư mục tài nguyên
@@ -69,6 +69,13 @@ Bước build SHALL chạy kiểm tra nội dung (ba đề, Discovery Garden và
 #### Scenario: Đáp án trỏ tới người không tồn tại
 - **WHEN** một cặp đáp án Listen and Match dùng mã người không có trong danh sách vùng chạm
 - **THEN** build dừng với thông báo nêu mã ý lỗi
+
+#### Scenario: Thiếu dạng bài trong đề thi thử
+- **WHEN** một đề thi thử thiếu một task so với ma trận của đề
+- **THEN** build dừng với thông báo nêu đề và số task hoặc số ý sai
+
+### Requirement: Kiểm tra phương án, mẫu chữ và tệp thừa
+Kiểm tra nội dung đó MUST cũng thất bại khi phương án đáp án không nằm trong các phương án hiển thị, ý chọn nhiều có một phần khóa không nằm trong phương án hoặc có ít hơn hai phần, mẫu chữ thiếu không khớp đáp án, thẻ không ghép được đúng đáp án, một tệp trong thư mục tài nguyên nội dung không được bộ nội dung hay ngân hàng luyện tập nào dùng, hoặc Discovery Garden thiếu một trong bốn dạng bài.
 
 #### Scenario: Đáp án chọn không nằm trong phương án
 - **WHEN** một ý ✓/✗ có đáp án là một chuỗi không nằm trong các phương án của ý
@@ -85,10 +92,6 @@ Bước build SHALL chạy kiểm tra nội dung (ba đề, Discovery Garden và
 #### Scenario: Tệp tài nguyên thừa
 - **WHEN** thư mục tài nguyên nội dung có một tệp mà không bộ nội dung nào tham chiếu
 - **THEN** build dừng với thông báo nêu đường dẫn tệp đó
-
-#### Scenario: Thiếu dạng bài trong đề thi thử
-- **WHEN** một đề thi thử thiếu một task so với ma trận của đề
-- **THEN** build dừng với thông báo nêu đề và số task hoặc số ý sai
 
 #### Scenario: Khóa chọn nhiều ngoài phương án
 - **WHEN** ý chọn nhiều S2C-01 có khóa "radio + television" trong khi phương án là radio, handbell, mobile phone, drum

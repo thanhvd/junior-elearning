@@ -29,7 +29,7 @@ Với đề có thời lượng, hộp SHALL có hai lựa chọn "No timer" (m�
 - **THEN** không có "40 min" hay "Test my sound", có câu "Take your time. You can come back later." và nút "Start test" bấm được ngay
 
 ### Requirement: Kiểm tra loa trước khi bắt đầu
-Với đề có bài nghe, "Start test" SHALL bị khóa cho tới khi bé bấm "Test my sound", mẫu loa phát hết, và không bài nghe nào của đề báo lỗi tệp. Một bài nghe không trả lời gì trong 15 giây (iOS có thể không tải thông tin tệp) MUST NOT khóa "Start test" khi mẫu loa đã phát hết. Khi thành công, hộp MUST hiện "If you heard the voice, you’re ready." Khi thất bại, hộp MUST hiện "The sound didn’t play. Check your speakers, then try again." cùng "Try again" và "Back". Mẫu loa MUST NOT chứa câu nào của đề.
+Với đề có bài nghe, "Start test" SHALL bị khóa tới khi bé bấm "Test my sound", mẫu loa phát hết, và không bài nghe nào của đề báo lỗi tệp. Một bài nghe không trả lời gì trong 15 giây (iOS có thể không tải thông tin tệp) MUST NOT khóa "Start test" khi mẫu loa đã phát hết. Khi thành công, hộp MUST hiện "If you heard the voice, you’re ready." Khi thất bại, hộp MUST hiện "The sound didn’t play. Check your speakers, then try again." cùng "Try again" và "Back". Mẫu loa MUST NOT chứa câu nào của đề.
 
 #### Scenario: Chưa kiểm tra loa (T04)
 - **WHEN** Mây mở Get ready của Mock Test 1 và chưa bấm "Test my sound"
