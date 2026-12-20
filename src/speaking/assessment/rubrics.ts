@@ -267,7 +267,7 @@ export function buildRubrics(lessons: Lesson[], overlay: Overlay): BuiltRubric[]
     return [{
       itemId: card.id, deck: l.id, sourceRef: card.source.where ? sourceText(card.source) : '',
       rubricVersion: overlay.rubricVersion, kind, mode, status, proposedMode,
-      family: familyOf({ ...b, kind }, proposedMode),
+      family: familyOf({ ...b, kind, proposedMode }, proposedMode),
       privatePrompt: b.privatePrompt ?? false, requiresFullSentence: b.requiresFullSentence ?? false,
       criteria: (criteria ? withAliases(criteria, card.id, overlay.aliases) : undefined) as RubricCriteria,
       reviewedBy: status === 'approved' ? (o.reviewedBy ?? d.reviewedBy ?? null) : null,

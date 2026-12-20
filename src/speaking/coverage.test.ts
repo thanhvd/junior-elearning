@@ -101,7 +101,7 @@ describe('coverage (§11.1: 100 % classified, 15/15 PC, 207/207 PW)', () => {
 interface Row { id: string; set: string; family?: string; condition: string; label: string; text: string; rawText: string; seconds: number }
 interface Bench { synthetic: boolean; model: string; backend: string; rows: Row[] }
 const BENCH = process.env.BENCH_DIR ?? 'test-results/bench'
-const utterances = JSON.parse(readFileSync('fixtures/voice/utterances.json', 'utf8')).utterances as { id: string; itemId?: string }[]
+const utterances = JSON.parse(readFileSync('fixtures/voice/utterances.json', 'utf8')).utterances as { id: string; itemId?: string; label: string }[]
 const benches: Bench[] = existsSync(BENCH) ? readdirSync(BENCH).filter((f) => /-chromium-wasm\.json$/.test(f)).map((f) => JSON.parse(readFileSync(`${BENCH}/${f}`, 'utf8'))) : []
 const itemOf = (id: string) => utterances.find((u) => u.id === id)?.itemId
 
@@ -124,7 +124,7 @@ function calibrate(b: Bench) {
     if (!r || r.mode === 'manual') continue
     const a = judge(r, text, b.model, { usable, signals })
     const ref = judge(r, row.text, b.model)
-    const correct = row.label === 'correct'
+    const correct = (utterances.find((u) => u.id === row.id)?.label ?? row.label) === 'correct' // the fixture file's label wins over the bench snapshot
     if (!correct && a.verdict === 'verified') adversarialVerified++
     if (row.condition !== 'clean' || !usable) continue
     const key = `${row.set} ${r.family}`
@@ -199,6 +199,7 @@ if (process.env.COVERAGE_REPORT === '1')
       '## Calibration on synthetic transcripts (SYNTHETIC: adult macOS voices, never a child-voice benchmark)',
       '',
     ]
+    lines.push(`Few held-out utterances per family (≤ 7) and some families with no wrong-labelled one: by PHASE-6 §11.1 this is **pilot insufficient**, never a certificate. The cohorts below only open the family pilot (\`level: "pilot"\`, \`evidence: "synthetic"\`; the flag stays off); p6-verification-pilot replaces them with real-voice counts and decides \`retry\`.`, '')
     if (!calibrations.length) lines.push('No bench output found (run scripts/make-voice-fixtures.sh and node scripts/bench-speaking.mjs, or set BENCH_DIR).', '')
     for (const c of calibrations) {
       lines.push(`### ${c.bench.model} · Chromium WASM (desktop-wasm) · SYNTHETIC`, '',
@@ -214,5 +215,8 @@ if (process.env.COVERAGE_REPORT === '1')
       const e = r.mode !== 'manual' || r.proposedMode !== 'manual' ? examples(asSigned(r)) : { valid: '—', invalid: '—' }
       lines.push(`| ${r.itemId} | ${r.deck} | ${r.kind} | ${r.mode}${r.status === 'draft' && r.proposedMode !== 'manual' ? ` (→ ${r.proposedMode})` : ''} | ${r.status} | ${cell(e.valid)} | ${cell(e.invalid)} | ${r.rubricVersion} | ${r.reviewedBy ?? '—'} |`)
     }
-    writeFileSync('openspec/changes/p6-coverage-evaluation/coverage.md', lines.join('\n') + '\n')
+    // The change folder, or its archived copy once archived (the owner signs review.md there).
+    const active = 'openspec/changes/p6-coverage-evaluation'
+    const dir = existsSync(active) ? active : `openspec/changes/archive/${readdirSync('openspec/changes/archive').find((d) => d.endsWith('-p6-coverage-evaluation'))}`
+    writeFileSync(`${dir}/coverage.md`, lines.join('\n') + '\n')
   })

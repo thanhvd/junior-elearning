@@ -75,8 +75,13 @@ test('3.1: a new device has family export and restore; a player adds "Export thi
   expect(file.profiles.map((p: { profile: { displayName: string } }) => p.profile.displayName)).toEqual(['Mây'])
   const one = await save(page, 'Export this player')
   expect(one.suggestedFilename()).toBe(`little-explorer-player-${day}.json`)
-  // Targets of at least 48 px, and the keyboard reaches the restore button
-  for (const name of ['Export this player', 'Export all family data', 'Restore from a file']) expect((await button(page, name).boundingBox())!.height).toBeGreaterThanOrEqual(48)
+  // Targets of at least 48 px, measured at rest: the button just clicked is mid hover lift (a transform), and Chromium maps a
+  // transformed box in single precision (48 px read as 47.99997). Then the keyboard reaches the restore button.
+  await page.mouse.move(0, 0)
+  for (const name of ['Export this player', 'Export all family data', 'Restore from a file']) {
+    await button(page, name).evaluate((el) => Promise.all(el.getAnimations().map((a) => a.finished)))
+    expect((await button(page, name).boundingBox())!.height).toBeGreaterThanOrEqual(48)
+  }
   await button(page, 'Export all family data').focus()
   await page.keyboard.press('Tab')
   await expect(button(page, 'Restore from a file')).toBeFocused()

@@ -8,6 +8,7 @@ import overlay from '../../content/speaking-rubrics.json'
 import type { AssessmentPolicy, AsrEvidence, EvaluationContext, VoiceContext } from '../contracts.ts'
 import { FAMILIES, policy } from '../flag.ts'
 import { evaluate } from './evaluate.ts'
+import { guard } from './policy.ts'
 import { feedbackText } from './feedback.ts'
 import { buildRubrics, type BuiltRubric, type Overlay } from './rubrics.ts'
 
@@ -247,6 +248,28 @@ describe('B15 and abstention: the policy guard, evidence, hallucinations', () =>
     expect(run('P2C-01', 'red', { device: 'phone-wasm' })).toMatchObject({ verdict: 'uncertain', reasonCodes: ['MATCH', 'DEVICE_NOT_ELIGIBLE'] })
     const noRetry: AssessmentPolicy = { ...open, cohorts: open.cohorts.map((c) => ({ ...c, allow: ['verified', 'partial'] })) }
     expect(run('P2N-03', 'thirteen', { policy: noRetry })).toMatchObject({ verdict: 'uncertain', reasonCodes: ['WRONG_CANDIDATE', 'NOT_ALLOWED'] })
+  })
+
+  it('guard: an automatic verdict needs ALL of approved + not manual, autoEligible device, cohort of this model + family + device, verdict allowed', () => {
+    const raw = run('P2N-03', 'three')
+    const r = rubric('P2N-03')
+    const base = { rubric: r as Pick<BuiltRubric, 'status' | 'mode' | 'family'>, policy: open, model: 'm', device: 'desktop-wasm' }
+    const g = (x: Partial<typeof base>, verdict = raw) => { const o = { ...base, ...x }; return guard(verdict, o.rubric, o.policy, o.model, o.device) }
+    expect(g({})).toEqual(raw)
+    expect(raw.verdict).toBe('verified')
+    const one = (cohort: Partial<AssessmentPolicy['cohorts'][number]>): AssessmentPolicy => ({ ...open, cohorts: [{ ...open.cohorts.find((c) => c.family === 'number')!, ...cohort }] })
+    for (const [why, x] of [
+      ['NOT_APPROVED', { rubric: { ...r, status: 'draft' } }],
+      ['NOT_APPROVED', { rubric: { ...r, mode: 'manual' } }],
+      ['DEVICE_NOT_ELIGIBLE', { device: 'phone-wasm' }],
+      ['DEVICE_NOT_ELIGIBLE', { device: 'tablet-wasm' }], // not in this devicePolicy at all
+      ['NO_COHORT', { model: 'other' }],
+      ['NO_COHORT', { policy: one({ family: 'colour' }) }],
+      ['NO_COHORT', { policy: { ...one({ device: 'desktop-webgpu' }), devicePolicy: { ...open.devicePolicy, 'desktop-webgpu': { autoEligible: true } } } }],
+      ['NOT_ALLOWED', { policy: one({ allow: ['partial'] }) }],
+    ] as [string, Partial<typeof base>][]) expect(g(x), why).toMatchObject({ verdict: 'uncertain', feedbackKey: 'speaking.uncertain', reasonCodes: ['MATCH', why] })
+    // Never an automatic verdict changes a parent, technical or uncertain result.
+    for (const v of ['parent-required', 'technical-error', 'uncertain'] as const) expect(g({ policy: { ...open, cohorts: [] } }, { ...raw, verdict: v })).toMatchObject({ verdict: v })
   })
 
   it('the real policy.json (6.2): a family without a cohort → uncertain; only calibrated model + family + desktop WASM verify', () => {
