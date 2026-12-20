@@ -26,7 +26,7 @@ export const game = (id: GameId) => GAMES.find((g) => g.id === id)!
 export interface CoachCard { id: string; title: string; items: OralCard[] }
 
 /** Where a round comes from (UI-D5): a game, a lesson round of Learn → Speaking, or a Garden Quest stage. */
-export type RoundSource = { kind: 'game'; game: GameId } | { kind: 'lesson'; lessonId: string; round: number } | { kind: 'quest'; questId: string; stage: number }
+export type RoundSource = { kind: 'game'; game: GameId } | { kind: 'lesson'; lessonId: string; round: number } | { kind: 'quest'; questId: string; stage: number } | { kind: 'review' }
 
 /** Cards per round: "Card n of 5" in the prototype (§3.5: 5–8). Speaking Challenge keeps its nine. */
 export const ROUND_SIZE = 5
@@ -76,4 +76,9 @@ export function nextRound(cards: CoachCard[], last: ReadonlyMap<string, Verdict>
   const again = cards.filter((c) => !fresh.includes(c) && c.items.some((i) => AGAIN.has(last.get(i.id)!)))
   const rest = cards.filter((c) => !fresh.includes(c) && !again.includes(c))
   return [...fresh, ...again, ...rest].slice(0, size)
+}
+
+/** "Review speaking" (Today, A3): cards whose last result asks for more practice (partial, retry, uncertain), oldest deck order first. */
+export function reviewCards(last: ReadonlyMap<string, Verdict>, size = ROUND_SIZE): CoachCard[] {
+  return [...last].filter(([, v]) => AGAIN.has(v)).flatMap(([id]) => toCard(id, gameOfItem(id).title) ?? []).slice(0, size)
 }

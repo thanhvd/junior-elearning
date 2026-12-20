@@ -1,11 +1,11 @@
 // Practice Garden: lessons by area and topic, the rounds of a lesson, one card per screen, and the result of a round.
-import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from 'react'
 import { audioSrc, audioState, speak, stopAudio, subscribeAudio } from '../audio.ts'
 import type { AttemptRecord, CardRow } from '../attempts.ts'
 import { cardRange, coverOf, lessonRounds, lessons } from '../content/practice.ts'
 import type { Lesson, OralCard, PracticeRound, QuestRound } from '../content/types.ts'
 import { itemStatus } from '../scoring.ts'
-import { outcome, type Action, type ClosedLog, type Draft, type Level, type OralLog, type Outcome } from '../session.ts'
+import { outcome, type Action, type AiResult, type ClosedLog, type Draft, type Level, type OralLog, type Outcome } from '../session.ts'
 import { Art, Avatar, Dialog, Icon, ZoomPicture } from '../ui/index.tsx'
 import { gameArt, seedIcon } from '../ui/art.ts'
 import { Game } from './games.tsx'
@@ -226,22 +226,44 @@ export function PracticeGarden(props: {
   )
 }
 
-/** Shown in a dialog over Practice Garden (PHASE-3 p3-d-04): one row per round. */
-export function RoundPicker(props: { lesson: Lesson; drafts: Record<string, Draft>; submitted: Set<string>; onRound: (testId: string) => void }) {
+/**
+ * Shown in a dialog over Practice Garden (PHASE-3 p3-d-04): one row per round. With the Speaking Coach on for this player
+ * (p6-coach-ui-games 7.1, A1, A2), a Speaking deck first asks how to speak: "Speak with Little Explorer" ("Speak with AI"
+ * for Speak Like a Scientist) plays the round's cards as Coach cards; "Speak together" is the Phase 3 round, unchanged.
+ */
+export function RoundPicker(props: {
+  lesson: Lesson
+  drafts: Record<string, Draft>
+  submitted: Set<string>
+  onRound: (testId: string) => void
+  coach?: (round: PracticeRound) => void
+}) {
+  const [ai, setAi] = useState(!!props.coach)
   return (
     <>
+      {props.coach && (
+        <div className="p6 row speak-mode" role="group" aria-label="How to speak">
+          <button type="button" className="secondary" aria-pressed={ai} onClick={() => setAi(true)}>
+            {props.lesson.topic === TALK_TOPIC ? 'Speak with AI' : 'Speak with Little Explorer'}
+          </button>
+          <button type="button" className="plain" aria-pressed={!ai} onClick={() => setAi(false)}>
+            Speak together
+          </button>
+        </div>
+      )}
       <p>Pick a round.</p>
       <div className="checklist">
         {lessonRounds(props.lesson).map((r) => {
-          const d = props.drafts[r.testId]
+          const d = ai ? undefined : props.drafts[r.testId]
+          const done = !ai && props.submitted.has(r.testId)
           return (
-            <button key={r.testId} type="button" className="person round" onClick={() => props.onRound(r.testId)}>
+            <button key={r.testId} type="button" className="person round" onClick={() => (ai ? props.coach!(r) : props.onRound(r.testId))}>
               <span>
                 {rangeText(cardRange(r))}
                 <br />
-                <small>{d ? `${cardsDone(r, d)} of ${r.cards.length} cards done` : props.submitted.has(r.testId) ? 'Done' : `${r.cards.length} cards`}</small>
+                <small>{d ? `${cardsDone(r, d)} of ${r.cards.length} cards done` : done ? 'Done' : `${r.cards.length} cards`}</small>
               </span>
-              <span className="go">{d ? 'Continue' : props.submitted.has(r.testId) ? 'Play again' : 'Start'}</span>
+              <span className="go">{d ? 'Continue' : done ? 'Play again' : 'Start'}</span>
             </button>
           )
         })}
@@ -251,7 +273,18 @@ export function RoundPicker(props: { lesson: Lesson; drafts: Record<string, Draf
 }
 
 /** One card: a closed card with Check (two tries) or a spoken card with an example and a rating. */
-export function PracticeCard(props: { round: PracticeRound | QuestRound; draft: Draft; act: (a: Action) => void; onHome: () => void; onFinish: () => void }) {
+/** What a Garden Quest stage needs to draw one of its spoken cards as a Speaking Coach card (StageCoach, lazy). */
+export interface StageCoachSlot { index: number; onResult: (ai: AiResult) => void; onSkip: () => void; onExit: () => void; onChoose: (i: number) => void }
+
+export function PracticeCard(props: {
+  round: PracticeRound | QuestRound
+  draft: Draft
+  act: (a: Action) => void
+  onHome: () => void
+  onFinish: () => void
+  /** Garden Quest with the Speaking Coach on (p6-coach-ui-games 7.3, A4): a spoken card as a Coach card. */
+  coach?: (slot: StageCoachSlot) => ReactNode
+}) {
   const { round, draft, act } = props
   const p = draft.practice!
   const i = p.card
@@ -273,6 +306,18 @@ export function PracticeCard(props: { round: PracticeRound | QuestRound; draft: 
     shown.current = i
   }, [i, out, opened])
   useEffect(() => stopAudio, [i]) // a new card (or leaving the round) stops the voice
+  // Coach or by hand, per card (A4): a card starts with the Coach until it has an AI result; the grown-up then rates it.
+  const [mode, setMode] = useState<Record<string, 'ai' | 'hand'>>({})
+  const ai = (log as OralLog | undefined)?.ai
+  const coachHere = !!props.coach && quest && card.kind === 'oral' && !out
+  if (coachHere && (mode[card.id] ?? (ai ? 'hand' : 'ai')) === 'ai')
+    return props.coach!({
+      index: i,
+      onResult: (r) => (act({ type: 'ai', cardId: card.id, ai: r }), setMode({ ...mode, [card.id]: 'hand' })),
+      onSkip: () => (act({ type: 'skip', cardId: card.id }), forward()),
+      onExit: props.onHome,
+      onChoose: (k) => act({ type: 'card', index: k }),
+    })
 
   /** The next card; from the last card, the first one not done yet. */
   function forward() {
@@ -358,6 +403,13 @@ export function PracticeCard(props: { round: PracticeRound | QuestRound; draft: 
       <div className="bar" aria-hidden="true">
         <div style={{ width: `${(finished / n) * 100}%` }} />
       </div>
+      {coachHere && (
+        <div className="p6 row speak-mode">
+          <button type="button" className="secondary" onClick={() => setMode({ ...mode, [card.id]: 'ai' })}>
+            Speak with Little Explorer
+          </button>
+        </div>
+      )}
       {body}
       <div className={'feedback' + (out === 'first-try' || out === 'corrected' ? ' good' : '')} aria-live="polite">
         {feedback.map((line, k) => (

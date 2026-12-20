@@ -10,8 +10,10 @@ import { reviewQueue, type QueueRow } from './review.ts'
 import type { Draft } from './session.ts'
 
 export interface Step {
-  kind: 'test' | 'continue' | 'review' | 'round'
+  kind: 'test' | 'continue' | 'review' | 'round' | 'speak' | 'speak-review'
   testId?: string
+  /** A Speaking Coach round in progress ('speak'). */
+  roundId?: string
   review?: { group: QueueRow['group']; itemId: string }
   label: string
   reason: string
@@ -34,6 +36,11 @@ export interface TodayInput {
   now: number
   /** "With a grown-up": spoken and rated cards may join the plan. */
   together: boolean
+  /**
+   * The Speaking Coach, only when it may listen for this player (flag, consent, browser, model; p6-coach-ui-games 7.2, A3):
+   * its rounds in progress ("Continue speaking") and how many cards ask for more practice ("Review speaking"). Absent → no AI step.
+   */
+  speaking?: { open: { roundId: string; title: string; n: number; of: number; updatedAt: number }[]; review: number } | null
 }
 
 const startOfDay = (now: number) => new Date(now).setHours(0, 0, 0, 0)
@@ -46,15 +53,17 @@ const reviewStep = (row: QueueRow, reason: string): Step => ({
 
 // ponytail: rebuilt on every render of the Garden (reviewQueue + progressOf over a few hundred records, a few ms). Cache by record count if it ever shows.
 export function todayOf(i: TodayInput): Today {
-  const open = [...i.drafts]
-    .sort((a, b) => b.updatedAt - a.updatedAt)
-    .map((d): Step => {
-      const { title, progress } = i.describe(d)
-      if (d.deadlineAt === undefined || d.deadlineAt <= i.now) return { kind: 'continue', testId: d.testId, label: title, reason: progress }
-      const minutesLeft = Math.ceil((d.deadlineAt - i.now) / 60_000)
-      return { kind: 'test', testId: d.testId, label: title, reason: `${minutesLeft} min left`, minutesLeft }
-    })
+  const rounds = i.drafts.map((d): [number, Step] => {
+    const { title, progress } = i.describe(d)
+    if (d.deadlineAt === undefined || d.deadlineAt <= i.now) return [d.updatedAt, { kind: 'continue', testId: d.testId, label: title, reason: progress }]
+    const minutesLeft = Math.ceil((d.deadlineAt - i.now) / 60_000)
+    return [d.updatedAt, { kind: 'test', testId: d.testId, label: title, reason: `${minutesLeft} min left`, minutesLeft }]
+  })
+  const speaking = (i.speaking?.open ?? []).map((r): [number, Step] => [r.updatedAt, { kind: 'speak', testId: `speak-${r.roundId}`, roundId: r.roundId, label: r.title, reason: `Card ${r.n} of ${r.of}` }])
+  const open = [...rounds, ...speaking].sort((a, b) => b[0] - a[0]).map(([, s]) => s)
   const { plan, doneToday } = planOf(i)
+  const review = i.speaking?.review ?? 0
+  if (review) plan.push({ kind: 'speak-review', testId: 'speak-review', label: 'Review speaking', reason: `${review} card${review === 1 ? '' : 's'} to practise` })
   return { primary: open.find((s) => s.kind === 'test') ?? open[0] ?? plan[0] ?? null, open, plan, doneToday }
 }
 

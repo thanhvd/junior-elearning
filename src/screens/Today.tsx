@@ -5,7 +5,8 @@ import { useState } from 'react'
 import type { Step, Today as TodayData } from '../today.ts'
 import { Icon } from '../ui/index.tsx'
 
-export const mainLabel = (s: Step) => (s.kind === 'test' ? 'Continue test' : s.kind === 'continue' ? 'Continue' : 'Start today’s plan')
+export const mainLabel = (s: Step) =>
+  s.kind === 'test' ? 'Continue test' : s.kind === 'continue' ? 'Continue' : s.kind === 'speak' ? 'Continue speaking' : s.kind === 'speak-review' ? 'Review speaking' : 'Start today’s plan'
 
 /** The PHASE-5 picture for a step (decorative): speak, test, quest, review, practice, Discovery Garden. */
 export function stepEmoji(s: Step) {
@@ -13,6 +14,7 @@ export function stepEmoji(s: Step) {
   if (s.review) return '🌼'
   if (id.startsWith('quest-s')) return '🗺️'
   if (id === 'discovery-garden') return '🎧'
+  if (id.startsWith('speak')) return '🎙️'
   if (id.startsWith('practice-')) return id.startsWith('practice-P') ? '💬' : '📚'
   return '📝'
 }

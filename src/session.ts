@@ -40,7 +40,11 @@ export interface OralLog {
   example?: true
   level?: Level
   rater?: Rater
+  /** Garden Quest stage 7 with the Speaking Coach (p6-coach-ui-games 7.3): the card's AI result, beside the grown-up's level. Never scored. */
+  ai?: AiResult
 }
+/** A Coach card's result as a stage keeps it: the verdict, its scope, how it was spoken and the `…:speak:` tries behind it. */
+export interface AiResult { verdict: string; scope: string; mode: 'local-ai' | 'parent'; attemptIds: string[]; hintBeforeAttempt: boolean }
 export type CardLog = ClosedLog | OralLog
 export interface PracticeState {
   /** Index of the open card in round.cards. */
@@ -72,6 +76,7 @@ export type Action =
   | { type: 'example'; cardId: string }
   | { type: 'rate'; cardId: string; level: Exclude<Level, 'skipped'> }
   | { type: 'rater'; rater: Rater }
+  | { type: 'ai'; cardId: string; ai: AiResult }
   | { type: 'toggle'; groupId: string; key: string; value: string }
 
 export const draftKey = (profileId: string, testId: string) => `${profileId}:draft:${testId}`
@@ -116,7 +121,7 @@ function practiceAction(d: Draft, a: Action, content: Content, now: number): Dra
   const put = (next: Partial<PracticeState>) => ({ ...d, practice: { ...p, ...next }, updatedAt: now })
   if (a.type === 'card') return a.index === p.card || !(a.index in cardsOf(content)) ? d : put({ card: a.index })
   if (a.type === 'rater') return a.rater === p.rater ? d : put({ rater: a.rater })
-  if (a.type !== 'check' && a.type !== 'skip' && a.type !== 'example' && a.type !== 'rate') return d
+  if (a.type !== 'check' && a.type !== 'skip' && a.type !== 'example' && a.type !== 'rate' && a.type !== 'ai') return d
   const card = cardOf(content, a.cardId)
   const log = p.log[a.cardId]
   if (!card || outcome(card, log)) return d
@@ -126,6 +131,7 @@ function practiceAction(d: Draft, a: Action, content: Content, now: number): Dra
     if (a.type === 'example') return l.example ? d : putLog({ ...l, example: true })
     if (a.type === 'rate') return putLog({ ...l, level: a.level, rater: p.rater })
     if (a.type === 'skip') return putLog({ ...l, level: 'skipped' })
+    if (a.type === 'ai') return putLog({ ...l, ai: a.ai })
     return d
   }
   const l = (log ?? { checks: [] }) as ClosedLog
@@ -163,7 +169,7 @@ export const expired = (d: Draft, now = Date.now()) => d.deadlineAt !== undefine
 /** Pure. Returns the same draft object when the action is refused. */
 export function applyAction(d: Draft, a: Action, content: Content, now = Date.now()): Draft {
   if (d.status !== 'in-progress' || expired(d, now)) return d
-  if (a.type === 'card' || a.type === 'check' || a.type === 'skip' || a.type === 'example' || a.type === 'rate' || a.type === 'rater')
+  if (a.type === 'card' || a.type === 'check' || a.type === 'skip' || a.type === 'example' || a.type === 'rate' || a.type === 'rater' || a.type === 'ai')
     return d.practice ? practiceAction(d, a, content, now) : d
   if (a.type === 'audio') {
     if (!content.groups.some((g) => g.id === a.groupId && g.audio)) return d

@@ -776,6 +776,67 @@ Object.assign(SCREENS, {
   ),
 })
 
+// p6-coach-ui-games 6, 9.1 (UI-D1, UI-D8): the Coach preview, docs/PHASE-6.html rebuilt word for word, must match it 1:1
+// (system font aside). The family is Maya and Alex, as the prototype's "Demo player" list; the preview opens from Parent Hub ·
+// Local Speaking Coach (Coach on: dev server with ?coach=1, or a VITE_COACH=1 build). The same steps then run on both sides.
+const appPreview = async (p) => {
+  await p.evaluate(() => {
+    const mk = (n, a) => ({ v: 1, rev: 1, data: { profileId: crypto.randomUUID(), displayName: n, normalizedName: n.toLowerCase(), avatarId: a, createdAt: Date.now(), version: 1 } })
+    localStorage.setItem('hk1:v1:profiles', JSON.stringify({ v: 1, rev: 1, data: [mk('Maya', 'rabbit').data, mk('Alex', 'fox').data] }))
+  })
+  await p.reload()
+  await p.getByRole('button', { name: /Maya/ }).first().click()
+  await p.getByRole('button', { name: 'For parents' }).first().click()
+  const [, a, b] = (await p.getByText(/What is \d × \d\?/).innerText()).match(/(\d) × (\d)/)
+  await p.getByRole('dialog').getByRole('textbox').fill(String(a * b))
+  await p.getByRole('button', { name: 'Open Parent Hub' }).click()
+  await p.getByRole('navigation', { name: 'Parent Hub' }).getByRole('button', { name: 'Local Speaking Coach' }).click()
+  await byText(p, 'Open coach preview')
+  await p.locator('.p6.coach-preview').waitFor()
+}
+const PREVIEW_PROBE = [
+  ['header', 'header', '.coach-preview header'],
+  ['brand', '.brand', '.coach-preview .brand'],
+  ['leaf', '.leaf', '.coach-preview .leaf'],
+  ['profile', '.profile', '.coach-preview .profile'],
+  ['select', '.profile select', '.coach-preview .profile select'],
+  ['avatar', '.avatar', '.coach-preview .avatar'],
+  ['notice', '.notice', '.coach-preview .notice'],
+  ['main', 'main', '.coach-preview main'],
+  ['footer', 'footer', '.coach-preview footer'],
+  ...COACH_PROBE.map(([l, pr, , st]) => [l, pr, `.coach-preview ${pr}`, st]),
+]
+/** Holds Checking on screen: the 650 ms simulated check never fires (both sides set it with window.setTimeout). */
+const hold650 = (p) => p.evaluate(() => {
+  const st = window.setTimeout
+  window.setTimeout = (f, ms, ...a) => (ms === 650 ? 0 : st(f, ms, ...a))
+})
+const preview = (...steps) => ({ proto: { n: 6, steps: protoP6(...steps) }, app: { steps: async (p) => (await appPreview(p), await protoP6(...steps)(p)) }, probe: PREVIEW_PROBE })
+Object.assign(SCREENS, {
+  'p6-home': preview('Speaking'),
+  'p6-ready': preview(),
+  'p6-ready-together': preview('Speak together'),
+  'p6-ready-setup': preview('Setup', (p) => p.locator('.switch').click(), 'Play'),
+  'p6-recording': preview('Tap to speak'),
+  'p6-checking': preview(hold650, 'Tap to speak', '✓ Done speaking'),
+  'p6-verified': preview(protoSpeak6),
+  'p6-verified-example': preview(protoSpeak6, 'Show an example'),
+  'p6-partial': preview(protoScenario('Incomplete answer'), protoSpeak6),
+  'p6-partial-example': preview(protoScenario('Incomplete answer'), protoSpeak6, 'Show an example'),
+  'p6-retry': preview(protoScenario('Clear mismatch'), protoSpeak6),
+  'p6-uncertain': preview(protoScenario('Unclear speech'), protoSpeak6),
+  'p6-technical': preview(protoScenario('Microphone issue'), protoSpeak6),
+  'p6-parent-check': preview(protoCard(4), protoSpeak6),
+  'p6-together-done': preview('Speak together', 'I have spoken'),
+  'p6-summary': preview(...[0, 1, 2, 3, 4].flatMap(() => [protoSpeak6, 'Next →'])),
+  'p6-preview-report-empty': preview('For parents'),
+  'p6-preview-report': preview(protoSpeak6, 'Show an example', 'Next →', protoScenario('Incomplete answer'), protoSpeak6, 'Next →', 'Skip card', 'For parents'),
+  'p6-preview-report-marked': preview(protoSpeak6, 'Next →', 'For parents', (p) => p.getByRole('button', { name: 'With help' }).first().click()),
+  'p6-preview-setup': preview('Setup'),
+  'p6-preview-setup-tiny': preview('Setup', (p) => p.locator('button.model', { hasText: 'Tiny English' }).click()),
+  'p6-preview-alex': preview((p) => p.locator('#profile, select[aria-label="Demo player"]').first().selectOption('Alex'), 'Setup'),
+})
+
 const args = process.argv.slice(2)
 const names = args.filter((a) => !a.startsWith('--'))
 const wanted = names.length ? names : Object.keys(SCREENS)

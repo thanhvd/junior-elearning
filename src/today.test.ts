@@ -122,3 +122,27 @@ describe('todayOf: the plan (D2)', () => {
     expect(theirs.open).toEqual([])
   })
 })
+
+describe('todayOf: Speaking Coach steps (p6-coach-ui-games 7.2, A3)', () => {
+  const round = { roundId: 'r1', title: 'Colours & Numbers', n: 3, of: 5, updatedAt: T0 - 60_000 }
+  it('a Coach round in progress → "Continue speaking" among the rounds, newest first; cards to practise → "Review speaking"', () => {
+    const t = run({ drafts: [draft('practice-E8-r1', T0 - 10 * 60_000)], speaking: { open: [round], review: 2 } })
+    expect(t.open.map((s) => s.kind)).toEqual(['speak', 'continue'])
+    expect(t.primary).toMatchObject({ kind: 'speak', roundId: 'r1', label: 'Colours & Numbers', reason: 'Card 3 of 5' })
+    expect(t.plan.at(-1)).toMatchObject({ kind: 'speak-review', label: 'Review speaking', reason: '2 cards to practise' })
+    // An older Coach round comes after a newer practice round; a timed test always comes first.
+    const older = run({ drafts: [draft('practice-E8-r1', T0 - 1000), draft('mock-test-1', T0 - 50 * 60_000, T0 + 25 * 60_000)], speaking: { open: [round], review: 0 } })
+    expect(older.open.map((s) => s.kind)).toEqual(['continue', 'speak', 'test'])
+    expect(older.primary?.kind).toBe('test')
+    expect(older.plan.some((s) => s.kind === 'speak-review')).toBe(false)
+  })
+  it('the Coach off (flag, consent, browser or model) → no AI step at all, the same Today as before Phase 6', () => {
+    const base = { drafts: [draft('practice-E8-r1', T0 - 60_000)], records: [practice('practice-E5-r1', T0 - 20 * HOUR)] }
+    const before = run(base)
+    for (const speaking of [undefined, null]) {
+      const t = run({ ...base, speaking })
+      expect(t).toEqual(before)
+      expect([...t.open, ...t.plan].some((s) => s.kind === 'speak' || s.kind === 'speak-review')).toBe(false)
+    }
+  })
+})

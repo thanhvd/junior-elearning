@@ -4,7 +4,7 @@
 // Rounds are saved after every confirmed action (UI-D5): the round at `…:draft:speak-{roundId}`, each try at
 // `…:speak:{attemptId}`, the finished round once at `…:attempt:{roundId}` with mode 'speaking'.
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react'
-import { contentVersion, lessons } from '../content/practice.ts'
+import { contentVersion, lessonRounds, lessons } from '../content/practice.ts'
 import overlay from '../content/speaking-rubrics.json'
 import type { QuestSnapshot } from '../content/types.ts'
 import { logEvent, type LogCode } from '../log.ts'
@@ -22,12 +22,13 @@ import { readCoach } from '../speaking/coachSettings.ts'
 import type { AsrEvidence, VoiceContext } from '../speaking/contracts.ts'
 import { coachEnabled, policy } from '../speaking/flag.ts'
 import { skippedResult, type CardResult, type Deps } from '../speaking/game/coachController.ts'
-import { challengeCards, GAMES, game, nextRound, pool, toCard, type CoachCard as Card, type RoundSource } from '../speaking/game/games.ts'
+import { challengeCards, GAMES, game, lessonCards, nextRound, pool, reviewCards, toCard, type CoachCard as Card, type RoundSource } from '../speaking/game/games.ts'
 import { cleanText, gateInput, guardOutput } from '../speaking/silenceGate.ts'
 import { storeAdapter, type SpeakDraft } from '../speaking/speakingAdapter.ts'
 import { fakeAsr } from '../speaking/testSeam.ts'
 import { CoachCard } from './CoachCard.tsx'
 import { CoachSummary } from './CoachSummary.tsx'
+import type { StageCoachSlot } from './Practice.tsx'
 
 const RUBRICS = new Map(buildRubrics(lessons, overlay as unknown as Overlay).map((r) => [r.itemId, r]))
 const RUBRIC_VERSION = (overlay as unknown as Overlay).rubricVersion
@@ -37,7 +38,7 @@ type View = 'home' | 'play' | 'summary'
 export type CoachGate = 'report' | 'setup'
 
 const testIdOf = (s: RoundSource) =>
-  s.kind === 'game' ? `speak-${s.game}` : s.kind === 'lesson' ? `speak-practice-${s.lessonId}-r${s.round}` : `speak-quest-s${s.stage}`
+  s.kind === 'game' ? `speak-${s.game}` : s.kind === 'lesson' ? `speak-practice-${s.lessonId}-r${s.round}` : s.kind === 'review' ? 'speak-review' : `speak-quest-s${s.stage}`
 
 /** FAKE recognition (testSeam.ts, dev and test builds only): the same gates as the real client, the reply instead of Whisper. */
 async function fakeTranscribe(ctx: VoiceContext, pcm: Float32Array, signal: AbortSignal, flags: string[]): Promise<AsrEvidence> {
@@ -55,23 +56,10 @@ async function fakeTranscribe(ctx: VoiceContext, pcm: Float32Array, signal: Abor
   return { ...base, modelId: modelId ?? 'FAKE', rawText: text, usable: g.usable, signals: [...flags, ...g.signals] }
 }
 
-export function Coach(props: {
-  store: Store
-  player: Profile
-  /** The open Garden Quest's snapshot: Speaking Challenge plays its stage 7 cards. */
-  quest: QuestSnapshot | null
-  onGate: (to: CoachGate) => void
-  /** "All 27 speaking decks": Learn → Speaking. */
-  onDecks: () => void
-}) {
-  const { store, player } = props
-  const pid = player.profileId
+/** The Coach's three switches and model, and the wiring of a card's controller (deps) for one round. */
+function useCoach(store: Store, pid: string) {
   const adapter = useMemo(() => storeAdapter(store), [store])
-  const [view, setView] = useState<View>('home')
-  const [round, setRound] = useState<SpeakDraft | null>(null)
-  const [summary, setSummary] = useState<{ results: CardResult[]; source: RoundSource } | null>(null)
   const gpu = useRef(false)
-
   // The three switches (flag, consent, browser), and a model that is ready on this device. Otherwise Speak together.
   const settings = readCoach(store, pid)
   const fake = !!fakeAsr()
@@ -80,46 +68,6 @@ export function Coach(props: {
     if (coachEnabled() && settings.enabled && !fake) void refreshModel(settings.modelId!)
   }, [settings.enabled, settings.modelId, fake])
   const ai = coachEnabled() && settings.enabled && supported() && (fake || model?.state === 'ready')
-
-  const cards = useMemo(() => (round ? round.cards.map((c) => toCard(c.id, c.title)).filter((c): c is Card => !!c) : []), [round?.roundId]) // eslint-disable-line react-hooks/exhaustive-deps
-  const open = adapter.drafts(pid)[0] ?? null
-
-  function cardsOf(s: RoundSource): Card[] {
-    if (s.kind !== 'game') return [] // lesson and quest rounds open from Learn and Garden Quest (agent B, tasks 7.1, 7.3)
-    const all = pool(s.game, s.game === 'challenge' ? challengeCards(props.quest) : undefined)
-    return s.game === 'challenge' ? all : nextRound(all, adapter.history(pid))
-  }
-  function start(s: RoundSource) {
-    const list = cardsOf(s)
-    if (!list.length) return
-    const now = Date.now()
-    const roundId = crypto.randomUUID()
-    const d: SpeakDraft = {
-      attemptId: roundId, testId: testIdOf(s), status: 'in-progress', answers: {}, profileId: pid, roundId, source: s,
-      title: s.kind === 'game' ? game(s.game).title : list[0].title, cards: list.map((c) => ({ id: c.id, title: c.title })),
-      position: 0, results: {}, contentVersion, startedAt: now, updatedAt: now,
-    }
-    adapter.saveDraft(d) // saved before the first card, so every try belongs to a round on this device
-    setRound(d)
-    setView('play')
-  }
-  const resume = (d: SpeakDraft) => (setRound(d), setView('play'))
-  const play = () => (open ? resume(open) : start({ kind: 'game', game: 'picture' }))
-  const save = (d: SpeakDraft) => {
-    const next = { ...d, updatedAt: Date.now() }
-    adapter.saveDraft(next)
-    setRound(next)
-    return next
-  }
-  function advance(d: SpeakDraft, id: string, r: CardResult) {
-    const next = { ...d, results: { ...d.results, [id]: r }, position: d.position + 1 }
-    if (next.position < d.cards.length) return void save(next)
-    adapter.finishRound({ ...next, position: 0 }, RUBRIC_VERSION, policy.policyVersion, Date.now())
-    setSummary({ results: d.cards.map((c) => next.results[c.id] ?? skippedResult(null)), source: d.source })
-    setRound(null)
-    setView('summary')
-  }
-
   const deps = (roundId: string): Deps => ({
     profileId: pid,
     roundId,
@@ -145,6 +93,83 @@ export function Coach(props: {
     now: Date.now,
     id: () => crypto.randomUUID(),
   })
+  return { adapter, ai, deps }
+}
+
+/** What the Coach opens on: an open round (Today's "Continue speaking") or a new one (Learn's "Speak with Little Explorer", "Review speaking"). */
+export type CoachOpen = { resume: string } | { source: RoundSource }
+
+export function Coach(props: {
+  store: Store
+  player: Profile
+  /** The open Garden Quest's snapshot: Speaking Challenge plays its stage 7 cards. */
+  quest: QuestSnapshot | null
+  onGate: (to: CoachGate) => void
+  /** "All 27 speaking decks": Learn → Speaking. */
+  onDecks: () => void
+  open?: CoachOpen | null
+}) {
+  const { store, player } = props
+  const pid = player.profileId
+  const { adapter, ai, deps } = useCoach(store, pid)
+  const [view, setView] = useState<View>('home')
+  const [round, setRound] = useState<SpeakDraft | null>(null)
+  const [summary, setSummary] = useState<{ results: CardResult[]; source: RoundSource } | null>(null)
+
+  const cards = useMemo(() => (round ? round.cards.map((c) => toCard(c.id, c.title)).filter((c): c is Card => !!c) : []), [round?.roundId]) // eslint-disable-line react-hooks/exhaustive-deps
+  const open = adapter.drafts(pid)[0] ?? null
+
+  function cardsOf(s: RoundSource): Card[] {
+    if (s.kind === 'review') return reviewCards(adapter.history(pid))
+    if (s.kind === 'lesson') {
+      const l = lessons.find((x) => x.id === s.lessonId)
+      const r = l && lessonRounds(l).find((x) => x.round === s.round)
+      return r ? lessonCards(r, l.title) : []
+    }
+    if (s.kind !== 'game') return [] // a Garden Quest stage plays its cards inside the stage (StageCoach)
+    const all = pool(s.game, s.game === 'challenge' ? challengeCards(props.quest) : undefined)
+    return s.game === 'challenge' ? all : nextRound(all, adapter.history(pid))
+  }
+  function start(s: RoundSource) {
+    const list = cardsOf(s)
+    if (!list.length) return
+    const now = Date.now()
+    const roundId = crypto.randomUUID()
+    const d: SpeakDraft = {
+      attemptId: roundId, testId: testIdOf(s), status: 'in-progress', answers: {}, profileId: pid, roundId, source: s,
+      title: s.kind === 'game' ? game(s.game).title : s.kind === 'review' ? 'Review speaking' : list[0].title, cards: list.map((c) => ({ id: c.id, title: c.title })),
+      position: 0, results: {}, contentVersion, startedAt: now, updatedAt: now,
+    }
+    adapter.saveDraft(d) // saved before the first card, so every try belongs to a round on this device
+    setRound(d)
+    setView('play')
+  }
+  const resume = (d: SpeakDraft) => (setRound(d), setView('play'))
+  const play = () => (open ? resume(open) : start({ kind: 'game', game: 'picture' }))
+  // Opened from Learn, Today or Home: that round straight away (once, on opening; StrictMode runs effects twice).
+  const opened = useRef(false)
+  useEffect(() => {
+    const o = props.open
+    if (!o || opened.current) return
+    opened.current = true
+    if ('source' in o) return start(o.source)
+    const d = adapter.drafts(pid).find((x) => x.roundId === o.resume)
+    if (d) resume(d)
+  }, []) // eslint-disable-line react-hooks/exhaustive-deps
+  const save = (d: SpeakDraft) => {
+    const next = { ...d, updatedAt: Date.now() }
+    adapter.saveDraft(next)
+    setRound(next)
+    return next
+  }
+  function advance(d: SpeakDraft, id: string, r: CardResult) {
+    const next = { ...d, results: { ...d.results, [id]: r }, position: d.position + 1 }
+    if (next.position < d.cards.length) return void save(next)
+    adapter.finishRound({ ...next, position: 0 }, RUBRIC_VERSION, policy.policyVersion, Date.now())
+    setSummary({ results: d.cards.map((c) => next.results[c.id] ?? skippedResult(null)), source: d.source })
+    setRound(null)
+    setView('summary')
+  }
 
   const nav = (
     <nav className="nav" aria-label="Main navigation">
@@ -231,5 +256,42 @@ export function Coach(props: {
       {nav}
       {body}
     </>
+  )
+}
+
+/**
+ * A Garden Quest stage 7 card with the Coach (p6-coach-ui-games 7.3, A4): the P6 card inside the stage. Its tries are saved
+ * as `…:speak:` under the stage's round id; the card's AI result goes back to the stage (`onResult`), where the grown-up
+ * still rates it ("Rated by Parent"): the stage score and seed never use it.
+ */
+export function StageCoach(props: {
+  store: Store
+  player: Profile
+  roundId: string
+  /** The stage's spoken cards: their ids ("P2C-03+P2N-07" = two items) and headings. */
+  items: { id: string; title: string }[]
+  slot: StageCoachSlot
+  onSetup: () => void
+}) {
+  const { slot } = props
+  const { ai, deps } = useCoach(props.store, props.player.profileId)
+  const ids = JSON.stringify(props.items)
+  const cards = useMemo(() => props.items.flatMap((x) => toCard(x.id, x.title) ?? []), [ids]) // eslint-disable-line react-hooks/exhaustive-deps
+  const round = useMemo(() => ({ cards, position: slot.index }), [cards, slot.index])
+  const keep = (r: CardResult) => slot.onResult({ verdict: r.verdict, scope: r.scope, mode: r.mode, attemptIds: r.attemptIds, hintBeforeAttempt: r.hintBeforeAttempt })
+  if (!cards[slot.index]) return null
+  return (
+    <div className="p6 stage-coach">
+      <CoachCard
+        round={round}
+        deps={() => deps(props.roundId)}
+        ai={ai}
+        onNext={keep}
+        onSkip={slot.onSkip}
+        onSaveExit={(r) => (r && keep(r), slot.onExit())}
+        onChoose={slot.onChoose}
+        onSetup={props.onSetup}
+      />
+    </div>
   )
 }

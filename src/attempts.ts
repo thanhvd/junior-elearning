@@ -2,7 +2,7 @@
 import type { Content, Group, GroupAnswer, MapAnswer, PracticeRound, QuestTag } from './content/types.ts'
 import { cardRange } from './content/practice.ts'
 import { answerText, score, type Status, type Tally } from './scoring.ts'
-import { draftKey, outcome, type ClosedLog, type Draft, type OralLog, type Outcome, type Rater } from './session.ts'
+import { draftKey, outcome, type AiResult, type ClosedLog, type Draft, type OralLog, type Outcome, type Rater } from './session.ts'
 import { PREFIX, type Store } from './storage.ts'
 
 export interface ReviewRow {
@@ -61,6 +61,8 @@ export interface CardRow {
   outcome: Outcome
   rater?: Rater
   example?: boolean
+  /** Garden Quest stage 7 with the Speaking Coach: the AI's result beside the grown-up's outcome (never scored). */
+  ai?: AiResult
 }
 
 export type SubmitReason = 'finished' | 'time-up'
@@ -107,7 +109,7 @@ function cardRows(d: Draft, round: PracticeRound): CardRow[] {
     if (c.kind === 'oral') {
       const l = (log ?? {}) as OralLog
       const image = Array.isArray(c.image) ? c.image[0] : c.image
-      return { id: c.id, kind: 'oral', prompt: c.prompt, ...(image && { image }), answer: c.example, outcome: done, ...(l.rater && { rater: l.rater }), example: !!l.example }
+      return { id: c.id, kind: 'oral', prompt: c.prompt, ...(image && { image }), answer: c.example, outcome: done, ...(l.rater && { rater: l.rater }), example: !!l.example, ...(l.ai && { ai: l.ai }) }
     }
     const checks = (log as ClosedLog | undefined)?.checks ?? []
     const it = c.group.items[0]

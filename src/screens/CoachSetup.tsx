@@ -25,7 +25,7 @@ const MIC: Record<string, string> = {
 }
 const CHECK_MS = 2000
 
-export function CoachSetup(props: { store: Store; player: Profile | null; onBack: () => void }) {
+export function CoachSetup(props: { store: Store; player: Profile | null; onBack: () => void; onPreview: () => void }) {
   const { store, player } = props
   const [settings, setSettings] = useState(() => (player ? readCoach(store, player.profileId) : null))
   const model = settings?.modelId ?? ''
@@ -180,6 +180,10 @@ export function CoachSetup(props: { store: Store; player: Profile | null; onBack
       )}
       <button type="button" className="primary" onClick={() => (endCoachWork(), props.onBack())}>
         Back to speaking →
+      </button>
+      {/* U20 (L14): the prototype with simulated results; no microphone, no model, nothing saved */}
+      <button type="button" className="plain" style={{ justifySelf: 'start' }} onClick={() => (endCoachWork(), props.onPreview())}>
+        Open coach preview
       </button>
     </div>
   )

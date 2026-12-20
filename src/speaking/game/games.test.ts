@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { lessons } from '../../content/practice.ts'
 import { questBlueprint } from '../../quest.ts'
-import { challengeCards, GAMES, gameOfItem, nextRound, pool, ROUND_SIZE, toCard } from './games.ts'
+import { challengeCards, GAMES, gameOfItem, nextRound, pool, reviewCards, ROUND_SIZE, toCard } from './games.ts'
 
 const ids = (cards: { id: string }[]) => cards.map((c) => c.id)
 const deck = (id: string) => lessons.find((l) => l.id === id)!.cards.map((c) => c.id)
@@ -57,5 +57,16 @@ describe('Speaking Coach games (UI-D3)', () => {
     expect(gameOfItem('P2C-01').emoji).toBe('🎨')
     expect(gameOfItem('PC3-04').emoji).toBe('🔬')
     expect(gameOfItem('P1-01').emoji).toBe('💬')
+  })
+})
+
+describe('reviewCards ("Review speaking", A3)', () => {
+  it('only cards whose last result asks for more practice, at most a round, each with its game as title', () => {
+    const last = new Map([['P2C-01', 'verified'], ['P2C-02', 'partial'], ['P6-01', 'uncertain'], ['PC1-04', 'retry'], ['P5M-02', 'parent-required']] as const)
+    const r = reviewCards(last)
+    expect(r.map((c) => c.id)).toEqual(['P2C-02', 'P6-01', 'PC1-04'])
+    expect(r.map((c) => c.title)).toEqual(['Colours & Numbers', 'Picture Detective', 'Little Scientist'])
+    expect(reviewCards(new Map(Array.from({ length: 9 }, (_, i) => [`P2C-0${i + 1}`, 'retry'] as const)))).toHaveLength(5)
+    expect(reviewCards(new Map())).toEqual([])
   })
 })

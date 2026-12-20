@@ -1,7 +1,7 @@
 import { lazy, Suspense, useEffect, useReducer, useRef, useState } from 'react'
 import { discoveryGarden, tests } from './content/index.ts'
 import { allRounds, lessonRounds, lessons } from './content/practice.ts'
-import type { Content, Lesson, PracticeRound } from './content/types.ts'
+import type { Content, Lesson, PracticeRound, QuestRound } from './content/types.ts'
 import { editProfile, type Profile } from './profiles.ts'
 import { applyAction, createDraft, draftKey, expired, firstOpenQuestion, outcome, totalItems, totalProgress, upgradeDraft, type Action, type Draft } from './session.ts'
 import { isSubmitted, listAttempts, saveAgain, submit, type AttemptRecord } from './attempts.ts'
@@ -35,6 +35,9 @@ import { BackupScreen, saveFamily } from './screens/Backup.tsx'
 import { DeviceCheck } from './screens/DeviceCheck.tsx'
 import { defaultModel, readCoach } from './speaking/coachSettings.ts'
 import { coachEnabled } from './speaking/flag.ts'
+import { useCoachOn } from './speaking/coachOn.ts'
+import { storeAdapter } from './speaking/speakingAdapter.ts'
+import type { CoachOpen } from './screens/Coach.tsx'
 import { setLogScreen } from './log.ts'
 
 const store = createStore(browserBackend())
@@ -42,11 +45,14 @@ const store = createStore(browserBackend())
 const CoachSetup = lazy(() => import('./screens/CoachSetup.tsx').then((m) => ({ default: m.CoachSetup })))
 // The Coach area (p6-coach-ui-games UI-D2): its own chunk, with the rubrics and the evaluator.
 const Coach = lazy(() => import('./screens/Coach.tsx').then((m) => ({ default: m.Coach })))
+// Coach preview (p6-coach-ui-games UI-D1): docs/PHASE-6.html with simulated results, opened from Local Speaking Coach.
+const StageCoach = lazy(() => import('./screens/Coach.tsx').then((m) => ({ default: m.StageCoach })))
+const CoachPreview = lazy(() => import('./screens/CoachPreview.tsx').then((m) => ({ default: m.CoachPreview })))
 const coachWork = (f: (m: typeof import('./speaking/asr/asrClient.ts')) => void) => void import('./speaking/asr/asrClient.ts').then(f)
 const rounds = new Map(allRounds().map((r) => [r.testId, r]))
 /** 'garden' is Home (app-shell); 'discovery', 'tests', 'practice' and 'quest' are the area screens it opens. */
 type Screen = 'welcome' | 'players' | 'garden' | 'discovery' | 'tests' | 'stage' | 'results' | 'history' | 'practice' | 'play' | 'progress' | 'quest' | 'review' | 'my-garden' | 'report'
-  | 'overview' | 'plan' | 'backup' | 'device' | 'settings' | 'about' | 'coach-setup' | 'coach'
+  | 'overview' | 'plan' | 'backup' | 'device' | 'settings' | 'about' | 'coach-setup' | 'coach' | 'coach-preview'
 type Menu = null | 'player' | 'edit' | 'gate' | 'check' | 'rounds'
 /** Where a result opened from goes back to with its main button (quest stages), and that button's words. */
 const RETURN = { review: 'Back to my list', report: 'Back to report', overview: 'Back to Overview', plan: 'Back to Review plan', history: 'Back to Results' } as const
@@ -97,6 +103,11 @@ export function App() {
     setTestIdState(id)
   }
   const [menu, setMenu] = useState<Menu>(null)
+  /** The Speaking Coach may listen for this player (flag, consent, browser, model): the AI ways in of Learn, Today and Garden Quest. */
+  const coachOn = useCoachOn(store, player)
+  /** What the Coach area opens on (a round from Learn or Today); `n` gives each request a fresh Coach. */
+  const [coachOpen, setCoachOpen] = useState<{ open: CoachOpen | null; n: number }>({ open: null, n: 0 })
+  const openCoach = (open: CoachOpen) => (setMenu(null), setCoachOpen((c) => ({ open, n: c.n + 1 })), setScreen('coach'))
   /** A practice test waiting on Get ready; its round starts only at Start test. */
   const [ready, setReady] = useState<{ testId: string; parentAttemptId?: string } | null>(null)
   const [viewing, setViewing] = useState<{ record: AttemptRecord; round: number } | null>(null)
@@ -137,6 +148,9 @@ export function App() {
   }, [player?.profileId])
   useEffect(() => applySettings(settings), [settings])
   useEffect(() => setLogScreen(screen), [screen])
+  useEffect(() => {
+    if (screen !== 'coach') setCoachOpen((c) => (c.open ? { ...c, open: null } : c)) // back to the Coach later: its home, not that round again
+  }, [screen])
   useEffect(() => {
     if (screen === 'garden' || screen === 'welcome' || screen === 'players') setInHub(false)
   }, [screen])
@@ -277,7 +291,7 @@ export function App() {
   }
   function openLesson(l: Lesson) {
     const list = lessonRounds(l)
-    if (list.length === 1) return openRound(list[0].testId)
+    if (list.length === 1 && !(coachOn && l.area === 'speaking')) return openRound(list[0].testId) // with the Coach: how to speak first
     // Safari does not focus a button on click, so fall back to the clicked card.
     const clicked = (window.event?.target as Element | undefined)?.closest?.('button')
     lessonCard.current = clicked ?? (document.activeElement as HTMLElement | null)
@@ -427,9 +441,18 @@ export function App() {
     return { done: cards.filter((x) => outcome(x, d.practice?.log[x.id])).length, total: cards.length }
   }
   const today = () =>
-    todayOf({ drafts: Object.values(drafts), records: records(), reviews: reviews(), lessons, describe, now: Date.now(), together })
+    todayOf({ drafts: Object.values(drafts), records: records(), reviews: reviews(), lessons, describe, now: Date.now(), together, speaking: speakingToday() })
+  /** Today's Speaking Coach steps (7.2): its rounds in progress and the cards to practise again; none when the Coach can't listen. */
+  const speakingToday = () => {
+    if (!coachOn || !player) return null
+    const a = storeAdapter(store)
+    const review = [...a.history(player.profileId).values()].filter((v) => v === 'partial' || v === 'retry' || v === 'uncertain').length
+    return { open: a.drafts(player.profileId).map((d) => ({ roundId: d.roundId, title: d.title, n: d.position + 1, of: d.cards.length, updatedAt: d.updatedAt })), review }
+  }
   /** Today's main button, a "See all" row or a plan step: each opens an activity that already exists (D3). */
   function openStep(s: Step) {
+    if (s.kind === 'speak') return openCoach({ resume: s.roundId! })
+    if (s.kind === 'speak-review') return openCoach({ source: { kind: 'review' } })
     const d = s.testId ? draftsRef.current[s.testId] : undefined
     if (s.review) {
       setReviewStep(s.review)
@@ -465,6 +488,15 @@ export function App() {
   const viewedRound = viewing && rounds.get(viewing.record.testId)
   const talk = viewedRound ? scienceTalk(viewedRound) : undefined
 
+  if (screen === 'coach-preview')
+    return (
+      <>
+        <Backdrop variant="p6" />
+        <Suspense fallback={<p>Loading…</p>}>
+          <CoachPreview names={profiles.map((p) => p.displayName)} onExit={() => setScreen('coach-setup')} />
+        </Suspense>
+      </>
+    )
   return (
     <>
       <Backdrop variant={screen === 'garden' || hubSection ? 'home' : screen === 'coach' ? 'p6' : 'scene'} />
@@ -617,7 +649,22 @@ export function App() {
         )}
         {screen === 'progress' && player && !hubSection && <ProgressScreen progress={progress()} onLesson={openLesson} onBack={() => setScreen('practice')} />}
         {screen === 'play' && player && draft?.practice && (
-          <PracticeCard round={contentOf(testId) as PracticeRound} draft={draft} act={act} onHome={() => setScreen(draft.quest ? 'quest' : 'practice')} onFinish={finish} />
+          <PracticeCard
+            round={contentOf(testId) as PracticeRound}
+            draft={draft}
+            act={act}
+            onHome={() => setScreen(draft.quest ? 'quest' : 'practice')}
+            onFinish={finish}
+            coach={
+              draft.quest && coachOn
+                ? (slot) => (
+                    <Suspense fallback={<p>Loading…</p>}>
+                      <StageCoach store={store} player={player} roundId={draft.attemptId} items={(contentOf(testId) as QuestRound).cards.map((c, k) => ({ id: c.id, title: (contentOf(testId) as QuestRound).headings[k] }))} slot={slot} onSetup={() => openGate('Local Speaking Coach')} />
+                    </Suspense>
+                  )
+                : undefined
+            }
+          />
         )}
         {screen === 'stage' && player && draft && (
           <Stage content={content} draft={draft} act={act} onGarden={() => setScreen(draft.quest ? 'quest' : areaOf(testId))} onCheck={() => setMenu('check')} />
@@ -659,7 +706,8 @@ export function App() {
         {screen === 'coach' && player && coachEnabled() && (
           <Suspense fallback={<p>Loading…</p>}>
             <Coach
-              key={player.profileId}
+              key={`${player.profileId}-${coachOpen.n}`}
+              open={coachOpen.open}
               store={store}
               player={player}
               quest={quest?.snapshot ?? null}
@@ -688,7 +736,7 @@ export function App() {
             {screen === 'backup' && <BackupScreen store={store} player={player} profiles={profiles} onRestored={() => setProfiles(store.read<Profile[]>('profiles') ?? [])} />}
             {screen === 'coach-setup' && (
               <Suspense fallback={<p>Loading…</p>}>
-                <CoachSetup key={player?.profileId ?? ''} store={store} player={player} onBack={() => (setInHub(false), player ? setScreen('coach') : (setArea('speaking'), setScreen('practice')))} />
+                <CoachSetup key={player?.profileId ?? ''} store={store} player={player} onPreview={() => setScreen('coach-preview')} onBack={() => (setInHub(false), player ? setScreen('coach') : (setArea('speaking'), setScreen('practice')))} />
               </Suspense>
             )}
             {screen === 'device' && <DeviceCheck settings={settings} coachModels={coachModels()} />}
@@ -724,7 +772,13 @@ export function App() {
       )}
       {menu === 'rounds' && player && lessonId && (
         <Dialog title={lessons.find((l) => l.id === lessonId)!.title} onClose={() => (setMenu(null), setTimeout(() => lessonCard.current?.focus()))}>
-          <RoundPicker lesson={lessons.find((l) => l.id === lessonId)!} drafts={drafts} submitted={submitted()} onRound={(id) => (setMenu(null), openRound(id))} />
+          <RoundPicker
+            lesson={lessons.find((l) => l.id === lessonId)!}
+            drafts={drafts}
+            submitted={submitted()}
+            onRound={(id) => (setMenu(null), openRound(id))}
+            coach={coachOn && lessons.find((l) => l.id === lessonId)!.area === 'speaking' ? (r) => openCoach({ source: { kind: 'lesson', lessonId: r.lessonId, round: r.round } }) : undefined}
+          />
         </Dialog>
       )}
       {menu === 'player' && player && (

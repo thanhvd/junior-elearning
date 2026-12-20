@@ -1207,3 +1207,35 @@ main.coach { width: min(100%, 1180px); padding: 24px 26px 62px; overflow-wrap: n
   .p6 .entry { align-items: flex-start; }
 }
 @media (prefers-reduced-motion: reduce) { .p6 *, .p6 *::before, .p6 *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+/* Coach preview (p6-coach-ui-games UI-D1, inventory G01, G03–G05): docs/PHASE-6.html's own header, notice, main and footer, over
+   the app's header/main rules. The brand is a button (it leaves the preview, L1) drawn as the prototype's plain brand. */
+.p6.coach-preview { min-height: 100vh; overflow-wrap: normal; }
+.p6.coach-preview header { width: auto; min-height: 0; max-width: 1180px; margin: auto; padding: 22px 26px 12px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.p6.coach-preview .brand { font-size: 25px; font-weight: 950; letter-spacing: normal; line-height: 1.5; display: flex; align-items: center; gap: 10px; white-space: nowrap; background: none; border: 0; padding: 0; border-radius: 0; transition: all 0s; }
+.p6.coach-preview .brand:hover:enabled, .p6.coach-preview .brand:active:enabled { filter: none; transform: none; }
+.p6.coach-preview .brand em { color: var(--green); font-style: normal; display: inline; }
+.p6.coach-preview .leaf { display: grid; place-items: center; background: #fff; border: 2px solid #e3f2e5; border-radius: 16px; width: 49px; height: 49px; font-size: 30px; box-shadow: 0 4px 0 #b8e6da; }
+.p6.coach-preview header .nav { justify-content: flex-end; margin: 0; }
+.p6.coach-preview .profile { padding: 5px 12px; background: #fff; border: 1px solid #d8e8ed; border-radius: 40px; box-shadow: none; max-width: none; font-size: inherit; display: flex; align-items: center; gap: 9px; }
+.p6.coach-preview .profile select { border: none; background: none; min-height: 42px; max-width: 140px; }
+.p6.coach-preview .avatar { background: #e4efd7; border-radius: 50%; width: 35px; height: 35px; display: grid; place-items: center; }
+.p6.coach-preview .notice { max-width: 1128px; margin: 8px auto 0; border: 1px solid #c2dbe8; background: #f1fbff; border-radius: 14px; padding: 10px 16px; font-size: 13px; text-align: center; color: #365b73; }
+.p6.coach-preview .notice strong { color: #244d6b; }
+.p6.coach-preview main { width: auto; max-width: 1180px; margin: 0 auto; padding: 24px 26px 62px; }
+.p6.coach-preview footer { text-align: center; color: #647c87; font-size: 13px; padding: 10px; }
+@media (max-width: 850px) {
+  .p6.coach-preview header { flex-wrap: wrap; }
+  .p6.coach-preview header .nav { order: 3; width: 100%; justify-content: flex-start; }
+  .p6.coach-preview .notice { margin: 4px 14px; }
+}
+@media (max-width: 470px) {
+  .p6.coach-preview header { padding: 14px 12px 9px; }
+  .p6.coach-preview .brand { font-size: 20px; }
+  .p6.coach-preview .leaf { width: 40px; height: 40px; font-size: 24px; }
+  .p6.coach-preview .profile { gap: 4px; }
+  .p6.coach-preview .profile select { max-width: 95px; font-size: 14px; }
+  .p6.coach-preview main { padding: 14px 12px 30px; }
+}
+/* Learn → Speaking with the Coach on (p6-coach-ui-games 7.1, A1): how to speak, above the rounds. The pressed one is marked. */
+.speak-mode { margin-bottom: 4px; }
+.p6.speak-mode button[aria-pressed="true"] { box-shadow: inset 0 0 0 2px #4ca98d; }
