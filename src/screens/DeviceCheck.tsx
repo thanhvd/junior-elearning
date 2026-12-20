@@ -42,7 +42,8 @@ const mb = (n: number) => (n >= 1024 ** 3 ? `${(n / 1024 ** 3).toFixed(1)} GB` :
 const part = (part: 'Start' | 'Middle' | 'End', len: number) =>
   part === 'Start' ? { start: 0, end: 8 } : part === 'Middle' ? { start: Math.max(0, len / 2 - 4), end: len / 2 + 4 } : { start: Math.max(0, len - 10), end: len }
 
-export function DeviceCheck(props: { settings: Settings }) {
+/** `coachModels` (Speaking Coach flag on only): models of the players with the Coach on, and the one the "Speaking model" row shows. */
+export function DeviceCheck(props: { settings: Settings; coachModels?: { on: string[]; shown: string } | null }) {
   const [storageOk] = useState(() => probeStorage())
   const [space, setSpace] = useState<string>('Checking…')
   const [kept, setKept] = useState<{ text: string; state: State }>({ text: 'Checking…', state: 'manual' })
@@ -50,6 +51,7 @@ export function DeviceCheck(props: { settings: Settings }) {
   const [voices, setVoices] = useState(englishVoices)
   const [online, setOnline] = useState(() => navigator.onLine)
   const [offline, setOffline] = useState<'unsupported' | Readiness | null>(null)
+  const [model, setModel] = useState<boolean | null>(null)
   const [saving, setSaving] = useState<string | null>(null)
   const [saveFailed, setSaveFailed] = useState<'some' | 'full' | null>(null)
   const [copied, setCopied] = useState<string | null>(null)
@@ -67,7 +69,9 @@ export function DeviceCheck(props: { settings: Settings }) {
     if (!st?.estimate) setSpace('The browser doesn’t say how much space is left.')
     if (st?.persisted) st.persisted().then((p) => setKept(p ? { text: 'Kept on this device.', state: 'pass' } : { text: 'The browser may clear data when space is low. Keep a backup file.', state: 'manual' }), () => {})
     else setKept({ text: 'This browser can’t promise to keep data. Keep a backup file.', state: 'manual' })
-    void offlineStatus().then(setOffline)
+    void offlineStatus(props.coachModels?.on).then(setOffline)
+    const shown = props.coachModels?.shown
+    if (shown) void import('../speaking/asr/modelCache.ts').then((m) => m.complete(shown)).then(setModel, () => setModel(false))
     for (const r of RECORDINGS)
       trackLength(r.src).then(
         (n) => setLengths((l) => ({ ...l, [r.src]: n })),
@@ -102,7 +106,7 @@ export function DeviceCheck(props: { settings: Settings }) {
     const r = await saveForOffline((done, total) => setSaving(`Saving ${done} of ${total}`))
     setSaving(null)
     setSaveFailed(r.full ? 'full' : r.failed > 0 ? 'some' : null)
-    setOffline(await offlineStatus())
+    setOffline(await offlineStatus(props.coachModels?.on))
   }
 
   async function keep() {
@@ -145,6 +149,9 @@ export function DeviceCheck(props: { settings: Settings }) {
         <Row icon="🎧" name="Learning recordings" text="Play the start, middle and end of all four recordings below." state="manual" />
         <Row icon="🌐" name="Connection" text={online ? 'The browser reports an internet connection.' : 'This device is offline.'} state="manual" />
         <Row icon="📦" name="Offline" text={offlineRow[0]} state={offlineRow[1]} />
+        {props.coachModels && (
+          <Row icon="🎙️" name="Speaking model" text={model === null ? 'Checking…' : model ? 'Ready offline' : 'Not downloaded'} state={model ? 'pass' : 'manual'} />
+        )}
       </div>
       <div className="grid cols device-actions">
         <button type="button" className="primary" aria-pressed={playing(SOUND)} onClick={() => playTrack(SOUND)}>

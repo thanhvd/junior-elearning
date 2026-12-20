@@ -2,6 +2,8 @@
 docs/
 node_modules/
 dist/
+# Playwright's offline project builds its VITE_COACH=1 copy here
+dist-e2e/
 test-results/
 playwright-report/
 *.tsbuildinfo

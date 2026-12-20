@@ -1,4 +1,4 @@
-import { useEffect, useReducer, useRef, useState } from 'react'
+import { lazy, Suspense, useEffect, useReducer, useRef, useState } from 'react'
 import { discoveryGarden, tests } from './content/index.ts'
 import { allRounds, lessonRounds, lessons } from './content/practice.ts'
 import type { Content, Lesson, PracticeRound } from './content/types.ts'
@@ -33,13 +33,18 @@ import { About, Gate, HubShell, Overview, ReviewPlan, SettingsScreen, type Secti
 import { cardRange } from './content/practice.ts'
 import { BackupScreen, saveFamily } from './screens/Backup.tsx'
 import { DeviceCheck } from './screens/DeviceCheck.tsx'
+import { defaultModel, readCoach } from './speaking/coachSettings.ts'
+import { coachEnabled } from './speaking/flag.ts'
 import { setLogScreen } from './log.ts'
 
 const store = createStore(browserBackend())
+// Speaking Coach (p6-local-inference D3): its code, model list and worker load only when the flag is on and a grown-up opens it.
+const CoachSetup = lazy(() => import('./screens/CoachSetup.tsx').then((m) => ({ default: m.CoachSetup })))
+const coachWork = (f: (m: typeof import('./speaking/asr/asrClient.ts')) => void) => void import('./speaking/asr/asrClient.ts').then(f)
 const rounds = new Map(allRounds().map((r) => [r.testId, r]))
 /** 'garden' is Home (app-shell); 'discovery', 'tests', 'practice' and 'quest' are the area screens it opens. */
 type Screen = 'welcome' | 'players' | 'garden' | 'discovery' | 'tests' | 'stage' | 'results' | 'history' | 'practice' | 'play' | 'progress' | 'quest' | 'review' | 'my-garden' | 'report'
-  | 'overview' | 'plan' | 'backup' | 'device' | 'settings' | 'about'
+  | 'overview' | 'plan' | 'backup' | 'device' | 'settings' | 'about' | 'coach'
 type Menu = null | 'player' | 'edit' | 'gate' | 'check' | 'rounds'
 /** Where a result opened from goes back to with its main button (quest stages), and that button's words. */
 const RETURN = { review: 'Back to my list', report: 'Back to report', overview: 'Back to Overview', plan: 'Back to Review plan', history: 'Back to Results' } as const
@@ -48,7 +53,7 @@ type ReturnTo = keyof typeof RETURN | null
 const areaOf = (testId: string): Screen =>
   testId === discoveryGarden.testId ? 'discovery' : testId.startsWith('quest-s') ? 'quest' : testId.startsWith('practice-') ? 'practice' : 'tests'
 const SECTION: Record<Section, Screen> = {
-  Overview: 'overview', Results: 'history', 'Practice progress': 'progress', 'Quest report': 'report', 'Review plan': 'plan', Backup: 'backup', 'Device check': 'device', Settings: 'settings', About: 'about',
+  Overview: 'overview', Results: 'history', 'Practice progress': 'progress', 'Local Speaking Coach': 'coach', 'Quest report': 'report', 'Review plan': 'plan', Backup: 'backup', 'Device check': 'device', Settings: 'settings', About: 'about',
 }
 
 export function App() {
@@ -118,6 +123,16 @@ export function App() {
   const status = store.status()
 
   useEffect(() => store.subscribe(rerender), [])
+  // Speaking Coach (p6-local-inference D3, inventory G18/B02): a hidden page or another player starts a fresh epoch.
+  useEffect(() => {
+    let stop: (() => void) | undefined
+    let gone = false
+    if (coachEnabled()) coachWork((m) => (gone ? undefined : (stop = m.watchPage())))
+    return () => void ((gone = true), stop?.())
+  }, [])
+  useEffect(() => {
+    if (coachEnabled()) coachWork((m) => m.endCoachWork())
+  }, [player?.profileId])
   useEffect(() => applySettings(settings), [settings])
   useEffect(() => setLogScreen(screen), [screen])
   useEffect(() => {
@@ -432,6 +447,14 @@ export function App() {
     setViewing(listAttempts(store, player!.profileId)[i])
     setScreen('results')
   }
+  /** Device check: the models chosen by players with the Coach on (offline readiness), and this player's model (its row). */
+  const coachModels = () =>
+    coachEnabled()
+      ? {
+          on: profiles.map((p) => readCoach(store, p.profileId)).filter((c) => c.enabled).map((c) => c.modelId!),
+          shown: player ? readCoach(store, player.profileId).modelId! : defaultModel(),
+        }
+      : null
   const hubBack = () => setScreen(player ? 'garden' : profiles.length ? 'players' : 'welcome')
 
   const quarantinedPlayers = status.quarantined.includes('profiles')
@@ -645,7 +668,12 @@ export function App() {
               />
             )}
             {screen === 'backup' && <BackupScreen store={store} player={player} profiles={profiles} onRestored={() => setProfiles(store.read<Profile[]>('profiles') ?? [])} />}
-            {screen === 'device' && <DeviceCheck settings={settings} />}
+            {screen === 'coach' && (
+              <Suspense fallback={<p>Loading…</p>}>
+                <CoachSetup key={player?.profileId ?? ''} store={store} player={player} onBack={() => (setInHub(false), setArea('speaking'), setScreen('practice'))} />
+              </Suspense>
+            )}
+            {screen === 'device' && <DeviceCheck settings={settings} coachModels={coachModels()} />}
             {screen === 'settings' && <SettingsScreen settings={settings} onChange={changeSettings} />}
             {screen === 'about' && <About />}
           </HubShell>

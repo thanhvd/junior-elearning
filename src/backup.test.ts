@@ -61,6 +61,14 @@ describe('export', () => {
     expect(f.checksum).toBe(await checksum(f))
   })
 
+  it('a player with the Speaking Coach on: the `:coach` key is never in the file (p6-local-inference D6)', async () => {
+    const { s } = family()
+    s.write(`${MAY}:coach`, { enabled: true, modelId: 'Xenova/whisper-tiny.en', saveText: false, consentAt: '2026-12-20T01:00:00.000Z' })
+    const f = await exportBackup(s, 'family', [MAY, NANG], T0)
+    expect(Object.keys(f.profiles[0].records)).toEqual(['attempt:att-may-1', 'attempt:att-may-2', 'draft:mock-test-2', 'review:rev-may-1'])
+    expect(JSON.stringify(f)).not.toContain('coach')
+  })
+
   it('family with two players of the same name: two ids, each record under its own (B02)', async () => {
     const { s } = family()
     s.write('profiles', [profile(MAY, 'Mây'), profile(NANG, 'Mây')])

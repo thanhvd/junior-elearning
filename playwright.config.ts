@@ -8,7 +8,8 @@ export default defineConfig({
   webServer: [
     { command: 'npx vite --port 5173 --strictPort', url: 'http://localhost:5173', reuseExistingServer: true },
     {
-      command: 'node scripts/fetch-models.mjs && npx vite build && node scripts/build-offline.mjs && npx vite preview --port 4173 --strictPort --bypass-lock',
+      // The offline project runs a VITE_COACH=1 build (p6-local-inference 8.2) in its own folder: dist/ stays the deploy build.
+      command: 'node scripts/fetch-models.mjs && VITE_COACH=1 npx vite build --outDir dist-e2e && node scripts/build-offline.mjs dist-e2e && npx vite preview --outDir dist-e2e --port 4173 --strictPort --bypass-lock',
       url: 'http://localhost:4173',
       reuseExistingServer: false,
       timeout: 180_000,

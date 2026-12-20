@@ -1075,3 +1075,68 @@ dialog .checklist .round { min-height: 58px; }
   .device-row > div { flex-basis: 170px; }
   .device-row .state { margin-left: 34px; }
 }
+
+/* PHASE-6 parts (p6-local-inference D8, inventory G06–G17): docs/PHASE-6.html's tokens and components under .p6, first used by
+   Parent Hub · Local Speaking Coach (inside the Hub frame, deviation L1), then by the Coach screens. Values are the prototype's. */
+.p6 {
+  --ink: #193958; --soft: #547188; --green: #087e5b; --leaf: #08a979; --mint: #e1f7ef; --border: #d5e7e7; --sky: #d9f5ff; --gold: #ffc44e; --radius: 24px;
+  font: 600 17px/1.5 ui-rounded, "Avenir Next", "Trebuchet MS", system-ui, sans-serif; color: var(--ink);
+}
+.p6.page { background: linear-gradient(162deg, #b8e9ff 0, #edfaff 48%, #fff8dc 100%); background-attachment: fixed; } /* G06: a whole Coach page */
+.p6 h1, .p6 h2, .p6 h3, .p6 p { margin: 0; }
+.p6 h1, .p6 h2, .p6 h3 { line-height: 1.13; letter-spacing: -.035em; font-weight: 700; } /* the browser’s bold, as in the prototype */
+.p6 h1 { font-size: clamp(28px, 4vw, 44px); }
+.p6 h2 { font-size: clamp(24px, 3vw, 34px); }
+.p6 h3 { font-size: 20px; }
+.p6 p, .p6 .muted { color: var(--soft); font-size: inherit; font-weight: inherit; }
+.p6 b, .p6 strong { font-weight: bolder; } /* the browser’s default: 900 on the 600 body text */
+.p6 button, .p6 select { font: inherit; color: inherit; }
+.p6 button {
+  min-height: 48px; min-width: 0; border: 1px solid transparent; background: #f2f7fa; padding: 9px 17px; border-radius: 16px; cursor: pointer;
+  font-weight: 800; display: inline-flex; align-items: center; justify-content: center; gap: 8px; box-shadow: none; transition: transform .14s, background .14s;
+}
+.p6 button:hover:enabled { filter: brightness(.97); transform: translateY(-1px); }
+.p6 button:active:enabled { transform: translateY(1px); }
+.p6 button:disabled { opacity: .45; cursor: default; }
+.p6 button:focus-visible, .p6 select:focus-visible { outline: 3px solid #3473d1; outline-offset: 3px; }
+.p6 .primary, .p6 .primary:active:enabled { background: linear-gradient(#10af7f, #07956c); color: white; box-shadow: 0 4px 0 #067753; min-height: 56px; font-size: 19px; }
+.p6 .secondary { background: #f1faf7; color: #0b7758; border-color: #cfe8dd; }
+.p6 .plain { background: white; border-color: #d8e5ec; }
+.p6 .danger { background: #fff0e9; color: #a7442d; border-color: #f0d2c3; }
+.p6 .tag { display: inline-flex; align-items: center; gap: 6px; border-radius: 50px; background: #e2f7ed; color: #106945; padding: 5px 11px; font-size: 13px; font-weight: 850; }
+.p6 .tag.warm { background: #fff3d8; color: #825a08; }
+.p6 .tag.blue { background: #e7f3fd; color: #28618b; }
+.p6 .small { font-size: 14px; }
+.p6 .card { background: #fff; border: 1px solid #dcebea; box-shadow: 0 6px 0 #cce7df90, 0 15px 34px #2b667412; border-radius: var(--radius); padding: 24px; min-width: 0; }
+.p6 .subtle { background: #f7fbfc; border: 1px solid #dfedf0; border-radius: 17px; padding: 14px; }
+.p6 .layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(245px, 300px); gap: 20px; align-items: start; }
+.p6 aside.card { padding: 19px; position: sticky; top: 12px; box-shadow: 0 3px 0 #cce7df90; }
+.p6 .row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.p6 .between { display: flex; justify-content: space-between; gap: 12px; align-items: center; flex-wrap: nowrap; }
+.p6.stack, .p6 .stack { display: grid; gap: 16px; }
+.p6 .grid { display: grid; gap: 14px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.p6 .meter { height: 9px; background: #e6f0f2; border-radius: 8px; overflow: hidden; }
+.p6 .meter span { display: block; background: var(--leaf); height: 100%; border-radius: 8px; transition: width .2s; }
+.p6 .setting { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 16px 0; border-top: 0; border-bottom: 1px solid #e5edee; flex-wrap: nowrap; overflow-wrap: normal; }
+.p6 .setting > div:first-child { flex: 0 1 auto; }
+.p6 .setting p { font-size: 14px; max-width: 450px; color: var(--soft); }
+.p6 .switch { width: 62px; border-radius: 32px; padding: 6px; background: #dce8ea; min-height: 35px; justify-content: flex-start; flex: none; position: relative; }
+.p6 .switch::after { content: ""; position: absolute; inset: -8px -1px; } /* a 51 px touch area (CLAUDE.md ≥ 48 px) around the prototype's 35 px switch */
+.p6 .switch.on { background: #08a979; justify-content: flex-end; }
+.p6 .switch i { width: 23px; height: 23px; border-radius: 50%; background: white; }
+.p6 .model { border: 1px solid #dae9e9; border-radius: 15px; padding: 15px; display: block; justify-items: normal; gap: 8px; text-align: left; background: white; }
+.p6 .model.active { border: 2px solid #4ca98d; }
+.p6 .model strong { font-size: 18px; }
+.p6 .statusline { min-height: 24px; font-size: 13px; margin-top: 10px; color: #466680; }
+.p6 .error-line { color: #a7442d; }
+@media (max-width: 850px) {
+  .p6 .layout { grid-template-columns: 1fr; }
+  .p6 aside.card { position: static; }
+}
+@media (max-width: 470px) {
+  .p6 .card { padding: 17px; }
+  .p6 .grid { grid-template-columns: 1fr; }
+  .p6 .between { flex-wrap: wrap; }
+  .p6 .setting { align-items: flex-start; }
+}
+@media (prefers-reduced-motion: reduce) { .p6 *, .p6 *::before, .p6 *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }

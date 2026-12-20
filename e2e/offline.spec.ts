@@ -3,6 +3,7 @@
 import { readFileSync, writeFileSync } from 'node:fs'
 import { expect, test, type Page } from '@playwright/test'
 import { goHome, newPlayer, openDiscovery, openLearn, openQuest, openTests } from './helpers.ts'
+import { hasSay, havePack, itsRedPcm, tiny } from './voice.ts'
 
 const gate = (page: Page) => page.getByRole('dialog', { name: 'A quick grown-up check' })
 const nav = (page: Page) => page.getByRole('navigation', { name: 'Parent Hub' })
@@ -30,12 +31,12 @@ test.beforeEach(async ({ page }, info) => {
   await expect.poll(() => page.evaluate(() => !!navigator.serviceWorker.controller)).toBe(true)
 })
 
-async function openDeviceCheck(page: Page) {
+async function openDeviceCheck(page: Page, section = 'Device check') {
   await page.getByRole('button', { name: 'For parents' }).click()
   const [, a, b] = (await gate(page).getByText(/What is \d × \d\?/).innerText()).match(/(\d) × (\d)/)!
   await gate(page).getByRole('textbox').fill(String(Number(a) * Number(b)))
   await gate(page).getByRole('button', { name: 'Open Parent Hub' }).click()
-  await nav(page).getByRole('button', { name: 'Device check' }).click()
+  await nav(page).getByRole('button', { name: section }).click()
 }
 
 async function startMock1(page: Page, mode?: '40 min') {
@@ -129,9 +130,9 @@ test('an update never reloads a round in progress: a 40 min test keeps going and
   expect(await page.evaluate(() => (window as any).__marker)).toBe(1)
 })
 
-/** "Deploys" build B over the preview's dist/ (vite preview reads files on each request): only the build id changes. */
+/** "Deploys" build B over the preview's dist-e2e/ (vite preview reads files on each request): only the build id changes. */
 function deployB(): { build: string; restore: () => void } {
-  const files = ['dist/sw.js', 'dist/index.html', 'dist/asset-manifest.json']
+  const files = ['dist-e2e/sw.js', 'dist-e2e/index.html', 'dist-e2e/asset-manifest.json']
   const before = files.map((f) => readFileSync(f, 'utf8'))
   const a = JSON.parse(before[2]).build as string
   const build = [...a].reverse().join('') === a ? 'b' + a.slice(1) : [...a].reverse().join('')
@@ -193,6 +194,61 @@ test('update path, a round open in one tab: a new tab of build B takes over with
   } finally {
     b.restore()
   }
+})
+
+// p6-local-inference 8.2 (D03, D4, D6): this build has VITE_COACH=1. After "Download model" the Coach works with no network: the
+// worker chunk, the runtime and the model come from Cache Storage. A new build saves its own Coach chunk and keeps the model.
+test.describe('Speaking Coach offline (real Tiny English)', () => {
+  test.skip(!havePack || !hasSay, 'needs the model pack (npm run models) and macOS say for the voice fixture')
+  /** The app's own asrClient chunk (the Coach imports it on demand), loaded in the page as the Coach would. */
+  const recognise = (page: Page, pcm: number[]) => {
+    const m = JSON.parse(readFileSync('dist-e2e/asset-manifest.json', 'utf8')) as { shell: { url: string }[] }
+    const url = m.shell.map((e) => e.url).find((u) => /\/assets\/asrClient-[^/]+\.js$/.test(u))!
+    return page.evaluate(async ({ url, pcm }) => {
+      type Asr = { warm: (id: string) => Promise<string>; epoch: () => number; transcribe: (ctx: object, pcm: Float32Array) => Promise<{ rawText: string; usable: boolean }> }
+      const asr = Object.values(await import(url)).find((v): v is Asr => typeof (v as Asr)?.transcribe === 'function')!
+      await asr.warm('Xenova/whisper-tiny.en')
+      return asr.transcribe({ requestId: 'e2e', profileId: 'e2e', roundId: 'e2e', itemId: 'e2e', stepId: 'e2e', attemptId: 'e2e', epoch: asr.epoch() }, new Float32Array(pcm))
+    }, { url, pcm })
+  }
+  const saved = (page: Page) => page.evaluate(async () => (await caches.keys()).filter((k) => /^le-(model|speaking)-/.test(k)).sort())
+
+  test('Download model → offline → reload → the fixture is recognised; a new build keeps the model and saves its own Coach chunk', async ({ page, context }) => {
+    test.setTimeout(300_000)
+    const a = await pageBuild(page)
+    const pcm = [...itsRedPcm()]
+    await newPlayer(page)
+    await openDeviceCheck(page, 'Local Speaking Coach')
+    await page.getByRole('switch', { name: 'Enable local speaking' }).click()
+    await page.locator('.coach-setup .model').filter({ hasText: 'Tiny English' }).click()
+    await page.getByRole('button', { name: 'Download model', exact: true }).click()
+    await expect(page.locator('.coach-setup .subtle .between .tag')).toHaveText('Ready', { timeout: 180_000 })
+    const model = [`le-model-${tiny.id}@${tiny.revision}`, `le-model-ort-${JSON.parse(readFileSync('speaking-models.lock.json', 'utf8')).runtime.version}`]
+    expect(await saved(page)).toEqual([...model, `le-speaking-${a}`])
+
+    await context.setOffline(true)
+    await page.reload()
+    expect((await recognise(page, pcm)).rawText.toLowerCase()).toContain('red')
+    await context.setOffline(false)
+
+    const b = deployB()
+    try {
+      await page.reload()
+      expect(await pageBuild(page)).toBe(b.build)
+      await page.evaluate(async () => (await navigator.serviceWorker.getRegistration())!.update())
+      // B's worker saved B's Coach chunk before it took over and dropped A's; the model and the runtime stay.
+      await expect.poll(() => saved(page), { timeout: 30_000 }).toEqual([...model, `le-speaking-${b.build}`])
+      await context.setOffline(true)
+      await page.reload()
+      expect(await pageBuild(page)).toBe(b.build)
+      const e = await recognise(page, pcm)
+      expect(e).toMatchObject({ usable: true })
+      expect(e.rawText.toLowerCase()).toContain('red')
+    } finally {
+      b.restore()
+      await context.setOffline(false)
+    }
+  })
 })
 
 test('a saved recording answers byte ranges the way Safari needs: 206, Content-Range, Content-Length; 416 past the end', async ({ page }) => {

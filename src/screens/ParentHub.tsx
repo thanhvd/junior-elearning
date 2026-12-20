@@ -11,13 +11,14 @@ import type { Garden } from '../rewards.ts'
 import { questItems, reviewCard, type Queue, type QueueRow } from '../review.ts'
 import type { Settings } from '../settings.ts'
 import type { Step, Today } from '../today.ts'
+import { coachEnabled } from '../speaking/flag.ts'
 import { Dialog, Icon } from '../ui/index.tsx'
 import { subjectName } from './Garden.tsx'
 import { LABEL, tallyText } from './Practice.tsx'
 import { when } from './Results.tsx'
 import { mainLabel } from './Today.tsx'
 
-export type Section = 'Overview' | 'Results' | 'Practice progress' | 'Quest report' | 'Review plan' | 'Backup' | 'Device check' | 'Settings' | 'About'
+export type Section = 'Overview' | 'Results' | 'Practice progress' | 'Local Speaking Coach' | 'Quest report' | 'Review plan' | 'Backup' | 'Device check' | 'Settings' | 'About'
 
 /** Stops a tap by mistake, not a person: a times-table question a Grade 1 child has not learnt yet (D4). */
 export function Gate(props: { onPass: () => void; onClose: () => void }) {
@@ -68,14 +69,16 @@ export function Head(props: { title: string; note?: string }) {
 }
 
 const EMOJI: Record<Section, string> = {
-  Overview: '📊', Results: '📝', 'Practice progress': '🌱', 'Quest report': '🗺️', 'Review plan': '🌼', Backup: '💾', 'Device check': '🔊', Settings: '⚙️', About: 'ℹ️',
+  Overview: '📊', Results: '📝', 'Practice progress': '🌱', 'Local Speaking Coach': '🎙️', 'Quest report': '🗺️', 'Review plan': '🌼', Backup: '💾', 'Device check': '🔊', Settings: '⚙️', About: 'ℹ️',
 }
 
 /** Parent Hub as one screen (D6): a side nav of sections and a panel with the open one. Changing section never asks the check again. */
 export function HubShell(props: { player: Profile | null; section: Section; onSection: (s: Section) => void; onBack: () => void; children: ReactNode }) {
+  // The Speaking Coach section only while its flag is on (p6-local-inference D7): with it off the Hub is as before Phase 6.
+  const coach: Section[] = coachEnabled() ? ['Local Speaking Coach'] : []
   const list: Section[] = props.player
-    ? ['Overview', 'Results', 'Practice progress', 'Quest report', 'Review plan', 'Backup', 'Device check', 'Settings', 'About']
-    : ['Backup', 'Device check', 'Settings', 'About']
+    ? ['Overview', 'Results', 'Practice progress', ...coach, 'Quest report', 'Review plan', 'Backup', 'Device check', 'Settings', 'About']
+    : [...coach, 'Backup', 'Device check', 'Settings', 'About']
   return (
     <div className="parent-shell">
       <nav className="side card" aria-label="Parent Hub">

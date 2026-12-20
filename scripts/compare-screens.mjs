@@ -628,6 +628,52 @@ Object.assign(SCREENS, {
   report: { proto: { n: 4, steps: async (p) => (await protoLogin(p), await tap(p, '[data-do="progress"]')) }, app: { steps: appHub('Quest report') } },
 })
 
+// p6-local-inference 7.5: Parent Hub · Local Speaking Coach (S23–S26). The app needs the Coach on: a VITE_COACH=1 build,
+//   VITE_COACH=1 npx vite build --outDir dist-e2e && node scripts/build-offline.mjs dist-e2e && npx vite preview --outDir dist-e2e --port 4174
+//   APP_URL=http://localhost:4174 npm run compare -- p6-setup p6-setup-off p6-setup-tiny p6-setup-ready
+// (or APP_URL=http://localhost:5173/?coach=1 on the dev server). "Ready" downloads the real pack from that server.
+const protoSetup = (...steps) => async (p) => {
+  await p.locator('#nav button', { hasText: 'Setup' }).click()
+  for (const s of steps) await p.locator(s).first().click()
+  await p.waitForTimeout(200)
+}
+// The app's first model follows the device policy (Tiny on a desktop without WebGPU), so each state picks its card.
+const appSetup = ({ model = 'Base English', ready = false, off = false } = {}) => async (p) => {
+  await appHub('Local Speaking Coach')(p)
+  await p.getByRole('switch', { name: 'Enable local speaking' }).click()
+  await p.locator('.coach-setup .model').filter({ hasText: model }).click()
+  if (ready) {
+    await p.getByRole('button', { name: 'Download model', exact: true }).click()
+    await p.locator('.coach-setup .subtle .between .tag').filter({ hasText: /^Ready$/ }).waitFor({ timeout: 180_000 })
+  }
+  if (off) await p.getByRole('switch', { name: 'Enable local speaking' }).click() // S24: the prototype turns Maya's ready Coach off
+  await p.locator('.coach-setup').evaluate((e) => e.scrollIntoView()) // Download scrolled the page; start at the top as the prototype
+}
+const SETUP_PROBE = [
+  ['h1', 'main h1', '.coach-setup h1'],
+  ['setting', '.setting', '.coach-setup .setting'],
+  ['setting-p', '.setting p', '.coach-setup .setting p'],
+  ['switch', '.switch', '.coach-setup .switch', BUTTON],
+  ['switch-knob', '.switch i', '.coach-setup .switch i'],
+  ['model', 'button.model:not(.active)', '.coach-setup .model:not(.active)', BUTTON],
+  ['model-active', 'button.model.active', '.coach-setup .model.active'],
+  ['model-name', 'button.model strong', '.coach-setup .model strong'],
+  ['subtle', '.subtle', '.coach-setup .subtle'],
+  ['tag', '.subtle .tag', '.coach-setup .subtle .tag'],
+  ['download', '.subtle .primary', '.coach-setup .subtle .primary', BUTTON],
+  ['remove', '.subtle .plain', '.coach-setup .subtle .plain', BUTTON],
+  ['check-mic', '.setting .secondary', '.coach-setup .setting .secondary', BUTTON],
+  ['statusline', '.statusline', '.coach-setup .statusline'],
+  ['back', '.statusline + .primary', '.coach-setup .statusline ~ .primary', BUTTON],
+]
+const PROTO_TINY = 'button.model >> text=Tiny English'
+Object.assign(SCREENS, {
+  'p6-setup': { proto: { n: 6, steps: protoSetup() }, app: { steps: appSetup({ ready: true }) }, probe: SETUP_PROBE },
+  'p6-setup-off': { proto: { n: 6, steps: protoSetup('.switch') }, app: { steps: appSetup({ ready: true, off: true }) }, probe: SETUP_PROBE },
+  'p6-setup-tiny': { proto: { n: 6, steps: protoSetup(PROTO_TINY) }, app: { steps: appSetup({ model: 'Tiny English' }) }, probe: SETUP_PROBE },
+  'p6-setup-ready': { proto: { n: 6, steps: protoSetup(PROTO_TINY, 'text=Simulate model download') }, app: { steps: appSetup({ model: 'Tiny English', ready: true }) }, probe: SETUP_PROBE },
+})
+
 const args = process.argv.slice(2)
 const names = args.filter((a) => !a.startsWith('--'))
 const wanted = names.length ? names : Object.keys(SCREENS)
