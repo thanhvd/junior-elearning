@@ -1,0 +1,235 @@
+// The Speaking Coach area (p6-coach-ui-games UI-D2, 3.1–3.2, inventory G02, H01–H12): docs/PHASE-6.html's nav, Speaking home,
+// Play (CoachCard) and Round finished (CoachSummary) under the app's own header (L1). "For parents" and "Setup" go through
+// the grown-up check (L2). Loaded only when the flag is on and a player opens it, so none of this is in the first download.
+// Rounds are saved after every confirmed action (UI-D5): the round at `…:draft:speak-{roundId}`, each try at
+// `…:speak:{attemptId}`, the finished round once at `…:attempt:{roundId}` with mode 'speaking'.
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react'
+import { contentVersion, lessons } from '../content/practice.ts'
+import overlay from '../content/speaking-rubrics.json'
+import type { QuestSnapshot } from '../content/types.ts'
+import { logEvent, type LogCode } from '../log.ts'
+import type { Profile } from '../profiles.ts'
+import type { Store } from '../storage.ts'
+import { evaluate } from '../speaking/assessment/evaluate.ts'
+import { buildRubrics, type Overlay } from '../speaking/assessment/rubrics.ts'
+import { cancelAll, startCapture } from '../speaking/audio/capture.ts'
+import { prepareAudio } from '../speaking/audio/prepare.ts'
+import { clear as clearReplay, setLatest } from '../speaking/audio/replay.ts'
+import { asr } from '../speaking/asr/asrClient.ts'
+import { AsrError, deviceClass } from '../speaking/asr/backend.ts'
+import { modelState, refreshModel, subscribeModels, supported } from '../speaking/asr/modelCache.ts'
+import { readCoach } from '../speaking/coachSettings.ts'
+import type { AsrEvidence, VoiceContext } from '../speaking/contracts.ts'
+import { coachEnabled, policy } from '../speaking/flag.ts'
+import { skippedResult, type CardResult, type Deps } from '../speaking/game/coachController.ts'
+import { challengeCards, GAMES, game, nextRound, pool, toCard, type CoachCard as Card, type RoundSource } from '../speaking/game/games.ts'
+import { cleanText, gateInput, guardOutput } from '../speaking/silenceGate.ts'
+import { storeAdapter, type SpeakDraft } from '../speaking/speakingAdapter.ts'
+import { fakeAsr } from '../speaking/testSeam.ts'
+import { CoachCard } from './CoachCard.tsx'
+import { CoachSummary } from './CoachSummary.tsx'
+
+const RUBRICS = new Map(buildRubrics(lessons, overlay as unknown as Overlay).map((r) => [r.itemId, r]))
+const RUBRIC_VERSION = (overlay as unknown as Overlay).rubricVersion
+
+type View = 'home' | 'play' | 'summary'
+/** Where the grown-up check leads: the Speaking report ("For parents", "Review my cards") or Local Speaking Coach ("Setup"). */
+export type CoachGate = 'report' | 'setup'
+
+const testIdOf = (s: RoundSource) =>
+  s.kind === 'game' ? `speak-${s.game}` : s.kind === 'lesson' ? `speak-practice-${s.lessonId}-r${s.round}` : `speak-quest-s${s.stage}`
+
+/** FAKE recognition (testSeam.ts, dev and test builds only): the same gates as the real client, the reply instead of Whisper. */
+async function fakeTranscribe(ctx: VoiceContext, pcm: Float32Array, signal: AbortSignal, flags: string[]): Promise<AsrEvidence> {
+  const f = fakeAsr()!
+  const base = { context: ctx, modelRevision: 'FAKE', engineVersion: 'FAKE', backend: 'wasm' as const, processingMs: 0 }
+  const gate = gateInput(pcm)
+  if (gate) return { ...base, modelId: 'FAKE', rawText: '', usable: false, signals: [...flags, gate] }
+  await new Promise((r) => setTimeout(r, f.delayMs ?? 400)) // Checking is on screen for a moment, as with the real model
+  if (signal.aborted) throw new AsrError('cancelled')
+  if (ctx.epoch !== asr.epoch()) throw new AsrError('stale')
+  const r = f.reply(ctx.itemId)
+  const { rawText, modelId } = typeof r === 'string' ? { rawText: r, modelId: undefined } : r
+  const text = cleanText(rawText)
+  const g = guardOutput(text, pcm.length / 16000)
+  return { ...base, modelId: modelId ?? 'FAKE', rawText: text, usable: g.usable, signals: [...flags, ...g.signals] }
+}
+
+export function Coach(props: {
+  store: Store
+  player: Profile
+  /** The open Garden Quest's snapshot: Speaking Challenge plays its stage 7 cards. */
+  quest: QuestSnapshot | null
+  onGate: (to: CoachGate) => void
+  /** "All 27 speaking decks": Learn → Speaking. */
+  onDecks: () => void
+}) {
+  const { store, player } = props
+  const pid = player.profileId
+  const adapter = useMemo(() => storeAdapter(store), [store])
+  const [view, setView] = useState<View>('home')
+  const [round, setRound] = useState<SpeakDraft | null>(null)
+  const [summary, setSummary] = useState<{ results: CardResult[]; source: RoundSource } | null>(null)
+  const gpu = useRef(false)
+
+  // The three switches (flag, consent, browser), and a model that is ready on this device. Otherwise Speak together.
+  const settings = readCoach(store, pid)
+  const fake = !!fakeAsr()
+  const model = useSyncExternalStore(subscribeModels, () => modelState(settings.modelId!))
+  useEffect(() => {
+    if (coachEnabled() && settings.enabled && !fake) void refreshModel(settings.modelId!)
+  }, [settings.enabled, settings.modelId, fake])
+  const ai = coachEnabled() && settings.enabled && supported() && (fake || model?.state === 'ready')
+
+  const cards = useMemo(() => (round ? round.cards.map((c) => toCard(c.id, c.title)).filter((c): c is Card => !!c) : []), [round?.roundId]) // eslint-disable-line react-hooks/exhaustive-deps
+  const open = adapter.drafts(pid)[0] ?? null
+
+  function cardsOf(s: RoundSource): Card[] {
+    if (s.kind !== 'game') return [] // lesson and quest rounds open from Learn and Garden Quest (agent B, tasks 7.1, 7.3)
+    const all = pool(s.game, s.game === 'challenge' ? challengeCards(props.quest) : undefined)
+    return s.game === 'challenge' ? all : nextRound(all, adapter.history(pid))
+  }
+  function start(s: RoundSource) {
+    const list = cardsOf(s)
+    if (!list.length) return
+    const now = Date.now()
+    const roundId = crypto.randomUUID()
+    const d: SpeakDraft = {
+      attemptId: roundId, testId: testIdOf(s), status: 'in-progress', answers: {}, profileId: pid, roundId, source: s,
+      title: s.kind === 'game' ? game(s.game).title : list[0].title, cards: list.map((c) => ({ id: c.id, title: c.title })),
+      position: 0, results: {}, contentVersion, startedAt: now, updatedAt: now,
+    }
+    adapter.saveDraft(d) // saved before the first card, so every try belongs to a round on this device
+    setRound(d)
+    setView('play')
+  }
+  const resume = (d: SpeakDraft) => (setRound(d), setView('play'))
+  const play = () => (open ? resume(open) : start({ kind: 'game', game: 'picture' }))
+  const save = (d: SpeakDraft) => {
+    const next = { ...d, updatedAt: Date.now() }
+    adapter.saveDraft(next)
+    setRound(next)
+    return next
+  }
+  function advance(d: SpeakDraft, id: string, r: CardResult) {
+    const next = { ...d, results: { ...d.results, [id]: r }, position: d.position + 1 }
+    if (next.position < d.cards.length) return void save(next)
+    adapter.finishRound({ ...next, position: 0 }, RUBRIC_VERSION, policy.policyVersion, Date.now())
+    setSummary({ results: d.cards.map((c) => next.results[c.id] ?? skippedResult(null)), source: d.source })
+    setRound(null)
+    setView('summary')
+  }
+
+  const deps = (roundId: string): Deps => ({
+    profileId: pid,
+    roundId,
+    ai,
+    rubric: (id) => RUBRICS.get(id),
+    policy,
+    device: () => deviceClass(gpu.current),
+    epoch: () => asr.epoch(),
+    newEpoch: () => void asr.newEpoch(),
+    startCapture,
+    cancelAll,
+    prepareAudio,
+    transcribe: async (ctx, pcm, signal, flags) => {
+      const ev = fake ? await fakeTranscribe(ctx, pcm, signal, flags) : await asr.transcribe(ctx, pcm, signal, flags)
+      gpu.current = ev.backend === 'webgpu'
+      return ev
+    },
+    evaluate,
+    commit: (a) => adapter.commitAttempt(a),
+    setReplay: setLatest,
+    clearReplay,
+    log: (code, detail) => logEvent(code as LogCode, detail),
+    now: Date.now,
+    id: () => crypto.randomUUID(),
+  })
+
+  const nav = (
+    <nav className="nav" aria-label="Main navigation">
+      {(
+        [
+          ['home', 'Speaking', () => setView('home')],
+          ['play', 'Play', () => (view === 'play' ? undefined : play())],
+          ['parent', 'For parents', () => props.onGate('report')],
+          ['setup', 'Setup', () => props.onGate('setup')],
+        ] as const
+      ).map(([id, label, go]) => {
+        const on = id === view
+        return (
+          <button key={id} type="button" className={on ? 'active' : ''} aria-current={on ? 'page' : undefined} onClick={go}>
+            {label}
+          </button>
+        )
+      })}
+    </nav>
+  )
+
+  let body
+  if (view === 'play' && round && cards[round.position]) {
+    const id = cards[round.position].id
+    body = (
+      <CoachCard
+        round={{ cards, position: round.position }}
+        deps={() => deps(round.roundId)}
+        ai={ai}
+        onNext={(r) => advance(round, id, r)}
+        onSkip={(c) => advance(round, id, skippedResult(c))}
+        onSaveExit={(r) => {
+          save(r ? { ...round, results: { ...round.results, [id]: r } } : round)
+          setView('home')
+        }}
+        onChoose={(i) => save({ ...round, position: i })}
+        onSetup={() => props.onGate('setup')}
+      />
+    )
+  } else if (view === 'summary' && summary) {
+    body = <CoachSummary name={player.displayName} results={summary.results} onAgain={() => start(summary.source)} onReview={() => props.onGate('report')} onHome={() => setView('home')} />
+  } else {
+    const next = open ? { n: open.position + 1, of: open.cards.length, title: open.cards[open.position]?.title ?? open.title } : { n: 1, of: cardsOf({ kind: 'game', game: 'picture' }).length, title: game('picture').title }
+    body = (
+      <section className="card stack">
+        <div className="between">
+          <div>
+            <span className="tag">Speaking garden</span>
+            <h1 style={{ marginTop: 10 }}>Let’s talk, {player.displayName}!</h1>
+            <p>Practise a few cards. Speak, listen and try again.</p>
+          </div>
+          <button type="button" className="secondary" onClick={() => props.onGate('setup')}>
+            ⚙ Speaking setup
+          </button>
+        </div>
+        <div className="subtle between">
+          <div>
+            <b>Continue speaking</b>
+            <p className="small">
+              Card {next.n} of {next.of} · {next.title}
+            </p>
+          </div>
+          <button type="button" className="primary" onClick={play}>
+            Continue →
+          </button>
+        </div>
+        <div className="grid">
+          {GAMES.map((g) => (
+            <button key={g.id} type="button" className="game" style={{ '--tile': g.tile } as CSSProperties} onClick={() => start({ kind: 'game', game: g.id })}>
+              <span className="emoji">{g.emoji}</span>
+              <b>{g.title}</b>
+              <p>{g.text}</p>
+            </button>
+          ))}
+        </div>
+        <button type="button" className="plain" style={{ justifySelf: 'start' }} onClick={props.onDecks}>
+          All 27 speaking decks
+        </button>
+      </section>
+    )
+  }
+  return (
+    <>
+      {nav}
+      {body}
+    </>
+  )
+}

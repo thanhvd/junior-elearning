@@ -62,7 +62,9 @@ pass "CSP: scripts and the service worker from this origin only; inline SVG art 
 step "Speaking Coach flag (p6-inventory-compat D4)"
 [ -z "${VITE_COACH:-}" ] || fail "VITE_COACH is set: this build would turn the Speaking Coach on"
 [ -z "$(grep -rlE 'coach=1|\.get\(["'"'"']coach["'"'"']\)' dist)" ] || fail "dist/ has the dev-only ?coach=1 switch"
-pass "no VITE_COACH, no dev-only coach switch in dist/"
+[ -z "${VITE_COACH_FAKE:-}" ] || fail "VITE_COACH_FAKE is set: this build would take FAKE speech recognition (p6-coach-ui-games UI-D7)"
+[ -z "$(grep -rl '__coachFakeAsr' dist)" ] || fail "dist/ has the FAKE speech recognition test seam"
+pass "no VITE_COACH, no VITE_COACH_FAKE, no dev-only coach switch or FAKE recognition seam in dist/"
 
 step "Phase 1–5 plans unchanged (SHA-256 in mapping.md of the archived p6-inventory-compat)"
 SUMS="${DOCS_SUMS:-$(ls -d openspec/changes/archive/*-p6-inventory-compat/mapping.md 2>/dev/null | tail -1 || true)}"

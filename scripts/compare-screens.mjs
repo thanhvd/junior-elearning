@@ -674,6 +674,108 @@ Object.assign(SCREENS, {
   'p6-setup-ready': { proto: { n: 6, steps: protoSetup(PROTO_TINY, 'text=Simulate model download') }, app: { steps: appSetup({ model: 'Tiny English', ready: true }) }, probe: SETUP_PROBE },
 })
 
+// p6-coach-ui-games 3–5 (UI-D8): the real Coach (CoachCard, Speaking home, Round finished) beside the prototype. The app needs
+// the Coach on and the FAKE recognition seam (src/speaking/testSeam.ts), so a scratch build on :4174:
+//   VITE_COACH=1 VITE_COACH_FAKE=1 npx vite build --outDir <scratch> && node scripts/build-offline.mjs <scratch> && npx vite preview --outDir <scratch> --port 4174
+//   APP_URL=http://localhost:4174 npm run compare -- p6-home-real p6-ready-real … [--probe]
+// (or APP_URL=http://localhost:5173/?coach=1 on the dev server). Only the words of L6–L11 and the header (L1) may differ;
+// the prompt is the bank's ("Girl • horse"), the prototype's is its own ("Say one or two sentences."). Never build dist/ this way.
+const coachInit = (opts) => {
+  const w = window
+  w.__coachFakeAsr = { label: 'FAKE', delayMs: opts.delay ?? 400, reply: (id) => ({ rawText: opts.replies[id] ?? '', modelId: 'Xenova/whisper-base.en' }) }
+  MediaDevices.prototype.getUserMedia = () => {
+    const ctx = new AudioContext()
+    const osc = ctx.createOscillator()
+    const gain = ctx.createGain()
+    osc.frequency.value = 220
+    gain.gain.value = 0
+    if (!opts.silent)
+      for (let t = 0; t < 30; t += 1 / 3) {
+        gain.gain.setValueAtTime(0, ctx.currentTime + t)
+        gain.gain.linearRampToValueAtTime(0.5, ctx.currentTime + t + 0.15)
+        gain.gain.linearRampToValueAtTime(0, ctx.currentTime + t + 0.3)
+      }
+    const dest = ctx.createMediaStreamDestination()
+    osc.connect(gain).connect(dest)
+    osc.start()
+    return Promise.resolve(dest.stream)
+  }
+}
+const REPLIES = {
+  'P6-01': 'She’s riding a horse.', 'P6-02': 'It’s a robot. It’s got two arms.', 'P6-03': 'He’s listening to music.', 'P6-04': 'The child is swimming.', 'P6-05': 'There is a cat.',
+}
+const real = (replies = {}, extra = {}) => ({ replies: { ...REPLIES, ...replies }, ...extra })
+const byText = (p, t) => p.getByRole('button', { name: t, exact: true }).first().click().then(() => p.waitForTimeout(250))
+/** The app: the Coach turned on in Parent Hub (or left off), then "Back to speaking →": Speaking home. */
+const appCoach = (on = true) => async (p) => {
+  await appHub('Local Speaking Coach')(p)
+  if (on) await p.getByRole('switch', { name: 'Enable local speaking' }).click()
+  await byText(p, 'Back to speaking →')
+}
+const appSpeakOnce = async (p, hold = 0) => {
+  await byText(p, 'Tap to speak')
+  await p.waitForTimeout(2600)
+  await byText(p, '✓ Done speaking')
+  if (!hold) await p.locator('.question .feedback .tag').filter({ hasNotText: /Listening/ }).waitFor()
+}
+const appPlay = (...after) => async (p) => {
+  await appCoach()(p)
+  await byText(p, 'Continue →')
+  for (const a of after) await a(p)
+}
+const protoP6 = (...steps) => async (p) => {
+  for (const s of steps) typeof s === 'function' ? await s(p) : await byText(p, s)
+  await p.waitForTimeout(250)
+}
+const protoSpeak6 = async (p) => (await byText(p, 'Tap to speak'), await byText(p, '✓ Done speaking'), await p.waitForTimeout(900))
+const protoScenario = (label) => (p) => p.locator('.option', { hasText: label }).click()
+const protoCard = (i) => (p) => p.locator('aside .option').nth(i).click()
+const appCard = (i) => (p) => p.locator('aside .option').nth(i).click()
+const COACH_PROBE = [
+  ['nav', '.nav button:not(.active)', '.p6 .nav button:not(.active)', BUTTON],
+  ['nav-active', '.nav button.active', '.p6 .nav button.active'],
+  ['card', 'main .card', 'main.coach .card'],
+  ['tag', '.tag', 'main.coach .tag'],
+  ['primary', 'main .primary', 'main.coach .primary', BUTTON],
+  ['secondary', 'main .secondary', 'main.coach .secondary', BUTTON],
+  ['plain', 'main .plain', 'main.coach .plain', BUTTON],
+  ['listen', '.listen', 'main.coach .listen', BUTTON],
+  ['mic', '.mic', 'main.coach .mic', BUTTON],
+  ['option', '.option:not(.active)', 'main.coach .option:not(.active)', BUTTON],
+  ['option-active', '.option.active', 'main.coach .option.active'],
+  ['game', '.game', 'main.coach .game', BUTTON],
+  ['feedback', '.feedback', 'main.coach .feedback'],
+  ['feedback-h3', '.feedback h3', 'main.coach .feedback h3'],
+  ['heard', '.heard', 'main.coach .heard'],
+  ['stat', '.stat', 'main.coach .stat'],
+  ['meter', '.meter', 'main.coach .meter'],
+  ['picture', '.picture', 'main.coach .picture'],
+  ['question-h2', '.question h2', 'main.coach .question h2'],
+]
+const coach = (proto, app, init = real()) => ({ proto: { n: 6, steps: proto }, app: { steps: app, init: [coachInit, init] }, probe: COACH_PROBE })
+const appTap = (p) => byText(p, 'Tap to speak').then(() => p.waitForTimeout(600))
+Object.assign(SCREENS, {
+  'p6-home-real': coach(protoP6('Speaking'), appCoach()),
+  'p6-ready-real': coach(protoP6(), appPlay()),
+  'p6-ready-together-real': coach(protoP6('Speak together'), appPlay((p) => byText(p, 'Speak together'))),
+  'p6-ready-setup-real': coach(protoP6('Setup', (p) => p.locator('.switch').click(), 'Play'), async (p) => (await appCoach(false)(p), await byText(p, 'Continue →'))),
+  'p6-recording-real': coach(protoP6('Tap to speak'), appPlay(appTap)),
+  // Checking held: the prototype's 650 ms timer cleared, the app's FAKE reply waits 60 s.
+  'p6-checking-real': coach(protoP6('Tap to speak', '✓ Done speaking', (p) => p.evaluate('clearTimeout(timer)')), appPlay((p) => appSpeakOnce(p, 1)), real({}, { delay: 60_000 })),
+  'p6-verified-real': coach(protoP6(protoSpeak6), appPlay(appSpeakOnce)),
+  'p6-verified-example-real': coach(protoP6(protoSpeak6, 'Show an example'), appPlay(appSpeakOnce, (p) => byText(p, 'Show an example'))),
+  'p6-partial-real': coach(protoP6(protoScenario('Incomplete answer'), protoSpeak6), appPlay(appSpeakOnce), real({ 'P6-01': 'She riding a horse.' })),
+  'p6-partial-example-real': coach(protoP6(protoScenario('Incomplete answer'), protoSpeak6, 'Show an example'), appPlay(appSpeakOnce, (p) => byText(p, 'Show an example')), real({ 'P6-01': 'She riding a horse.' })),
+  'p6-uncertain-real': coach(protoP6(protoScenario('Unclear speech'), protoSpeak6), appPlay(appSpeakOnce), real({ 'P6-01': 'A horse.' })),
+  'p6-technical-real': coach(protoP6(protoScenario('Microphone issue'), protoSpeak6), appPlay(appSpeakOnce), real({}, { silent: true })),
+  'p6-parent-check-real': coach(protoP6(protoCard(4), protoSpeak6), appPlay(appCard(4), appSpeakOnce)),
+  'p6-together-done-real': coach(protoP6('Speak together', 'I have spoken'), appPlay((p) => byText(p, 'Speak together'), (p) => byText(p, 'I have spoken'))),
+  'p6-summary-real': coach(
+    protoP6(...[0, 1, 2, 3, 4].flatMap(() => [protoSpeak6, 'Next →'])),
+    appPlay(...[0, 1, 2, 3, 4].flatMap(() => [appSpeakOnce, (p) => byText(p, 'Next →')])),
+  ),
+})
+
 const args = process.argv.slice(2)
 const names = args.filter((a) => !a.startsWith('--'))
 const wanted = names.length ? names : Object.keys(SCREENS)
@@ -697,6 +799,7 @@ try {
       for (const side of ['proto', 'app']) {
         const ctx = await browser.newContext({ viewport: { width, height } })
         const page = await ctx.newPage()
+        if (sc[side].init) await page.addInitScript(...sc[side].init)
         await page.goto(side === 'proto' ? proto(sc.proto.n) : app.url)
         await page.evaluate(() => localStorage.clear())
         await page.reload()

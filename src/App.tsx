@@ -40,11 +40,13 @@ import { setLogScreen } from './log.ts'
 const store = createStore(browserBackend())
 // Speaking Coach (p6-local-inference D3): its code, model list and worker load only when the flag is on and a grown-up opens it.
 const CoachSetup = lazy(() => import('./screens/CoachSetup.tsx').then((m) => ({ default: m.CoachSetup })))
+// The Coach area (p6-coach-ui-games UI-D2): its own chunk, with the rubrics and the evaluator.
+const Coach = lazy(() => import('./screens/Coach.tsx').then((m) => ({ default: m.Coach })))
 const coachWork = (f: (m: typeof import('./speaking/asr/asrClient.ts')) => void) => void import('./speaking/asr/asrClient.ts').then(f)
 const rounds = new Map(allRounds().map((r) => [r.testId, r]))
 /** 'garden' is Home (app-shell); 'discovery', 'tests', 'practice' and 'quest' are the area screens it opens. */
 type Screen = 'welcome' | 'players' | 'garden' | 'discovery' | 'tests' | 'stage' | 'results' | 'history' | 'practice' | 'play' | 'progress' | 'quest' | 'review' | 'my-garden' | 'report'
-  | 'overview' | 'plan' | 'backup' | 'device' | 'settings' | 'about' | 'coach'
+  | 'overview' | 'plan' | 'backup' | 'device' | 'settings' | 'about' | 'coach-setup' | 'coach'
 type Menu = null | 'player' | 'edit' | 'gate' | 'check' | 'rounds'
 /** Where a result opened from goes back to with its main button (quest stages), and that button's words. */
 const RETURN = { review: 'Back to my list', report: 'Back to report', overview: 'Back to Overview', plan: 'Back to Review plan', history: 'Back to Results' } as const
@@ -53,7 +55,7 @@ type ReturnTo = keyof typeof RETURN | null
 const areaOf = (testId: string): Screen =>
   testId === discoveryGarden.testId ? 'discovery' : testId.startsWith('quest-s') ? 'quest' : testId.startsWith('practice-') ? 'practice' : 'tests'
 const SECTION: Record<Section, Screen> = {
-  Overview: 'overview', Results: 'history', 'Practice progress': 'progress', 'Local Speaking Coach': 'coach', 'Quest report': 'report', 'Review plan': 'plan', Backup: 'backup', 'Device check': 'device', Settings: 'settings', About: 'about',
+  Overview: 'overview', Results: 'history', 'Practice progress': 'progress', 'Local Speaking Coach': 'coach-setup', 'Quest report': 'report', 'Review plan': 'plan', Backup: 'backup', 'Device check': 'device', Settings: 'settings', About: 'about',
 }
 
 export function App() {
@@ -437,7 +439,9 @@ export function App() {
     if (d && !d.practice) return openStage(d.testId)
     openRound(s.testId!)
   }
-  const openGate = () => setMenu('gate')
+  /** The Hub section the grown-up check opens: the Coach's "Setup" goes to Local Speaking Coach (L2). */
+  const gateTo = useRef<Section | null>(null)
+  const openGate = (to: Section | null = null) => ((gateTo.current = to), setMenu('gate'))
   /** The Hub section open now (D6): Results, Practice progress and Quest report reuse their screens inside the Hub panel. */
   const hubSection = inHub ? (Object.keys(SECTION) as Section[]).find((k) => SECTION[k] === screen) : undefined
   const openSection = (s: Section) => (setHubAt(SECTION[s]), setScreen(SECTION[s]))
@@ -463,7 +467,7 @@ export function App() {
 
   return (
     <>
-      <Backdrop variant={screen === 'garden' || hubSection ? 'home' : 'scene'} />
+      <Backdrop variant={screen === 'garden' || hubSection ? 'home' : screen === 'coach' ? 'p6' : 'scene'} />
       <header>
         {player ? (
           <button type="button" className="brand" aria-label="Little Explorer home" onClick={() => setScreen('garden')}>
@@ -490,7 +494,7 @@ export function App() {
           >
             <Icon name={settings.effects ? 'sound' : 'off'} />
           </button>
-          <button type="button" className="pill" aria-label="For parents" onClick={openGate}>
+          <button type="button" className="pill" aria-label="For parents" onClick={() => openGate()}>
             <Icon name="people" />
             <span>For parents</span>
           </button>
@@ -523,7 +527,8 @@ export function App() {
       {quarantinedPlayers && <Notice>We couldn’t open the saved list of players. It has been kept safe.</Notice>}
       {status.quarantined.some((k) => k !== 'profiles') && <Notice>We couldn’t open some saved work. It has been kept safe.</Notice>}
 
-      <main className={screen === 'garden' ? 'garden p5' : hubSection ? `${screen} hub p5` : screen}>
+      {/* Hub · Local Speaking Coach: 'speaking-setup', as .coach-setup is CoachSetup's own root and main.coach the Coach area's */}
+      <main className={screen === 'garden' ? 'garden p5' : hubSection ? `${screen === 'coach-setup' ? 'speaking-setup' : screen} hub p5` : screen === 'coach' ? 'coach p6' : screen}>
         {screen === 'welcome' && (
           <Welcome
             profiles={profiles}
@@ -651,6 +656,19 @@ export function App() {
           />
         )}
         {screen === 'history' && player && !hubSection && <History list={listAttempts(store, player.profileId)} onOpen={openListed} onHome={() => setScreen('garden')} />}
+        {screen === 'coach' && player && coachEnabled() && (
+          <Suspense fallback={<p>Loading…</p>}>
+            <Coach
+              key={player.profileId}
+              store={store}
+              player={player}
+              quest={quest?.snapshot ?? null}
+              // "For parents" / "Review my cards": the Speaking report is p6-history-parent-hub's; until then Overview.
+              onGate={(to) => openGate(to === 'setup' ? 'Local Speaking Coach' : 'Overview')}
+              onDecks={() => (setArea('speaking'), setScreen('practice'))}
+            />
+          </Suspense>
+        )}
         {hubSection && (
           <HubShell player={player} section={hubSection} onSection={openSection} onBack={hubBack}>
             {screen === 'overview' && player && <Overview today={today()} recent={records().slice(0, 5)} garden={garden()} onOpen={(id) => showRound(id, 'overview')} />}
@@ -668,9 +686,9 @@ export function App() {
               />
             )}
             {screen === 'backup' && <BackupScreen store={store} player={player} profiles={profiles} onRestored={() => setProfiles(store.read<Profile[]>('profiles') ?? [])} />}
-            {screen === 'coach' && (
+            {screen === 'coach-setup' && (
               <Suspense fallback={<p>Loading…</p>}>
-                <CoachSetup key={player?.profileId ?? ''} store={store} player={player} onBack={() => (setInHub(false), setArea('speaking'), setScreen('practice'))} />
+                <CoachSetup key={player?.profileId ?? ''} store={store} player={player} onBack={() => (setInHub(false), player ? setScreen('coach') : (setArea('speaking'), setScreen('practice')))} />
               </Suspense>
             )}
             {screen === 'device' && <DeviceCheck settings={settings} coachModels={coachModels()} />}
@@ -723,7 +741,7 @@ export function App() {
             <Icon name="edit" />
             <span>Change my name or buddy</span>
           </button>
-          <button type="button" className="person" onClick={openGate}>
+          <button type="button" className="person" onClick={() => openGate()}>
             <Icon name="shield" />
             <span>For parents</span>
           </button>
@@ -750,7 +768,7 @@ export function App() {
             stopAudio()
             setMenu(null)
             setInHub(true)
-            openSection(player ? 'Overview' : 'Settings')
+            openSection(gateTo.current ?? (player ? 'Overview' : 'Settings'))
           }}
         />
       )}
