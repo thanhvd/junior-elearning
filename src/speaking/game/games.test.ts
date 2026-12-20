@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { lessons } from '../../content/practice.ts'
 import { questBlueprint } from '../../quest.ts'
-import { challengeCards, GAMES, gameOfItem, nextRound, pool, reviewCards, ROUND_SIZE, toCard } from './games.ts'
+import { challengeCards, GAMES, gameOfItem, nextRound, pool, questionOf, reviewCards, ROUND_SIZE, toCard } from './games.ts'
 
 const ids = (cards: { id: string }[]) => cards.map((c) => c.id)
 const deck = (id: string) => lessons.find((l) => l.id === id)!.cards.map((c) => c.id)
@@ -16,6 +16,14 @@ describe('Speaking Coach games (UI-D3)', () => {
       ['🏅', 'Speaking Challenge', 'A mix of review cards.', '#fff6de'],
       ['💬', 'Talk to Me', 'Ask and answer, one turn at a time.', '#e7f3fd'],
     ])
+  })
+
+  it('asks the prototype question: a Describe the Picture card asks its deck instruction, not its caption (found in verify)', () => {
+    const item = (id: string) => toCard(id, '')!.items[0]
+    expect(item('P6-01').prompt).toBe('Girl • horse')
+    expect(questionOf(item('P6-01'))).toBe('Say one or two sentences.')
+    expect(questionOf(item('P6-05'))).toBe(item('P6-05').prompt) // no picture: its own prompt
+    expect(questionOf(item('P2C-01'))).toBe('What colour is it?')
   })
 
   it('builds each pool from its decks only (§3.5)', () => {

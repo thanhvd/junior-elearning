@@ -274,7 +274,7 @@ export function RoundPicker(props: {
 
 /** One card: a closed card with Check (two tries) or a spoken card with an example and a rating. */
 /** What a Garden Quest stage needs to draw one of its spoken cards as a Speaking Coach card (StageCoach, lazy). */
-export interface StageCoachSlot { index: number; onResult: (ai: AiResult) => void; onSkip: () => void; onExit: () => void; onChoose: (i: number) => void }
+export interface StageCoachSlot { index: number; onResult: (ai: AiResult) => void; onSkip: () => void; onExit: () => void; onChoose: (i: number) => void; onFinishStage: () => void }
 
 export function PracticeCard(props: {
   round: PracticeRound | QuestRound
@@ -309,15 +309,46 @@ export function PracticeCard(props: {
   // Coach or by hand, per card (A4): a card starts with the Coach until it has an AI result; the grown-up then rates it.
   const [mode, setMode] = useState<Record<string, 'ai' | 'hand'>>({})
   const ai = (log as OralLog | undefined)?.ai
+  // "Finish stage" (PHASE-4): the same question by hand or with the Coach card (it must never go away in AI mode).
+  const finishDialog = confirm && (
+    <Dialog title="Finish stage?" onClose={() => setConfirm(false)}>
+      <p>
+        {(() => {
+          const left = round.cards.filter((c) => !outcome(c, p.log[c.id])).length
+          return `${left} not done. ${left === 1 ? 'It' : 'They'} will be skipped.`
+        })()}
+      </p>
+      <button
+        type="button"
+        className="action"
+        disabled={busy}
+        onClick={() => {
+          setBusy(true)
+          props.onFinish()
+        }}
+      >
+        Finish <Icon name="check" />
+      </button>
+      <button type="button" className="ghost" onClick={() => setConfirm(false)}>
+        Go back
+      </button>
+    </Dialog>
+  )
   const coachHere = !!props.coach && quest && card.kind === 'oral' && !out
   if (coachHere && (mode[card.id] ?? (ai ? 'hand' : 'ai')) === 'ai')
-    return props.coach!({
-      index: i,
-      onResult: (r) => (act({ type: 'ai', cardId: card.id, ai: r }), setMode({ ...mode, [card.id]: 'hand' })),
-      onSkip: () => (act({ type: 'skip', cardId: card.id }), forward()),
-      onExit: props.onHome,
-      onChoose: (k) => act({ type: 'card', index: k }),
-    })
+    return (
+      <>
+        {props.coach!({
+          index: i,
+          onResult: (r) => (act({ type: 'ai', cardId: card.id, ai: r }), setMode({ ...mode, [card.id]: 'hand' })),
+          onSkip: () => (act({ type: 'skip', cardId: card.id }), forward()),
+          onExit: props.onHome,
+          onChoose: (k) => act({ type: 'card', index: k }),
+          onFinishStage: () => setConfirm(true),
+        })}
+        {finishDialog}
+      </>
+    )
 
   /** The next card; from the last card, the first one not done yet. */
   function forward() {
@@ -444,30 +475,7 @@ export function PracticeCard(props: {
           {card.kind === 'closed' ? null : next}
         </div>
       </div>
-      {confirm && (
-        <Dialog title="Finish stage?" onClose={() => setConfirm(false)}>
-          <p>
-            {(() => {
-              const left = round.cards.filter((c) => !outcome(c, p.log[c.id])).length
-              return `${left} not done. ${left === 1 ? 'It' : 'They'} will be skipped.`
-            })()}
-          </p>
-          <button
-            type="button"
-            className="action"
-            disabled={busy}
-            onClick={() => {
-              setBusy(true)
-              props.onFinish()
-            }}
-          >
-            Finish <Icon name="check" />
-          </button>
-          <button type="button" className="ghost" onClick={() => setConfirm(false)}>
-            Go back
-          </button>
-        </Dialog>
-      )}
+      {finishDialog}
     </section>
   )
 }

@@ -7,7 +7,7 @@ import { audioState, micIsOn, speak, subscribeAudio } from '../audio.ts'
 import { FEEDBACK, feedbackText } from '../speaking/assessment/feedback.ts'
 import { hasReplay, playLatest } from '../speaking/audio/replay.ts'
 import { CoachController, type CardResult, type CoachError, type Deps } from '../speaking/game/coachController.ts'
-import { gameOfItem, type CoachCard as Card } from '../speaking/game/games.ts'
+import { gameOfItem, questionOf, type CoachCard as Card } from '../speaking/game/games.ts'
 
 /** Feedback tag per verdict (prototype statusNames). */
 export const STATUS: Record<string, string> = {
@@ -40,6 +40,8 @@ export function CoachCard(props: {
   onSaveExit: (r: CardResult | null) => void
   onChoose: (i: number) => void
   onSetup: () => void
+  /** Garden Quest stage 7 (A4): the stage's "Finish stage", which the Coach card keeps beside Save & exit and Skip card. */
+  onFinishStage?: () => void
 }) {
   const { round, ai } = props
   const card = round.cards[round.position]
@@ -90,7 +92,7 @@ function Play(props: Parameters<typeof CoachCard>[0] & { ctl: CoachController })
     let frame = 0
     const tick = () => {
       const cap = ctl.live
-      if (cap) setLive({ level: reducedMotion() ? 0.5 : cap.level(), ms: cap.elapsedMs() })
+      if (cap) setLive({ level: reducedMotion() ? 1 : cap.level(), ms: cap.elapsedMs() })
       frame = requestAnimationFrame(tick)
     }
     tick()
@@ -118,10 +120,10 @@ function Play(props: Parameters<typeof CoachCard>[0] & { ctl: CoachController })
     const err = !together && v.error ? ERROR[v.error] : null
     content = (
       <>
-        <button type="button" className="listen" disabled={v.phase === 'requesting'} onClick={() => listen(item.prompt)}>
+        <button type="button" className="listen" disabled={v.phase === 'requesting'} onClick={() => listen(questionOf(item))}>
           🔊 Listen to the question
         </button>
-        <h2>{item.prompt}</h2>
+        <h2>{questionOf(item)}</h2>
         {together ? (
           <>
             <div className="subtle small">Speak together. Say your answer to a grown-up.</div>
@@ -181,7 +183,7 @@ function Play(props: Parameters<typeof CoachCard>[0] & { ctl: CoachController })
     const scale = 0.55 + 0.45 * live.level
     content = (
       <>
-        <h2>{item.prompt}</h2>
+        <h2>{questionOf(item)}</h2>
         <div className="feedback warm" role="status">
           <span className="tag warm">● Listening…</span>
           <div className="wave" aria-hidden="true">
@@ -190,7 +192,7 @@ function Play(props: Parameters<typeof CoachCard>[0] & { ctl: CoachController })
             ))}
           </div>
           <p>Speak slowly and clearly.</p>
-          <p className="clock">{clock(live.ms)}</p>
+          <p className="elapsed">{clock(live.ms)}</p>
         </div>
         <button type="button" className="primary mic" onClick={() => ctl.done()}>
           ✓ Done speaking
@@ -305,6 +307,11 @@ function Play(props: Parameters<typeof CoachCard>[0] & { ctl: CoachController })
             }}>
               Save &amp; exit
             </button>
+            {props.onFinishStage && (
+              <button type="button" className="plain" disabled={busy} onClick={props.onFinishStage}>
+                Finish stage
+              </button>
+            )}
             <button type="button" className="plain" disabled={busy} onClick={() => props.onSkip(ctl)}>
               Skip card
             </button>

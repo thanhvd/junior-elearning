@@ -107,6 +107,8 @@ export function App() {
   const coachOn = useCoachOn(store, player)
   /** What the Coach area opens on (a round from Learn or Today); `n` gives each request a fresh Coach. */
   const [coachOpen, setCoachOpen] = useState<{ open: CoachOpen | null; n: number }>({ open: null, n: 0 })
+  /** The Coach area's nav sits in the header, between the logo and the app's buttons, as in docs/PHASE-6.html (G02). */
+  const [coachNav, setCoachNav] = useState<HTMLDivElement | null>(null)
   const openCoach = (open: CoachOpen) => (setMenu(null), setCoachOpen((c) => ({ open, n: c.n + 1 })), setScreen('coach'))
   /** A practice test waiting on Get ready; its round starts only at Start test. */
   const [ready, setReady] = useState<{ testId: string; parentAttemptId?: string } | null>(null)
@@ -516,6 +518,7 @@ export function App() {
             </span>
           </div>
         )}
+        {screen === 'coach' && player && coachEnabled() && <div className="p6 coach-nav" ref={setCoachNav} />}
         <div className="row">
           <button
             type="button"
@@ -708,6 +711,7 @@ export function App() {
             <Coach
               key={`${player.profileId}-${coachOpen.n}`}
               open={coachOpen.open}
+              navSlot={coachNav}
               store={store}
               player={player}
               quest={quest?.snapshot ?? null}

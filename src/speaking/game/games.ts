@@ -40,6 +40,13 @@ export function toCard(id: string, title: string): CoachCard | null {
   return items.every(Boolean) ? { id, title, items: items as OralCard[] } : null
 }
 
+/**
+ * The question a card asks (h2, "Listen to the question"): its prompt, except a Describe the Picture card with a picture,
+ * whose prompt is the picture's caption ("Girl • horse"): it asks its deck's instruction, "Say one or two sentences."
+ * (docs/PHASE-6.html P6-01, PHASE-6 §3.3: "Prompt gốc là 'Say one or two sentences.'").
+ */
+export const questionOf = (it: OralCard): string => (deckOf.get(it.id) === 'P6' && it.image ? lessons.find((l) => l.id === 'P6')!.instruction : it.prompt)
+
 /** The game a deck belongs to first (its emoji in the card list). */
 export const gameOfItem = (itemId: string): Game => GAMES.find((g) => g.decks.includes(deckOf.get(itemId) ?? '')) ?? game('challenge')
 

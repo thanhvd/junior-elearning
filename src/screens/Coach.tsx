@@ -1,9 +1,10 @@
-// The Speaking Coach area (p6-coach-ui-games UI-D2, 3.1–3.2, inventory G02, H01–H12): docs/PHASE-6.html's nav, Speaking home,
-// Play (CoachCard) and Round finished (CoachSummary) under the app's own header (L1). "For parents" and "Setup" go through
+// The Speaking Coach area (p6-coach-ui-games UI-D2, 3.1–3.2, inventory G02, H01–H12): docs/PHASE-6.html's nav (in the app's
+// own header, L1/L23), Speaking home, Play (CoachCard) and Round finished (CoachSummary). "For parents" and "Setup" go through
 // the grown-up check (L2). Loaded only when the flag is on and a player opens it, so none of this is in the first download.
 // Rounds are saved after every confirmed action (UI-D5): the round at `…:draft:speak-{roundId}`, each try at
 // `…:speak:{attemptId}`, the finished round once at `…:attempt:{roundId}` with mode 'speaking'.
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react'
+import { createPortal } from 'react-dom'
 import { contentVersion, lessonRounds, lessons } from '../content/practice.ts'
 import overlay from '../content/speaking-rubrics.json'
 import type { QuestSnapshot } from '../content/types.ts'
@@ -108,6 +109,8 @@ export function Coach(props: {
   /** "All 27 speaking decks": Learn → Speaking. */
   onDecks: () => void
   open?: CoachOpen | null
+  /** The header's place for the nav (between the logo and the app's buttons, G02); the nav stays above the card until it is there. */
+  navSlot?: HTMLElement | null
 }) {
   const { store, player } = props
   const pid = player.profileId
@@ -253,7 +256,7 @@ export function Coach(props: {
   }
   return (
     <>
-      {nav}
+      {props.navSlot ? createPortal(nav, props.navSlot) : nav}
       {body}
     </>
   )
@@ -291,6 +294,7 @@ export function StageCoach(props: {
         onSaveExit={(r) => (r && keep(r), slot.onExit())}
         onChoose={slot.onChoose}
         onSetup={props.onSetup}
+        onFinishStage={slot.onFinishStage}
       />
     </div>
   )

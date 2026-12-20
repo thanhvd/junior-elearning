@@ -51,5 +51,7 @@ Trước khi áp: archive `p6-inventory-compat`, `p6-model-spike`, `p6-audio-rec
 
 ## 10. Thủ công
 
+Hai task dưới là việc thủ công của chủ dự án (iPad thật với bé; duyệt lệch L1–L23), để trống khi archive; `p6-verification-pilot` ký ở `acceptance.md`.
+
 - [ ] 10.1 **Thủ công (D06):** trên iPad thật, bé tự làm một vòng 5 thẻ với Coach (người lớn chỉ quan sát): tự bấm được nút, hiểu phản hồi, tới được tóm tắt; ghi thời gian, chỗ bé lúng túng vào `design.md` "Quyết định khi áp"
 - [ ] 10.2 **Thủ công:** chủ dự án xem Coach preview và chế độ thật, duyệt hoặc sửa từng lệch L1–L23

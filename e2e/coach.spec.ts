@@ -99,7 +99,7 @@ test('D06: a five-card Picture Detective round to Round finished, saved as speak
   await button(page, 'Continue →').click()
   await expect(page.getByText('Card 1 of 5')).toBeVisible()
   await expect(page.getByRole('img', { name: 'Illustration for the speaking question' })).toBeVisible()
-  await expect(page.getByRole('heading', { name: 'Girl • horse' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Say one or two sentences.' })).toBeVisible()
   await expect(page.getByText('When you are ready, tap the microphone.')).toBeVisible()
   await expect(page.locator('aside h3')).toHaveText('Your cards')
   await expect(page.locator('aside .option')).toHaveCount(5)
@@ -241,6 +241,11 @@ test('D07: Garden Quest stage 7 with the Coach card by card; the stage, its scor
   await page.locator('.node').filter({ hasText: 'Speaking' }).click()
   await expect(coachCard.getByText('Card 3 of 9')).toBeVisible()
   await expect(button(page, 'Tap to speak')).toBeEnabled()
+  // "Finish stage" (Phase 4) stays on the Coach card: the same question; Go back keeps the stage open.
+  await coachCard.getByRole('button', { name: 'Finish stage', exact: true }).click()
+  await expect(page.getByRole('dialog', { name: 'Finish stage?' })).toContainText('7 not done. They will be skipped.')
+  await button(page, 'Go back').click()
+  await expect(coachCard.getByText('Card 3 of 9')).toBeVisible()
   for (let k = 3; k <= 9; k++) await button(page, 'Skip card').click()
   await button(page, 'See my results').click()
   await expect(page.getByText('On my own 1/2 rated')).toBeVisible()
@@ -361,7 +366,7 @@ test('8.1 no local English voice: a status line, and the question stays on scree
   await button(page, 'Continue →').click()
   await button(page, '🔊 Listen to the question').click()
   await expect(page.locator('.statusline')).toHaveText('Local English voice is unavailable on this device.')
-  await expect(page.getByRole('heading', { name: 'Girl • horse' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Say one or two sentences.' })).toBeVisible()
   await expect(button(page, 'Tap to speak')).toBeEnabled()
 })
 
@@ -369,7 +374,7 @@ test('8.1 no local English voice: a status line, and the question stays on scree
 const fits = async (page: Page, where: string) => {
   const box = await page.evaluate(() => ({ doc: document.documentElement.scrollWidth, win: innerWidth }))
   expect(box.doc, `${where}: no sideways scroll`).toBeLessThanOrEqual(box.win)
-  const small = await page.locator('main.coach button:visible, .coach-preview button:visible').evaluateAll((list) =>
+  const small = await page.locator('main.coach button:visible, header .coach-nav button:visible, .coach-preview button:visible').evaluateAll((list) =>
     list.map((b) => [b.textContent!.trim(), { width: (b as HTMLElement).offsetWidth, height: (b as HTMLElement).offsetHeight }] as const).filter(([, r]) => r.height < 48 || r.width < 48).map(([t, r]) => `${t} ${Math.round(r.width)}×${Math.round(r.height)}`))
   expect(small, `${where}: buttons under 48 px`).toEqual([])
 }

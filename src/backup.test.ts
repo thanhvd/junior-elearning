@@ -364,4 +364,29 @@ describe('found in verify', () => {
     // contentVersion and the submitted answers come back as they were
     expect(s.read<{ contentVersion: string }>(`${list[3].profileId}:attempt:att-may-1`)!.contentVersion).toBe('m1-v1')
   })
+
+  it('Speaking Coach records (p6-coach-ui-games verify): a stage with `ai` beside the grown-up rating, a speaking round and its draft come back as they were', async () => {
+    const { b, s } = family()
+    const ai = { verdict: 'verified', scope: 'answer', mode: 'local-ai', attemptIds: ['spk-may-1'], hintBeforeAttempt: false }
+    const oral = (id: string, outcome: string, extra: object = {}) => ({ id, kind: 'oral', prompt: 'What can you do?', answer: 'I can swim.', outcome, rater: 'parent', example: false, ...extra })
+    // A stage 7 record with the AI's result on one card, and an older card without it (re-viewed as before).
+    s.write(`${MAY}:attempt:att-may-q7`, attempt(MAY, 'att-may-q7', { testId: 'quest-s7', mode: 'quest', cards: [oral('P1-06', 'own', { ai }), oral('P5B-02', 'help')] }))
+    s.write(`${MAY}:draft:quest-s7`, { ...draft(MAY, 'drf-may-q7', 'quest-s7'), practice: { card: 1, rater: 'parent', log: { 'P1-06': { level: 'own', rater: 'parent', ai } } } })
+    s.write(`${MAY}:attempt:rnd-may-1`, {
+      attemptId: 'rnd-may-1', profileId: MAY, testId: 'speak-picture', title: 'Picture Detective', mode: 'speaking', contentVersion: 'p3-v1', rubricVersion: 'r1', policyVersion: 'p6-policy-2',
+      source: { kind: 'game', game: 'picture' }, startedAt: T0, submittedAt: T0 + 1, answers: {}, score: { correct: 0, total: 0, wrong: 0, blank: 0 }, groups: [],
+      cards: [{ id: 'P6-01', title: 'Picture Detective', outcome: 'not-assessed', ai: { verdict: 'verified', scope: 'answer', attemptIds: ['spk-may-1'] }, mode: 'local-ai', hintBeforeAttempt: false, skipped: false }],
+    })
+    s.write(`${MAY}:draft:speak-rnd-may-2`, {
+      attemptId: 'rnd-may-2', testId: 'speak-colours', status: 'in-progress', answers: {}, profileId: MAY, roundId: 'rnd-may-2', source: { kind: 'game', game: 'colours' },
+      title: 'Colours & Numbers', cards: [{ id: 'P2C-01', title: 'Colours & Numbers' }], position: 0, results: {}, contentVersion: 'p3-v1', startedAt: T0, updatedAt: T0,
+    })
+    const text = JSON.stringify(await exportBackup(s, 'player', [MAY], T0))
+    for (const k of ['attempt:att-may-q7', 'draft:quest-s7', 'attempt:rnd-may-1', 'draft:speak-rnd-may-2']) expect(text).toContain(`"${k}"`)
+    const b2 = fakeBackend()
+    const s2 = createStore(b2)
+    expect(applyRestore(s2, await ok(text))).toBe('ok')
+    const under = (x: ReturnType<typeof fakeBackend>) => [...x.data.entries()].filter(([k]) => k.startsWith(PREFIX + MAY + ':')).map(([k, v]) => [k, JSON.parse(v).data]).sort()
+    expect(under(b2)).toEqual(under(b))
+  })
 })
