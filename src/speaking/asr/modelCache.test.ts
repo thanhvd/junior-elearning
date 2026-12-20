@@ -14,11 +14,12 @@ const { files, runtime, warm } = vi.hoisted(() => {
 })
 vi.mock('./modelManifest.ts', () => {
   const p = { id: 'Xenova/whisper-tiny.en', revision: 'rev2', files, runtime, path: '/models/Xenova/whisper-tiny.en/rev2', dtype: 'q8', tier: 'light', licence: '', bytes: 610 }
-  return { MIB: 1048576, ortVersion: '1.0', pack: (id: string) => (id === p.id ? p : undefined), deviceFiles: () => [...files, ...runtime] }
+  const base = { ...p, id: 'Xenova/whisper-base.en', path: '/models/Xenova/whisper-base.en/rev2' }
+  return { MIB: 1048576, ortVersion: '1.0', pack: (id: string) => [p, base].find((x) => x.id === id), deviceFiles: () => [...files, ...runtime] }
 })
 vi.mock('./asrClient.ts', () => ({ asr: { warm: (id: string) => warm.fn(id), loadedModel: () => null, dispose: () => {} } }))
 
-import { complete, download, modelState, pruneOld, remove, startDownload } from './modelCache.ts'
+import { cancelDownload, complete, download, modelState, pruneOld, remove, startDownload } from './modelCache.ts'
 
 const TOTAL = 610
 const body = (url: string) => 'x'.repeat([...files, ...runtime].find((f) => f.url === url)!.size)
@@ -127,6 +128,26 @@ describe('state', () => {
     done()
     await p
     expect(modelState(ID)).toEqual({ state: 'ready' })
+  })
+
+  it('another model’s download starting during the warm-up never leaves this one on "Getting ready…"', async () => {
+    let done!: () => void
+    warm.fn = () => new Promise((r) => (done = () => r('wasm')))
+    const p = startDownload(ID)
+    await vi.waitFor(() => expect(modelState(ID)?.state).toBe('warming-up'))
+    let release!: () => void
+    const hold = new Promise<void>((r) => (release = r))
+    const plain = fetch
+    vi.stubGlobal('fetch', async (url: string, init?: { signal?: AbortSignal }) => (url.includes('whisper-base') ? (await hold, plain(url, init)) : plain(url, init)))
+    store.delete('le-model-ort-1.0') // the base pack has something to fetch, so its download stays running
+    const other = startDownload('Xenova/whisper-base.en')
+    await vi.waitFor(() => expect(modelState('Xenova/whisper-base.en')?.state).toBe('downloading'))
+    done()
+    await p
+    expect(modelState(ID)).toEqual({ state: 'ready' })
+    cancelDownload()
+    release()
+    await other
   })
 
   it('A09: warm-up out of memory → error out-of-memory, not Ready', async () => {

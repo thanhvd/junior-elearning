@@ -173,7 +173,7 @@ async function warmUp(id: string) {
   const t = performance.now()
   try {
     await asr.warm(id)
-    if (running) return // a download started meanwhile
+    if (running?.id === id) return // this model's own download started meanwhile: that download sets its state
     set(id, { state: 'ready' })
     void pruneOld(id)
   } catch (e) {

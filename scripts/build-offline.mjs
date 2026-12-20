@@ -4,7 +4,8 @@
 //    /models/ (group `speaking`, p6-model-spike D8: never in the shell, so the service worker never pre-caches ≈ 150 MiB),
 //    with the Coach worker chunk /assets/speaking/** (p6-local-inference D2: saved with the model, not with the app),
 //    its path, size and SHA-256. Fails when dist/models is not exactly speaking-models.lock.json.
-// 3. Puts the build id into dist/sw.js and dist/index.html (in place of __BUILD__), so a new build means a new service worker.
+// 3. Puts the build id into dist/sw.js and dist/index.html (in place of __BUILD__), so a new build means a new service worker,
+//    and the Coach worker's CSP of deploy/nginx.conf into dist/sw.js (__WORKER_CSP__): a saved worker gets the same header.
 import { createHash } from 'node:crypto'
 import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs'
 import { join, relative } from 'node:path'
@@ -65,9 +66,14 @@ if (off.length) {
 const build = sha([...shell, ...content, ...speaking].map((e) => `${e.url} ${e.sha256}`).join('\n')).slice(0, 12)
 
 // 3. Put the id in, then hash index.html again as it is now served.
+const workerCsp = /location \/assets\/speaking\/ \{[^}]*add_header Content-Security-Policy "([^"]+)"/.exec(readFileSync('deploy/nginx.conf', 'utf8'))?.[1]
+if (!workerCsp) {
+  console.error('build-offline: deploy/nginx.conf has no Content-Security-Policy for /assets/speaking/')
+  process.exit(1)
+}
 for (const name of ['sw.js', 'index.html']) {
   const file = join(DIST, name)
-  writeFileSync(file, readFileSync(file, 'utf8').replaceAll('__BUILD__', build))
+  writeFileSync(file, readFileSync(file, 'utf8').replaceAll('__BUILD__', build).replaceAll("'__WORKER_CSP__'", JSON.stringify(workerCsp)))
 }
 Object.assign(shell.find((e) => e.url === '/'), entry(join(DIST, 'index.html')))
 writeFileSync(join(DIST, 'asset-manifest.json'), JSON.stringify({ build, shell, content, speaking }, null, 1) + '\n')

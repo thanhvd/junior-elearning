@@ -251,6 +251,29 @@ test.describe('Speaking Coach offline (real Tiny English)', () => {
   })
 })
 
+// p6-coverage-evaluation carry-over: a dedicated worker takes its CSP from its script's response. A Coach chunk served from
+// Cache Storage carries the same header nginx sends with the network copy (deploy/nginx.conf, the one source), and it applies.
+test('a saved Coach worker chunk carries the worker CSP of deploy/nginx.conf, and the worker runs under it', async ({ page }) => {
+  const csp = /location \/assets\/speaking\/ \{[^}]*add_header Content-Security-Policy "([^"]+)"/.exec(readFileSync('deploy/nginx.conf', 'utf8'))![1]
+  const got = await page.evaluate(async () => {
+    const url = '/assets/speaking/e2e-csp.js'
+    const cache = await caches.open('le-speaking-e2e')
+    await cache.put(url, new Response("let r; try { eval('1'); r = 'eval ran' } catch { r = 'eval blocked' } postMessage(r)", { headers: { 'content-type': 'text/javascript' } }))
+    try {
+      const header = (await fetch(url)).headers.get('content-security-policy')
+      const ran = await new Promise<string>((resolve) => {
+        const w = new Worker(url)
+        w.onmessage = (e) => (resolve(e.data), w.terminate())
+        w.onerror = () => resolve('worker failed')
+      })
+      return { header, ran }
+    } finally {
+      await caches.delete('le-speaking-e2e')
+    }
+  })
+  expect(got).toEqual({ header: csp, ran: 'eval blocked' })
+})
+
 test('a saved recording answers byte ranges the way Safari needs: 206, Content-Range, Content-Length; 416 past the end', async ({ page }) => {
   const url = '/content/sound-check.mp3'
   const size = await page.evaluate(async (url) => {

@@ -14,18 +14,30 @@ export default defineConfig({
       reuseExistingServer: false,
       timeout: 180_000,
     },
+    {
+      // The flag-off deploy build in dist/ (what the live site serves), for its own offline walk (offline-prod.spec).
+      command: 'node scripts/fetch-models.mjs && npx vite build && node scripts/build-offline.mjs && npx vite preview --port 4175 --strictPort --bypass-lock',
+      url: 'http://localhost:4175',
+      reuseExistingServer: false,
+      timeout: 180_000,
+    },
   ],
   projects: [
     {
       name: 'chromium',
-      testIgnore: /offline\.spec/,
+      testIgnore: /offline(-prod)?\.spec/,
       use: { ...devices['Desktop Chrome'], launchOptions: { args: ['--autoplay-policy=no-user-gesture-required'] } },
     },
-    { name: 'webkit', testIgnore: /offline\.spec/, use: { ...devices['iPad (gen 7)'] } },
+    { name: 'webkit', testIgnore: /offline(-prod)?\.spec/, use: { ...devices['iPad (gen 7)'] } },
     {
       name: 'offline',
       testMatch: /offline\.spec/,
       use: { ...devices['Desktop Chrome'], baseURL: 'http://localhost:4173', launchOptions: { args: ['--autoplay-policy=no-user-gesture-required'] } },
+    },
+    {
+      name: 'offline-prod',
+      testMatch: /offline-prod\.spec/,
+      use: { ...devices['Desktop Chrome'], baseURL: 'http://localhost:4175', launchOptions: { args: ['--autoplay-policy=no-user-gesture-required'] } },
     },
   ],
 })

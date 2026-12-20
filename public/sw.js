@@ -12,6 +12,9 @@ const BUILD = '__BUILD__'
 const SHELL = 'le-shell-' + BUILD
 const CONTENT = 'le-content'
 const SPEAKING = 'le-speaking-' + BUILD
+// The Coach worker's own CSP, put in by scripts/build-offline.mjs from deploy/nginx.conf (the one source). A worker takes its
+// policy from its script's response: a saved copy carries the same header the network copy gets, so offline = online.
+const WORKER_CSP = '__WORKER_CSP__'
 
 const hex = (buf) => [...new Uint8Array(buf)].map((x) => x.toString(16).padStart(2, '0')).join('')
 /** This build's Coach chunk, checked by SHA-256, only where a model pack was downloaded. A failure fails the install (tried again later). */
@@ -74,12 +77,19 @@ self.addEventListener('fetch', (e) => {
   if (req.method !== 'GET' || url.origin !== location.origin || !url.protocol.startsWith('http')) return
   if (req.mode === 'navigate') return e.respondWith(fetch(req).catch(() => shell('/')))
   if (url.pathname === '/asset-manifest.json') return e.respondWith(fetch(req).catch(() => shell('/asset-manifest.json')))
+  if (url.pathname.startsWith('/assets/speaking/')) return e.respondWith(caches.match(url.pathname).then((hit) => (hit ? withCsp(hit) : fetch(req))))
   if (url.pathname.startsWith('/assets/') || url.pathname.startsWith('/icons/') || url.pathname.startsWith('/models/') || url.pathname === '/manifest.webmanifest')
     // Any saved shell, the waiting new one included: a page reloaded after a deploy asks for the new build's files.
-    // /assets/speaking/ and /models/: the Coach chunk and model pack, once downloaded (D2).
+    // /models/: the model pack, once downloaded (D2).
     return e.respondWith(caches.match(url.pathname).then((hit) => hit || fetch(req)))
   if (url.pathname.startsWith('/content/')) return e.respondWith(content(req, url.pathname))
 })
+
+function withCsp(res) {
+  const headers = new Headers(res.headers)
+  headers.set('content-security-policy', WORKER_CSP)
+  return new Response(res.body, { status: res.status, statusText: res.statusText, headers })
+}
 
 async function shell(path) {
   const hit = await caches.open(SHELL).then((c) => c.match(path))

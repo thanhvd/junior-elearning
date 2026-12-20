@@ -57,7 +57,7 @@ Máy chỉ tải khi phụ huynh bấm "Download model" (Parent Hub · Local Spe
 | Runtime ONNX (`/models/ort/<phiên bản>/`) | `ort-wasm-simd-threaded.asyncify.{mjs,wasm}` (mặc định), Safari < 26 không có WebGPU lấy `ort-wasm-simd-threaded.{mjs,wasm}`; `LICENSE` | 14–27 MB, tính trong số trên |
 | Chunk worker (`/assets/speaking/`) | `asr.worker-<hash>.js` + `THIRD-PARTY-LICENSES.txt` | ≈ 0.5 MB |
 
-Header (`nginx.conf`, `headers.conf`): `/assets/speaking/` có CSP riêng của worker `default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self'` (CSP meta của trang giữ nguyên, không có `wasm-unsafe-eval`); mọi trang có `Permissions-Policy: microphone=(self), camera=(), geolocation=()`. `--check` kiểm cả hai.
+Header (`nginx.conf`, `headers.conf`): `/assets/speaking/` có CSP riêng của worker `default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self'` (CSP meta của trang giữ nguyên, không có `wasm-unsafe-eval`); mọi trang có `Permissions-Policy: microphone=(self), camera=(), geolocation=()`. `--check` kiểm cả hai. Bản worker lưu trong Cache Storage (offline) nhận đúng CSP đó từ `sw.js`: `scripts/build-offline.mjs` lấy chuỗi từ `nginx.conf` (một nguồn), `release-check` kiểm.
 
 **Tắt Coach khẩn:** sửa `src/speaking/policy.json` → `"enabled": false`, commit, push `main` (auto-deploy). Mục Hub và micro biến mất ở lần mở sau; gói model đã tải nằm yên trong Cache Storage (không ai bị xoá dữ liệu), phụ huynh gỡ bằng "Remove offline model" khi bật lại. Không bao giờ deploy với `VITE_COACH` (deploy.sh từ chối).
 

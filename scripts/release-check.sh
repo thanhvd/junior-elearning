@@ -54,6 +54,9 @@ done
 ! grep -qE "script-src[^;]*('unsafe-inline'|'unsafe-eval'|https?:|data:|blob:|\*)" <<<"$csp" || fail "CSP lets inline or outside scripts run"
 ! grep -qE '<script(\s+type="module")?\s*>' dist/index.html || fail "dist/index.html has an inline script (CSP would block it)"
 [ -f dist/sw.js ] || fail "dist/sw.js missing (worker-src 'self' serves it)"
+wcsp="$(sed -n '/location \/assets\/speaking\/ {/,/}/p' deploy/nginx.conf | grep -o 'Content-Security-Policy "[^"]*"' | cut -d'"' -f2)"
+[ -n "$wcsp" ] && grep -qF "const WORKER_CSP = \"$wcsp\"" dist/sw.js || fail "dist/sw.js does not give a saved Coach worker the CSP of deploy/nginx.conf"
+pass "a saved Coach worker gets the same CSP as nginx sends: $wcsp"
 pass "CSP: scripts and the service worker from this origin only; inline SVG art needs no source"
 
 step "Speaking Coach flag (p6-inventory-compat D4)"
