@@ -25,7 +25,9 @@ Reply to the user in Vietnamese, briefly, after each step: what is done (commit,
 3. **Gates (speed policy, user-approved 2026-12-21).**
    - **Apply agent: targeted gates only.** Run `npm test`, `npx tsc -b`, and `npx playwright test --project=chromium <the spec files the change touches or adds>`. Do not run the full Playwright suite, WebKit, or `release-check`. Commit, but **do not push**: unpushed work never reaches the live site untested.
    - **Verify agent: the full gates, once, at the end.** That means `npm run release-check`, which covers vitest, tsc, build, all Playwright projects and openspec, and must exit 0. Then `openspec validate --all --strict`. Then push the apply and verify commits together and run the live check.
+   - After a fix, re-run only the failed and touched specs (`npx playwright test --last-failed`, or name the files). Never re-run the full suite more than the one final `release-check`.
    - The number of `expect(` calls must never go down. If a test is flaky, re-run it once and report it.
+   - Keep the Mac awake during long runs: start `caffeinate -i -w <pid of the run>`, or use `caffeinate -i <command>`.
 4. **Commits** end with a blank line plus `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`. Never stage `.agents/`, `AGENTS.md`, `docs/`, evidence or design-shot folders.
 5. **The design is exact.** `docs/PHASE-N.html` is the approved look and behaviour, not just a data source.
    - Build every screen, state, element, button, label, icon, animation and hover/pressed/focus/selected/disabled effect in it.
@@ -48,7 +50,7 @@ Brief the planner to work as follows.
 1. Pull first. Read CLAUDE.md, `docs/PHASE-N.md` (all sections), `docs/PLAN.md`, `openspec/specs/` and the archived changes. Use them as the format and split example.
 2. Click through every screen and state of `docs/PHASE-N.html` in Playwright, and screenshot each one into `openspec/changes/<change>/design-shots/`. That folder is gitignored; add the pattern if it is missing.
 3. Write a **design inventory**: every screen, state, element, text and interaction effect, each mapped to a task, with nothing unmapped. Also map every requirement of PHASE-N.md (benchmarks, risks and research included) to a task or to an explicit manual or research task.
-4. Split the work into about one OpenSpec change per sub-phase or milestone of the plan, named `pN-<slug>`. Write the changes with the `openspec-propose` skill: proposal, design, tasks and spec deltas. Tasks name the files, tests and compare screens. Add the phase's screens to `scripts/compare-screens.mjs`.
+4. Split the work into **as few changes as cleanly possible** (target 3–4 per plan; each apply + verify cycle costs about 30–40 min of fixed overhead), named `pN-<slug>`. Group by milestone or layer (data/generator, screens, checks/release), never mixing a release gate into a build change. Write the changes with the `openspec-propose` skill: proposal, design, tasks and spec deltas. Tasks name the files, tests and compare screens. Add the phase's screens to `scripts/compare-screens.mjs`.
 5. Resolve technical choices (hosting, CSP, licences, test strategy, CLAUDE.md conflicts) in `design.md`.
 6. Validate the changes, commit "Propose the Phase N changes", pull, push, and run the live check.
 7. Report: the ordered list of changes, decisions, design deviations, and manual tasks.
