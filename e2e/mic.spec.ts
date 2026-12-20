@@ -3,15 +3,16 @@
 // WebKit has no fake microphone: getUserMedia is replaced by a synthetic stream (an oscillator), and WebKit's own
 // MediaRecorder and decoder do the rest. The WAVs are made in code (src/speaking/audio/wav.ts) into a temp folder, so the
 // spec runs from a clean checkout. Synthetic signals: they never stand in for a real child on a real iPad (task 5.2).
-import { mkdtempSync, writeFileSync } from 'node:fs'
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { chromium, expect, test, type Browser, type Page } from '@playwright/test'
 import { encodeWav, tone } from '../src/speaking/audio/wav.ts'
 
 const BENCH = '/bench/recorder.html'
-const dir = mkdtempSync(join(tmpdir(), 'little-explorer-mic-'))
+let dir = '' // made on first use: the runner also loads this file to list its tests, and runs no afterAll there
 const wav = (name: string, channels: Float32Array[], rate: number) => {
+  dir ||= mkdtempSync(join(tmpdir(), 'little-explorer-mic-'))
   const file = join(dir, name)
   writeFileSync(file, encodeWav(channels, rate))
   return file
@@ -23,6 +24,11 @@ const FILES = {
   silence: () => wav('silence-3s.wav', [new Float32Array(3 * 16000)], 16000),
   stereo48: () => wav('voice-48k-stereo.wav', [voice(48000), voice(48000)], 48000),
 }
+
+test.afterAll(() => {
+  if (dir) rmSync(dir, { recursive: true, force: true })
+  dir = ''
+})
 
 type Result = { error?: string; ok?: boolean; samples?: number; sampleRate?: number; durationMs?: number; flags?: string[]; mimeType?: string; pcm?: unknown }
 const result = (page: Page) => page.waitForFunction(() => (window as unknown as { __result?: object }).__result).then((h) => h.jsonValue() as Promise<Result>)

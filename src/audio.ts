@@ -62,6 +62,7 @@ function fail() {
 
 /** Call from a tap handler: iOS only allows play() inside the user's gesture. */
 export function playClip(src: string, next: Clip) {
+  if (micOn) return
   const a = element()
   stopAudio()
   clip = next
@@ -91,6 +92,11 @@ export function stopAudio() {
   if (state !== 'idle') set('idle')
 }
 
+/** The microphone is open (set by src/speaking/audio/capture.ts): no sound may start (speech-prompts "Không đọc khi đang thu"). */
+let micOn = false
+export const setMicOn = (on: boolean) => void (micOn = on)
+export const micIsOn = () => micOn
+
 const otherPlayers = new Set<() => void>()
 /** Another player (Hear myself, p6-audio-recorder) asks to be stopped by stopAllPlayback. */
 export const onStopAll = (stop: () => void) => void otherPlayers.add(stop)
@@ -111,6 +117,7 @@ const pickVoice = (list: SpeechSynthesisVoice[]) => {
 
 /** Reads a card's text aloud. Call from a tap handler (iOS). Never pass the player's name. */
 export function speak(text: string) {
+  if (micOn) return
   stopAudio()
   const id = turn
   current = `speech:${text}`

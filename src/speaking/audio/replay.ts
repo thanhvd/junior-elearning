@@ -1,7 +1,7 @@
 // "Hear myself" (p6-audio-recorder D5, inventory P35): the latest recording only, as one object URL in memory. A new
 // recording, leaving the card, Next, Cancel or a player change calls clear(): playback stops and the URL is revoked.
 // The recording is never written anywhere.
-import { onStopAll, stopAudio } from '../../audio.ts'
+import { micIsOn, onStopAll, stopAudio } from '../../audio.ts'
 
 let url: string | null = null
 let el: HTMLAudioElement | null = null
@@ -16,7 +16,7 @@ export function setLatest(blob: Blob) {
 
 /** Call from a tap handler (iOS). Its own element, so the test's MP3 player keeps its place; other sound stops first. */
 export function playLatest() {
-  if (!url) return
+  if (!url || micIsOn()) return
   stopAudio()
   el ??= new Audio()
   if (el.src !== url) el.src = url

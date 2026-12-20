@@ -28,11 +28,15 @@ Bản thu MUST được ghép đủ dữ liệu sau khi dừng, decode, gộp v�
 - **THEN** kết quả là mono 16 kHz khoảng 48 000 mẫu
 
 ### Requirement: Âm không dùng được không tới ASR
-Bản thu 0 byte, toàn số 0, có mẫu không hữu hạn hay quá ngắn MUST NOT được gửi tới nhận dạng và MUST cho kết quả kỹ thuật (mời nói lại), không bao giờ là sai.
+Bản thu 0 byte, toàn số 0 hoặc RMS cả bản thu < −60 dBFS (`silent`), có mẫu không hữu hạn, ngắn hơn 300 ms, hay có tiếng dưới 200 ms (`short`: khung 20 ms có tiếng khi ≥ −60 dBFS và cao hơn sàn phòng — phân vị 10 % — ít nhất 10 dB, nên tiếng ồn đều hay âm đều không tính là tiếng) MUST NOT được gửi tới nhận dạng và MUST cho kết quả kỹ thuật (mời nói lại), không bao giờ là sai. `quiet` (RMS phần có tiếng < −45 dBFS) và `clipped` (≥ 3 % khung có |x| ≥ 0.99) chỉ là cờ đi kèm, không chặn. Các ngưỡng là seed đo trên fixture tổng hợp; benchmark sau có thể đổi.
 
 #### Scenario: Im lặng
 - **WHEN** bé bấm Done sau 3 giây im lặng
 - **THEN** không gọi nhận dạng và kết quả là lỗi kỹ thuật "Let's speak again."
+
+#### Scenario: Chỉ có tiếng ồn đều
+- **WHEN** bản thu chỉ có ồn trắng hoặc một âm đều, không có khoảng nào nổi hơn sàn 10 dB
+- **THEN** kết quả là `too-short` (cờ `short`), không có PCM gửi tới nhận dạng
 
 ### Requirement: Nghe lại tạm thời
 Chỉ lần thu mới nhất MAY được nghe lại, từ bộ nhớ; object URL MUST bị revoke khi thu lần mới, rời thẻ, bấm Next hoặc Cancel; bản thu MUST NOT được ghi vào localStorage, Cache Storage, backup hay gửi đi.

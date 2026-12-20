@@ -28,7 +28,7 @@ Mỗi `startCapture` nhận `VoiceContext` (có `epoch`) và tạo một token. 
 
 ### D4. Cổng chất lượng là seed, không phải chuẩn
 
-`quality(pcm)` trả cờ: `silent` (mọi mẫu 0 hoặc RMS < −60 dBFS), `quiet` (RMS < −45 dBFS), `clipped` (≥ 3% khung 20 ms có |x| ≥ 0.99), `short` (< 300 ms có tiếng), `voicedMs`. `silent`/`short`/lỗi decode → không gọi ASR, kết quả kỹ thuật ("Let's speak again." / "Move a little closer to the microphone."). `quiet`/`clipped` chỉ là cờ gửi kèm evidence; chặn hay không do policy sau benchmark (§5.2 "chỉ chặn lỗi mềm dựa trên kết quả benchmark"). Không bao giờ là điểm phát âm.
+`quality(pcm)` trả cờ: `silent` (mọi mẫu 0 hoặc RMS < −60 dBFS), `quiet` (RMS < −45 dBFS), `clipped` (≥ 3% khung 20 ms có |x| ≥ 0.99), `short` (< 300 ms có tiếng; áp: 200 ms, xem "Quyết định khi áp"), `voicedMs`. `silent`/`short`/lỗi decode → không gọi ASR, kết quả kỹ thuật ("Let's speak again." / "Move a little closer to the microphone."). `quiet`/`clipped` chỉ là cờ gửi kèm evidence; chặn hay không do policy sau benchmark (§5.2 "chỉ chặn lỗi mềm dựa trên kết quả benchmark"). Không bao giờ là điểm phát âm.
 
 ### D5. Nghe lại
 
@@ -71,8 +71,11 @@ Mỗi `startCapture` nhận `VoiceContext` (có `epoch`) và tạo một token. 
 - Hủy khi quyền đang chờ: handle chưa có nên UI gọi `cancelAll()` (cũng dùng cho đổi người/đổi thẻ/tắt Coach, B02). `startCapture` luôn `cancelAll()` trước (một phiên micro), epoch cũ hơn epoch lớn nhất đã thấy → `cancelled` không gọi `getUserMedia`.
 - `AudioContext` của mức âm tạo **đồng bộ trong lần chạm** (trước `await getUserMedia`): iOS để AudioContext tạo sau đó ở trạng thái suspended → mức âm luôn 0. Đóng ở mọi đường ra. Kiểm trên iPad ở task 5.2.
 - `prepareAudio`: decode bằng `OfflineAudioContext(1, 1, 16000).decodeAudioData` (đã resample về 16 kHz, như `bench/speaking.ts` `load()` đã kiểm trên Chromium + WebKit) rồi trung bình các kênh trong JS — không cần lượt render thứ hai. Vượt hạn ≤ 1 s (recorder dừng bằng hẹn giờ) → cắt về `maxMs`; hơn → `too-long`; trần 320 000 mẫu.
-- `stopAllPlayback()` (`src/audio.ts`) = `stopAudio()` (MP3 + `speechSynthesis.cancel()`) + các player đăng ký qua `onStopAll` (Hear myself). "MUST NOT bắt đầu đọc trong lúc đang thu": lớp âm thanh không chặn `speak()` (sẽ làm bundle app lớn thêm và đổi đường đọc của Phase 3–5); màn Listening của `p6-coach-ui-games` không có nút đọc nào — ghi vào change đó. `pagehide`/ẩn trang → `cancelAll()` + `stopAllPlayback()` (G18).
-- Bundle app không đổi: `dist/assets/index-Do6T6DpX.js` 533 719 byte trước và sau (cùng hash; chưa màn nào import `src/speaking/audio/`). `bench/recorder.html` chỉ chạy trên Vite dev.
+- `stopAllPlayback()` (`src/audio.ts`) = `stopAudio()` (MP3 + `speechSynthesis.cancel()`) + các player đăng ký qua `onStopAll` (Hear myself). `pagehide`/ẩn trang → `cancelAll()` + `stopAllPlayback()` (G18).
+- "MUST NOT bắt đầu đọc trong lúc đang thu" (sửa ở verify): cờ `micOn` trong `src/audio.ts` (`setMicOn`/`micIsOn`, vài chục byte, không import lớp speaking), `capture.ts` bật từ lần chạm (kể cả khi quyền còn chờ) và tắt khi phiên micro cuối được thả; `speak()`, `playClip()`/`playTrack()` và `playLatest()` không làm gì khi cờ bật. Test: `capture.test.ts` "while the microphone is open…".
+- `autoGainControl: true` (sửa ở verify, nói rõ mặc định của trình duyệt): nâng giọng bé nói nhỏ về vùng Whisper nhận đúng (`q-quiet-*`); quá đà thì cờ `clipped` bắt (tone đều 0.5 trong e2e Chromium → 8.8 % khung cắt — tín hiệu tổng hợp, không phải giọng). `p6-verification-pilot` đo trên thiết bị thật, policy có thể tắt.
+- `startCapture` bị hủy khi quyền còn chờ: `cancelAll()` thả micro ngay (`micOn` tắt, AudioContext đóng), còn promise của `startCapture` chỉ settle (`cancelled`) khi trình duyệt trả lời hộp hỏi quyền — UI không được chờ promise đó sau Cancel. `prepareAudio` không hủy được: UI so `epoch` sau `await` và bỏ kết quả cũ.
+- Bundle app: trước verify không đổi (`index-Do6T6DpX.js` 533 719 byte); cờ `micOn` thêm vài chục byte vào `src/audio.ts`. Chưa màn nào import `src/speaking/audio/` (không có `getUserMedia`/`MediaRecorder` trong bundle). `bench/recorder.html` chỉ chạy trên Vite dev.
 
 ### Kiểm thử
 

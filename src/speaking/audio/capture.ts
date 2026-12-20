@@ -3,7 +3,7 @@
 // One recording at a time; every way out (Done, time limit, Cancel, a newer epoch, cancelAll on a player or card change,
 // the page hidden or closed) stops the tracks, the recorder, the timer and the AudioContext. A permission that comes back
 // after a cancel stops its tracks at once and never starts a recorder. Nothing is stored or sent.
-import { stopAllPlayback } from '../../audio.ts'
+import { setMicOn, stopAllPlayback } from '../../audio.ts'
 import type { CaptureHandle, VoiceContext } from '../contracts.ts'
 import { meter, type Meter } from './level.ts'
 import { MAX_BLOB } from './prepare.ts'
@@ -73,6 +73,7 @@ export async function startCapture(ctx: VoiceContext, maxMs: number = MAX_MS.phr
   const release = () => {
     done = true
     live.delete(cancel)
+    setMicOn(live.size > 0)
     clearTimeout(timer)
     stream?.getTracks().forEach((t) => t.stop())
     if (level) level.close()
@@ -89,9 +90,12 @@ export async function startCapture(ctx: VoiceContext, maxMs: number = MAX_MS.phr
   }
   const cancel = () => end('cancelled')
   live.add(cancel)
+  setMicOn(true) // from the tap on: read-aloud, MP3 and Hear myself refuse to start until the microphone is let go
 
   try {
-    stream = await md.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true }, video: false })
+    // autoGainControl on (the browsers' default, said out loud): it lifts a soft child's voice into the range Whisper got
+    // right; an overshoot is caught by the 'clipped' flag, and the pilot benchmark may turn it off in the policy.
+    stream = await md.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true }, video: false })
   } catch (e) {
     const code = done ? 'cancelled' : reason(e)
     end(code)

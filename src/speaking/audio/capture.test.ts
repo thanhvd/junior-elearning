@@ -112,7 +112,7 @@ test('A01: importing and setting up never asks for the microphone; only src/spea
 
 test('audio only, voice clean-up asked for, the first supported MIME type', async () => {
   const h = await recording()
-  expect(getUserMedia).toHaveBeenCalledWith({ audio: { echoCancellation: true, noiseSuppression: true }, video: false })
+  expect(getUserMedia).toHaveBeenCalledWith({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true }, video: false })
   expect(h.mimeType).toBe('audio/webm;codecs=opus')
   expect(h.settings).toMatchObject({ sampleRate: 48000 })
   h.cancel()
@@ -223,4 +223,55 @@ test('speech-prompts: read-aloud playing, then Tap to speak → it stops before 
   calls.length = 0
   void cap.startCapture(ctx())
   expect(calls).toEqual(['speech cancel', 'getUserMedia'])
+})
+
+test('speech-prompts: while the microphone is open (permission pending too) read-aloud, MP3 and Hear myself never start', async () => {
+  const audio = await import('../../audio.ts')
+  const replay = await import('./replay.ts')
+  const play = vi.fn(async () => {})
+  vi.stubGlobal('Audio', class { src = ''; currentTime = 0; paused = true; crossOrigin = ''; preload = ''; play = play; pause() {}; addEventListener() {}; removeAttribute() {}; load() {} })
+  vi.stubGlobal('URL', { createObjectURL: () => 'blob:x', revokeObjectURL: () => {} })
+  replay.setLatest(new Blob(['a']))
+  const p = cap.startCapture(ctx())
+  synth.speak.mockClear()
+  audio.speak('What colour is it?')
+  expect(synth.speak).not.toHaveBeenCalled()
+  answer!.resolve()
+  const h = await p
+  audio.speak('What colour is it?')
+  audio.playTrack('/content/a.mp3')
+  replay.playLatest()
+  expect(synth.speak).not.toHaveBeenCalled()
+  expect(play).not.toHaveBeenCalled()
+  expect(audio.micIsOn()).toBe(true)
+  await h.stop()
+  expect(audio.micIsOn()).toBe(false)
+  audio.speak('What colour is it?')
+  expect(synth.speak).toHaveBeenCalledTimes(1)
+  replay.playLatest()
+  expect(play).toHaveBeenCalledTimes(1)
+  replay.clear()
+  const c = cap.startCapture(ctx())
+  cap.cancelAll() // Cancel while the permission is pending lets go at once
+  expect(audio.micIsOn()).toBe(false)
+  answer!.resolve() // the startCapture promise itself settles when the browser answers
+  await expect(c).rejects.toMatchObject({ code: 'cancelled' })
+  expect(audio.micIsOn()).toBe(false)
+})
+
+test('every way out settles ended and lets the analyser go: stop after cancel, cancel between Done and the last data', async () => {
+  const a = await recording()
+  a.cancel()
+  await expect(a.stop()).rejects.toMatchObject({ code: 'cancelled' })
+  const b = await recording()
+  const done = b.stop() // the recorder's last data is still on its way
+  b.cancel()
+  await expect(done).rejects.toMatchObject({ code: 'cancelled' })
+  expect(tracks[0].stop).toHaveBeenCalled()
+  expect(contexts.every((c) => c.close.mock.calls.length > 0)).toBe(true)
+  const c = await recording()
+  c.cancel()
+  c.cancel() // twice changes nothing
+  await expect(c.ended).rejects.toMatchObject({ code: 'cancelled' })
+  expect(contexts.at(-1)!.close).toHaveBeenCalledTimes(1)
 })

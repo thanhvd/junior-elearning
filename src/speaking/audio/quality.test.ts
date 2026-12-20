@@ -21,6 +21,12 @@ test('white noise only: no voice found ("short"), so it never reaches speech rec
   expect(q.voicedMs).toBe(0)
 })
 
+test('a steady hum (one unbroken tone, no pause): no voice found ("short")', () => {
+  const q = quality(tone(R, 3, { freq: 100, amp: 0.3 }))
+  expect(q.flags).toEqual(['short'])
+  expect(q.voicedMs).toBe(0)
+})
+
 test('5% of the 20 ms frames clipped: "clipped"; 2% is not', () => {
   const clip = (ratio: number) => {
     const pcm = tone(R, 2, { amp: 0.3, lead: 0.5 })
