@@ -130,8 +130,9 @@ test('turning the switch off saves Off and disables Download; another model show
 
 test('Check microphone: allowed → "Microphone works." after about 2 s, the track stopped; refused → the grown-up message', async ({ page, browserName }) => {
   await page.addInitScript(() => {
-    const w = window as unknown as { __stopped: number; __deny: boolean }
+    const w = window as unknown as { __stopped: number; __deny: boolean; __tracks: MediaStreamTrack[] }
     w.__stopped = 0
+    w.__tracks = []
     // On the prototype: on the app page WebKit hands out a fresh navigator.mediaDevices, which loses an own property.
     MediaDevices.prototype.getUserMedia = async () => {
       if (w.__deny) throw new DOMException('denied', 'NotAllowedError')
@@ -141,6 +142,8 @@ test('Check microphone: allowed → "Microphone works." after about 2 s, the tra
       osc.connect(dest)
       osc.start()
       const stream = dest.stream
+      // Held here: WebKit may drop an unreferenced track's wrapper, and the wrapped stop() with it.
+      w.__tracks.push(...stream.getTracks())
       for (const t of stream.getTracks()) {
         const stop = t.stop.bind(t)
         t.stop = () => (w.__stopped++, stop())
@@ -154,6 +157,7 @@ test('Check microphone: allowed → "Microphone works." after about 2 s, the tra
   await expect(page.locator('.statusline')).toHaveText('Listening…')
   await expect(page.locator('.statusline')).toHaveText('Microphone works.', { timeout: 6000 })
   expect(await page.evaluate(() => (window as unknown as { __stopped: number }).__stopped)).toBeGreaterThan(0)
+  expect(await page.evaluate(() => (window as unknown as { __tracks: MediaStreamTrack[] }).__tracks.map((t) => t.readyState))).toEqual(['ended'])
   await page.evaluate(() => ((window as unknown as { __deny: boolean }).__deny = true))
   await button(page, 'Check microphone').click()
   await expect(page.locator('.statusline')).toHaveText('Microphone is off. Ask a grown-up to allow the microphone.')

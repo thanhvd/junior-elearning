@@ -1,6 +1,6 @@
 # Tasks
 
-Trước khi áp: archive `p6-model-spike`, `p6-audio-recorder`. Phần tử design do change này xây (inventory `p6-coach-ui-games/design-inventory.md`): G06–G17 (task 7.0), G18/B02/B07 (3.3), U01–U05, U12, U13, U15, U17 (7.1), U06, U16 (7.2), U07–U10 (7.3), U11, U14 (7.4), B01 (6.1); trạng thái S23–S26. Lệch đã liệt kê: L1, L12, L14 (`p6-coach-ui-games/design.md`). Ước lượng 10–15 giờ.
+Trước khi áp: archive `p6-model-spike`, `p6-audio-recorder`. Phần tử design do change này xây (inventory `p6-coach-ui-games/design-inventory.md`): G06–G17 (task 7.0), G18/B02/B07 (3.3), U01–U05, U12, U13, U15, U17 (7.1), U06, U16 (7.2), U07–U10 (7.3), U11, U14 (7.4), B01 (6.1); trạng thái S23–S26. Lệch đã liệt kê: L1, L12, L14, L16 (`p6-coach-ui-games/design.md`). Ước lượng 10–15 giờ.
 
 ## 1. Test trước (2 giờ)
 

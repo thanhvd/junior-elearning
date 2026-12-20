@@ -28,6 +28,14 @@ describe('startBackend', () => {
     expect(open).toHaveBeenCalledTimes(2)
   })
 
+  it('cancelled during the WebGPU try (Coach off, model removed) → cancelled, WASM never tried', async () => {
+    const open = vi.fn(async () => {
+      throw new AsrError('cancelled')
+    })
+    await expect(startBackend(rule(['webgpu', 'wasm']), open, async () => true)).rejects.toMatchObject({ code: 'cancelled' })
+    expect(open).toHaveBeenCalledTimes(1)
+  })
+
   it('no adapter → WebGPU is never tried', async () => {
     const open = vi.fn(async () => 'ok')
     expect((await startBackend(rule(['webgpu', 'wasm']), open, async () => false)).backend).toBe('wasm')

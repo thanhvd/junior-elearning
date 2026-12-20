@@ -78,7 +78,10 @@ export function createAsrClient(make: () => WorkerLike, opts: { rule?: () => Dev
     return new Promise((resolve, reject) => {
       const timer = setTimeout(() => {
         if (!waiting.delete(msg.requestId)) return
-        kill() // a hung worker cannot be stopped any other way
+        // A hung worker cannot be stopped any other way. A hung load only frees its worker, so a WebGPU start that never
+        // ends still gets its one WASM try (A08); a hung recognition forgets the pipeline too.
+        if (transcribe) kill()
+        else free()
         reject(new AsrError('timeout'))
       }, ms)
       waiting.set(msg.requestId, { resolve, reject, timer, transcribe })

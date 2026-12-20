@@ -2,7 +2,7 @@
 
 ## Context
 
-- Sau 6.0–6.6: Coach đầy đủ sau flag; `policy.json` `enabled: false`, cohorts mức `pilot` (tổng hợp); test tự động phủ phần lớn A/B/C/D; ảnh thiết kế + inventory + lệch L1–L15.
+- Sau 6.0–6.6: Coach đầy đủ sau flag; `policy.json` `enabled: false`, cohorts mức `pilot` (tổng hợp); test tự động phủ phần lớn A/B/C/D; ảnh thiết kế + inventory + lệch L1–L16.
 - Cách Phase 5 làm cổng phát hành: `p5-release-gate/acceptance.md` (bảng ca, cột evidence, mục thủ công ký sau), `npm run release-check`, `deploy.sh --check`.
 - Gia đình dùng iPad (Safari) — đã pass ở Phase 5; máy dev macOS Chrome/Safari.
 

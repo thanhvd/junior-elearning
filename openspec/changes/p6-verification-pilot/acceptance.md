@@ -84,8 +84,8 @@
 | Mục | Trạng thái | Evidence |
 |---|---|---|
 | Mọi ID của `p6-coach-ui-games/design-inventory.md` có cột "Đã kiểm" | | |
-| `npm run compare -- p6-* --mobile --probe`: preview khớp 1:1; thật chỉ khác ở L1–L15 | | |
-| Chủ dự án duyệt lệch L1–L15 | | |
+| `npm run compare -- p6-* --mobile --probe`: preview khớp 1:1; thật chỉ khác ở L1–L16 | | |
+| Chủ dự án duyệt lệch L1–L16 | | |
 
 ## 5. Pilot gia đình và rollout (§9 6.7, §12 Rollout)
 

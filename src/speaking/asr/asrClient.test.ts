@@ -5,7 +5,7 @@ import type { VoiceContext } from '../contracts.ts'
 import { tone } from '../audio/wav.ts'
 import type { DeviceRule } from '../flag.ts'
 import type { WorkerIn, WorkerOut } from './asr.worker.ts'
-import { createAsrClient, type WorkerLike } from './asrClient.ts'
+import { createAsrClient, LOAD_TIMEOUT_MS, type WorkerLike } from './asrClient.ts'
 
 const MODEL = 'Xenova/whisper-tiny.en'
 class FakeWorker implements WorkerLike {
@@ -158,6 +158,22 @@ describe('asrClient', () => {
     expect(FakeWorker.all[0].terminated).toBe(true)
     expect(FakeWorker.all[1].sent[0]).toMatchObject({ type: 'load', backend: 'wasm' })
     expect(asr.loadedModel()).toBe(MODEL)
+  })
+
+  it('A08: a WebGPU load that never answers → that worker is terminated at the load timeout, one new worker loads WASM', async () => {
+    const asr = createAsrClient(() => {
+      const w = new FakeWorker()
+      if (FakeWorker.all.length === 1) w.postMessage = (m) => void w.sent.push(m) // the first (WebGPU) worker never replies
+      return w
+    }, { rule: () => rule(['webgpu', 'wasm']), adapter: async () => true })
+    vi.useFakeTimers()
+    const p = asr.warm(MODEL)
+    await vi.advanceTimersByTimeAsync(LOAD_TIMEOUT_MS + 1)
+    vi.useRealTimers()
+    expect(await p).toBe('wasm')
+    expect(FakeWorker.all).toHaveLength(2)
+    expect(FakeWorker.all[0].terminated).toBe(true)
+    expect(FakeWorker.all[1].sent[0]).toMatchObject({ type: 'load', backend: 'wasm' })
   })
 
   it('Cancel answers at once', async () => {

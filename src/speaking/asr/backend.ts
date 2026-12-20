@@ -49,6 +49,7 @@ export async function startBackend<T>(rule: DeviceRule, open: (b: Backend) => Pr
     try {
       return { session: await open(backend), backend }
     } catch (e) {
+      if ((e as AsrError)?.code === 'cancelled') throw e // the Coach was turned off or the model removed: no second try
       last = e
     }
   }

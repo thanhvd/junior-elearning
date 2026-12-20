@@ -1,6 +1,6 @@
 # Tasks
 
-Trước khi áp: archive `p6-inventory-compat`, `p6-model-spike`, `p6-audio-recorder`, `p6-local-inference`, `p6-coverage-evaluation`. **Design inventory:** `design-inventory.md` (file này sở hữu; mọi change Phase 6 trỏ về). Mỗi task ghi ID inventory nó xây; task 9.2 kiểm không ID nào sót. Lệch: L1–L15 ở `design.md` (cần chủ dự án duyệt). Ảnh prototype: `design-shots/` (tạo lại: `node openspec/changes/p6-coach-ui-games/design-shots.mjs`). Ước lượng 14–20 giờ.
+Trước khi áp: archive `p6-inventory-compat`, `p6-model-spike`, `p6-audio-recorder`, `p6-local-inference`, `p6-coverage-evaluation`. **Design inventory:** `design-inventory.md` (file này sở hữu; mọi change Phase 6 trỏ về). Mỗi task ghi ID inventory nó xây; task 9.2 kiểm không ID nào sót. Lệch: L1–L16 ở `design.md` (cần chủ dự án duyệt). Ảnh prototype: `design-shots/` (tạo lại: `node openspec/changes/p6-coach-ui-games/design-shots.mjs`). Ước lượng 14–20 giờ.
 
 ## 1. Test trước (2 giờ)
 
@@ -52,4 +52,4 @@ Trước khi áp: archive `p6-inventory-compat`, `p6-model-spike`, `p6-audio-rec
 ## 10. Thủ công
 
 - [ ] 10.1 **Thủ công (D06):** trên iPad thật, bé tự làm một vòng 5 thẻ với Coach (người lớn chỉ quan sát): tự bấm được nút, hiểu phản hồi, tới được tóm tắt; ghi thời gian, chỗ bé lúng túng vào `design.md` "Quyết định khi áp"
-- [ ] 10.2 **Thủ công:** chủ dự án xem Coach preview và chế độ thật, duyệt hoặc sửa từng lệch L1–L15
+- [ ] 10.2 **Thủ công:** chủ dự án xem Coach preview và chế độ thật, duyệt hoặc sửa từng lệch L1–L16
