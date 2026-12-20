@@ -1,6 +1,6 @@
 # Tasks
 
-Trước khi áp: archive `p6-inventory-compat`. Change này không xây phần tử UI của `p6-coach-ui-games/design-inventory.md` (chỉ ghi kích thước đo được cho U06/U08). Ước lượng 6–10 giờ + đo thủ công trên iPad.
+Trước khi áp: archive `p6-inventory-compat`. Change này không xây phần tử UI của `openspec/changes/archive/2026-12-20-p6-coach-ui-games/design-inventory.md` (chỉ ghi kích thước đo được cho U06/U08). Ước lượng 6–10 giờ + đo thủ công trên iPad.
 
 ## 1. Dependency và giấy phép (1–2 giờ)
 

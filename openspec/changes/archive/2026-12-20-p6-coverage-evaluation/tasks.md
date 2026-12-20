@@ -1,6 +1,6 @@
 # Tasks
 
-Trước khi áp: archive `p6-inventory-compat`, `p6-model-spike` (cần transcript fixture), nên archive `p6-audio-recorder`, `p6-local-inference` trước theo thứ tự. Phần tử design: lời phản hồi của inventory `p6-coach-ui-games/design-inventory.md` P33 (catalog ở task 3.3). Ước lượng 14–22 giờ.
+Trước khi áp: archive `p6-inventory-compat`, `p6-model-spike` (cần transcript fixture), nên archive `p6-audio-recorder`, `p6-local-inference` trước theo thứ tự. Phần tử design: lời phản hồi của inventory `openspec/changes/archive/2026-12-20-p6-coach-ui-games/design-inventory.md` P33 (catalog ở task 3.3). Ước lượng 14–22 giờ.
 
 ## 1. Schema và kiểm khi build (3–4 giờ)
 

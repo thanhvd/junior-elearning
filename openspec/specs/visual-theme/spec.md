@@ -65,3 +65,14 @@ Mọi nút SHALL giữ vùng chạm tối thiểu 48 × 48 px ở khung 390 × 8
 #### Scenario: Quét kích thước
 - **WHEN** công cụ kiểm tra đo mọi nút hiển thị ở màn chào, Home và một chặng nghe ở khung 390 × 844
 - **THEN** không nút nào nhỏ hơn 48 × 48 px
+
+### Requirement: Giao diện Coach theo PHASE-6.html
+Các màn Speaking Coach MUST dùng token, thành phần và trạng thái tương tác của `docs/PHASE-6.html` (lớp `.p6`): nút gốc 48 px bo 16, hover sáng .97 và nâng 1 px, nhấn hạ 1 px, focus viền 3 px `#3473d1`, `.primary` gradient xanh, sóng `.wave` và spinner, bố cục hai cột và các breakpoint 850/470 px; giảm chuyển động (hệ điều hành hoặc cài đặt app) MUST tắt animation và transition.
+
+#### Scenario: Probe trạng thái
+- **WHEN** chạy `npm run compare -- p6-ready --probe`
+- **THEN** style của `.primary`, `.secondary`, `.plain`, `.option` ở rest/hover/active khớp prototype
+
+#### Scenario: Giảm chuyển động
+- **WHEN** cài đặt Motion là "reduce" và bé đang thu
+- **THEN** sóng không chuyển động

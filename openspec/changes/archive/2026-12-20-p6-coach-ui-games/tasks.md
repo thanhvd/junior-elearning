@@ -1,6 +1,6 @@
 # Tasks
 
-Trước khi áp: archive `p6-inventory-compat`, `p6-model-spike`, `p6-audio-recorder`, `p6-local-inference`, `p6-coverage-evaluation`. **Design inventory:** `design-inventory.md` (file này sở hữu; mọi change Phase 6 trỏ về). Mỗi task ghi ID inventory nó xây; task 9.2 kiểm không ID nào sót. Lệch: L1–L16 ở `design.md` (cần chủ dự án duyệt). Ảnh prototype: `design-shots/` (tạo lại: `node openspec/changes/p6-coach-ui-games/design-shots.mjs`). Ước lượng 14–20 giờ.
+Trước khi áp: archive `p6-inventory-compat`, `p6-model-spike`, `p6-audio-recorder`, `p6-local-inference`, `p6-coverage-evaluation`. **Design inventory:** `design-inventory.md` (file này sở hữu; mọi change Phase 6 trỏ về). Mỗi task ghi ID inventory nó xây; task 9.2 kiểm không ID nào sót. Lệch: L1–L16 ở `design.md` (cần chủ dự án duyệt). Ảnh prototype: `design-shots/` (tạo lại: `node openspec/changes/archive/2026-12-20-p6-coach-ui-games/design-shots.mjs`). Ước lượng 14–20 giờ.
 
 ## 1. Test trước (2 giờ)
 

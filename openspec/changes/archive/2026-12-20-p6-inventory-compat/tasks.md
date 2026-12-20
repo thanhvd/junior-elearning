@@ -1,6 +1,6 @@
 # Tasks
 
-Trước khi áp: Phase 1–5 đã archive (đúng ở 20/12/2026). Design inventory chung của Phase 6: `openspec/changes/p6-coach-ui-games/design-inventory.md` (change này không xây phần tử UI nào; B01 dựng khung dữ liệu theo hồ sơ ở 2.3). Ước lượng 4–6 giờ.
+Trước khi áp: Phase 1–5 đã archive (đúng ở 20/12/2026). Design inventory chung của Phase 6: `openspec/changes/archive/2026-12-20-p6-coach-ui-games/design-inventory.md` (change này không xây phần tử UI nào; B01 dựng khung dữ liệu theo hồ sơ ở 2.3). Ước lượng 4–6 giờ.
 
 ## 1. Mapping và baseline (1.5–2 giờ)
 

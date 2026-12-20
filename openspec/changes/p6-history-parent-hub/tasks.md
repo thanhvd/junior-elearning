@@ -1,6 +1,6 @@
 # Tasks
 
-Trước khi áp: archive tới `p6-coach-ui-games`. Phần tử design do change này xây (`p6-coach-ui-games/design-inventory.md`): R01–R16 và trạng thái S19–S21 (task 3.x), số liệu S3/S4/R05/R15 (2.1), B03/B08 (2.1, 3.3), B01/R16 (1.1), U18 (7.1), U19/R14 (7.2). Lệch: L2, L12, L13, L14 (`p6-coach-ui-games/design.md`). Ước lượng 10–14 giờ.
+Trước khi áp: archive tới `p6-coach-ui-games`. Phần tử design do change này xây (`openspec/changes/archive/2026-12-20-p6-coach-ui-games/design-inventory.md`): R01–R16 và trạng thái S19–S21 (task 3.x), số liệu S3/S4/R05/R15 (2.1), B03/B08 (2.1, 3.3), B01/R16 (1.1), U18 (7.1), U19/R14 (7.2). Lệch: L2, L12, L13, L14 (`openspec/changes/archive/2026-12-20-p6-coach-ui-games/design.md`). Ước lượng 10–14 giờ.
 
 ## 1. Test trước (2 giờ)
 

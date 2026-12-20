@@ -1,6 +1,6 @@
 # Tasks
 
-Trước khi áp: archive `p6-inventory-compat`, `p6-model-spike`. Phần tử design: inventory `p6-coach-ui-games/design-inventory.md` G18 (dọn khi `pagehide`), P22 (mức âm cho sóng), P35 (Hear myself), B02 (đổi người → hủy). Giao diện các phần tử đó dựng ở `p6-coach-ui-games`; ở đây là lớp âm thanh. Ước lượng 6–10 giờ.
+Trước khi áp: archive `p6-inventory-compat`, `p6-model-spike`. Phần tử design: inventory `openspec/changes/archive/2026-12-20-p6-coach-ui-games/design-inventory.md` G18 (dọn khi `pagehide`), P22 (mức âm cho sóng), P35 (Hear myself), B02 (đổi người → hủy). Giao diện các phần tử đó dựng ở `p6-coach-ui-games`; ở đây là lớp âm thanh. Ước lượng 6–10 giờ.
 
 ## 1. Test trước (2–3 giờ)
 

@@ -1,9 +1,9 @@
-// Regenerates design-shots/ from docs/PHASE-6.html (local only). Run from the repo root: node openspec/changes/p6-coach-ui-games/design-shots.mjs
+// Regenerates design-shots/ from docs/PHASE-6.html (local only). Run from the repo root: node openspec/changes/archive/2026-12-20-p6-coach-ui-games/design-shots.mjs
 import { chromium } from '@playwright/test'
 import { existsSync, mkdirSync } from 'node:fs'
 const ROOT = process.cwd()
 if (!existsSync(ROOT + '/docs/PHASE-6.html')) { console.log('docs/PHASE-6.html not found, skipped'); process.exit(0) }
-const OUT = ROOT + '/openspec/changes/p6-coach-ui-games/design-shots/'
+const OUT = ROOT + '/openspec/changes/archive/2026-12-20-p6-coach-ui-games/design-shots/'
 const URL = 'file://' + ROOT + '/docs/PHASE-6.html'
 mkdirSync(OUT, { recursive: true })
 const browser = await chromium.launch()

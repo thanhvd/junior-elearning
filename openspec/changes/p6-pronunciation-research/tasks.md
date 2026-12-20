@@ -1,6 +1,6 @@
 # Tasks
 
-Timebox 20–32 giờ (§9 6.8). Bắt đầu sau khi `p6-verification-pilot` có số benchmark MVP. Thiết kế: U13 của `p6-coach-ui-games/design-inventory.md` (task 5.1).
+Timebox 20–32 giờ (§9 6.8). Bắt đầu sau khi `p6-verification-pilot` có số benchmark MVP. Thiết kế: U13 của `openspec/changes/archive/2026-12-20-p6-coach-ui-games/design-inventory.md` (task 5.1).
 
 ## 1. R1: licence và tái tạo (4–6 giờ)
 

@@ -1,6 +1,6 @@
 # Tasks
 
-Trước khi áp: archive tới `p6-history-parent-hub`. Thiết kế: ký inventory `p6-coach-ui-games/design-inventory.md` (task 2.4, trạng thái S27). Ước lượng 10–16 giờ + 3–7 ngày pilot.
+Trước khi áp: archive tới `p6-history-parent-hub`. Thiết kế: ký inventory `openspec/changes/archive/2026-12-20-p6-coach-ui-games/design-inventory.md` (task 2.4, trạng thái S27). Ước lượng 10–16 giờ + 3–7 ngày pilot.
 
 ## 1. Tự động (3–4 giờ)
 
