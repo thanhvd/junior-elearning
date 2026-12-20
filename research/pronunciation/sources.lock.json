@@ -1,0 +1,43 @@
+{
+  "about": "p6-pronunciation-research: every outside file the research uses, pinned. Files go to research/pronunciation/work/ (gitignored), never into git, src/ or dist/. Licences: licences.md.",
+  "images": [
+    { "name": "kaldiasr/kaldi", "digest": "sha256:335fa60ff1b70d5145dfea83bb6e4cd7b9b8e40bfbf11b8688cd04b358f952f2", "arch": "amd64", "kaldiCommit": "f4007661023b98b8081fd875029f0dee62242fd1", "use": "source of the recipe scripts egs/gop_speechocean762/s5 (its binaries need AVX2, see report.md §R1)" },
+    { "name": "condaforge/miniforge3", "digest": "sha256:006e761a6dcdb6e19e885c54616cad054c960a1191ce92fdf6fbbb9b34e9a279", "arch": "arm64", "use": "base of the local image little-explorer-gop:r1 (conda-forge kaldi 5.5.1172 cpu_h68f4220_7, linux-aarch64)" }
+  ],
+  "sources": [
+    { "name": "SpeechOcean762", "url": "https://www.openslr.org/resources/101/speechocean762.tar.gz", "file": "work/dl/speechocean762.tar.gz", "bytes": 520810923, "sha256": "876c34b828c2ebcc35ba2ff1ba5947d50e6b0162fc4a4af91db0942422b3bdd5", "licence": "CC-BY-4.0" },
+    { "name": "Kaldi LibriSpeech chain model (m13)", "url": "https://kaldi-asr.org/models/13/0013_librispeech_v1_chain.tar.gz", "file": "work/dl/0013_librispeech_v1_chain.tar.gz", "bytes": 214046656, "sha256": "47cb7cc2fbe91c7a60fd3d46266c3d459bd766aaffa1dfad789ef57875f1be01", "licence": "Apache-2.0" },
+    { "name": "Kaldi LibriSpeech i-vector extractor (m13)", "url": "https://kaldi-asr.org/models/13/0013_librispeech_v1_extractor.tar.gz", "file": "work/dl/0013_librispeech_v1_extractor.tar.gz", "bytes": 19121926, "sha256": "431e44aa6c5efdd76566199ffb96e14a3052e025a8c6ee495eb66703663850a7", "licence": "Apache-2.0" },
+    { "name": "Kaldi LibriSpeech lang + LM (m13)", "url": "https://kaldi-asr.org/models/13/0013_librispeech_v1_lm.tar.gz", "file": "work/dl/0013_librispeech_v1_lm.tar.gz", "bytes": 197387188, "sha256": "2e67529c757b4e81cb6cd1071dce69a7895f26f5c1bf4f2293f9969ab944f7f8", "licence": "Apache-2.0" },
+    { "name": "CMUdict cmudict.dict", "url": "https://raw.githubusercontent.com/cmusphinx/cmudict/74790861f652b15e4ac49015a90074ad62a27690/cmudict.dict", "file": "work/dl/cmudict-cmudict.dict", "sha256": "81917843c7f44ce2b094ac63873c2c7a4cf802040792c455ba3ca406891c3d22", "licence": "BSD-2-Clause" },
+    { "name": "CMUdict cmudict.symbols", "url": "https://raw.githubusercontent.com/cmusphinx/cmudict/74790861f652b15e4ac49015a90074ad62a27690/cmudict.symbols", "file": "work/dl/cmudict-cmudict.symbols", "sha256": "408ccaae803641c6d7b626b6299949320c2dbca96b2220fd3fb17887b023b027", "licence": "BSD-2-Clause" },
+    { "name": "CMUdict LICENSE", "url": "https://raw.githubusercontent.com/cmusphinx/cmudict/74790861f652b15e4ac49015a90074ad62a27690/LICENSE", "file": "work/dl/cmudict-LICENSE", "sha256": "bd4ce8e44170a5f9f481310ca85c51de3c4f851a65e679b40e603b143bd3542a", "licence": "BSD-2-Clause" }
+  ],
+  "models": [
+    {
+      "name": "xlsr-53-espeak-student (q4)", "repo": "air-air/xlsr-53-espeak-student-ONNX", "revision": "5f7232263ceb005be09efaf2ff702d90dbce75c3", "licence": "Apache-2.0", "dir": "work/models/student",
+      "files": {
+        "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "README.md": "d3c625973a965701e3d7dbec55c1893413c9baa4545037ebdd9e2898432fca8c",
+        "config.json": "1c00b0d1fdce12d7175504a07449f965e7a48c077c3cead0608fea541d65a8a2",
+        "onnx/model_q4.onnx": "4dfab8cd811c7d659a626f34bf4be7265af210494492875f1bc37fd1405908d2",
+        "preprocessor_config.json": "a2254a5b58f72cd4de3632f8eee64f3f098b7c1402128d2f419e7d00ae13e335",
+        "special_tokens_map.json": "bb7068de1150661a10b55f9e4b12a0e77af8bf91f5e45e1b58afaf1d0e17f675",
+        "tokenizer_config.json": "d663833dacef7d29f563e23029d448fe41415dbe5e8e6d5a98b598a5258c18d8",
+        "vocab.json": "d732ab2456c0c017930001dc9af0b41b3b93d25b2eb9740bf9d925508d7d87d0"
+      }
+    },
+    {
+      "name": "wav2vec2-lv-60-espeak-cv-ft (q4)", "repo": "onnx-community/wav2vec2-lv-60-espeak-cv-ft-ONNX", "revision": "c69750f5043e5e1f8a71ab95dd3b98338c280c92", "licence": "Apache-2.0", "dir": "work/models/lv60",
+      "files": {
+        "README.md": "f0cfa30bfa1b1c53ee3b81aa3b544e608c83950b9a450acc90d588b05c7b9621",
+        "config.json": "428b7781d080ad9463dca0e17e5066073cb691bfc14a178a85e76ac79c1f4a0f",
+        "onnx/model_q4.onnx": "f020386a4f730675b59f833af1581c7a0fa2f1e1c48adcf526e5c3c96115f772",
+        "preprocessor_config.json": "a2254a5b58f72cd4de3632f8eee64f3f098b7c1402128d2f419e7d00ae13e335",
+        "special_tokens_map.json": "bb7068de1150661a10b55f9e4b12a0e77af8bf91f5e45e1b58afaf1d0e17f675",
+        "tokenizer_config.json": "1273ec458332cc55226ec596904bae811420755ace7e5d69462b61c4f480b457",
+        "vocab.json": "d732ab2456c0c017930001dc9af0b41b3b93d25b2eb9740bf9d925508d7d87d0"
+      }
+    }
+  ]
+}

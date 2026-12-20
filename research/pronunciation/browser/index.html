@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="robots" content="noindex" />
+    <title>Pronunciation research · R4 prototype (not part of Little Explorer)</title>
+    <style>
+      body { font: 15px/1.4 system-ui, sans-serif; margin: 24px; max-width: 980px; }
+      table { border-collapse: collapse; margin-top: 12px; } td, th { border: 1px solid #ccc; padding: 2px 6px; text-align: left; }
+      .note { background: #fff4d6; padding: 8px 12px; border-radius: 8px; }
+    </style>
+  </head>
+  <body>
+    <h1>Pronunciation research · R4 prototype</h1>
+    <p class="note">Research only. Not part of the app. No microphone: it runs on the test clips in work/say/. The numbers
+      are phone evidence for research, never a pronunciation score, and the synthetic voices are never a measurement.</p>
+    <p>
+      <label>Model <select id="model"><option value="student">xlsr-53-espeak-student q4</option><option value="lv60">wav2vec2-lv-60-espeak-cv-ft q4</option></select></label>
+      <button id="run" type="button">Run benchmark</button>
+    </p>
+    <pre id="out" aria-live="polite"></pre>
+    <table id="rows"></table>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

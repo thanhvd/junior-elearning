@@ -45,6 +45,22 @@ console.log(`PASS  Coach worker chunk (${chunk.length} files) only in dist/asset
 for d in dist/models/Xenova/*/*/; do [ -f "$d/LICENSE" ] && [ -f "$d/LICENSE-whisper" ] || fail "$d has no LICENSE + LICENSE-whisper"; done
 [ -f "$(ls -d dist/models/ort/*/ | head -1)LICENSE" ] || fail "dist/models/ort has no LICENSE"
 pass "no voice fixture or bench page in dist/; every model folder has its licences"
+# p6-pronunciation-research 4.3 (D1, D7): the research stays out of the build, and the U13 Setup row stays "Planned research".
+[ -z "$(find dist -ipath '*research*')" ] && [ -z "$(grep -rl 'research/pronunciation' dist)" ] || fail "dist/ has a file of research/ or points at research/pronunciation"
+node -e '
+const fs = require("fs"), path = require("path")
+const walk = (d) => fs.readdirSync(d).flatMap((n) => (fs.statSync(path.join(d, n)).isDirectory() ? walk(path.join(d, n)) : [path.join(d, n)]))
+const files = walk("dist").filter((f) => !f.startsWith(path.join("dist", "models")) && /\.(js|html|css|json|webmanifest)$/.test(f)) // dist/models: the Whisper vocabulary has the word
+const rows = []
+for (const f of files) {
+  const s = fs.readFileSync(f, "utf8")
+  if (/Experimental/.test(s)) { console.error(`${f} says "Experimental"`); process.exit(1) } // a UI word; transformers.js has lowercase experimental_ options
+  for (let i = s.indexOf("Pronunciation assessment"); i >= 0; i = s.indexOf("Pronunciation assessment", i + 1)) rows.push([f, s.slice(i, i + 240)])
+}
+const bad = rows.filter(([, r]) => !r.includes("Requires a validated acoustic model.") || !r.includes("Planned research") || /switch/i.test(r.slice(0, r.indexOf("Planned research"))))
+if (!rows.length || bad.length) { console.error(`the Pronunciation assessment line changed: ${bad.map(([f]) => f).join(", ") || "not found"}`); process.exit(1) }
+console.log(`PASS  no research/ in dist/; the Pronunciation line (${rows.length}×) is "Requires a validated acoustic model. · Planned research", no switch, no "Experimental"`)
+'
 
 step "Content-Security-Policy of the build"
 csp="$(grep -o 'http-equiv="Content-Security-Policy" content="[^"]*"' dist/index.html)" || fail "dist/index.html has no CSP meta"

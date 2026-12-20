@@ -1,0 +1,1026 @@
+{
+ "about": "p6-pronunciation-research R2: phoneme lexicon of the word set (select-words.mjs). ARPAbet as CMUdict writes it. en-US = CMUdict as published (reviewedBy \"cmudict\": not checked by a project reviewer). en-GB = waiting for a reviewer: phones null until a named person writes and signs them (reviewedBy). Never invented by a script.",
+ "symbols": "ARPAbet, CMUdict cmudict.symbols: 39 phones, vowels with stress 0/1/2",
+ "words": {
+  "bird": {
+   "items": [
+    "P5B-01:PW01-02"
+   ],
+   "targets": [
+    "first:B"
+   ],
+   "variants": [
+    {
+     "accent": "en-US",
+     "phones": "B ER1 D",
+     "source": "CMUdict 74790861f652b15e4ac49015a90074ad62a27690",
+     "reviewedBy": "cmudict"
+    },
+    {
+     "accent": "en-GB",
+     "phones": null,
+     "source": null,
+     "reviewedBy": null
+    }
+   ]
+  },
+  "banana": {
+   "items": [
+    "P5B-01:PW07-02"
+   ],
+   "targets": [
+    "first:B"
+   ],
+   "variants": [
+    {
+     "accent": "en-US",
+     "phones": "B AH0 N AE1 N AH0",
+     "source": "CMUdict 74790861f652b15e4ac49015a90074ad62a27690",
+     "reviewedBy": "cmudict"
+    },
+    {
+     "accent": "en-GB",
+     "phones": null,
+     "source": null,
+     "reviewedBy": null
+    }
+   ]
+  },
+  "bread": {
+   "items": [
+    "P5B-01:PW08-01"
+   ],
+   "targets": [
+    "first:B"
+   ],
+   "variants": [
+    {
+     "accent": "en-US",
+     "phones": "B R EH1 D",
+     "source": "CMUdict 74790861f652b15e4ac49015a90074ad62a27690",
+     "reviewedBy": "cmudict"
+    },
+    {
+     "accent": "en-GB",
+     "phones": null,
+     "source": null,
+     "reviewedBy": null
+    }
+   ]
+  },
+  "frog": {
+   "items": [
+    "P5B-02:PW01-11"
+   ],
+   "targets": [
+    "first:F"
+   ],
+   "variants": [
+    {
+     "accent": "en-US",
+     "phones": "F R AA1 G",
+     "source": "CMUdict 74790861f652b15e4ac49015a90074ad62a27690",
+     "reviewedBy": "cmudict"
+    },
+    {
+     "accent": "en-GB",
+     "phones": null,
+     "source": null,
+     "reviewedBy": null
+    }
+   ]
+  },
+  "foot": {
+   "items": [
+    "P5B-02:PW05-23"
+   ],
+   "targets": [
+    "first:F"
+   ],
+   "variants": [
+    {
+     "accent": "en-US",
+     "phones": "F UH1 T",
+     "source": "CMUdict 74790861f652b15e4ac49015a90074ad62a27690",
+     "reviewedBy": "cmudict"
+    },
+    {
+     "accent": "en-GB",
+     "phones": null,
+     "source": null,
+     "reviewedBy": null
+    }
+   ]
+  },
+  "pear": {
+   "items": [
+    "P5B-03:PW07-10"
+   ],
+   "targets": [
+    "first:P"
+   ],
+   "variants": [
+    {
+     "accent": "en-US",
+     "phones": "P EH1 R",
+     "source": "CMUdict 74790861f652b15e4ac49015a90074ad62a27690",
+     "reviewedBy": "cmudict"
+    },
+    {
+     "accent": "en-GB",
+     "phones": null,
+     "source": null,
+     "reviewedBy": null
+    }
+   ]
+  },
+  "pen": {
+   "items": [
+    "P5B-03:PW09-10"
+   ],
+   "targets": [
+    "first:P"
+   ],
+   "variants": [
+    {
+     "accent": "en-US",
+     "phones": "P EH1 N",
+     "source": "CMUdict 74790861f652b15e4ac49015a90074ad62a27690",
+     "reviewedBy": "cmudict"
+    },
+    {
+     "accent": "en-GB",
+     "phones": null,
+     "source": null,
+     "reviewedBy": null
+    }
+   ]
+  },
+  "skirt": {
+   "items": [
+    "P5B-04:PW05-10"
+   ],
+   "targets": [
+    "first:S"
+   ],
+   "variants": [
+    {
+     "accent": "en-US",
+     "phones": "S K ER1 T",
+     "source": "CMUdict 74790861f652b15e4ac49015a90074ad62a27690",
+     "reviewedBy": "cmudict"
+    },
+    {
+     "accent": "en-GB",
+     "phones": null,
+     "source": null,
+     "reviewedBy": null
+    }
+   ]
+  },
+  "sheep": {
+   "items": [
+    "P5B-04:PW01-16",
+    "P5M-05"
+   ],
+   "targets": [
+    "first:S",
+    "plural-irregular"
+   ],
+   "variants": [
+    {
+     "accent": "en-US",
+     "phones": "SH IY1 P",
+     "source": "CMUdict 74790861f652b15e4ac49015a90074ad62a27690",
+     "reviewedBy": "cmudict"
+    },
+    {
+     "accent": "en-GB",
+     "phones": null,
+     "source": null,
+     "reviewedBy": null
+    }
+   ]
+  },
+  "frogs": {
+   "items": [
+    "P5M-01"
+   ],
+   "targets": [
+    "plural"
+   ],
+   "variants": [
+    {
+     "accent": "en-US",
+     "phones": "F R AA1 G Z",
+     "source": "CMUdict 74790861f652b15e4ac49015a90074ad62a27690",
+     "reviewedBy": "cmudict"
+    },
+    {
+     "accent": "en-GB",
+     "phones": null,
+     "source": null,
+     "reviewedBy": null
+    }
+   ]
+  },
+  "feet": {
+   "items": [
+    "P5M-02"
+   ],
+   "targets": [
+    "plural-irregular"
+   ],
+   "variants": [
+    {
+     "accent": "en-US",
+     "phones": "F IY1 T",
+     "source": "CMUdict 74790861f652b15e4ac49015a90074ad62a27690",
+     "reviewedBy": "cmudict"
+    },
+    {
+     "accent": "en-GB",
+     "phones": null,
+     "source": null,
+     "reviewedBy": null
+    }
+   ]
+  },
+  "donkeys": {
+   "items": [
+    "P5M-03"
+   ],
+   "targets": [
+    "plural"
+   ],
+   "variants": [
+    {
+     "accent": "en-US",
+     "phones": "D AA1 NG K IY0 Z",
+     "source": "CMUdict 74790861f652b15e4ac49015a90074ad62a27690",
+     "reviewedBy": "cmudict"
+    },
+    {
+     "accent": "en-GB",
+     "phones": null,
+     "source": null,
+     "reviewedBy": null
+    }
+   ]
+  },
+  "mice": {
+   "items": [
+    "P5M-04"
+   ],
+   "targets": [
+    "plural-irregular"
+   ],
+   "variants": [
+    {
+     "accent": "en-US",
+     "phones": "M AY1 S",
+     "source": "CMUdict 74790861f652b15e4ac49015a90074ad62a27690",
+     "reviewedBy": "cmudict"
+    },
+    {
+     "accent": "en-GB",
+     "phones": null,
+     "source": null,
+     "reviewedBy": null
+    }
+   ]
+  },
+  "fish": {
+   "items": [
+    "P5M-06"
+   ],
+   "targets": [
+    "plural-irregular"
+   ],
+   "variants": [
+    {
+     "accent": "en-US",
+     "phones": "F IH1 SH",
+     "source": "CMUdict 74790861f652b15e4ac49015a90074ad62a27690",
+     "reviewedBy": "cmudict"
+    },
+    {
+     "accent": "en-GB",
+     "phones": null,
+     "source": null,
+     "reviewedBy": null
+    }
+   ]
+  },
+  "children": {
+   "items": [
+    "P5M-07"
+   ],
+   "targets": [
+    "plural-irregular"
+   ],
+   "variants": [
+    {
+     "accent": "en-US",
+     "phones": "CH IH1 L D R AH0 N",
+     "source": "CMUdict 74790861f652b15e4ac49015a90074ad62a27690",
+     "reviewedBy": "cmudict"
+    },
+    {
+     "accent": "en-GB",
+     "phones": null,
+     "source": null,
+     "reviewedBy": null
+    }
+   ]
+  },
+  "shoes": {
+   "items": [
+    "P5M-08"
+   ],
+   "targets": [
+    "plural"
+   ],
+   "variants": [
+    {
+     "accent": "en-US",
+     "phones": "SH UW1 Z",
+     "source": "CMUdict 74790861f652b15e4ac49015a90074ad62a27690",
+     "reviewedBy": "cmudict"
+    },
+    {
+     "accent": "en-GB",
+     "phones": null,
+     "source": null,
+     "reviewedBy": null
+    }
+   ]
+  },
+  "bee": {
+   "items": [
+    "PW01-01"
+   ],
+   "targets": [
+    "first:B"
+   ],
+   "variants": [
+    {
+     "accent": "en-US",
+     "phones": "B IY1",
+     "source": "CMUdict 74790861f652b15e4ac49015a90074ad62a27690",
+     "reviewedBy": "cmudict"
+    },
+    {
+     "accent": "en-GB",
+     "phones": null,
+     "source": null,
+     "reviewedBy": null
+    }
+   ]
+  },
+  "family": {
+   "items": [
+    "PW02-10"
+   ],
+   "targets": [
+    "first:F"
+   ],
+   "variants": [
+    {
+     "accent": "en-US",
+     "phones": "F AE1 M AH0 L IY0",
+     "source": "CMUdict 74790861f652b15e4ac49015a90074ad62a27690",
+     "reviewedBy": "cmudict"
+    },
+    {
+     "accent": "en-US",
+     "phones": "F AE1 M L IY0",
+     "source": "CMUdict 74790861f652b15e4ac49015a90074ad62a27690",
+     "reviewedBy": "cmudict"
+    },
+    {
+     "accent": "en-GB",
+     "phones": null,
+     "source": null,
+     "reviewedBy": null
+    }
+   ]
+  },
+  "pet": {
+   "items": [
+    "PW02-12"
+   ],
+   "targets": [
+    "first:P"
+   ],
+   "variants": [
+    {
+     "accent": "en-US",
+     "phones": "P EH1 T",
+     "source": "CMUdict 74790861f652b15e4ac49015a90074ad62a27690",
+     "reviewedBy": "cmudict"
+    },
+    {
+     "accent": "en-GB",
+     "phones": null,
+     "source": null,
+     "reviewedBy": null
+    }
+   ]
+  },
+  "snake": {
+   "items": [
+    "PW01-17"
+   ],
+   "targets": [
+    "first:S"
+   ],
+   "variants": [
+    {
+     "accent": "en-US",
+     "phones": "S N EY1 K",
+     "source": "CMUdict 74790861f652b15e4ac49015a90074ad62a27690",
+     "reviewedBy": "cmudict"
+    },
+    {
+     "accent": "en-GB",
+     "phones": null,
+     "source": null,
+     "reviewedBy": null
+    }
+   ]
+  },
+  "baby": {
+   "items": [
+    "PW02-01"
+   ],
+   "targets": [
+    "first:B"
+   ],
+   "variants": [
+    {
+     "accent": "en-US",
+     "phones": "B EY1 B IY0",
+     "source": "CMUdict 74790861f652b15e4ac49015a90074ad62a27690",
+     "reviewedBy": "cmudict"
+    },
+    {
+     "accent": "en-GB",
+     "phones": null,
+     "source": null,
+     "reviewedBy": null
+    }
+   ]
+  },
+  "friend": {
+   "items": [
+    "PW02-11"
+   ],
+   "targets": [
+    "first:F"
+   ],
+   "variants": [
+    {
+     "accent": "en-US",
+     "phones": "F R EH1 N D",
+     "source": "CMUdict 74790861f652b15e4ac49015a90074ad62a27690",
+     "reviewedBy": "cmudict"
+    },
+    {
+     "accent": "en-GB",
+     "phones": null,
+     "source": null,
+     "reviewedBy": null
+    }
+   ]
+  },
+  "picture": {
+   "items": [
+    "PW04-16"
+   ],
+   "targets": [
+    "first:P"
+   ],
+   "variants": [
+    {
+     "accent": "en-US",
+     "phones": "P IH1 K CH ER0",
+     "source": "CMUdict 74790861f652b15e4ac49015a90074ad62a27690",
+     "reviewedBy": "cmudict"
+    },
+    {
+     "accent": "en-GB",
+     "phones": null,
+     "source": null,
+     "reviewedBy": null
+    }
+   ]
+  },
+  "spider": {
+   "items": [
+    "PW01-18"
+   ],
+   "targets": [
+    "first:S"
+   ],
+   "variants": [
+    {
+     "accent": "en-US",
+     "phones": "S P AY1 D ER0",
+     "source": "CMUdict 74790861f652b15e4ac49015a90074ad62a27690",
+     "reviewedBy": "cmudict"
+    },
+    {
+     "accent": "en-GB",
+     "phones": null,
+     "source": null,
+     "reviewedBy": null
+    }
+   ]
+  },
+  "boy": {
+   "items": [
+    "PW02-02"
+   ],
+   "targets": [
+    "first:B"
+   ],
+   "variants": [
+    {
+     "accent": "en-US",
+     "phones": "B OY1",
+     "source": "CMUdict 74790861f652b15e4ac49015a90074ad62a27690",
+     "reviewedBy": "cmudict"
+    },
+    {
+     "accent": "en-GB",
+     "phones": null,
+     "source": null,
+     "reviewedBy": null
+    }
+   ]
+  },
+  "floor": {
+   "items": [
+    "PW04-11"
+   ],
+   "targets": [
+    "first:F"
+   ],
+   "variants": [
+    {
+     "accent": "en-US",
+     "phones": "F L AO1 R",
+     "source": "CMUdict 74790861f652b15e4ac49015a90074ad62a27690",
+     "reviewedBy": "cmudict"
+    },
+    {
+     "accent": "en-GB",
+     "phones": null,
+     "source": null,
+     "reviewedBy": null
+    }
+   ]
+  },
+  "pineapple": {
+   "items": [
+    "PW07-11"
+   ],
+   "targets": [
+    "first:P"
+   ],
+   "variants": [
+    {
+     "accent": "en-US",
+     "phones": "P AY1 N AE2 P AH0 L",
+     "source": "CMUdict 74790861f652b15e4ac49015a90074ad62a27690",
+     "reviewedBy": "cmudict"
+    },
+    {
+     "accent": "en-GB",
+     "phones": null,
+     "source": null,
+     "reviewedBy": null
+    }
+   ]
+  },
+  "sister": {
+   "items": [
+    "PW02-05"
+   ],
+   "targets": [
+    "first:S"
+   ],
+   "variants": [
+    {
+     "accent": "en-US",
+     "phones": "S IH1 S T ER0",
+     "source": "CMUdict 74790861f652b15e4ac49015a90074ad62a27690",
+     "reviewedBy": "cmudict"
+    },
+    {
+     "accent": "en-GB",
+     "phones": null,
+     "source": null,
+     "reviewedBy": null
+    }
+   ]
+  },
+  "brother": {
+   "items": [
+    "PW02-04"
+   ],
+   "targets": [
+    "first:B"
+   ],
+   "variants": [
+    {
+     "accent": "en-US",
+     "phones": "B R AH1 DH ER0",
+     "source": "CMUdict 74790861f652b15e4ac49015a90074ad62a27690",
+     "reviewedBy": "cmudict"
+    },
+    {
+     "accent": "en-GB",
+     "phones": null,
+     "source": null,
+     "reviewedBy": null
+    }
+   ]
+  },
+  "face": {
+   "items": [
+    "PW05-22"
+   ],
+   "targets": [
+    "first:F"
+   ],
+   "variants": [
+    {
+     "accent": "en-US",
+     "phones": "F EY1 S",
+     "source": "CMUdict 74790861f652b15e4ac49015a90074ad62a27690",
+     "reviewedBy": "cmudict"
+    },
+    {
+     "accent": "en-GB",
+     "phones": null,
+     "source": null,
+     "reviewedBy": null
+    }
+   ]
+  },
+  "peas": {
+   "items": [
+    "PW07-16"
+   ],
+   "targets": [
+    "first:P"
+   ],
+   "variants": [
+    {
+     "accent": "en-US",
+     "phones": "P IY1 Z",
+     "source": "CMUdict 74790861f652b15e4ac49015a90074ad62a27690",
+     "reviewedBy": "cmudict"
+    },
+    {
+     "accent": "en-GB",
+     "phones": null,
+     "source": null,
+     "reviewedBy": null
+    }
+   ]
+  },
+  "sofa": {
+   "items": [
+    "PW04-19"
+   ],
+   "targets": [
+    "first:S"
+   ],
+   "variants": [
+    {
+     "accent": "en-US",
+     "phones": "S OW1 F AH0",
+     "source": "CMUdict 74790861f652b15e4ac49015a90074ad62a27690",
+     "reviewedBy": "cmudict"
+    },
+    {
+     "accent": "en-GB",
+     "phones": null,
+     "source": null,
+     "reviewedBy": null
+    }
+   ]
+  },
+  "bedroom": {
+   "items": [
+    "PW03-01"
+   ],
+   "targets": [
+    "first:B"
+   ],
+   "variants": [
+    {
+     "accent": "en-US",
+     "phones": "B EH1 D R UW2 M",
+     "source": "CMUdict 74790861f652b15e4ac49015a90074ad62a27690",
+     "reviewedBy": "cmudict"
+    },
+    {
+     "accent": "en-GB",
+     "phones": null,
+     "source": null,
+     "reviewedBy": null
+    }
+   ]
+  },
+  "funny": {
+   "items": [
+    "PW06-15"
+   ],
+   "targets": [
+    "first:F"
+   ],
+   "variants": [
+    {
+     "accent": "en-US",
+     "phones": "F AH1 N IY0",
+     "source": "CMUdict 74790861f652b15e4ac49015a90074ad62a27690",
+     "reviewedBy": "cmudict"
+    },
+    {
+     "accent": "en-GB",
+     "phones": null,
+     "source": null,
+     "reviewedBy": null
+    }
+   ]
+  },
+  "potato": {
+   "items": [
+    "PW07-17"
+   ],
+   "targets": [
+    "first:P"
+   ],
+   "variants": [
+    {
+     "accent": "en-US",
+     "phones": "P AH0 T EY1 T OW2",
+     "source": "CMUdict 74790861f652b15e4ac49015a90074ad62a27690",
+     "reviewedBy": "cmudict"
+    },
+    {
+     "accent": "en-GB",
+     "phones": null,
+     "source": null,
+     "reviewedBy": null
+    }
+   ]
+  },
+  "socks": {
+   "items": [
+    "PW05-11"
+   ],
+   "targets": [
+    "first:S"
+   ],
+   "variants": [
+    {
+     "accent": "en-US",
+     "phones": "S AA1 K S",
+     "source": "CMUdict 74790861f652b15e4ac49015a90074ad62a27690",
+     "reviewedBy": "cmudict"
+    },
+    {
+     "accent": "en-GB",
+     "phones": null,
+     "source": null,
+     "reviewedBy": null
+    }
+   ]
+  },
+  "bathroom": {
+   "items": [
+    "PW03-02"
+   ],
+   "targets": [
+    "first:B"
+   ],
+   "variants": [
+    {
+     "accent": "en-US",
+     "phones": "B AE1 TH R UW2 M",
+     "source": "CMUdict 74790861f652b15e4ac49015a90074ad62a27690",
+     "reviewedBy": "cmudict"
+    },
+    {
+     "accent": "en-GB",
+     "phones": null,
+     "source": null,
+     "reviewedBy": null
+    }
+   ]
+  },
+  "football": {
+   "items": [
+    "PW10-04"
+   ],
+   "targets": [
+    "first:F"
+   ],
+   "variants": [
+    {
+     "accent": "en-US",
+     "phones": "F UH1 T B AO2 L",
+     "source": "CMUdict 74790861f652b15e4ac49015a90074ad62a27690",
+     "reviewedBy": "cmudict"
+    },
+    {
+     "accent": "en-GB",
+     "phones": null,
+     "source": null,
+     "reviewedBy": null
+    }
+   ]
+  },
+  "pie": {
+   "items": [
+    "PW08-07"
+   ],
+   "targets": [
+    "first:P"
+   ],
+   "variants": [
+    {
+     "accent": "en-US",
+     "phones": "P AY1",
+     "source": "CMUdict 74790861f652b15e4ac49015a90074ad62a27690",
+     "reviewedBy": "cmudict"
+    },
+    {
+     "accent": "en-GB",
+     "phones": null,
+     "source": null,
+     "reviewedBy": null
+    }
+   ]
+  },
+  "small": {
+   "items": [
+    "PW06-08"
+   ],
+   "targets": [
+    "first:S"
+   ],
+   "variants": [
+    {
+     "accent": "en-US",
+     "phones": "S M AO1 L",
+     "source": "CMUdict 74790861f652b15e4ac49015a90074ad62a27690",
+     "reviewedBy": "cmudict"
+    },
+    {
+     "accent": "en-GB",
+     "phones": null,
+     "source": null,
+     "reviewedBy": null
+    }
+   ]
+  },
+  "bath": {
+   "items": [
+    "PW04-02"
+   ],
+   "targets": [
+    "first:B"
+   ],
+   "variants": [
+    {
+     "accent": "en-US",
+     "phones": "B AE1 TH",
+     "source": "CMUdict 74790861f652b15e4ac49015a90074ad62a27690",
+     "reviewedBy": "cmudict"
+    },
+    {
+     "accent": "en-GB",
+     "phones": null,
+     "source": null,
+     "reviewedBy": null
+    }
+   ]
+  },
+  "fishing": {
+   "items": [
+    "PW11-11"
+   ],
+   "targets": [
+    "first:F"
+   ],
+   "variants": [
+    {
+     "accent": "en-US",
+     "phones": "F IH1 SH IH0 NG",
+     "source": "CMUdict 74790861f652b15e4ac49015a90074ad62a27690",
+     "reviewedBy": "cmudict"
+    },
+    {
+     "accent": "en-GB",
+     "phones": null,
+     "source": null,
+     "reviewedBy": null
+    }
+   ]
+  },
+  "page": {
+   "items": [
+    "PW09-07"
+   ],
+   "targets": [
+    "first:P"
+   ],
+   "variants": [
+    {
+     "accent": "en-US",
+     "phones": "P EY1 JH",
+     "source": "CMUdict 74790861f652b15e4ac49015a90074ad62a27690",
+     "reviewedBy": "cmudict"
+    },
+    {
+     "accent": "en-GB",
+     "phones": null,
+     "source": null,
+     "reviewedBy": null
+    }
+   ]
+  },
+  "sad": {
+   "items": [
+    "PW06-12"
+   ],
+   "targets": [
+    "first:S"
+   ],
+   "variants": [
+    {
+     "accent": "en-US",
+     "phones": "S AE1 D",
+     "source": "CMUdict 74790861f652b15e4ac49015a90074ad62a27690",
+     "reviewedBy": "cmudict"
+    },
+    {
+     "accent": "en-GB",
+     "phones": null,
+     "source": null,
+     "reviewedBy": null
+    }
+   ]
+  },
+  "bed": {
+   "items": [
+    "PW04-03"
+   ],
+   "targets": [
+    "first:B"
+   ],
+   "variants": [
+    {
+     "accent": "en-US",
+     "phones": "B EH1 D",
+     "source": "CMUdict 74790861f652b15e4ac49015a90074ad62a27690",
+     "reviewedBy": "cmudict"
+    },
+    {
+     "accent": "en-GB",
+     "phones": null,
+     "source": null,
+     "reviewedBy": null
+    }
+   ]
+  },
+  "painting": {
+   "items": [
+    "PW09-08"
+   ],
+   "targets": [
+    "first:P"
+   ],
+   "variants": [
+    {
+     "accent": "en-US",
+     "phones": "P EY1 N T IH0 NG",
+     "source": "CMUdict 74790861f652b15e4ac49015a90074ad62a27690",
+     "reviewedBy": "cmudict"
+    },
+    {
+     "accent": "en-GB",
+     "phones": null,
+     "source": null,
+     "reviewedBy": null
+    }
+   ]
+  }
+ }
+}

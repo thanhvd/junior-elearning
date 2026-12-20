@@ -27,6 +27,31 @@ test('Speaking home: nav, the five prototype games, Talk to Me and All 27 speaki
   await expect(gate(page)).toBeVisible()
 })
 
+// p6-pronunciation-research 5.1 (D7, U13): no pronunciation score and no Experimental switch until a validated acoustic
+// model and a new, approved change (research stays in research/pronunciation/, report.md).
+test('U13: Setup keeps "Pronunciation assessment · Planned research" with no switch; Repeat After Me shows no pronunciation score', async ({ page }) => {
+  await openCoach(page)
+  await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('button', { name: 'Setup' }).click()
+  const [, a, b] = (await gate(page).getByText(/What is \d × \d\?/).innerText()).match(/(\d) × (\d)/)!
+  await gate(page).getByRole('textbox').fill(String(Number(a) * Number(b)))
+  await gate(page).getByRole('button', { name: 'Open Parent Hub' }).click()
+  const row = page.locator('.coach-setup .setting').filter({ hasText: 'Pronunciation assessment' })
+  await expect(row).toHaveCount(1)
+  await expect(row.locator('b')).toHaveText('Pronunciation assessment')
+  await expect(row.locator('p')).toHaveText('Requires a validated acoustic model.')
+  await expect(row.locator('.tag')).toHaveText('Planned research')
+  await expect(row.getByRole('switch')).toHaveCount(0)
+  await expect(row.getByRole('button')).toHaveCount(0)
+  await expect(page.locator('.coach-setup')).not.toContainText(/Experimental/i)
+  await expect(page.getByRole('switch', { name: /pronunciation|experimental/i })).toHaveCount(0)
+  await button(page, 'Back to speaking →').click()
+  await page.locator('.game').filter({ hasText: 'Repeat After Me' }).click()
+  await expect(page.getByText('Card 1 of 5')).toBeVisible()
+  await speak(page, 'bird, banana, bread')
+  await expect(button(page, '🔊 Hear myself')).toBeEnabled()
+  await expect(page.locator('.question')).not.toContainText(/\d\s?%|pronunciation score|Experimental/i)
+})
+
 test('D06: a five-card Picture Detective round to Round finished, saved as speak: tries, a draft and one speaking round', async ({ page }, info) => {
   await openCoach(page)
   await button(page, 'Continue →').click()
