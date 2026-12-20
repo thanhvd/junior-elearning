@@ -2,7 +2,8 @@
 // Loads a pinned Whisper pack from /models/ (never huggingface.co or a CDN), runs every fixture WAV of
 // fixtures/voice/utterances.json once, and reports load times, latency, WER (an ASR measure, not a pronunciation score),
 // target-word hits and output on silence/noise. No prompt, no forced words: the model hears the audio only.
-// URL: /bench/speaking.html?model=tiny|base&backend=wasm|webgpu&set=all|dev|heldout|quality&auto=1
+// URL: /bench/speaking.html?model=tiny|base&backend=wasm|webgpu&set=all|dev|heldout|quality&auto=1 (heldout also runs the quality
+// set: silence and noise belong to the held-out decision, p6-verification-pilot D4)
 import { env, pipeline } from '@huggingface/transformers'
 import { pack, runtimePath, type ModelPack } from '../src/speaking/asr/modelManifest.ts'
 
@@ -73,7 +74,7 @@ async function run(model: string, backend: string, set: string) {
   const p = pack(MODELS[model])
   if (!p) throw new Error(`unknown model ${model}`)
   const all: Utterance[] = (await (await fetch('/fixtures/voice/utterances.json')).json()).utterances
-  const list = all.filter((u) => set === 'all' || u.set === set)
+  const list = all.filter((u) => set === 'all' || u.set === set || (set === 'heldout' && u.set === 'quality'))
   status(`Loading ${p.id} (${backend})…`)
   let t = performance.now()
   let asr = await open(p, backend)

@@ -160,7 +160,8 @@ export function measureRows(m: Measures): [string, string][] {
     ['Verified first try', m.firstTry.of ? `${m.firstTry.verified} of ${m.firstTry.of} checked · ${m.firstTry.unresolved} not resolved` : `Not assessed · ${m.firstTry.unresolved} not resolved`],
     ['Verified after practice', `${m.afterPractice.verified} · ${m.afterPractice.assisted} after the example`],
     ['Language only', String(m.languageOnly)],
-    ['Needs a check', String(m.needsCheck)],
+    // §7.3: uncertain and Parent check cards a grown-up has not marked yet. The box above counts every one, as the prototype does.
+    ['Needs a check, not marked yet', String(m.needsCheck)],
     ['Pronunciation', 'Not available in this version'],
     ['Parent observations', `Parent: ${m.parent.of ? `${m.parent.own} of ${m.parent.of} On my own` : 'Not assessed'} · Self: ${m.self.of ? `${m.self.own} of ${m.self.of} On my own` : 'Not assessed'}`],
     ['Tech reliability', `${m.tech.issues} audio issue${m.tech.issues === 1 ? '' : 's'} of ${m.tech.taps} tr${m.tech.taps === 1 ? 'y' : 'ies'}${m.tech.medianMs === null ? '' : ` · ${m.tech.medianMs} ms to check`}${m.tech.models.length ? ` · ${m.tech.models.join(', ')}` : ''}`],

@@ -75,6 +75,8 @@ describe('C04: a grown-up level never removes the AI result', () => {
     expect(after.measures.checkedByAi).toBe(before.measures.checkedByAi)
     expect(after.measures.parent).toEqual({ own: 1, of: 2 })
     expect(after.measures.needsCheck).toBe(0) // a grown-up saw the uncertain card
+    expect(Object.fromEntries(measureRows(after.measures))['Needs a check, not marked yet']).toBe('0')
+    expect(summaryOf(after.results).check).toBe(1) // the "Needs a check" box counts it, as the prototype's counts() does
     expect(before.measures.needsCheck).toBe(1)
   })
 

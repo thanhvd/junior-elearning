@@ -1,4 +1,5 @@
-// p6-inventory-compat D5 (A01, C01): with the Speaking Coach flag Off (src/speaking/policy.json), Home, Learn · Speaking,
+// p6-inventory-compat D5 (A01, C01): with the Speaking Coach flag Off (src/speaking/policy.json; since 1.1.0-rc.1 the flag is On,
+// so the dev server's `?coach=0` shows the flag-Off app, the one-commit rollback), Home, Learn · Speaking,
 // a speaking card, Garden Quest stage 7 and Parent Hub show the same headings and buttons as before Phase 6
 // (e2e/fixtures/p6-flag-off-screens.json), a spoken round and a quest stage leave no `:speak:` or `:coach` key, and
 // nothing asks for the microphone. CAPTURE=1 rewrites the fixture (only when a screen is meant to change).
@@ -32,11 +33,11 @@ test.beforeEach(async ({ page }) => {
     if (navigator.mediaDevices) Object.defineProperty(navigator.mediaDevices, 'getUserMedia', { value: deny, configurable: true })
     for (const k of ['getUserMedia', 'webkitGetUserMedia']) Object.defineProperty(navigator, k, { value: deny, configurable: true })
   })
-  await page.goto('/')
+  await page.goto('/?coach=0')
 })
 
 test('flag Off: the five screens are as before Phase 6, no speaking keys, no microphone', async ({ page }) => {
-  expect(policy.enabled).toBe(false)
+  expect(policy.enabled).toBe(true) // On in policy.json; ?coach=0 turns it off for this page
   const seen: Record<string, Awaited<ReturnType<typeof screen>>> = {}
   await newPlayer(page, 'Player A')
   seen.home = await screen(page)

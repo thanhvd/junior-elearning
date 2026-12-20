@@ -1,16 +1,18 @@
 // Coach card state machine (UI-D4, PHASE-6 §5.2) with FAKE devices: a fake microphone, a fake audio check and FAKE
-// recognition evidence (labelled 'FAKE'); the real rubrics, evaluator and policy run.
+// recognition evidence (labelled 'FAKE'); the real rubrics, evaluator and policy run, plus one test cohort (Base English ·
+// colour) so a colour card can be Verified here whatever the live calibration says (that is tested in evaluate.test.ts).
 import { describe, expect, it, vi } from 'vitest'
 import { lessons } from '../../content/practice.ts'
 import overlay from '../../content/speaking-rubrics.json'
 import type { AsrEvidence, PreparedAudio, SpeakingAttemptV1, VoiceContext } from '../contracts.ts'
 import { evaluate } from '../assessment/evaluate.ts'
 import { buildRubrics, type Overlay } from '../assessment/rubrics.ts'
-import { policy } from '../flag.ts'
+import { policy as live } from '../flag.ts'
 import type { Capture } from '../audio/capture.ts'
 import { CoachController, maxMsOf, skippedResult, summaryOf, type CardResult, type Deps } from './coachController.ts'
 import { toCard } from './games.ts'
 
+const policy = { ...live, cohorts: [...live.cohorts, { modelId: 'Xenova/whisper-base.en', family: 'colour' as const, device: 'desktop-wasm', level: 'pilot' as const, evidence: 'synthetic' as const, allow: ['verified' as const, 'partial' as const] }] }
 const rubrics = new Map(buildRubrics(lessons, overlay as unknown as Overlay).map((r) => [r.itemId, r]))
 
 /** A promise the test settles by hand. */
@@ -95,8 +97,8 @@ describe('Coach card state machine (§5.2)', () => {
     expect(t.deps.setReplay).toHaveBeenCalledTimes(1) // Hear myself: the latest recording, in memory only
     expect(t.committed).toHaveLength(1)
     const a = t.committed[0]
-    expect(a).toMatchObject({ schemaVersion: 1, profileId: 'player-a', roundId: 'round-1', itemId: 'P2C-01', stepId: 'main', sequence: 1, mode: 'local-ai', durationMs: 1800, rubricVersion: 'p6-r1', policyVersion: 'p6-policy-2', hintBeforeAttempt: false })
-    expect(a.model).toMatchObject({ id: 'Xenova/whisper-base.en', revision: 'FAKE', assessmentPolicyVersion: 'p6-policy-2' })
+    expect(a).toMatchObject({ schemaVersion: 1, profileId: 'player-a', roundId: 'round-1', itemId: 'P2C-01', stepId: 'main', sequence: 1, mode: 'local-ai', durationMs: 1800, rubricVersion: 'p6-r1', policyVersion: live.policyVersion, hintBeforeAttempt: false })
+    expect(a.model).toMatchObject({ id: 'Xenova/whisper-base.en', revision: 'FAKE', assessmentPolicyVersion: live.policyVersion })
     expect(a.safeTranscript).toBeUndefined()
     expect(JSON.stringify(a)).not.toMatch(/It.s red/i) // the words are never stored (only concept ids)
     expect(t.c.canNext).toBe(true)

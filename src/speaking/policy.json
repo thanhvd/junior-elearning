@@ -1,12 +1,10 @@
 {
-  "enabled": false,
-  "policyVersion": "p6-policy-2",
+  "enabled": true,
+  "policyVersion": "p6-policy-3",
   "rememberedPolicy": false,
   "cohorts": [
-    {"modelId": "Xenova/whisper-tiny.en", "family": "number", "device": "desktop-wasm", "level": "pilot", "evidence": "synthetic", "allow": ["verified", "partial"]},
     {"modelId": "Xenova/whisper-tiny.en", "family": "picture", "device": "desktop-wasm", "level": "pilot", "evidence": "synthetic", "allow": ["verified", "partial"]},
     {"modelId": "Xenova/whisper-tiny.en", "family": "language", "device": "desktop-wasm", "level": "pilot", "evidence": "synthetic", "allow": ["verified", "partial"]},
-    {"modelId": "Xenova/whisper-base.en", "family": "colour", "device": "desktop-wasm", "level": "pilot", "evidence": "synthetic", "allow": ["verified", "partial"]},
     {"modelId": "Xenova/whisper-base.en", "family": "number", "device": "desktop-wasm", "level": "pilot", "evidence": "synthetic", "allow": ["verified", "partial"]},
     {"modelId": "Xenova/whisper-base.en", "family": "picture", "device": "desktop-wasm", "level": "pilot", "evidence": "synthetic", "allow": ["verified", "partial"]},
     {"modelId": "Xenova/whisper-base.en", "family": "language", "device": "desktop-wasm", "level": "pilot", "evidence": "synthetic", "allow": ["verified", "partial"]}

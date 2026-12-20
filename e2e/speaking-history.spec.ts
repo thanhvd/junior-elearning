@@ -194,7 +194,7 @@ test('2.3, C07: the device refuses a try → "Not saved…" and "Save a backup f
 })
 
 test('C01: with the flag Off there is no Speaking report or Coach section, and nothing of the Coach is stored', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('/?coach=0') // the flag is On since 1.1.0-rc.1: ?coach=0 is the rollback app
   await newPlayer(page)
   await page.getByRole('button', { name: 'For parents' }).click()
   await solveGate(page)

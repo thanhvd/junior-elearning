@@ -36,7 +36,7 @@ function family(pid: string, base: Record<string, unknown>) {
 }
 
 test('practice-1 records restore, show, count and resume after the practice-2 bump', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('/?coach=0') // the Phase 3 progress lines of the flag-Off app (flag On adds "Answer checked by AI")
   const file = JSON.parse(readFileSync('e2e/fixtures/p6-baseline-backup.json', 'utf8'))
   const a = file.profiles[0]
   a.records = family(a.profile.profileId, a.records)

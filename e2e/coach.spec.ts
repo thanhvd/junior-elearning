@@ -99,7 +99,9 @@ test('B04: silence is an Audio issue: "Let’s speak again.", no Next, Try again
   await expect(button(page, 'Speak together')).toBeVisible()
 })
 
-test('C05: example before Verified marks help, after Verified keeps it; Try again; Save & exit; Continue opens card 3 at Ready', async ({ page }, info) => {
+// p6-policy-3 (p6-verification-pilot D7): no colour cohort, so a colour card is "Needs a check" in both browsers; "after Verified
+// keeps it" is coachController.test.ts › C05.
+test('C05: example before an answer marks help; Try again; Save & exit; Continue opens card 3 at Ready', async ({ page }) => {
   await openCoach(page)
   await page.locator('.game').filter({ hasText: 'Colours & Numbers' }).click()
   await expect(page.getByRole('img', { name: 'Colour swatch' })).toBeVisible()
@@ -111,7 +113,7 @@ test('C05: example before Verified marks help, after Verified keeps it; Try agai
   await expect(button(page, '🔊 Listen to the example')).toBeVisible()
   await button(page, 'Try again').click()
   await speak(page, 'It’s red.')
-  if (desktop(info.project.name)) await expect(status(page).locator('.tag')).toHaveText('★ Verified')
+  await expect(status(page).locator('.tag')).toHaveText('Needs a check')
   await button(page, 'Next →').click()
 
   // Card 2: Try again, then Verified, then the example: the result stays.
@@ -119,7 +121,7 @@ test('C05: example before Verified marks help, after Verified keeps it; Try agai
   await expect(status(page).locator('.tag')).toHaveText('Needs a check')
   await button(page, 'Try again').click()
   await speak(page, 'It’s blue.')
-  const tag = desktop(info.project.name) ? '★ Verified' : 'Needs a check'
+  const tag = 'Needs a check'
   await expect(status(page).locator('.tag')).toHaveText(tag)
   await button(page, 'Show an example').click()
   await expect(button(page, 'Hide example')).toBeVisible()
@@ -134,7 +136,7 @@ test('C05: example before Verified marks help, after Verified keeps it; Try agai
   const body = draft.value ?? draft.data ?? draft
   expect(body.position).toBe(2)
   expect(body.results['P2C-01'].hintBeforeAttempt).toBe(true)
-  expect(body.results['P2C-02'].hintBeforeAttempt).toBe(!desktop(info.project.name)) // never Verified on an iPad: the example was help
+  expect(body.results['P2C-02'].hintBeforeAttempt).toBe(true) // never Verified: the example was help
   expect(body.results['P2C-02'].attemptIds).toHaveLength(2)
 
   await button(page, 'Continue →').click()

@@ -44,3 +44,33 @@ Cùng spec: 20 thẻ (seam giả + một số thẻ model thật nếu có), sau
 
 - [Không đủ câu giọng bé có đồng ý] → ghi "pilot insufficient", chỉ giữ cohort họ câu đóng nếu số tổng hợp + quan sát pilot không có false accept; còn lại manual.
 - [Pilot làm bé mệt] → không ép, dừng sớm được; ghi số ngày thực tế.
+
+## Quyết định khi áp
+
+### D6. Chủ dự án duyệt bật flag ngày 2026-12-20 (rollout bước 1)
+
+Lúc đầu change này chỉ chuẩn bị (chờ 3.1/3.2, 2.2 và ký rubric). Ngày 2026-12-20 chủ dự án duyệt bật Coach trên live ngay (bước 1 của D5): `policy.json` `enabled: true`, `package.json` `1.1.0-rc.1`, `deploy/README.md` "Release Phase 6 — Speaking Coach" (ghi chú phát hành + Stop and roll back), `CLAUDE.md` Status/Privacy. Đồng ý theo hồ sơ vẫn Off cho mọi người chơi, nên không bé nào thấy nút AI hay hộp xin micro tới khi người lớn bật cho hồ sơ đó; các bước 2–5 (bật cho một hồ sơ, pilot, sửa lỗi, diễn tập rollback) vẫn thủ công và chờ 3.1/3.2, 2.2, ký rubric (`openspec/changes/archive/2026-12-20-p6-coverage-evaluation/review.md` §3). Giữ test hành vi flag Off (rollback một commit): `?coach=0` trên dev server (chỉ `import.meta.env.DEV`, bị bỏ khỏi build) cho `e2e/coach-flag.spec.ts` (Chromium + WebKit, cùng fixture màn hình như trước); `offline-prod` chạy bản deploy (giờ flag On) và khẳng định thêm không có lời gọi micro nào trước khi bấm. Không thêm `VITE_COACH=0`: release-check/deploy.sh vẫn từ chối mọi `VITE_COACH` và `VITE_COACH_FAKE`.
+
+### D7. Cohort sau benchmark held-out tổng hợp (task 2.3): `p6-policy-3`
+
+Chạy lại ở revision hiện tại trên Chromium WASM **và WebKit WASM** (cả hai là lớp `desktop-wasm` của cohort: Chrome và Safari trên máy dev; p6-coverage-evaluation chỉ đo Chromium): `BENCH_DIR=… node scripts/bench-speaking.mjs --only chromium-wasm --set heldout --evaluate`, rồi `--only webkit-wasm --set heldout`, rồi `--evaluate` đọc cả hai. Trên Chromium cả 7 cohort của `p6-policy-2` đạt. Trên WebKit hai cohort **không đạt** coverage ≥ 80 %: Base English · colour (decided 3/5 = 60 %) và Tiny English · number (decided 4/6 = 67 %); precision vẫn 100 % và 0 verified trên im lặng/ồn. Theo spec "Cohort tự chấm theo số đo" (họ không đạt MUST trả uncertain/manual, không hạ ngưỡng) hai cohort đó bị **bỏ**; `policyVersion` → `p6-policy-3`; 5 cohort còn lại (tiny picture, tiny language, base number, base picture, base language) đạt trên cả hai trình duyệt. Thẻ màu giờ luôn "Needs a check" (không còn cohort colour nào); số chỉ tự chấm với Base. Test: `evaluate.test.ts` › "the real policy.json (p6-policy-3…)", `coverage.test.ts` › calibration "every cohort of policy.json passes on the held-out set of its model" (giờ kiểm mọi trình duyệt có kết quả), `contracts.test.ts` › "feature flag". `coachController.test.ts` thêm một cohort thử (Base · colour) cục bộ để máy trạng thái vẫn có thẻ Verified, không phụ thuộc hiệu chỉnh sống. e2e có thẻ màu Verified trên desktop chuyển sang thẻ số/tranh hoặc "Needs a check".
+
+Bằng chứng tổng hợp **không bao giờ** nâng cohort lên `evidence: "family"` và không mở `retry` (D4 cần giọng thật = task 2.2 thủ công); `coverage.test.ts` › "pilot level, synthetic evidence, verified/partial only" giữ điều đó. Mẫu số nhỏ (≤ 7 câu mỗi họ): mọi số ở đây là **pilot insufficient** theo §11.1. Số đo đầy đủ: `benchmark.md`.
+
+Ghi chú độ trễ: Base English trên Chromium WASM 1 luồng (máy dev) có median ấm 2542 ms > mục tiêu 2 s (P95 2671 ms ≤ 5 s); Tiny English 1149 ms đạt. `devicePolicy` mặc định Tiny ở mọi lớp máy, Base chỉ khi phụ huynh chọn. WebKit tương tự (Base 2506 ms, Tiny 1118 ms). Độ trễ không phải ngưỡng cohort (D4) nên các cohort Base còn lại giữ nguyên; ghi "Fail (Base, median)" ở §2 và để chủ dự án quyết khi có số iPad (3.1).
+
+### D8. `--set heldout` chạy cả bộ quality; `--evaluate`
+
+Im lặng/ồn là một điều kiện của quyết định held-out (D4), nên `bench/speaking.ts` chạy thêm bộ `quality` khi `set=heldout`. `scripts/bench-speaking.mjs --evaluate` chạy `src/speaking/coverage.test.ts` (cùng `calibrate()` với rubric và policy thật, không viết lại) trên kết quả Chromium WASM và ghi bảng vào `--out`; `BENCH_DIR` chọn thư mục kết quả (Playwright xoá `test-results/`). Báo cáo có thêm dòng tổng held-out và độ trễ.
+
+### D9. release-check: coverage ghi ra tệp tạm
+
+`COVERAGE_REPORT=1` vốn ghi đè `coverage.md` đã archive của p6-coverage-evaluation. Thêm `COVERAGE_OUT`: release-check ghi báo cáo vào tệp tạm, kiểm dòng "320 items (inventory 320; baseline diff: none), 15/15 PC, 207/207 PW", rồi xoá. `policy.json` kiểm hai lớp: `parsePolicy` trong `contracts.test.ts` (chạy cùng bước) và một kiểm nhanh bằng node (model trong lock, device có trong `devicePolicy`, `allow` hợp lệ). `deploy.sh --check` vốn đã có dòng model (type, size, immutable, noindex), CSP worker và `Permissions-Policy`, nên `-- --live` chỉ cần chạy nó (không lặp).
+
+### D10. "Needs a check": ô của prototype và chỉ số §7.3
+
+Ô "Needs a check" ở đầu Speaking report giữ đúng `counts()` của prototype (mọi thẻ uncertain/Parent check, kể cả thẻ người lớn đã chấm). Chỉ số §7.3 trong "All speaking measures" bỏ thẻ đã chấm, nên hai số có thể khác nhau dưới cùng một tên. Đổi nhãn chỉ số thành "Needs a check, not marked yet" (bảng chỉ số không có trong prototype, nên không lệch thiết kế); test `speakingMetrics.test.ts` › C04 khẳng định ô vẫn đếm còn chỉ số thì không.
+
+### D11. `e2e/coach-release.spec.ts`
+
+Dùng lại `coach-helpers.ts` (FAKE seam, micro tổng hợp, `openCoach`, `speak`) và `voice.ts` (`havePack`, `tiny`); thêm một init script đếm track micro (bọc micro tổng hợp), `Worker` tạo/kết thúc, object URL tạo/thu hồi. Ca 1 (Chromium + WebKit): 20 thẻ qua 4 trò, tắt Coach ở Setup khi đang thu thẻ 12 (track dừng, 0 worker, 11 lần nói và 2 vòng còn nguyên), bật lại, tiếp thẻ 12 từ bản nháp; báo cáo; xuất tệp gia đình; kiểm mạng (cùng origin, chỉ GET, không body, không URL có profileId/tên/chữ đã nghe, không request nào trong lúc thu/nhận dạng), localStorage (không giá trị > 64 KB, không `data:audio`/`blob:`/base64/chữ đã nghe, không `speak-text:`), Cache Storage (chỉ `le-shell-*`, `le-content`, `le-model-*`, `le-speaking-*`); heap Chromium ghi vào annotation, ngưỡng 64 MiB. Ca 2 (Chromium, model thật Tiny English từ `public/models`, bỏ qua nếu thiếu gói): tải → 3 thẻ thật (đúng 1 worker cho warm-up và mọi lần nói) → đổi sang Base (chưa tải: worker kết thúc, thẻ thành Speak together) → về Tiny, Remove offline model giữa vòng (cache `le-model-*` hết, 0 worker, thẻ tiếp bằng Speak together, lần nói cũ còn) + kiểm mạng/bộ nhớ như ca 1.

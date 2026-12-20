@@ -53,15 +53,16 @@ describe('a backup from before Phase 6', () => {
 })
 
 describe('feature flag', () => {
-  it('is Off in policy.json; its cohorts are synthetic pilot cohorts on desktop WASM only (p6-coverage-evaluation 6.2)', () => {
-    expect(raw).toMatchObject({ enabled: false, policyVersion: 'p6-policy-2' })
+  it('is On in policy.json (1.1.0-rc.1); its cohorts are synthetic pilot cohorts on desktop WASM only (p6-coverage-evaluation 6.2)', () => {
+    expect(raw).toMatchObject({ enabled: true, policyVersion: 'p6-policy-3' })
     expect(raw.cohorts.length).toBeGreaterThan(0)
     expect(raw.cohorts.every((c) => c.level === 'pilot' && c.evidence === 'synthetic' && c.device === 'desktop-wasm')).toBe(true)
     expect(Object.keys(raw).sort()).toEqual(['cohorts', 'devicePolicy', 'enabled', 'policyVersion', 'rememberedPolicy'])
     expect(raw.rememberedPolicy).toBe(false) // "Answer remembered" waits for the owner (p6-history-parent-hub D4)
     expect(() => parsePolicy({ ...raw, rememberedPolicy: 'yes' })).toThrow('rememberedPolicy')
-    expect(policy.enabled).toBe(false)
-    expect(coachEnabled('')).toBe(false)
+    expect(policy.enabled).toBe(true)
+    expect(coachEnabled('')).toBe(true)
+    expect(coachEnabled('?coach=0')).toBe(false) // dev server: the flag-Off app (rollback) for e2e/coach-flag.spec.ts
   })
 
   it('has a device policy v1 for every device class, with pinned models that fit the class', () => {

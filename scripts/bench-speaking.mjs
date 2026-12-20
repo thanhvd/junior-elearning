@@ -2,14 +2,18 @@
 // for whisper-tiny.en and whisper-base.en. Its own Vite dev server on :5180 (never :5173 or :4173). Every request must stay
 // on that origin: one to huggingface.co, a CDN or anywhere else fails the run. Writes test-results/bench/<model>-<browser>-<backend>.json.
 // Needs `npm run models` and `scripts/make-voice-fixtures.sh` first. Synthetic voices: not a child-voice benchmark.
+// BENCH_DIR sets the output folder (Playwright clears test-results/). --evaluate then runs the Chromium WASM transcripts through
+// the real rubrics and policy (src/speaking/coverage.test.ts) and writes the table to --out (default BENCH_DIR/benchmark.md).
 //
-//   node scripts/bench-speaking.mjs [--model tiny|base] [--only chromium-wasm|chromium-webgpu|webkit-wasm] [--set all|dev|heldout|quality]
+//   node scripts/bench-speaking.mjs [--model tiny|base] [--only chromium-wasm|chromium-webgpu|webkit-wasm] [--set all|dev|heldout|quality] [--evaluate [--out file]]
+import { execFileSync } from 'node:child_process'
 import { mkdirSync, writeFileSync, existsSync } from 'node:fs'
 import { chromium, webkit } from '@playwright/test'
 import { createServer } from 'vite'
 
 const arg = (k) => (process.argv.includes(k) ? process.argv[process.argv.indexOf(k) + 1] : null)
 if (!existsSync('test-results/voice/u001.wav')) throw new Error('No fixtures: run scripts/make-voice-fixtures.sh')
+const OUT = process.env.BENCH_DIR ?? 'test-results/bench'
 const PORT = 5180
 const ORIGIN = `http://localhost:${PORT}`
 const runs = [
@@ -21,7 +25,7 @@ const models = arg('--model') ? [arg('--model')] : ['tiny', 'base']
 
 const server = await createServer({ server: { port: PORT, strictPort: true, host: 'localhost' }, logLevel: 'error' })
 await server.listen()
-mkdirSync('test-results/bench', { recursive: true })
+mkdirSync(OUT, { recursive: true })
 const summary = []
 let failed = false
 try {
@@ -44,7 +48,7 @@ try {
       }
       await browser.close()
       result.offOriginSeenByPlaywright = offOrigin
-      writeFileSync(`test-results/bench/${model}-${run.name}.json`, JSON.stringify(result, null, 1) + '\n')
+      writeFileSync(`${OUT}/${model}-${run.name}.json`, JSON.stringify(result, null, 1) + '\n')
       if (offOrigin.length) failed = true
       summary.push(result.error
         ? { model, run: run.name, error: result.error.slice(0, 120), offOrigin: offOrigin.length }
@@ -57,6 +61,11 @@ try {
 }
 console.table(summary)
 if (failed) {
-  console.error('bench-speaking: a request left the origin (see offOriginSeenByPlaywright in test-results/bench/)')
+  console.error(`bench-speaking: a request left the origin (see offOriginSeenByPlaywright in ${OUT}/)`)
   process.exit(1)
 }
+if (process.argv.includes('--evaluate'))
+  execFileSync('npx', ['vitest', 'run', 'src/speaking/coverage.test.ts'], {
+    stdio: 'inherit',
+    env: { ...process.env, BENCH_DIR: OUT, COVERAGE_REPORT: '1', COVERAGE_OUT: arg('--out') ?? `${OUT}/benchmark.md` },
+  })

@@ -66,6 +66,26 @@ step "Speaking Coach flag (p6-inventory-compat D4)"
 [ -z "$(grep -rl '__coachFakeAsr' dist)" ] || fail "dist/ has the FAKE speech recognition test seam"
 pass "no VITE_COACH, no VITE_COACH_FAKE, no dev-only coach switch or FAKE recognition seam in dist/"
 
+step "Speaking Coach release (p6-verification-pilot 1.2)"
+report="$(mktemp)"
+COVERAGE_REPORT=1 COVERAGE_OUT="$report" BENCH_DIR=/nonexistent npx vitest run src/speaking/coverage.test.ts src/speaking/contracts.test.ts >/dev/null || fail "Speaking coverage or policy.json checks (vitest src/speaking/coverage.test.ts contracts.test.ts)"
+grep -q '320 items (inventory 320; baseline diff: none), 15/15 PC, 207/207 PW' "$report" || fail "Speaking coverage is not 100 % (320/320 items, 15/15 PC, 207/207 PW)"
+rm -f "$report"
+pass "every Speaking item has a rubric: 320/320, 15/15 PC, 207/207 PW, baseline diff none"
+node -e '
+const p = JSON.parse(require("fs").readFileSync("src/speaking/policy.json", "utf8"))
+const lock = JSON.parse(require("fs").readFileSync("speaking-models.lock.json", "utf8")).models.map((m) => m.id)
+const bad = typeof p.enabled !== "boolean" || !p.policyVersion || !Array.isArray(p.cohorts) || p.cohorts.some((c) => !lock.includes(c.modelId) || !p.devicePolicy[c.device] || !c.allow.length || c.allow.some((a) => !["verified", "partial", "retry"].includes(a)))
+if (bad) { console.error("src/speaking/policy.json is not valid"); process.exit(1) }
+console.log(`PASS  policy.json ${p.policyVersion}: enabled ${p.enabled}, ${p.cohorts.length} cohorts on models of the lock (parsePolicy: contracts.test.ts)`)
+'
+fetched="$(node scripts/fetch-models.mjs | tail -1)"
+grep -q ' 0 fetched, 0 removed$' <<<"$fetched" || fail "public/models did not match speaking-models.lock.json: $fetched"
+pass "model pack matches the lock, nothing downloaded ($fetched)"
+[ -z "$(grep -rlE '__coachFakeAsr|initial_prompt' dist)" ] || fail "dist/ has the FAKE recognition seam or an initial_prompt"
+pass "no __coachFakeAsr and no initial_prompt anywhere in dist/"
+# --live: scripts/deploy.sh --check (below) also checks the model files (type, size, immutable, noindex), the Coach worker's CSP and Permissions-Policy.
+
 step "Phase 1–5 plans unchanged (SHA-256 in mapping.md of the archived p6-inventory-compat)"
 SUMS="${DOCS_SUMS:-$(ls -d openspec/changes/archive/*-p6-inventory-compat/mapping.md 2>/dev/null | tail -1 || true)}"
 if [ ! -d docs ]; then
@@ -96,4 +116,4 @@ if [ "${1:-}" = "--live" ]; then
   scripts/deploy.sh --check "${2:-https://junior-elearning.thanhvu.work}"
 fi
 
-printf '\nRelease check passed. Manual checks: openspec/changes/archive/2026-12-19-p5-release-gate/acceptance.md\n'
+printf '\nRelease check passed. Manual checks: openspec/changes/archive/2026-12-19-p5-release-gate/acceptance.md; Speaking Coach: acceptance.md of p6-verification-pilot\n'

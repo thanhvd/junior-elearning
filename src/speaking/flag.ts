@@ -1,6 +1,7 @@
 // Speaking Coach feature flag (p6-inventory-compat D4). App level, Off by default: `src/speaking/policy.json`.
 // Turning it off is one commit (auto-deploy). For tests while production stays Off: a build or dev server with
 // VITE_COACH=1, or `?coach=1` on the dev server only (import.meta.env.DEV is false in a build, so that branch is dropped).
+// On since 1.1.0-rc.1 (p6-verification-pilot D6); `?coach=0` on the dev server shows the flag-Off app for its tests.
 import raw from './policy.json'
 import type { AssessmentPolicy, RubricFamily } from './contracts.ts'
 
@@ -78,6 +79,8 @@ export function parsePolicy(x: unknown): CoachPolicy {
 export const policy = parsePolicy(raw)
 
 export function coachEnabled(search: string = typeof location === 'undefined' ? '' : location.search): boolean {
+  const q = import.meta.env.DEV ? new URLSearchParams(search).get('coach') : null
+  if (q === '0') return false // dev server only: the flag-Off app (the one-commit rollback) while policy.json is On
   if (policy.enabled || import.meta.env.VITE_COACH === '1') return true
-  return import.meta.env.DEV && new URLSearchParams(search).get('coach') === '1'
+  return q === '1'
 }

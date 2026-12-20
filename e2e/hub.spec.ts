@@ -77,7 +77,7 @@ async function finishStage(page: Page) {
 }
 
 test.beforeEach(async ({ page }) => {
-  await page.goto('/')
+  await page.goto('/?coach=0') // the Phase 5 Hub: the flag-Off app (since 1.1.0-rc.1 the flag is On; coach specs cover On)
 })
 
 test('3.1: the grown-up check — wrong, Escape, right; no player → only Backup, Settings and About; asked again after leaving', async ({ page }) => {

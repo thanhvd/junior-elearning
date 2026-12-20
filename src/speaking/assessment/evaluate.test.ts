@@ -272,18 +272,20 @@ describe('B15 and abstention: the policy guard, evidence, hallucinations', () =>
     for (const v of ['parent-required', 'technical-error', 'uncertain'] as const) expect(g({ policy: { ...open, cohorts: [] } }, { ...raw, verdict: v })).toMatchObject({ verdict: v })
   })
 
-  it('the real policy.json (6.2): a family without a cohort → uncertain; only calibrated model + family + desktop WASM verify', () => {
+  it('the real policy.json (p6-policy-3, p6-verification-pilot D7): a family without a cohort → uncertain; only calibrated model + family + desktop WASM verify', () => {
     const tiny = { ev: { modelId: 'Xenova/whisper-tiny.en' }, policy }
-    expect(run('P2N-03', 'three', tiny).verdict).toBe('verified') // number: cohort
+    const base = { ev: { modelId: 'Xenova/whisper-base.en' }, policy }
+    expect(run('P2N-03', 'three', base).verdict).toBe('verified') // number: Base only
+    expect(run('P2N-03', 'three', tiny).verdict).toBe('uncertain') // Tiny · number missed coverage on WebKit (held-out 4/6)
     expect(run('P6-01', 'She’s riding a horse.', tiny).verdict).toBe('verified') // picture: cohort
     expect(run('P4-06', 'No, he hasn’t.', tiny).verdict).toBe('verified') // language: cohort
     expect(run('PW01-03', 'cat', tiny)).toMatchObject({ verdict: 'uncertain', reasonCodes: ['MATCH', 'NO_COHORT'] }) // word: none
-    expect(run('P2C-01', 'red', tiny).verdict).toBe('uncertain') // colour: base only
-    expect(run('P2C-01', 'red', { ...tiny, ev: { modelId: 'Xenova/whisper-base.en' } }).verdict).toBe('verified')
+    expect(run('P2C-01', 'red', tiny).verdict).toBe('uncertain') // colour: none
+    expect(run('P2C-01', 'red', base)).toMatchObject({ verdict: 'uncertain', reasonCodes: ['MATCH', 'NO_COHORT'] }) // Base · colour missed coverage on WebKit (held-out 3/5)
     expect(run('P5D-01', 'One sheep in A and two sheep in B', tiny).verdict).toBe('uncertain') // compare: none
-    expect(run('P2N-03', 'three', { ...tiny, device: 'desktop-webgpu' }).verdict).toBe('uncertain') // not measured on WebGPU
-    expect(run('P2N-03', 'four', tiny).verdict).toBe('uncertain') // retry is not allowed before real voices
-    expect(policy.enabled).toBe(false)
+    expect(run('P2N-03', 'three', { ...base, device: 'desktop-webgpu' }).verdict).toBe('uncertain') // not measured on WebGPU
+    expect(run('P2N-03', 'four', base).verdict).toBe('uncertain') // retry is not allowed before real voices
+    expect(policy.enabled).toBe(true)
   })
 
   it('evidence: another card or try → technical error; nothing heard → technical; a broken transcript → uncertain', () => {

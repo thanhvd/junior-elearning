@@ -99,10 +99,13 @@ describe('coverage (§11.1: 100 % classified, 15/15 PC, 207/207 PW)', () => {
 // ---------- Calibration on synthetic held-out transcripts (6.1, D6) ----------
 
 interface Row { id: string; set: string; family?: string; condition: string; label: string; text: string; rawText: string; seconds: number }
-interface Bench { synthetic: boolean; model: string; backend: string; rows: Row[] }
+interface Bench { synthetic: boolean; model: string; backend: string; rows: Row[]; latency?: { warmMedianMs: number; warmP95Ms: number; n: number; warm3to8sMedianMs: number; warm3to8sP95Ms: number; n3to8s: number } }
 const BENCH = process.env.BENCH_DIR ?? 'test-results/bench'
 const utterances = JSON.parse(readFileSync('fixtures/voice/utterances.json', 'utf8')).utterances as { id: string; itemId?: string; label: string }[]
-const benches: Bench[] = existsSync(BENCH) ? readdirSync(BENCH).filter((f) => /-chromium-wasm\.json$/.test(f)).map((f) => JSON.parse(readFileSync(`${BENCH}/${f}`, 'utf8'))) : []
+// Chromium and WebKit WASM on a desktop: both are the desktop-wasm class of the cohorts.
+const benches: (Bench & { browser: string })[] = existsSync(BENCH)
+  ? readdirSync(BENCH).filter((f) => /-(chromium|webkit)-wasm\.json$/.test(f)).sort().map((f) => ({ ...JSON.parse(readFileSync(`${BENCH}/${f}`, 'utf8')), browser: f.includes('webkit') ? 'WebKit' : 'Chromium' }))
+  : []
 const itemOf = (id: string) => utterances.find((u) => u.id === id)?.itemId
 
 interface Stat { model: string; family: RubricFamily; set: string; n: number; correct: number; verified: number; verifiedRight: number; retryOnCorrect: number; decided: number; transcriptErrors: number; ruleErrors: number; pass: boolean }
@@ -156,19 +159,19 @@ describe.skipIf(!benches.length)('calibration on synthetic transcripts (dev mach
 
   it('every cohort of policy.json passes on the held-out set of its model (desktop WASM)', () => {
     for (const co of policy.cohorts) {
-      const c = calibrations.find((x) => x.bench.model === co.modelId)
-      if (!c) continue
-      expect(co.device).toBe(DEVICE)
-      expect(c.stats.find((s) => s.set === 'heldout' && s.family === co.family)?.pass, `${co.modelId} ${co.family}`).toBe(true)
+      for (const c of calibrations.filter((x) => x.bench.model === co.modelId)) {
+        expect(co.device).toBe(DEVICE)
+        expect(c.stats.find((s) => s.set === 'heldout' && s.family === co.family)?.pass, `${co.modelId} ${co.family} ${c.bench.browser}`).toBe(true)
+      }
     }
   })
 })
 
 describe('policy.json cohorts (6.2)', () => {
-  it('pilot level, synthetic evidence, verified/partial only (retry waits for real voices), models of the lock, enabled stays false', () => {
+  it('pilot level, synthetic evidence, verified/partial only (retry waits for real voices), models of the lock, flag On since 1.1.0-rc.1', () => {
     const lock = JSON.parse(readFileSync('speaking-models.lock.json', 'utf8')) as { models: { id: string }[] }
-    expect(policy.enabled).toBe(false)
-    expect(policy.policyVersion).toBe('p6-policy-2')
+    expect(policy.enabled).toBe(true) // 1.1.0-rc.1 (p6-verification-pilot D6); consent per player stays Off
+    expect(policy.policyVersion).toBe('p6-policy-3')
     for (const c of policy.cohorts) {
       expect(c).toMatchObject({ level: 'pilot', evidence: 'synthetic', allow: ['verified', 'partial'] })
       expect(lock.models.map((m) => m.id)).toContain(c.modelId)
@@ -202,11 +205,16 @@ if (process.env.COVERAGE_REPORT === '1')
     lines.push(`Few held-out utterances per family (≤ 7) and some families with no wrong-labelled one: by PHASE-6 §11.1 this is **pilot insufficient**, never a certificate. The cohorts below only open the family pilot (\`level: "pilot"\`, \`evidence: "synthetic"\`; the flag stays off); p6-verification-pilot replaces them with real-voice counts and decides \`retry\`.`, '')
     if (!calibrations.length) lines.push('No bench output found (run scripts/make-voice-fixtures.sh and node scripts/bench-speaking.mjs, or set BENCH_DIR).', '')
     for (const c of calibrations) {
-      lines.push(`### ${c.bench.model} · Chromium WASM (desktop-wasm) · SYNTHETIC`, '',
+      lines.push(`### ${c.bench.model} · ${c.bench.browser} WASM (desktop-wasm) · SYNTHETIC`, '',
         `Silence/noise: ${c.noiseVerified} verified over every auto rubric · adversarial (label incorrect): ${c.adversarialVerified} verified. Pass = held-out, clean, ≥ ${PASS.minCorrect} correct-labelled, precision ≥ 95 %, false rejection ≤ 5 %, coverage ≥ 80 %, 0 rule errors.`, '',
         '| Set | Family | Usable | Correct-labelled | Verified (right/all) | Retry on correct | Decided / usable | Transcript errors | Rule errors | Pass |',
         '|---|---|---:|---:|---:|---:|---:|---:|---:|---|')
       for (const s of c.stats) lines.push(`| ${s.set} | ${s.family} | ${s.n} | ${s.correct} | ${pct(s.verifiedRight, s.verified)} | ${pct(s.retryOnCorrect, s.correct)} | ${pct(s.decided, s.n)} | ${s.transcriptErrors} | ${s.ruleErrors} | ${s.set === 'heldout' ? (s.pass ? 'yes' : 'no') : '(dev)'} |`)
+      const h = c.stats.filter((s) => s.set === 'heldout')
+      const sum = (f: (s: Stat) => number) => h.reduce((a, s) => a + f(s), 0)
+      if (h.length) lines.push('', `Held-out, every family: verified right ${pct(sum((s) => s.verifiedRight), sum((s) => s.verified))} · retry on correct ${pct(sum((s) => s.retryOnCorrect), sum((s) => s.correct))} · decided ${pct(sum((s) => s.decided), sum((s) => s.n))} usable.`)
+      const l = c.bench.latency
+      if (l) lines.push('', `Warm latency: median ${l.warmMedianMs} ms, P95 ${l.warmP95Ms} ms (n = ${l.n}); 3–8 s audio: median ${l.warm3to8sMedianMs} ms, P95 ${l.warm3to8sP95Ms} ms (n = ${l.n3to8s}).`)
       lines.push('')
     }
     lines.push(`Cohorts in policy.json (${policy.policyVersion}): ${policy.cohorts.map((c) => `${c.modelId} · ${c.family} · ${c.device}`).join('; ') || 'none'}.`, '',
@@ -218,5 +226,5 @@ if (process.env.COVERAGE_REPORT === '1')
     // The change folder, or its archived copy once archived (the owner signs review.md there).
     const active = 'openspec/changes/p6-coverage-evaluation'
     const dir = existsSync(active) ? active : `openspec/changes/archive/${readdirSync('openspec/changes/archive').find((d) => d.endsWith('-p6-coverage-evaluation'))}`
-    writeFileSync(`${dir}/coverage.md`, lines.join('\n') + '\n')
+    writeFileSync(process.env.COVERAGE_OUT ?? `${dir}/coverage.md`, lines.join('\n') + '\n') // COVERAGE_OUT: release-check, bench --evaluate
   })
