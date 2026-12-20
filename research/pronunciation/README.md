@@ -48,9 +48,9 @@ npx vite --config research/pronunciation/vite.config.ts   # chỉ mở trang đ�
 node research/pronunciation/evaluate.mjs research/pronunciation/data/labels.csv --split held-out --latency-ms <trung bình trên iPad>
 ```
 
-### Đo trên iPad (thủ công, task 4.1)
+### Đo trên iPad (thủ công, task 4.1b)
 
-1. Trên Mac: `npx vite --config research/pronunciation/vite.config.ts --host` rồi xem địa chỉ LAN Vite in ra (cổng 4174).
+1. Trên Mac, chỉ khi đang ở Wi‑Fi nhà: `npx vite --config research/pronunciation/vite.config.ts --host` rồi xem địa chỉ LAN Vite in ra (cổng 4174). `--host` mở server cho cả mạng LAN: `vite.config.ts` chỉ cho phục vụ trang `browser/`, `node_modules`, model trong `work/models/`, clip `work/say/` và ORT; không phục vụ `docs/`, `data/` hay phần còn lại của repo (test `vite-config.test.mjs`). Trang không gửi gì ra ngoài (model chỉ đọc từ server này, `allowRemoteModels = false`).
 2. Trên iPad (cùng Wi‑Fi), mở `http://<địa-chỉ-Mac>:4174/?model=student`. Trang không dùng micro, chỉ chạy các clip trong `work/say/`.
 3. Ghi lại "loaded in … ms" và cột "Model time" (lấy trung bình), cùng model iPad và phiên bản iPadOS vào `report.md` §R4. Làm lại với `?model=lv60` (có thể hết bộ nhớ: ghi lại đúng như vậy).
 4. Tắt server (Ctrl+C).

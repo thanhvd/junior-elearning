@@ -66,3 +66,23 @@ Không có. Change này không đổi UI.
 - **QA8. Test U13 ở `e2e/coach.spec.ts`.** Thêm một test mở Setup qua nav của Coach: dòng Pronunciation đúng ba chữ, không có switch hay nút, không có chữ "Experimental"; một thẻ Repeat After Me không hiện phần trăm hay điểm phát âm. Test cũ của `e2e/setup.spec.ts` giữ nguyên.
 - **QA9. release-check 4.3** thêm vào bước "dist/ holds only what the app uses": không có đường dẫn `research`, không có chuỗi `research/pronunciation`, mọi chỗ "Pronunciation assessment" trong `dist/` (trừ `dist/models`, nơi từ điển Whisper có chữ này) đi với "Requires a validated acoustic model." và "Planned research", không có "switch", và không có "Experimental" viết hoa (Transformers.js có tùy chọn `experimental_…` viết thường).
 - **QA10. Clip `say` và nhãn mẫu.** Clip `say` nằm trong `work/say/` (gitignore) dù không phải giọng gia đình. `fixtures/labels.sample.csv` là nhãn giả, không có audio, ghi rõ "FIXTURE" ở dòng đầu, chỉ để tự kiểm `evaluate.mjs`.
+
+## Verify (2026-12-21)
+
+Agent verify kiểm độc lập, không tin báo cáo của apply.
+
+- **D1 cô lập: đạt.** `tsconfig*.json`, `vite.config.ts` của app, `scripts/build-offline.mjs` và `src/` không nhắc tới `research/` (chỉ có chữ "Planned research" của UI). `dist/` không có tệp nào của nghiên cứu; build id cục bộ = live = `6f78976ffd7a`; live `/research/` trả 404. Vitest chỉ lấy `src/**/*.test.ts`, Playwright chỉ `e2e/`, nên test `.mjs` của nghiên cứu không lọt vào `npm test`. Bước 4.3 của release-check được thử trên bản sao `dist/` trong scratchpad (không đụng `dist/` thật): sạch → PASS; thêm `dist/research/x.js`, thêm chuỗi `research/pronunciation`, thêm "Experimental" vào một JS, đổi "Planned research" → mỗi trường hợp đều FAIL.
+- **Không commit gì riêng tư hay nặng: đạt.** `git ls-files research` = 17 tệp văn bản, ≈ 99 KB (lớn nhất `lexicon.json` 18 KB). Không audio, trọng số, corpus hay giọng gia đình. `.gitignore` có `research/pronunciation/data/` và `work/`. `fixtures/labels.sample.csv` có dòng đầu "FIXTURE: synthetic rows…", không audio, không người nói thật.
+- **Licence và nguồn: đạt.** Mọi tệp trong `work/dl` và `work/models` khớp SHA-256 của `sources.lock.json` (SpeechOcean762 520 MB: khớp kích thước). Card của hai model phoneme ghi `license: apache-2.0`, student có thêm tệp `LICENSE`; CMUdict `LICENSE` là BSD-2. Hai model không có licence rõ đã bị loại. Ghi chú: D2 viết recipe `egs/speechocean762/s5`, đường dẫn thật trong Kaldi là `egs/gop_speechocean762/s5` (licences.md, README, report dùng đúng).
+- **Quy tắc từ: đạt.** `select-words.mjs` chạy hai lần cho kết quả giống hệt (46 từ: P5B 9, P5M 8, PW 30); cả 46 từ là giá trị chuỗi trong bank. Ghi chú: bank thật là `src/content/practice/speaking.json` (D3 và task 2.1 viết `src/content/speaking.json`; script và report dùng đúng).
+- **Report trung thực: đạt.** R3 và iPad ghi Not run, mọi âm Pilot insufficient, danh sách âm đã kiểm chứng rỗng, khuyến nghị giữ MVP. Không có câu nào nói phát âm đã được kiểm chứng. Forced alignment ghi rõ chỉ chứng minh pipeline chạy. Ngưỡng D6 trong `evaluate.mjs` (5 %, 90 %, 30/15, 5 điểm, 3 000 ms) khớp D6. Số PCC 0,27 (gop) / 0,40 (feat) của bản 600/300 khớp log `work/run-gop-600.log`. Chạy lại `bench-r4.mjs student`: 92/92 clip, trung bình 422 ms, +791 MiB, gần số trong report (441 ms, +764 MiB).
+- **Hành vi app (D7): đạt.** Dòng Setup đúng "Pronunciation assessment · Requires a validated acoustic model. · Planned research", không switch. Không có "Experimental" trong `src/` hay JS đã build; không có điểm phát âm (chỉ câu "Pronunciation scores are unavailable in the MVP…"). `expect(` = 3 559 (3 548 trước apply).
+
+### Lỗi đã sửa
+
+- **V1. Server prototype R4 phục vụ cả repo ra LAN.** README bảo chạy `vite --config research/pronunciation/vite.config.ts --host` để đo trên iPad. Vite mặc định cho `/@fs/` đọc mọi tệp dưới gốc workspace (thư mục có `package.json`, tức cả repo): đã thử trên :4174, `/@fs/…/docs/PLAN.md`, `src/content/…` và `research/pronunciation/work/…` đều trả 200. Với `--host`, máy khác trong Wi‑Fi đọc được `docs/` (đáp án, tài liệu gốc) và `data/` (giọng bé khi làm R3). Sửa: `server.fs.allow` chỉ gồm `browser/` và `node_modules`. Test mới `research/pronunciation/vite-config.test.mjs` (fail trước khi sửa, pass sau). `bench-r4.mjs student` vẫn chạy đủ 92/92. README mục "Đo trên iPad" thêm: chỉ dùng ở Wi‑Fi nhà, những gì được phục vụ, trang không gửi gì ra ngoài.
+
+### Quyết định
+
+- Task thủ công 3.1, 3.2, 4.1b, 5.3 để trống, ghi "manual — owner".
+- Không sửa đường dẫn bank và recipe trong D2/D3/task 2.1: chỉ là chữ trong kế hoạch, code dùng đúng; ghi ở đây.

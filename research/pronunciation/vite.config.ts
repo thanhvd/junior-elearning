@@ -34,5 +34,7 @@ export default defineConfig({
   root: join(here, 'browser'),
   publicDir: false,
   plugins: [raw],
-  server: { port: 4174, strictPort: true },
+  // `--host` puts this server on the LAN (README, iPad): /@fs/ may serve only the page and node_modules, never the
+  // rest of the repo (docs/ answer keys, research data/ recordings, work/).
+  server: { port: 4174, strictPort: true, fs: { strict: true, allow: [join(here, 'browser'), join(here, '../../node_modules')] } },
 })
