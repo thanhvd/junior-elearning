@@ -116,4 +116,4 @@ if [ "${1:-}" = "--live" ]; then
   scripts/deploy.sh --check "${2:-https://junior-elearning.thanhvu.work}"
 fi
 
-printf '\nRelease check passed. Manual checks: openspec/changes/archive/2026-12-19-p5-release-gate/acceptance.md; Speaking Coach: acceptance.md of p6-verification-pilot\n'
+printf '\nRelease check passed. Manual checks: openspec/changes/archive/2026-12-19-p5-release-gate/acceptance.md; Speaking Coach: openspec/changes/archive/2026-12-20-p6-verification-pilot/acceptance.md\n'
