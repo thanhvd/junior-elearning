@@ -24,7 +24,7 @@ export interface AttemptRecord {
   startedAt: number
   submittedAt: number
   /** Since Phase 2. Older records have none: show them as no timer, finished. */
-  mode?: 'timed' | 'untimed' | 'practice' | 'quest'
+  mode?: 'timed' | 'untimed' | 'practice' | 'quest' | 'speaking'
   deadlineAt?: number
   reason?: SubmitReason
   /** A full-track recording failed at least once in this round. */
@@ -197,7 +197,8 @@ export function listAttempts(store: Store, profileId: string): { record: Attempt
   return store
     .keys(`${profileId}:attempt:`)
     .map((k) => store.read<AttemptRecord>(k))
-    .filter((r): r is AttemptRecord => r?.profileId === profileId && typeof r.submittedAt === 'number' && Array.isArray(r.groups))
+    // A Speaking Coach round (mode 'speaking', p6-coach-ui-games UI-D5) is not a Phase 1–5 round: its own report reads it.
+    .filter((r): r is AttemptRecord => r?.profileId === profileId && typeof r.submittedAt === 'number' && Array.isArray(r.groups) && r.mode !== 'speaking')
     .sort((a, b) => a.submittedAt - b.submittedAt)
     .map((record, i, all) => ({ record, round: all.slice(0, i + 1).filter((x) => x.testId === record.testId).length }))
     .reverse()

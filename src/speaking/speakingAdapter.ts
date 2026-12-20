@@ -1,7 +1,10 @@
-// Speaking storage adapter, placeholder (p6-inventory-compat): commits into memory with the contract the real adapter
-// keeps when it writes through src/storage.ts (p6-coach-ui-games / p6-history-parent-hub): one write per attemptId,
-// never overwritten, refused when the caller's revision is stale.
+// Speaking storage. memoryAdapter (p6-inventory-compat): the contract in memory, for tests. storeAdapter (p6-coach-ui-games
+// UI-D5): the same rules through src/storage.ts — one write per attemptId, never overwritten; hardening (two tabs, rewards,
+// restore) is p6-history-parent-hub's.
+import type { Store, WriteResult } from '../storage.ts'
 import type { CommitResult, SpeakingAttemptV1 } from './contracts.ts'
+import type { CardResult } from './game/coachController.ts'
+import type { RoundSource } from './game/games.ts'
 
 export function memoryAdapter() {
   const attempts = new Map<string, SpeakingAttemptV1>()
@@ -17,3 +20,99 @@ export function memoryAdapter() {
     },
   }
 }
+
+// ---------- The app's adapter (p6-coach-ui-games UI-D5): writes through src/storage.ts ----------
+
+/** A stored try: the §7.1 attempt plus the policy version it was judged under (rubricVersion is in the attempt). */
+export type StoredAttempt = SpeakingAttemptV1 & { policyVersion: string }
+export const speakKey = (profileId: string, attemptId: string) => `${profileId}:speak:${attemptId}`
+export const speakDraftKey = (profileId: string, roundId: string) => `${profileId}:draft:speak-${roundId}`
+const roundKey = (profileId: string, roundId: string) => `${profileId}:attempt:${roundId}`
+
+/**
+ * An unfinished Coach round at `…:draft:speak-{roundId}`, saved after every confirmed action (Next, Skip, Save & exit).
+ * `attemptId`, `testId`, `status` and an empty `answers` give it the shape a schemaVersion 1 backup checks for a draft.
+ */
+export interface SpeakDraft {
+  attemptId: string
+  testId: string
+  status: 'in-progress' | 'submitted'
+  answers: Record<string, never>
+  profileId: string
+  roundId: string
+  source: RoundSource
+  title: string
+  cards: { id: string; title: string }[]
+  /** The card being worked on: reopening goes to its Ready (no audio comes back, §7.2.6). */
+  position: number
+  results: Record<string, CardResult>
+  contentVersion: string
+  startedAt: number
+  updatedAt: number
+}
+
+/**
+ * A finished round at `…:attempt:{roundId}`, written once (UI-D5). `mode: 'speaking'` keeps it out of the Phase 1–5 lists
+ * (listAttempts); `answers`, an empty `score` and `groups` give it the shape a schemaVersion 1 backup checks. AI results
+ * never change On my own / With help: each card is `not-assessed` with the AI's verdict beside it.
+ */
+export interface SpeakRound {
+  attemptId: string
+  profileId: string
+  testId: string
+  title: string
+  mode: 'speaking'
+  contentVersion: string
+  rubricVersion: string
+  policyVersion: string
+  source: RoundSource
+  startedAt: number
+  submittedAt: number
+  answers: Record<string, never>
+  score: { correct: 0; total: 0; wrong: 0; blank: 0 }
+  groups: []
+  cards: { id: string; title: string; outcome: 'not-assessed'; ai: Pick<CardResult, 'verdict' | 'scope' | 'attemptIds'>; mode: CardResult['mode']; hintBeforeAttempt: boolean; skipped: boolean }[]
+}
+
+export function storeAdapter(store: Store) {
+  return {
+    /** One write per attemptId, never over a saved one. 'failed' keeps it in this page (the store's can't-save notice). */
+    commitAttempt(attempt: StoredAttempt): CommitResult {
+      const key = speakKey(attempt.profileId, attempt.attemptId)
+      if (store.read(key)) return { ok: false, error: 'duplicate' }
+      const r = store.write(key, attempt)
+      return r === 'ok' ? { ok: true, revision: '1' } : { ok: false, error: r === 'stale' ? 'stale' : 'failed' }
+    },
+    /** Item id → its latest verdict (technical problems left out): what the next round is chosen from. */
+    history(profileId: string): Map<string, SpeakingAttemptV1['assessment']['verdict']> {
+      const list = store.keys(`${profileId}:speak:`).map((k) => store.read<StoredAttempt>(k))
+        .filter((a): a is StoredAttempt => a?.profileId === profileId && typeof a.itemId === 'string' && typeof a.completedAt === 'string' && a.assessment?.verdict !== 'technical-error')
+        .sort((a, b) => a.completedAt.localeCompare(b.completedAt))
+      return new Map(list.map((a) => [a.itemId, a.assessment.verdict]))
+    },
+    /** This player's open rounds, the latest first. */
+    drafts(profileId: string): SpeakDraft[] {
+      return store.keys(`${profileId}:draft:speak-`).map((k) => store.read<SpeakDraft>(k))
+        .filter((d): d is SpeakDraft => d?.profileId === profileId && d.status === 'in-progress' && Array.isArray(d.cards) && typeof d.position === 'number' && !store.read(roundKey(profileId, d.roundId)))
+        .sort((a, b) => b.updatedAt - a.updatedAt)
+    },
+    saveDraft: (d: SpeakDraft): WriteResult => store.write(speakDraftKey(d.profileId, d.roundId), d),
+    /** The round record first, then the draft marked submitted. Never over a saved record. */
+    finishRound(d: SpeakDraft, rubricVersion: string, policyVersion: string, now: number): WriteResult {
+      const key = roundKey(d.profileId, d.roundId)
+      if (store.read(key)) return 'stale'
+      const record: SpeakRound = {
+        attemptId: d.roundId, profileId: d.profileId, testId: d.testId, title: d.title, mode: 'speaking', contentVersion: d.contentVersion, rubricVersion, policyVersion,
+        source: d.source, startedAt: d.startedAt, submittedAt: now, answers: {}, score: { correct: 0, total: 0, wrong: 0, blank: 0 }, groups: [],
+        cards: d.cards.map((c) => {
+          const r = d.results[c.id]
+          return { id: c.id, title: c.title, outcome: 'not-assessed', ai: { verdict: r?.verdict ?? 'skipped', scope: r?.scope ?? 'none', attemptIds: r?.attemptIds ?? [] }, mode: r?.mode ?? 'local-ai', hintBeforeAttempt: !!r?.hintBeforeAttempt, skipped: !r || r.skipped }
+        }),
+      }
+      const w = store.write(key, record)
+      if (w === 'ok') store.write(speakDraftKey(d.profileId, d.roundId), { ...d, status: 'submitted', updatedAt: now })
+      return w
+    },
+  }
+}
+export type SpeakingStore = ReturnType<typeof storeAdapter>

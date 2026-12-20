@@ -126,8 +126,9 @@ export function ZoomPicture({ src, alt }: { src: string; alt: string }) {
 }
 
 /** The fixed picture behind every screen: "scene" for play screens, "home" for Home and Parent Hub. Decorative only. */
-export const Backdrop = ({ variant }: { variant: 'scene' | 'home' }) => (
-  <div className={`backdrop ${variant}`} aria-hidden="true" dangerouslySetInnerHTML={{ __html: variant === 'home' ? homeSkySvg : sceneSvg }} />
+/** 'p6': the plain sky gradient of docs/PHASE-6.html behind the Speaking Coach (inventory G06), no art. */
+export const Backdrop = ({ variant }: { variant: 'scene' | 'home' | 'p6' }) => (
+  <div className={`backdrop ${variant}`} aria-hidden="true" dangerouslySetInnerHTML={{ __html: variant === 'p6' ? '' : variant === 'home' ? homeSkySvg : sceneSvg }} />
 )
 
 /** A short hint in a bubble at the bottom of the screen, read out politely, gone after 3.2 s. `at` tells a repeat of the same words apart. */

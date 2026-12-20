@@ -115,8 +115,8 @@ const pickVoice = (list: SpeechSynthesisVoice[]) => {
   return en.find((v) => /^en[-_]GB/i.test(v.lang)) ?? en[0]
 }
 
-/** Reads a card's text aloud. Call from a tap handler (iOS). Never pass the player's name. */
-export function speak(text: string) {
+/** Reads a card's text aloud. Call from a tap handler (iOS). Never pass the player's name. `rate`: .86 on Coach cards (inventory B06). */
+export function speak(text: string, rate = 0.85) {
   if (micOn) return
   stopAudio()
   const id = turn
@@ -130,7 +130,7 @@ export function speak(text: string) {
     const u = new SpeechSynthesisUtterance(spoken(text))
     u.voice = voice
     u.lang = voice.lang
-    u.rate = 0.85
+    u.rate = rate
     u.onend = () => id === turn && set('idle')
     u.onerror = () => {
       if (id !== turn) return
