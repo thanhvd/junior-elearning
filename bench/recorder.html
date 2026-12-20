@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Recorder bench (dev only)</title>
+    <style>
+      body { font: 15px/1.4 system-ui, sans-serif; margin: 16px; }
+      button { font-size: 16px; min-height: 48px; padding: 0 14px; margin: 0 6px 6px 0; }
+      meter { width: 240px; height: 24px; }
+      pre { white-space: pre-wrap; font-size: 13px; }
+    </style>
+  </head>
+  <body>
+    <h1>Recorder bench</h1>
+    <p>Dev tool (p6-audio-recorder). The microphone opens only when you tap. Nothing is saved or sent: the recording stays in this tab until Cancel or the next try.</p>
+    <button id="speak">Tap to speak</button>
+    <button id="done" disabled>Done speaking</button>
+    <button id="cancel">Cancel</button>
+    <button id="hear" disabled>Hear myself</button>
+    <p><label>Level <meter id="level" min="0" max="1" value="0"></meter></label> <span id="clock">0.0 s</span></p>
+    <p id="status" role="status">Ready.</p>
+    <pre id="out"></pre>
+    <script type="module" src="./recorder.ts"></script>
+  </body>
+</html>

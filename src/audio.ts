@@ -91,6 +91,15 @@ export function stopAudio() {
   if (state !== 'idle') set('idle')
 }
 
+const otherPlayers = new Set<() => void>()
+/** Another player (Hear myself, p6-audio-recorder) asks to be stopped by stopAllPlayback. */
+export const onStopAll = (stop: () => void) => void otherPlayers.add(stop)
+/** Before the microphone opens: the MP3, read-aloud and Hear myself all go quiet (speech-prompts "Không đọc khi đang thu"). */
+export function stopAllPlayback() {
+  stopAudio()
+  otherPlayers.forEach((stop) => stop())
+}
+
 /** Text as spoken: "A. / B." is two sentences, a blank is a pause, bullets are commas. */
 export const spoken = (text: string) =>
   text.replace(/\.?\s+\/\s+/g, '. Or, ').replace(/\s*_{2,}\s*/g, ' … ').replace(/\s*[•·]\s*/g, ', ')

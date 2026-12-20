@@ -85,11 +85,16 @@ export type RubricCriteria = never
 export interface CaptureHandle {
   stop(): Promise<Blob>
   cancel(): void
+  /** Live microphone level 0–1 for the Listening wave (inventory P22). Never a score. */
+  level(): number
 }
 
 export type PreparedAudio =
   | { ok: true; pcm: Float32Array; durationMs: number; qualityFlags: string[] }
-  | { ok: false; error: 'decode-failed' | 'too-short' | 'too-long' | 'silent' | 'clipped'; durationMs: number; qualityFlags: string[] }
+  | { ok: false; error: PrepareError; durationMs: number; qualityFlags: string[] }
+
+/** Why a recording never reaches speech recognition (p6-audio-recorder D3, D4). A technical result, never a wrong answer. */
+export type PrepareError = 'empty' | 'too-large' | 'decode-failed' | 'not-finite' | 'too-short' | 'too-long' | 'silent'
 
 /** Enable table per model, rubric kind and device class (§6, §11.1). Filled after calibration. */
 export interface AssessmentPolicy {

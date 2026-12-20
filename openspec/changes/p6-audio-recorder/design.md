@@ -45,3 +45,41 @@ Mỗi `startCapture` nhận `VoiceContext` (có `epoch`) và tạo một token. 
 
 - [`echoCancellation`/`noiseSuppression` làm mất âm đầu] → đo trong benchmark (`p6-verification-pilot`), có thể tắt trong policy.
 - [Safari trả MIME rỗng ở `isTypeSupported`] → để trình duyệt chọn mặc định, đọc `recorder.mimeType` thực tế.
+
+## Quyết định khi áp
+
+Áp ngày 20/12/2026 trên `main` sau `1bd2e6f`.
+
+### Ngưỡng chất lượng (`src/speaking/audio/quality.ts`) — seed, đo trên fixture tổng hợp
+
+Đo bằng `quality()` trên 94 WAV của `scripts/make-voice-fixtures.sh` (giọng `say` người lớn; downmix + resample 16 kHz như `prepareAudio`). Khung 20 ms; "sàn" = phân vị 10 % mức khung; khung **có tiếng** khi ≥ max(−60 dBFS, sàn + 10 dB); `rmsDb` = RMS của các khung có tiếng (cả bản thu nếu không có).
+
+| Ngưỡng | Giá trị | Bằng chứng |
+|---|---|---|
+| `silent` (chặn) | RMS cả bản thu < −60 dBFS hoặc toàn 0 | `q-silence-05`, `q-silence-3`: −∞ → `silent`. Cả hai model viết "you" cho chúng (benchmark p6-model-spike) → không bao giờ tới ASR |
+| `short` (chặn) | < 200 ms có tiếng | 85 câu sạch: có tiếng min **300** ms (u062 "eight"), p10 460, median 740. `q-quiet-1` ("red" −30 dB, Whisper nhận đúng): 280 ms. `q-noise` (ồn trắng 0.3): **0** ms (sàn + 10 dB không khung nào đạt) → `short` → không tới ASR (model viết "You"). Ngưỡng 300 ms của D4 sẽ chặn nhầm `q-quiet-1` và sát u062 → hạ còn 200 ms. Độ dài cả bản thu < 300 ms vẫn là `too-short` (A05, `prepare.ts` `MIN_MS`) |
+| `quiet` (cờ) | `rmsDb` < −45 dBFS | câu sạch −24.2…−15.9 dBFS; `q-quiet-1` −47.3, `q-quiet-2` −48.6 → `quiet`, vẫn tới ASR (Whisper nhận đúng cả hai) |
+| `clipped` (cờ) | ≥ 3 % khung có \|x\| ≥ 0.99 | câu sạch 0 %; `q-clipped-1` 31.7 %, `q-clipped-2` 45.7 % ("three" → "B"). Trong e2e Chromium, tone biên độ 0.5 bị AGC của Chrome nâng ~6 dB → 8.8 % khung cắt → `clipped` (cờ bắt đúng) |
+| khung có tiếng | ≥ −60 dBFS và ≥ sàn + 10 dB | −50 dBFS làm `q-quiet-1` chỉ còn 260 ms và u062 280 ms; −60 giữ chúng, ồn trắng vẫn 0 ms (không có khoảng cách với sàn). Tone đều không ngắt quãng cũng = `short` (WebKit e2e: oscillator liên tục → `short`) — đúng ý: âm đều không phải giọng |
+
+`stereo44`/`stereo48`: không cờ (−23.4 / −22.5 dBFS). Mọi ngưỡng là seed: `p6-verification-pilot` đo lại trên giọng trẻ và thiết bị thật; `quiet`/`clipped` chỉ đi kèm evidence, chặn hay không do policy sau benchmark.
+
+### Lỗi và hợp đồng
+
+- `PreparedAudio` (`contracts.ts`) lỗi = `PrepareError`: `empty`, `too-large`, `decode-failed`, `not-finite`, `too-short`, `too-long`, `silent` (bỏ `clipped` vì chỉ là cờ). `CaptureHandle` thêm `level()`.
+- `startCapture` trả `Capture` (= `CaptureHandle` + `mimeType`, `settings` của track, `ended`, `elapsedMs()`), lỗi `CaptureError.code`: `denied` (NotAllowed/Security), `no-microphone` (NotFound/Overconstrained), `unsupported` (không có API, NotSupportedError), `cancelled`, `too-large`, `failed`. `ended` settle khi Done hoặc chạm hạn (hạn = Done, D2) → UI chờ `ended` để sang Processing; `stop()` idempotent trả cùng promise.
+- Hủy khi quyền đang chờ: handle chưa có nên UI gọi `cancelAll()` (cũng dùng cho đổi người/đổi thẻ/tắt Coach, B02). `startCapture` luôn `cancelAll()` trước (một phiên micro), epoch cũ hơn epoch lớn nhất đã thấy → `cancelled` không gọi `getUserMedia`.
+- `AudioContext` của mức âm tạo **đồng bộ trong lần chạm** (trước `await getUserMedia`): iOS để AudioContext tạo sau đó ở trạng thái suspended → mức âm luôn 0. Đóng ở mọi đường ra. Kiểm trên iPad ở task 5.2.
+- `prepareAudio`: decode bằng `OfflineAudioContext(1, 1, 16000).decodeAudioData` (đã resample về 16 kHz, như `bench/speaking.ts` `load()` đã kiểm trên Chromium + WebKit) rồi trung bình các kênh trong JS — không cần lượt render thứ hai. Vượt hạn ≤ 1 s (recorder dừng bằng hẹn giờ) → cắt về `maxMs`; hơn → `too-long`; trần 320 000 mẫu.
+- `stopAllPlayback()` (`src/audio.ts`) = `stopAudio()` (MP3 + `speechSynthesis.cancel()`) + các player đăng ký qua `onStopAll` (Hear myself). "MUST NOT bắt đầu đọc trong lúc đang thu": lớp âm thanh không chặn `speak()` (sẽ làm bundle app lớn thêm và đổi đường đọc của Phase 3–5); màn Listening của `p6-coach-ui-games` không có nút đọc nào — ghi vào change đó. `pagehide`/ẩn trang → `cancelAll()` + `stopAllPlayback()` (G18).
+- Bundle app không đổi: `dist/assets/index-Do6T6DpX.js` 533 719 byte trước và sau (cùng hash; chưa màn nào import `src/speaking/audio/`). `bench/recorder.html` chỉ chạy trên Vite dev.
+
+### Kiểm thử
+
+- Vitest (node, lớp giả tối thiểu): 5 tệp, 33 ca. A01 có thêm kiểm tĩnh: trong `src/` (trừ `*.test.ts`) chỉ `capture.ts` chứa `getUserMedia`.
+- e2e `mic.spec.ts`: WAV tạo bằng `wav.ts` vào thư mục tạm của hệ điều hành mỗi lần chạy (Playwright xoá `test-results/`, và repo sạch không có fixture `say`) — tín hiệu giống giọng (tone 220 Hz biên độ 0.2, 3 âm tiết/giây sau 0.5 s lặng) thay cho `p2c-01-its-red-daniel.wav` (lớp này chưa nhận dạng, chỉ cần độ dài/mức/cờ). Từ chối quyền: Chromium headless không có hộp hỏi (`--deny-permission-prompts` + `grantPermissions([])` trả `NotSupportedError`) → dùng `--use-fake-ui-for-media-stream=deny` → `NotAllowedError` → `denied`.
+- WebKit 27.2 của Playwright hỗ trợ ghi `audio/webm;codecs=opus` nên thứ tự MIME chọn WebM; ca `audio/mp4` (iPadOS < 18.4) chạy bằng cách che `isTypeSupported` — cả hai decode/resample đúng.
+
+### Thủ công (task 5.2) — chưa chạy
+
+Chưa có kết quả Chrome/iPad thật. Cách chạy: Chrome máy dev mở `http://localhost:5173/bench/recorder.html` (localhost là secure context). iPad cần HTTPS tới dev server: Vite 8 không có cờ `--https`, nên tạo chứng chỉ (vd. `mkcert <ip-máy-dev>`, cài CA lên iPad) và chạy tạm `vite --host` với `server.https` trỏ tới chứng chỉ (không commit), rồi mở `https://<ip-máy-dev>:5173/bench/recorder.html`; bench không bao giờ có trong `dist/` nên bản deploy không dùng được cho bước này. Kiểm: mở trang không có hỏi quyền; chạm → hỏi quyền; thu 3 s → nghe lại được; mức âm chuyển động; Cancel giữa chừng → chấm đỏ micro của trình duyệt tắt; quyền chờ rồi Cancel. Ghi kết quả vào đây.
