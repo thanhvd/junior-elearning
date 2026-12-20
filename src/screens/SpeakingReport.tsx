@@ -171,7 +171,7 @@ export function SpeakingReport(props: { store: Store; player: Profile; onSetting
                   <span className={`badge ${v}`}>{STATUS_NAMES[v]}</span>
                   {!r.result.skipped &&
                     LEVELS.map(([level, name]) => (
-                      <button key={level} type="button" className="plain small" onClick={() => mark(r, level)}>
+                      <button key={level} type="button" className="plain small" aria-pressed={m?.level === level} onClick={() => mark(r, level)}>
                         {name}
                       </button>
                     ))}

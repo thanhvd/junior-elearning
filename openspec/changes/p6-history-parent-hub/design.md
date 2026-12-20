@@ -94,3 +94,25 @@ App không có chức năng xoá hồ sơ (chỉ `discard` của restore). §7.4
 ## Lệch so với design (cần user duyệt)
 
 - Hàng Card results thêm " · Language only" sau trạng thái AI khi lần nói chỉ được kiểm ngôn ngữ (`scope: 'language'`): §7.3 tách Language-only khỏi Checked by AI, prototype không có trường hợp này. Chỉ thêm chữ, cùng dòng `small`.
+
+## Verify (p6-history-parent-hub)
+
+- **So ảnh độc lập** (build `VITE_COACH=1 VITE_COACH_FAKE=1` ở thư mục tạm, `vite preview` :4174; 1280 có `--probe`, rồi `--mobile` 390; thêm ảnh toàn trang cả hai bên để xem phần dưới màn):
+
+  | Màn | Dòng probe khác | Kết luận |
+  |---|---|---|
+  | p6-report-empty | 10 | chỉ width/height: panel Hub (L1), tag không " · demo" + Privacy ngắn hơn (L12) |
+  | p6-report, p6-report-marked | 11 | như trên + hàng cao hơn vì dòng "Model … · Rubric …" (D3); badge, ba nút mức, nút Settings/Clear trùng prototype ở rest/hover/pressed |
+  | p6-summary-real | 0 | không hồi quy |
+  | p6-setup | 18 | như bảng apply (L1, L12, L14 + U18/U19) |
+  | p6-verified-real, p6-ready-setup-real | 4 | `.option` (L15) |
+  | p6-uncertain-real | 6 | như bảng apply (L8, L15, L17, L20) |
+  | p6-preview-report-marked, hub-backup | — | ảnh xem từng cặp, không đổi |
+
+  Hàng R01–R16, S19–S21 so từng chữ với `drawParent()`/`metrics()`/`counts()` của PHASE-6.html: tag, h1, "{name} · {khoảng}", "Speaking settings" (`.secondary`), 3 `.stat` (Verified by AI / To practise / Needs a check), dòng tóm tắt (kể cả "Not assessed"), h3 "Card results", hàng "{group} · {id}", "AI: …"/"Speaking together: …", " · Example opened before success", "Parent: …", badge theo lớp, ba nút `.plain.small` (không ở hàng Skipped), trống "No cards yet. Complete a round to see the report." (L12), Privacy, nút cuối (L13). Thứ tự hàng = chỗ đầu tiên, kết quả mới nhất như `counts()`. 850/470: lưới `.stats` một cột và `.entry` canh trên ở ≤ 470 như prototype; 390 xem từng cặp. Thẻ của vòng mẫu khác prototype (P6-01..03 thay P6-01/P2C-01/P5M-02) là do bước của compare chơi trò Picture Detective (L17), không phải lệch màn.
+- **Lỗi tìm thấy và sửa:**
+  1. Ba nút mức không báo trạng thái cho trình đọc màn hình (sau khi bấm, chỉ dòng "Parent: …" đổi). Sửa: `aria-pressed` = mức mới nhất của người lớn cho hàng đó (không CSS mới, nhìn như prototype); test trong `e2e/speaking-history.spec.ts`.
+  2. Khôi phục bản sao chỉ được kiểm ở mức unit (liên kết id). Thêm e2e trong `e2e/backup.spec.ts`: cùng tệp v2 khôi phục lần hai → "Mây (copy)", mọi id vòng/review/try mới (không trùng của Mây), báo cáo của bản sao có đúng các hàng như trước.
+- **Kiểm không thấy lỗi:** backup v2 (không `:coach`, `blob:`, base64, `data:audio`, chữ đã nghe, tên ngoài `profiles`; try trỏ vòng không có / text trỏ try không có → từ chối; v1 vẫn khôi phục; > 2 → "newer"; `discard` dùng chung cho khóa mới); `removeItem` trong `src/` chỉ ở `discard`, `probeStorage` và `clearSpeakText` (qua `discard`, đúng tiền tố `{profileId}:speak-text:`, id có `:` bị từ chối); `commitAttempt`/`saveText` cùng id → `ok`, không ghi; lưu bị từ chối → "Not saved…" + "Save a backup file", không xoá; `matchedConceptIds` chỉ là id của rubric (hoặc yes/no của closed-polarity), `safeTranscript` của `speak:` luôn trống (backup từ chối nếu có); flag Off: không mục Speaking report, không khóa Coach (`coach-flag`, C01); nhãn On my own/With help, điểm Quest, seed/flower không đổi (sticker Speaking dựng lại theo `roundId`). `deploy/README.md` (bản ≤ 1.0.0-rc.1 từ chối tệp v2) đúng.
+- **Bundle sau verify:** entry gzip 158.81 kB (mốc 151.57 → +7.24), css 15.79 kB (13.14 → +2.65), tổng **+9.89 kB < 10 kB** — chỉ còn ≈ 0.1 kB. Sửa của verify nằm trong chunk lười SpeakingReport (gzip 1.77 kB). Change sau (`p6-verification-pilot`) nên tải lười màn Backup / `saveFamily` trước khi thêm gì vào entry.
+- **Lệch còn chờ chủ dự án duyệt:** " · Language only" (mục trên) — giữ.

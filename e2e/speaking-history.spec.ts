@@ -78,6 +78,10 @@ test('S19–S21, C04, C06: a round → "For parents" → Speaking report; a leve
   await expect(rows(page).nth(0)).toContainText(pc ? 'AI: Verified' : 'AI: Needs a check')
   await rows(page).nth(0).getByRole('button', { name: 'With help' }).click()
   await expect(rows(page).nth(0)).toContainText('Parent: With help')
+  // the grown-up's latest level is announced as pressed (a11y); the others are not
+  await expect(rows(page).nth(0).getByRole('button', { name: 'With help' })).toHaveAttribute('aria-pressed', 'true')
+  await expect(rows(page).nth(0).getByRole('button', { name: 'Needs practice' })).toHaveAttribute('aria-pressed', 'false')
+  await expect(rows(page).nth(1).getByRole('button', { name: 'With help' })).toHaveAttribute('aria-pressed', 'false')
   expect(await dump(page, ':speak:')).toEqual(before.tries)
   expect(await dump(page, ':draft:speak-')).toEqual(before.rounds)
   const reviews = await keys(page, ':review:')

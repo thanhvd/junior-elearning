@@ -231,6 +231,30 @@ test('p6 B01, B08 (schemaVersion 2): a Coach round is in the file as speak: trie
   await page.getByRole('navigation', { name: 'Parent Hub' }).getByRole('button', { name: 'Speaking report' }).click()
   await expect(rows).toHaveCount(5)
   expect(await rows.allInnerTexts()).toEqual(report)
+
+  // The same file again is a copy (verify, D6): new round and try ids, the same everywhere, so its report is the same too.
+  await page.getByRole('navigation', { name: 'Parent Hub' }).getByRole('button', { name: 'Backup' }).click()
+  await choose(page, 'backup.json', file)
+  await expect(preview(page)).toContainText('Will be added as a copy: Mây (copy)')
+  await button(page, 'Restore backup').click()
+  await expect(page.getByRole('status')).toHaveText('Restored. Choose the player to keep going.')
+  const [mine, copy] = await players(page)
+  const keysOf = (pid: string) => page.evaluate((p) => Object.keys(localStorage).filter((k) => k.startsWith(`hk1:v1:${p}:`)).map((k) => k.slice(`hk1:v1:${p}:`.length)), pid)
+  const [a1, c1] = [await keysOf(mine.profileId), await keysOf(copy.profileId)]
+  expect(c1.filter((k) => k.startsWith('speak:'))).toHaveLength(1)
+  expect(c1.filter((k) => !k.startsWith('draft:') && a1.includes(k))).toEqual([]) // every round, review and try id is new
+  await button(page, 'Child home').click()
+  await button(page, 'Mây').click()
+  await page.getByRole('dialog', { name: 'Mây' }).getByRole('button', { name: 'Switch player' }).click()
+  await page.getByRole('button', { name: /Mây \(copy\)/ }).click()
+  await button(page, 'For parents').click()
+  const [, e, f] = (await gate(page).getByText(/What is \d × \d\?/).innerText()).match(/(\d) × (\d)/)!
+  await gate(page).getByRole('textbox').fill(String(Number(e) * Number(f)))
+  await gate(page).getByRole('button', { name: 'Open Parent Hub' }).click()
+  await page.getByRole('navigation', { name: 'Parent Hub' }).getByRole('button', { name: 'Speaking report' }).click()
+  await expect(page.getByText('Mây (copy) · Last 7 days')).toBeVisible()
+  await expect(rows).toHaveCount(5)
+  expect(await rows.allInnerTexts()).toEqual(report)
 })
 
 test('a name with HTML shows as plain text in the preview', async ({ page }) => {
