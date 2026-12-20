@@ -55,3 +55,10 @@ Màn "My garden" SHALL hiện bảy luống theo bảy chặng với tên chặn
 #### Scenario: Giảm chuyển động
 - **WHEN** trình duyệt đặt `prefers-reduced-motion: reduce` và Mây vừa nhận hạt
 - **THEN** vườn hiện số mới mà không có hoạt ảnh
+
+### Requirement: Sticker Speaking dựng lại từ bản ghi
+My garden MUST có sticker "Brave Speaker" (3 vòng Speaking đã xong có thẻ được nói), "Science Speaker" (đã nói ở PC1, PC2 và PC3) và "Picture Detective" (xong một vòng trò Picture Detective), dựng lại thuần từ bản ghi mỗi lần, không lưu; thử lại, Next hai lần, tab thứ hai hay khôi phục bản sao MUST NOT cho thêm sticker; sticker MUST NOT đổi seed, flower hay điểm.
+
+#### Scenario: Thử lại nhiều lần
+- **WHEN** bé nói lại cùng một thẻ năm lần trong một vòng
+- **THEN** số vòng tính cho "Brave Speaker" chỉ tăng một
