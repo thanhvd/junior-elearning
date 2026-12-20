@@ -1,11 +1,15 @@
 import { existsSync, readdirSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { discoveryGarden, mockTest1, mockTest2, scienceMiniTest, tests } from './index.ts'
-import { checkContent, checkQuest, contentFiles, keyAnswers, spoil } from './check.ts'
+import { checkContent, checkQuest, checkSpeakingRubrics, contentFiles, keyAnswers, spoil } from './check.ts'
 import { allRounds, covers, coverOf, lessons } from './practice.ts'
 import type { ChoiceGroup, Content, Group, QuestBlueprint, SpellGroup, WriteGroup } from './types.ts'
 import { questBanks, questBlueprint } from '../quest.ts'
 import { score } from '../scoring.ts'
+import rubricOverlay from './speaking-rubrics.json'
+import type { RubricCriteria } from '../speaking/contracts.ts'
+import { speakingInventory } from '../speaking/inventory.ts'
+import { buildRubrics, LEARNER_SPECIFIC, PRIVATE_PROMPTS, type BuiltRubric, type Overlay } from '../speaking/assessment/rubrics.ts'
 
 const onDisk = (src: string) => existsSync(`public${src}`)
 const broken = (edit: (c: Content) => void, base: Content = discoveryGarden) => {
@@ -290,4 +294,59 @@ describe('Garden Quest blueprint mixed-v1 (spec "Kiểm blueprint chặn build")
   it('points a task at a missing picture', () => expect(broken((b) => { b.stages[5].tasks![0].image = ['/nope.jpg'] })).toMatch('LAB-1: missing file /nope.jpg'))
   it('joins two cards that both set the big text', () => expect(broken((b) => { b.stages[6].cards![1].parts = [['P2N'], ['P5M']] })).toMatch('count-colour: two parts set "big"'))
   it('drops a group', () => expect(broken((b) => { b.stages[3].slots!.pop() })).toMatch('expected 5, 5, 4'))
+})
+
+// p6-coverage-evaluation 1.2 (B15): the Speaking rubrics fail the build with a code, one case per error.
+describe('Speaking rubrics (checkSpeakingRubrics blocks the build)', () => {
+  const items = speakingInventory(lessons, questBlueprint).map((i) => i.itemId)
+  const base = buildRubrics(lessons, rubricOverlay as unknown as Overlay)
+  const rules = { learnerSpecific: LEARNER_SPECIFIC, privatePrompts: PRIVATE_PROMPTS }
+  const check = (rubrics: BuiltRubric[] = base, overlay = rubricOverlay as unknown as Overlay) => checkSpeakingRubrics(rubrics, items, overlay, rules)
+  const edit = (id: string, change: (r: BuiltRubric) => BuiltRubric) => base.map((r) => (r.itemId === id ? change(structuredClone(r)) : r))
+
+  it('passes every check: 320 items, one rubric each', () => {
+    expect(base).toHaveLength(320)
+    expect(check()).toEqual([])
+  })
+
+  it('rubric-missing: an item of a deck with no rubric', () => expect(check(base.filter((r) => r.itemId !== 'P2C-03'))).toEqual(['rubric-missing: P2C-03']))
+  it('rubric-missing: a new deck with no rule and no overlay entry names its item; an overlay entry gives it one', () => {
+    const deck = { ...lessons.find((l) => l.id === 'P6')!, id: 'P9', cards: [{ ...lessons.find((l) => l.id === 'P6')!.cards[0], id: 'P9-01' }] }
+    const withNew = buildRubrics([...lessons, deck], rubricOverlay as unknown as Overlay)
+    expect(checkSpeakingRubrics(withNew, [...items, 'P9-01'], rubricOverlay as unknown as Overlay, rules)).toEqual(['rubric-missing: P9-01'])
+    const o = structuredClone(rubricOverlay) as unknown as Overlay
+    o.items['P9-01'] = { kind: 'manual-context', criteria: { kind: 'manual-context', manualReason: 'own-picture' } }
+    expect(buildRubrics([...lessons, deck], o).find((r) => r.itemId === 'P9-01')).toMatchObject({ kind: 'manual-context', mode: 'manual', status: 'draft' })
+  })
+  it('rubric-duplicate: two rubrics for one item', () => expect(check([...base, base[0]])).toEqual([`rubric-duplicate: ${base[0].itemId}`]))
+  it('rubric-unknown-kind', () => expect(check(edit('PW01-01', (r) => ({ ...r, kind: 'guess' as never })))).toEqual(['rubric-unknown-kind: PW01-01 (guess)']))
+  it('rubric-criteria-kind: criteria of another kind, or the wrong shape', () => {
+    expect(check(edit('P2N-03', (r) => ({ ...r, criteria: { kind: 'exact-concept', concept: { id: '3', aliases: ['3'] }, others: [] } })))).toEqual(['rubric-criteria-kind: P2N-03'])
+    expect(check(edit('P2N-03', (r) => ({ ...r, criteria: { kind: 'number', expectedNumber: 21 } })))).toEqual(['rubric-criteria-kind: P2N-03'])
+    expect(check(edit('PC1-03', (r) => ({ ...r, criteria: { ...(r.criteria as Extract<RubricCriteria, { kind: 'concept-set' }>), minDistinct: 5 } })))).toEqual(['rubric-criteria-kind: PC1-03'])
+    expect(check(edit('P2C-01', (r) => ({ ...r, criteria: undefined as never })))).toEqual(['rubric-criteria-kind: P2C-01'])
+  })
+  it('rubric-dangling-source: no sourceRef, or an overlay entry for an item that does not exist', () => {
+    expect(check(edit('P2C-01', (r) => ({ ...r, sourceRef: '' })))).toEqual(['rubric-dangling-source: P2C-01 (no sourceRef)'])
+    const o = structuredClone(rubricOverlay) as unknown as Overlay
+    o.items['P9-01'] = { note: 'x' }
+    expect(check(base, o)).toEqual(['rubric-dangling-source: P9-01 (overlay item not in the inventory)'])
+  })
+  it('rubric-dangling-canonical: a key that is not in the bank text it comes from', () => {
+    expect(check(edit('P2C-01', (r) => ({ ...r, criteria: { kind: 'exact-concept', concept: { id: 'crimson', aliases: ['crimson'] }, others: [] } })))).toEqual(['rubric-dangling-canonical: P2C-01 "crimson"'])
+    expect(check(edit('P1-04', (r) => ({ ...r, criteria: { kind: 'personal-pattern', patterns: ['i love *'], minPatterns: 1 } })))).toEqual(['rubric-dangling-canonical: P1-04 "i love"'])
+  })
+  it('rubric-learner-fact: a fact about the child (P1, a real object) set to auto', () => {
+    expect(check(edit('P1-04', (r) => ({ ...r, mode: 'auto', proposedMode: 'auto' })))).toEqual(['rubric-learner-fact: P1-04'])
+    expect(check(edit('P5W-06', (r) => ({ ...r, mode: 'auto', proposedMode: 'auto' })))).toEqual(['rubric-learner-fact: P5W-06'])
+  })
+  it('rubric-draft-auto: a draft that is not manual', () => expect(check(edit('PC1-03', (r) => ({ ...r, mode: 'auto' })))).toEqual(['rubric-draft-auto: PC1-03']))
+  it('rubric-manual-auto: a manual-context or private rubric that would be scored', () => expect(check(edit('PC3-04', (r) => ({ ...r, mode: 'language-only', proposedMode: 'language-only' })))).toEqual(['rubric-manual-auto: PC3-04']))
+  it('rubric-private: the real-name question must stay private', () => expect(check(edit('P1-01', (r) => ({ ...r, privatePrompt: false })))).toEqual(['rubric-private: P1-01']))
+  it('rubric-unreviewed: approved with no reviewer', () => expect(check(edit('P2C-01', (r) => ({ ...r, reviewedBy: null })))).toEqual(['rubric-unreviewed: P2C-01']))
+  it('rubric-dangling-alias: an alias for a concept the item does not have, or with no reason', () => {
+    const o = structuredClone(rubricOverlay) as unknown as Overlay
+    o.aliases.push({ concept: 'violet', items: ['P2C-06'], aliases: ['violet'], status: 'draft', reason: 'x' }, { concept: 'red', items: ['P2C-01'], aliases: ['scarlet'], status: 'draft', reason: '' })
+    expect(check(base, o)).toEqual(['rubric-dangling-alias: P2C-06 "violet"', 'rubric-dangling-alias: P2C-01 "red"'])
+  })
 })

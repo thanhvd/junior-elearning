@@ -79,8 +79,34 @@ export type SpeakingAttemptV1 = {
 
 // ---------- Supporting types (§8) ----------
 
-/** Discriminated union by rubric kind; empty until p6-coverage-evaluation adds its members. */
-export type RubricCriteria = never
+/** One idea the child may say: its id and the words that count for it (bank text first, then approved aliases). */
+export interface Concept { id: string; aliases: string[] }
+
+/**
+ * Discriminated union by rubric kind (p6-coverage-evaluation D1, PHASE-6 §4.2, §7.1): data only, never code. `kind` repeats
+ * the rubric's kind so a mismatch is caught at build time. Phrases are compared after `normalize` (assessment/normalize.ts).
+ */
+export type RubricCriteria =
+  /** One word or phrase; `others` = the deck's other keys (negative evidence: said instead → a wrong candidate). */
+  | { kind: 'exact-concept'; concept: Concept; others: Concept[] }
+  | { kind: 'number'; expectedNumber: number }
+  /** Yes/No: the polarity keyed from the picture, or null (language only: any true answer). `shortAnswers`: the source's. */
+  | { kind: 'closed-polarity'; expectedPolarity: 'yes' | 'no' | null; shortAnswers: string[] }
+  /** Sentence frames of the source ("i like *"; "*" = one or more words); at least `minPatterns` of them. */
+  | { kind: 'personal-pattern'; patterns: string[]; minPatterns: number }
+  /**
+   * Each slot (A, in front of, …) bound to its value. `slots` and `values` = every marker and value the card knows (the
+   * longest wins, so "in" never matches inside "in front of"; a value bound to the wrong slot is a swap).
+   */
+  | { kind: 'ordered-slots'; orderedSlots: { slot: string; value: string }[]; slots: Concept[]; values: Concept[] }
+  /** Different ideas: `minDistinct` of `concepts` (an alias never counts twice), `requiredGroupCounts` per group if set. */
+  | { kind: 'concept-set'; concepts: (Concept & { group?: string })[]; requiredGroupCounts?: Record<string, number>; minDistinct: number; others: Concept[] }
+  /** Facts of the picture from the bank; at least `minFacts`, none of `contradictions`. */
+  | { kind: 'picture-facts'; facts: Concept[]; minFacts: number; contradictions: Concept[] }
+  /** One turn of a role play: the frames of each role, from the source. */
+  | { kind: 'role-turn'; rolePairs: { role: 'question' | 'answer'; replies: string[] }[] }
+  /** Needs eyes or private data: never auto-scored. */
+  | { kind: 'manual-context'; manualReason: 'private' | 'real-object' | 'action' | 'own-picture' | 'real-life' | 'own-question' | 'needs-data' }
 
 export interface CaptureHandle {
   stop(): Promise<Blob>
@@ -96,10 +122,27 @@ export type PreparedAudio =
 /** Why a recording never reaches speech recognition (p6-audio-recorder D3, D4). A technical result, never a wrong answer. */
 export type PrepareError = 'empty' | 'too-large' | 'decode-failed' | 'not-finite' | 'too-short' | 'too-long' | 'silent'
 
-/** Enable table per model, rubric kind and device class (§6, §11.1). Filled after calibration. */
+/** Question family of a rubric (D6): calibration and cohorts go per family. */
+export type RubricFamily = 'colour' | 'number' | 'word' | 'plural' | 'phonics' | 'picture' | 'qa' | 'compare' | 'science' | 'language' | 'manual'
+
+/**
+ * One calibrated cohort (model + family + device class, §6.1 step 4, D6). `pilot` + `synthetic`: measured on synthetic adult
+ * voices only, good for the family pilot, never a certificate. `allow`: the automatic verdicts this cohort may give.
+ */
+export interface Cohort {
+  modelId: string
+  family: RubricFamily
+  device: string
+  level: 'pilot'
+  evidence: 'synthetic'
+  allow: ('verified' | 'partial' | 'retry')[]
+}
+
+/** Enable table per model, rubric family and device class (§6, §11.1). */
 export interface AssessmentPolicy {
   policyVersion: string
-  cohorts: { modelId: string; rubricKind: SpeakingRubric['kind']; device: string }[]
+  cohorts: Cohort[]
+  devicePolicy: Record<string, { autoEligible: boolean }>
 }
 
 /** What the pure evaluator gets besides evidence and rubric. Never a player name. */
@@ -108,6 +151,8 @@ export interface EvaluationContext {
   hintBeforeAttempt: boolean
   assessmentPolicy: AssessmentPolicy
   expected: VoiceContext
+  /** Device class of this browser (flag.ts DEVICE_CLASSES). */
+  device: string
 }
 
 export type CommitResult = { ok: true; revision: string } | { ok: false; error: 'stale' | 'duplicate' | 'failed' }

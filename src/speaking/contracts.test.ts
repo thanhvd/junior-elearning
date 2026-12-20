@@ -53,8 +53,10 @@ describe('a backup from before Phase 6', () => {
 })
 
 describe('feature flag', () => {
-  it('is Off in policy.json, with no cohorts', () => {
-    expect(raw).toMatchObject({ enabled: false, policyVersion: 'p6-policy-1', cohorts: [] })
+  it('is Off in policy.json; its cohorts are synthetic pilot cohorts on desktop WASM only (p6-coverage-evaluation 6.2)', () => {
+    expect(raw).toMatchObject({ enabled: false, policyVersion: 'p6-policy-2' })
+    expect(raw.cohorts.length).toBeGreaterThan(0)
+    expect(raw.cohorts.every((c) => c.level === 'pilot' && c.evidence === 'synthetic' && c.device === 'desktop-wasm')).toBe(true)
     expect(Object.keys(raw).sort()).toEqual(['cohorts', 'devicePolicy', 'enabled', 'policyVersion'])
     expect(policy.enabled).toBe(false)
     expect(coachEnabled('')).toBe(false)
@@ -74,8 +76,8 @@ describe('feature flag', () => {
     // Measured on the dev Mac only (synthetic voices): tablets and phones wait for the iPad bench (task 4.2).
     expect(policy.devicePolicy['tablet-wasm'].autoEligible).toBe(false)
     expect(policy.devicePolicy['phone-wasm'].autoEligible).toBe(false)
-    // autoEligible is only the speed gate: with no calibrated cohort, no class gets an automatic verdict yet.
-    expect(policy.cohorts).toEqual([])
+    // autoEligible is only the speed gate: a cohort is needed too, and none names a tablet or a phone.
+    expect(policy.cohorts.filter((c) => !policy.devicePolicy[c.device as keyof typeof policy.devicePolicy].autoEligible)).toEqual([])
   })
 
   it('turns on with ?coach=1 only on the dev server', () => {
@@ -94,9 +96,19 @@ describe('feature flag', () => {
     expect(bad({ ...raw, enabled: 'false' })).toBe('enabled')
     expect(bad({ ...raw, policyVersion: '' })).toBe('policyVersion')
     expect(bad({ ...raw, cohorts: {} })).toBe('cohorts')
-    expect(bad({ ...raw, cohorts: [{ modelId: 'm', rubricKind: 'guess', device: 'ipad' }] })).toBe('cohorts[0]')
+    const cohort = { modelId: 'm', family: 'number', device: 'desktop-wasm', level: 'pilot', evidence: 'synthetic', allow: ['verified', 'partial'] }
+    expect(bad({ ...raw, cohorts: [{ ...cohort, family: 'guess' }] })).toBe('cohorts[0]')
+    expect(bad({ ...raw, cohorts: [{ ...cohort, family: 'manual' }] })).toBe('cohorts[0]') // a manual item never gets a verdict
+    expect(bad({ ...raw, cohorts: [{ ...cohort, device: 'ipad' }] })).toBe('cohorts[0]')
+    expect(bad({ ...raw, cohorts: [{ ...cohort, level: 'release' }] })).toBe('cohorts[0]')
+    expect(bad({ ...raw, cohorts: [{ ...cohort, evidence: 'child' }] })).toBe('cohorts[0]')
+    expect(bad({ ...raw, cohorts: [{ ...cohort, allow: [] }] })).toBe('cohorts[0]')
+    expect(bad({ ...raw, cohorts: [{ ...cohort, allow: ['verified', 'verified'] }] })).toBe('cohorts[0]')
+    expect(bad({ ...raw, cohorts: [{ ...cohort, allow: ['parent-required'] }] })).toBe('cohorts[0]')
+    expect(bad({ ...raw, cohorts: [{ ...cohort, rubricKind: 'number' }] })).toBe('cohorts[0]')
+    expect(bad({ ...raw, cohorts: [cohort, { ...cohort, allow: ['verified'] }] })).toBe('cohorts[1]') // one entry per model + family + device
     expect(bad({ ...raw, extra: 1 })).toBe('extra')
-    expect(bad({ ...raw, cohorts: [{ modelId: 'm', rubricKind: 'number', device: 'ipad' }] })).toBeNull()
+    expect(bad({ ...raw, cohorts: [cohort, { ...cohort, device: 'desktop-webgpu' }] })).toBeNull()
     const dp = raw.devicePolicy
     const rule = dp['desktop-wasm']
     expect(bad({ ...raw, devicePolicy: undefined })).toBe('devicePolicy')

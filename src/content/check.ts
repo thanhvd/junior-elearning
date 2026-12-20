@@ -1,5 +1,8 @@
 import type { Content, Group, GroupAnswer, Item, MapAnswer, SpellAnswer, Lesson, OralCard, PracticeRound, QuestBanks, QuestBlueprint, SpellGroup, SpellItem, Spot } from './types.ts'
 import { blanks, joinTiles, pickMany } from '../scoring.ts'
+import type { Concept, RubricCriteria } from '../speaking/contracts.ts'
+import type { BuiltRubric, Overlay } from '../speaking/assessment/rubrics.ts'
+import { norm } from '../speaking/assessment/normalize.ts'
 
 /** Every file a content set uses: group pictures, item pictures, audio, sound check, and the pictures of a practice round's speaking cards. */
 export function contentFiles(c: Content | PracticeRound): string[] {
@@ -336,5 +339,93 @@ export function checkQuest(bp: QuestBlueprint, banks: QuestBanks, fileExists: (s
     const sum = (a: number[]) => a.reduce((x, y) => x + y, 0)
     if (sum(sizes[k].slice(0, -2)) !== 73 || sum(sizes[k].slice(-2)) !== 17) errors.push(`${k} quests must have 73 scored + 17 rated items`)
   }
+  return errors
+}
+
+// ---------- Speaking rubrics (p6-coverage-evaluation 1.2) ----------
+
+const RUBRIC_KINDS = ['exact-concept', 'number', 'closed-polarity', 'personal-pattern', 'ordered-slots', 'concept-set', 'picture-facts', 'role-turn', 'manual-context']
+const MANUAL_REASONS = ['private', 'real-object', 'action', 'own-picture', 'real-life', 'own-question', 'needs-data']
+const phrase = (x: unknown): x is string => typeof x === 'string' && x.trim() !== ''
+const concept = (x: unknown): x is Concept => {
+  const c = x as Concept
+  return !!c && phrase(c.id) && Array.isArray(c.aliases) && c.aliases.length > 0 && c.aliases.every(phrase)
+}
+const concepts = (x: unknown): x is Concept[] => Array.isArray(x) && x.every(concept)
+const within = (n: unknown, max: number) => Number.isInteger(n) && (n as number) >= 1 && (n as number) <= max
+
+/** Does the criteria have the shape of its kind? (schema only: data, never code) */
+function criteriaOk(c: RubricCriteria): boolean {
+  switch (c.kind) {
+    case 'exact-concept': return concept(c.concept) && concepts(c.others)
+    case 'number': return within(c.expectedNumber, 20)
+    case 'closed-polarity': return [null, 'yes', 'no'].includes(c.expectedPolarity) && Array.isArray(c.shortAnswers) && c.shortAnswers.length > 0 && c.shortAnswers.every(phrase)
+    case 'personal-pattern': return Array.isArray(c.patterns) && c.patterns.length > 0 && c.patterns.every(phrase) && within(c.minPatterns, c.patterns.length)
+    case 'ordered-slots': return concepts(c.slots) && concepts(c.values) && Array.isArray(c.orderedSlots) && c.orderedSlots.length > 0
+      && c.orderedSlots.every((s) => c.slots.some((x) => x.id === s.slot) && c.values.some((x) => x.id === s.value))
+    case 'concept-set': return concepts(c.concepts) && concepts(c.others) && c.concepts.length > 0 && within(c.minDistinct, c.concepts.length)
+      && Object.entries(c.requiredGroupCounts ?? {}).every(([g, k]) => within(k, c.concepts.filter((x) => x.group === g).length))
+    case 'picture-facts': return concepts(c.facts) && concepts(c.contradictions) && c.facts.length > 0 && within(c.minFacts, c.facts.length)
+    case 'role-turn': return Array.isArray(c.rolePairs) && c.rolePairs.length > 0 && c.rolePairs.every((r) => ['question', 'answer'].includes(r.role) && r.replies.length > 0 && r.replies.every(phrase))
+    case 'manual-context': return MANUAL_REASONS.includes(c.manualReason)
+    default: return false
+  }
+}
+
+/** The key phrases of a rubric (never its negative evidence): each must be found in the bank text it comes from. */
+function keys(c: RubricCriteria): string[] {
+  switch (c.kind) {
+    case 'exact-concept': return [c.concept.aliases[0]]
+    case 'number': return [String(c.expectedNumber)]
+    case 'closed-polarity': return c.shortAnswers
+    case 'personal-pattern': return c.patterns.flatMap((p) => p.split('*'))
+    case 'ordered-slots': return c.orderedSlots.flatMap((s) => [s.slot, s.value])
+    case 'concept-set': return c.concepts.map((k) => k.aliases[0])
+    case 'picture-facts': return c.facts.map((k) => k.aliases[0])
+    case 'role-turn': return c.rolePairs.flatMap((r) => r.replies.flatMap((p) => p.split('*')))
+    default: return []
+  }
+}
+
+/**
+ * Speaking rubric checks (the build fails on any): every inventory item has exactly one rubric, a known kind, criteria of
+ * that kind, a source, keys found in their bank text, no draft that is not manual, no fact about the child that is auto,
+ * the private prompt manual and private, and overlay entries that point at real items and concepts. `code: itemId …`.
+ */
+export function checkSpeakingRubrics(
+  rubrics: BuiltRubric[],
+  itemIds: string[],
+  overlay: Pick<Overlay, 'items' | 'aliases'>,
+  rules: { learnerSpecific: Set<string>; privatePrompts: Set<string> },
+): string[] {
+  const errors: string[] = []
+  const err = (code: string, id: string, detail = '') => errors.push(`${code}: ${id}${detail}`)
+  const seen = new Set<string>()
+  for (const r of rubrics) {
+    if (seen.has(r.itemId)) err('rubric-duplicate', r.itemId)
+    seen.add(r.itemId)
+    if (!itemIds.includes(r.itemId)) err('rubric-dangling-source', r.itemId, ' (not in the inventory)')
+    if (!phrase(r.sourceRef)) err('rubric-dangling-source', r.itemId, ' (no sourceRef)')
+    if (!RUBRIC_KINDS.includes(r.kind)) err('rubric-unknown-kind', r.itemId, ` (${r.kind})`)
+    else if (!r.criteria || r.criteria.kind !== r.kind || !criteriaOk(r.criteria)) err('rubric-criteria-kind', r.itemId)
+    else {
+      const text = ` ${norm(r.sourceText)} `
+      for (const k of keys(r.criteria).map((x) => x.trim()).filter(Boolean)) if (!text.includes(` ${k} `)) err('rubric-dangling-canonical', r.itemId, ` "${k}"`)
+    }
+    if ((r.kind === 'manual-context' || r.privatePrompt) && (r.mode !== 'manual' || r.proposedMode !== 'manual')) err('rubric-manual-auto', r.itemId)
+    if (r.status === 'draft' && r.mode !== 'manual') err('rubric-draft-auto', r.itemId)
+    if (r.status === 'approved' && !r.reviewedBy) err('rubric-unreviewed', r.itemId)
+    if (rules.learnerSpecific.has(r.itemId) && (r.mode === 'auto' || r.proposedMode === 'auto')) err('rubric-learner-fact', r.itemId)
+    if (rules.privatePrompts.has(r.itemId) !== r.privatePrompt) err('rubric-private', r.itemId)
+  }
+  for (const id of itemIds) if (!seen.has(id)) err('rubric-missing', id)
+  for (const id of Object.keys(overlay.items)) if (!itemIds.includes(id)) err('rubric-dangling-source', id, ' (overlay item not in the inventory)')
+  for (const a of overlay.aliases)
+    for (const id of a.items) {
+      const r = rubrics.find((x) => x.itemId === id)
+      const c = r?.criteria
+      const ids = !c ? [] : c.kind === 'exact-concept' ? [c.concept.id] : c.kind === 'concept-set' ? c.concepts.map((k) => k.id) : c.kind === 'picture-facts' ? c.facts.map((k) => k.id) : []
+      if (!ids.includes(norm(a.concept)) || !phrase(a.reason)) err('rubric-dangling-alias', id, ` "${a.concept}"`)
+    }
   return errors
 }

@@ -2,7 +2,7 @@
 // Turning it off is one commit (auto-deploy). For tests while production stays Off: a build or dev server with
 // VITE_COACH=1, or `?coach=1` on the dev server only (import.meta.env.DEV is false in a build, so that branch is dropped).
 import raw from './policy.json'
-import type { AssessmentPolicy, SpeakingRubric } from './contracts.ts'
+import type { AssessmentPolicy, RubricFamily } from './contracts.ts'
 
 /** p6-model-spike D7: device classes of the device policy (desktop/tablet/phone × best backend that starts). */
 export const DEVICE_CLASSES = ['desktop-webgpu', 'desktop-wasm', 'tablet-wasm', 'phone-wasm'] as const
@@ -14,8 +14,8 @@ export interface DeviceRule {
   backends: ('webgpu' | 'wasm')[]
   /**
    * The class met the speed target (PHASE-6 §11.1), so it MAY later get automatic verdicts. Necessary, never sufficient:
-   * an automatic verdict also needs an approved rubric and a calibrated `cohorts` entry (model + rubric kind + device), and
-   * `cohorts` is empty in p6-policy-1, so no class gets one yet. false: never an automatic verdict on this class (record,
+   * an automatic verdict also needs an approved rubric and a calibrated `cohorts` entry (model + rubric family + device,
+   * assessment/policy.ts). false: never an automatic verdict on this class (record,
    * replay and the grown-up's rating still work).
    */
   autoEligible: boolean
@@ -30,7 +30,8 @@ export class PolicyError extends Error {
   }
 }
 
-const KINDS: SpeakingRubric['kind'][] = ['exact-concept', 'number', 'closed-polarity', 'personal-pattern', 'ordered-slots', 'concept-set', 'picture-facts', 'role-turn', 'manual-context']
+export const FAMILIES: RubricFamily[] = ['colour', 'number', 'word', 'plural', 'phonics', 'picture', 'qa', 'compare', 'science', 'language', 'manual']
+const ALLOW = ['verified', 'partial', 'retry']
 const isStr = (v: unknown): v is string => typeof v === 'string' && v.trim() !== ''
 
 /** Checks the shape of policy.json; throws a PolicyError naming the first bad field. */
@@ -40,9 +41,16 @@ export function parsePolicy(x: unknown): CoachPolicy {
   if (typeof p.enabled !== 'boolean') throw new PolicyError('enabled')
   if (!isStr(p.policyVersion)) throw new PolicyError('policyVersion')
   if (!Array.isArray(p.cohorts)) throw new PolicyError('cohorts')
+  const seen = new Set<string>()
   p.cohorts.forEach((c, i) => {
     const o = (c ?? {}) as Record<string, unknown>
-    if (!isStr(o.modelId) || !KINDS.includes(o.rubricKind as SpeakingRubric['kind']) || !isStr(o.device)) throw new PolicyError(`cohorts[${i}]`)
+    const a = o.allow
+    const id = `${o.modelId} ${o.family} ${o.device}`
+    const ok = isStr(o.modelId) && FAMILIES.includes(o.family as RubricFamily) && o.family !== 'manual' && (DEVICE_CLASSES as readonly unknown[]).includes(o.device)
+      && o.level === 'pilot' && o.evidence === 'synthetic' && Array.isArray(a) && a.length > 0 && new Set(a).size === a.length && a.every((x) => ALLOW.includes(x))
+      && Object.keys(o).every((k) => ['modelId', 'family', 'device', 'level', 'evidence', 'allow'].includes(k)) && !seen.has(id)
+    if (!ok) throw new PolicyError(`cohorts[${i}]`)
+    seen.add(id)
   })
   const dp = p.devicePolicy as Record<string, unknown> | undefined
   if (typeof dp !== 'object' || dp === null || Array.isArray(dp)) throw new PolicyError('devicePolicy')
