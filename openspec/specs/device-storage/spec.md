@@ -75,3 +75,10 @@ Khi một bản ghi không đọc được hoặc có phiên bản định dạn
 #### Scenario: Danh sách hồ sơ hỏng
 - **WHEN** `hk1:v1:profiles` không đọc được
 - **THEN** chuỗi gốc được giữ ở khóa cách ly, ứng dụng hiển thị màn chào và cảnh báo không mở được danh sách người chơi cũ
+
+### Requirement: Khóa cài đặt Coach theo hồ sơ
+Cài đặt Speaking Coach của một hồ sơ MUST nằm ở `hk1:v1:{profileId}:coach` (bật/tắt, model đã chọn, lưu chữ nói an toàn, thời điểm đồng ý), không chứa tên hay dữ liệu giọng, và MUST NOT nằm trong tệp backup.
+
+#### Scenario: Xuất backup
+- **WHEN** phụ huynh xuất backup của một hồ sơ đã bật Coach
+- **THEN** tệp không có khóa `:coach`
