@@ -34,3 +34,14 @@ export const packs: ModelPack[] = lock.models.map((m) => {
 })
 
 export const pack = (id: string): ModelPack | undefined => packs.find((p) => p.id === id)
+
+/** The ONNX Runtime build this browser loads: Transformers.js 4.3.2's own rule (the plain build only for Safari < 26 without WebGPU). */
+export function runtimeBuild(ua = globalThis.navigator?.userAgent ?? '', gpu = !!globalThis.navigator && 'gpu' in navigator): string {
+  const safari = /Version\/(\d+)[\d.]* .*Safari/.exec(ua)
+  return safari && Number(safari[1]) < 26 && !gpu ? 'ort-wasm-simd-threaded' : 'ort-wasm-simd-threaded.asyncify'
+}
+
+/** What this device downloads for a model: its files, then the one runtime build it uses and the runtime's licence. */
+export function deviceFiles(p: ModelPack, build = runtimeBuild()): PackFile[] {
+  return [...p.files, ...p.runtime.filter((f) => f.url === `${runtimePath}${build}.mjs` || f.url === `${runtimePath}${build}.wasm` || f.url.endsWith('/LICENSE'))]
+}

@@ -12,6 +12,8 @@ export interface AssetManifest {
   build: string
   shell: Entry[]
   content: Entry[]
+  /** Speaking Coach pack (/models/…) and this build's Coach chunk (/assets/speaking/…): saved only on "Download model". */
+  speaking?: Entry[]
 }
 export type Readiness = { ready: true } | { ready: false; reason: string }
 
@@ -22,13 +24,20 @@ export function runningBuild(): string {
   return /^[0-9a-f]{12}$/.test(b) ? b : 'dev'
 }
 
-/** Pure: is everything this build needs saved, with the right hashes? */
-export function readiness(m: AssetManifest, now: { build: string; controlled: boolean; shell: Set<string> | null; saved: Map<string, string> }): Readiness {
+/**
+ * Pure: is everything this build needs saved, with the right hashes? `coach`: a player on this device has the Speaking
+ * Coach on, so its model pack, runtime and Coach chunk count too (p6-local-inference D2, PHASE-6 §5.1).
+ */
+export function readiness(
+  m: AssetManifest,
+  now: { build: string; controlled: boolean; shell: Set<string> | null; saved: Map<string, string>; coach?: { need: Entry[]; saved: Map<string, string> } },
+): Readiness {
   if (!now.controlled) return { ready: false, reason: 'Reload the page once to finish setting up.' }
   if (m.build !== now.build) return { ready: false, reason: 'A new version is ready. Reload the page.' }
   if (!now.shell || m.shell.some((e) => !now.shell!.has(e.url))) return { ready: false, reason: 'The app isn’t saved yet. Reload the page.' }
   const left = m.content.filter((e) => now.saved.get(e.url) !== e.sha256).length
   if (left) return { ready: false, reason: `${left} of ${m.content.length} pictures and recordings to save.` }
+  if (now.coach?.need.some((e) => now.coach!.saved.get(e.url) !== e.sha256)) return { ready: false, reason: 'The speaking model isn’t saved yet. Download it in Local Speaking Coach.' }
   return { ready: true }
 }
 
@@ -53,19 +62,24 @@ async function loadManifest(): Promise<AssetManifest | null> {
   }
 }
 
-/** url path → x-sha256 of every saved picture and MP3. */
-async function savedContent(): Promise<Map<string, string>> {
-  const cache = await caches.open(CONTENT_CACHE)
+/** url path → x-sha256 of every file saved in these caches (default: the pictures and MP3s). */
+export async function savedContent(names = [CONTENT_CACHE]): Promise<Map<string, string>> {
   const out = new Map<string, string>()
-  for (const req of await cache.keys()) {
-    const res = await cache.match(req)
-    out.set(new URL(req.url).pathname, res?.headers.get('x-sha256') ?? '')
+  for (const name of names) {
+    const cache = await caches.open(name)
+    for (const req of await cache.keys()) {
+      const res = await cache.match(req)
+      out.set(new URL(req.url).pathname, res?.headers.get('x-sha256') ?? '')
+    }
   }
   return out
 }
 
-/** Checked for real every time (the browser may clear Cache Storage); never stored as a flag. Never throws. */
-export async function offlineStatus(): Promise<'unsupported' | Readiness> {
+/**
+ * Checked for real every time (the browser may clear Cache Storage); never stored as a flag. Never throws.
+ * `coachModels`: the model chosen by each player with the Speaking Coach on (empty when none, or the flag is off).
+ */
+export async function offlineStatus(coachModels: string[] = []): Promise<'unsupported' | Readiness> {
   if (!supported()) return 'unsupported'
   try {
     const m = await loadManifest()
@@ -73,7 +87,9 @@ export async function offlineStatus(): Promise<'unsupported' | Readiness> {
     const build = runningBuild()
     const name = 'le-shell-' + build
     const shell = (await caches.has(name)) ? new Set((await (await caches.open(name)).keys()).map((r) => new URL(r.url).pathname)) : null
-    return readiness(m, { build, controlled: !!navigator.serviceWorker.controller, shell, saved: await savedContent() })
+    // The Coach code (and its model list) loads only when a player has the Coach on: never in the app's first download.
+    const coach = coachModels.length ? await (await import('./speaking/asr/modelCache.ts')).coachFiles(m, coachModels, build) : undefined
+    return readiness(m, { build, controlled: !!navigator.serviceWorker.controller, shell, saved: await savedContent(), coach })
   } catch {
     return { ready: false, reason: 'This browser didn’t answer. Try again later.' }
   }

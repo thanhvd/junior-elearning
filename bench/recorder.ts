@@ -68,3 +68,18 @@ $('cancel').onclick = () => {
   status('Cancelled.')
 }
 $('hear').onclick = () => playLatest()
+
+// p6-local-inference 8.1 (e2e/asr.spec.ts): a WAV's PCM through the app's own asrClient, as the Coach will send it. The test
+// hands the bytes in; nothing is fetched from elsewhere or kept. Returns the AsrEvidence, the backend and whether the PCM reached the worker.
+Object.assign(window, {
+  __asr: async (wav: number[], modelId = 'Xenova/whisper-tiny.en') => {
+    const { asr } = await import('../src/speaking/asr/asrClient.ts')
+    const { decodeWav } = await import('../src/speaking/audio/wav.ts')
+    const { rate, channels } = decodeWav(new Uint8Array(wav).buffer)
+    if (rate !== 16000) throw new Error('16 kHz WAV only')
+    const backend = await asr.warm(modelId)
+    const before = asr.sentCount()
+    const evidence = await asr.transcribe({ requestId: 'bench', profileId: 'bench', roundId: 'bench', itemId: 'bench', stepId: 'bench', attemptId: 'bench', epoch: asr.epoch() }, channels[0])
+    return { evidence, backend, sentToWorker: asr.sentCount() - before, workers: asr.workerCount() }
+  },
+})

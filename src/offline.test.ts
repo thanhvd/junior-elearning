@@ -28,6 +28,15 @@ describe('Ready offline (D4)', () => {
     expect(readiness(m, now)).toEqual({ ready: false, reason: '2 of 2 pictures and recordings to save.' })
   })
 
+  it('a player has the Speaking Coach on and the model pack is missing → not ready (p6-local-inference D2)', () => {
+    const need = [{ url: '/models/Xenova/whisper-tiny.en/r/onnx/encoder_model_quantized.onnx', size: 1, sha256: 'm1' }, { url: '/assets/speaking/asr.worker-x.js', size: 1, sha256: 'w1' }]
+    expect(readiness(m, { ...all(), coach: { need, saved: new Map() } })).toEqual({ ready: false, reason: 'The speaking model isn’t saved yet. Download it in Local Speaking Coach.' })
+    expect(readiness(m, { ...all(), coach: { need, saved: new Map([[need[0].url, 'm1']]) } }).ready).toBe(false) // the Coach chunk too
+    expect(readiness(m, { ...all(), coach: { need, saved: new Map([[need[0].url, 'm1'], [need[1].url, 'w1']]) } })).toEqual({ ready: true })
+  })
+
+  it('the Coach off (no coach list) → as before', () => expect(readiness(m, { ...all(), coach: undefined })).toEqual({ ready: true }))
+
   it('no service worker controls the page → not ready', () => expect(readiness(m, { ...all(), controlled: false }).ready).toBe(false))
 
   it('the page runs another build than the list → not ready', () => expect(readiness(m, { ...all(), build: 'fff000fff000' })).toEqual({ ready: false, reason: 'A new version is ready. Reload the page.' }))

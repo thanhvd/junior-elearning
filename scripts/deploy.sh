@@ -29,6 +29,8 @@ check() {
   grep -q '^HTTP/[0-9.]* 200' <<<"$h" && pass "home page is 200" || fail "home page is 200"
   grep -qi '^cache-control: no-cache' <<<"$h" && pass "home page is no-cache" || fail "home page is no-cache"
   grep -qi '^x-robots-tag: noindex, nofollow' <<<"$h" && pass "home page has X-Robots-Tag" || fail "home page has X-Robots-Tag"
+  grep -qi '^permissions-policy: microphone=(self), camera=(), geolocation=()' <<<"$h" \
+    && pass "home page has Permissions-Policy microphone=(self), no camera or location" || fail "home page has Permissions-Policy microphone=(self), no camera or location"
 
   local home
   home="$(curl -s "$base/")"
@@ -78,6 +80,17 @@ check() {
       && grep -qi '^cache-control:.*max-age=31536000.*immutable' <<<"$h" && grep -qi '^x-robots-tag: noindex, nofollow' <<<"$h" \
       && pass "$url is 200, $want, $size bytes, immutable, noindex" || fail "$url is 200, $want, $size bytes, immutable, noindex"
   done
+  # Speaking Coach worker chunk (p6-local-inference D5): listed in the speaking group, immutable, with the worker's own CSP.
+  url="$(node -e 'const m = JSON.parse(require("fs").readFileSync(0, "utf8")); const e = (m.speaking || []).find((e) => e.url.startsWith("/assets/speaking/") && e.url.endsWith(".js")); console.log(e ? e.url : "")' <<<"$list")"
+  if [ -z "$url" ]; then
+    fail "asset-manifest.json lists the Coach worker chunk in the speaking group"
+  else
+    pass "asset-manifest.json lists the Coach worker chunk in the speaking group"
+    h="$(headers "$base$url")"
+    grep -q '^HTTP/[0-9.]* 200' <<<"$h" && grep -qi '^cache-control:.*max-age=31536000.*immutable' <<<"$h" \
+      && grep -qi "^content-security-policy: .*script-src 'self' 'wasm-unsafe-eval'" <<<"$h" && grep -qi '^x-robots-tag: noindex, nofollow' <<<"$h" \
+      && pass "$url is 200, immutable, CSP with 'wasm-unsafe-eval', noindex" || fail "$url is 200, immutable, CSP with 'wasm-unsafe-eval', noindex"
+  fi
   h="$(headers "$base/manifest.webmanifest")"
   grep -q '^HTTP/[0-9.]* 200' <<<"$h" && grep -qi '^cache-control: no-cache' <<<"$h" && pass "manifest.webmanifest is 200 and no-cache" || fail "manifest.webmanifest is 200 and no-cache"
   grep -qi '^content-type: application/manifest+json' <<<"$h" && pass "manifest.webmanifest is application/manifest+json" || fail "manifest.webmanifest is application/manifest+json"

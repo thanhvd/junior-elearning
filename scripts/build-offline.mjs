@@ -2,13 +2,14 @@
 // 1. Fails the build when a picture or MP3 the content uses is missing from dist/content, or dist/content has one it doesn't use.
 // 2. Writes dist/asset-manifest.json: the build id and, for the app shell, every file under /content/ and every file under
 //    /models/ (group `speaking`, p6-model-spike D8: never in the shell, so the service worker never pre-caches ≈ 150 MiB),
+//    with the Coach worker chunk /assets/speaking/** (p6-local-inference D2: saved with the model, not with the app),
 //    its path, size and SHA-256. Fails when dist/models is not exactly speaking-models.lock.json.
 // 3. Puts the build id into dist/sw.js and dist/index.html (in place of __BUILD__), so a new build means a new service worker.
 import { createHash } from 'node:crypto'
 import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs'
 import { join, relative } from 'node:path'
 
-const DIST = 'dist'
+const DIST = process.argv[2] ?? 'dist' // e2e builds its VITE_COACH=1 copy into dist-e2e
 const walk = (dir) => readdirSync(dir).flatMap((n) => (statSync(join(dir, n)).isDirectory() ? walk(join(dir, n)) : [join(dir, n)]))
 const sha = (buf) => createHash('sha256').update(buf).digest('hex')
 const url = (file) => '/' + relative(DIST, file).split('\\').join('/')
@@ -36,11 +37,12 @@ if (unused.length) {
 }
 
 // 2. Shell = what the app needs to open; content = pictures and MP3s, saved only when a grown-up taps "Save for offline use";
-// speaking = the Speaking Coach model pack (/models/), fetched only when a grown-up downloads it (p6-local-inference).
+// speaking = the Speaking Coach model pack (/models/) and its worker chunk (/assets/speaking/), fetched only when a grown-up
+// downloads the model (p6-local-inference).
 const SKIP = new Set(['/sw.js', '/asset-manifest.json', '/robots.txt'])
 const entry = (file) => ({ url: url(file) === '/index.html' ? '/' : url(file), size: statSync(file).size, sha256: sha(readFileSync(file)) })
 const files = walk(DIST).filter((f) => !SKIP.has(url(f)))
-const group = (f) => (url(f).startsWith('/content/') ? 'content' : url(f).startsWith('/models/') ? 'speaking' : 'shell')
+const group = (f) => (url(f).startsWith('/content/') ? 'content' : /^\/(models|assets\/speaking)\//.test(url(f)) ? 'speaking' : 'shell')
 const byUrl = (a, b) => (a.url < b.url ? -1 : 1)
 const [shell, content, speaking] = ['shell', 'content', 'speaking'].map((g) => files.filter((f) => group(f) === g).map(entry).sort(byUrl))
 
@@ -50,9 +52,10 @@ const locked = new Map([
   ...lock.models.flatMap((m) => m.files.map((f) => [`/models/${m.id}/${m.revision}/${f.path}`, f.sha256])),
   ...lock.runtime.files.map((f) => [`/models/ort/${lock.runtime.version}/${f.path}`, f.sha256]),
 ])
+const models = speaking.filter((e) => e.url.startsWith('/models/'))
 const off = [
-  ...[...locked.keys()].filter((u) => !speaking.some((e) => e.url === u)).map((u) => `missing ${u}`),
-  ...speaking.filter((e) => locked.get(e.url) !== e.sha256).map((e) => (locked.has(e.url) ? `wrong SHA-256 ${e.url}` : `not in the lock ${e.url}`)),
+  ...[...locked.keys()].filter((u) => !models.some((e) => e.url === u)).map((u) => `missing ${u}`),
+  ...models.filter((e) => locked.get(e.url) !== e.sha256).map((e) => (locked.has(e.url) ? `wrong SHA-256 ${e.url}` : `not in the lock ${e.url}`)),
 ]
 if (off.length) {
   console.error(`build-offline: ${DIST}/models differs from speaking-models.lock.json (run npm run models):\n  ${off.join('\n  ')}`)

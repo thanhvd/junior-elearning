@@ -7,6 +7,8 @@ export const LOG_KEY = 'hk1:v1:log'
 export const LOG_MAX = 50
 
 export type LogCode = 'render-error' | 'script-error' | 'promise-error' | 'audio-error' | 'image-error' | 'damaged-data' | 'storage-failed' | 'offline-save'
+  /** Speaking Coach (p6-local-inference): safe = a model file path, or an error code · duration · device class. Never a transcript. */
+  | 'model-download' | 'asr-error'
 export interface LogEvent {
   at: number
   v: string

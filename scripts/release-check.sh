@@ -29,9 +29,17 @@ const m = JSON.parse(fs.readFileSync("dist/asset-manifest.json", "utf8"))
 const models = walk("dist/models").map((f) => "/" + path.relative("dist", f).split(path.sep).join("/")).sort()
 const lock = JSON.parse(fs.readFileSync("speaking-models.lock.json", "utf8"))
 const locked = [...lock.models.flatMap((x) => x.files.map((f) => `/models/${x.id}/${x.revision}/${f.path}`)), ...lock.runtime.files.map((f) => `/models/ort/${lock.runtime.version}/${f.path}`)].sort()
-if (JSON.stringify(models) !== JSON.stringify(m.speaking.map((e) => e.url).sort()) || JSON.stringify(models) !== JSON.stringify(locked)) { console.error("dist/models, the speaking group of asset-manifest.json and speaking-models.lock.json differ"); process.exit(1) }
+if (JSON.stringify(models) !== JSON.stringify(m.speaking.map((e) => e.url).filter((u) => u.startsWith("/models/")).sort()) || JSON.stringify(models) !== JSON.stringify(locked)) { console.error("dist/models, the speaking group of asset-manifest.json and speaking-models.lock.json differ"); process.exit(1) }
 if (m.shell.some((e) => e.url.startsWith("/models/"))) { console.error("a model file is in the app shell"); process.exit(1) }
 console.log(`PASS  dist/models (${models.length} files) = the speaking group of asset-manifest.json = speaking-models.lock.json; none in the shell`)
+// Coach worker chunk (p6-local-inference D2, D3): only in assets/speaking/, listed with the model, never in the shell.
+const chunk = walk("dist/assets/speaking").map((f) => "/" + path.relative("dist", f).split(path.sep).join("/")).sort()
+if (!chunk.length || JSON.stringify(chunk) !== JSON.stringify(m.speaking.map((e) => e.url).filter((u) => u.startsWith("/assets/speaking/")).sort())) { console.error("dist/assets/speaking and the speaking group of asset-manifest.json differ"); process.exit(1) }
+if (m.shell.some((e) => e.url.startsWith("/assets/speaking/"))) { console.error("the Coach worker chunk is in the app shell"); process.exit(1) }
+if (chunk.some((u) => u.endsWith(".wasm"))) { console.error("a WASM runtime copy in dist/assets/speaking (it belongs in /models/ort/)"); process.exit(1) }
+for (const f of fs.readdirSync("dist/assets").filter((n) => /^index-.*\.js$/.test(n)))
+  if (/onnxruntime|@huggingface\/transformers/.test(fs.readFileSync(path.join("dist/assets", f), "utf8"))) { console.error(`dist/assets/${f} carries the speech runtime`); process.exit(1) }
+console.log(`PASS  Coach worker chunk (${chunk.length} files) only in dist/assets/speaking and the speaking group; the app entry has no speech runtime`)
 '
 [ -z "$(find dist -iname '*.wav' -o -iname '*.aiff' -o -path 'dist/bench*' -o -path 'dist/fixtures*' -o -path 'dist/test-results*')" ] || fail "dist/ has a voice fixture or the bench page"
 for d in dist/models/Xenova/*/*/; do [ -f "$d/LICENSE" ] && [ -f "$d/LICENSE-whisper" ] || fail "$d has no LICENSE + LICENSE-whisper"; done

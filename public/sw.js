@@ -4,10 +4,27 @@
 //   reloads. Without that a new worker would wait for every old tab to close, which one tab (or an iOS Home Screen app) may never do.
 // - Pages: network first, the saved shell when offline. Pictures and MP3s: only what "Save for offline use" saved
 //   (checked by SHA-256 in the page), with byte ranges for <audio>; anything not saved goes to the network as usual.
+// - Speaking Coach (p6-local-inference D2): /models/ and /assets/speaking/ come from Cache Storage once a grown-up tapped
+//   "Download model" (the page saves and checks them). A new build installed on a device that has a model pack saves its
+//   own Coach chunk too, so the Coach still works offline after a deploy. This worker never deletes a le-model-* cache.
 // - Only same-origin GET over http(s). Never touches localStorage, never sends anything, never caches learning data.
 const BUILD = '__BUILD__'
 const SHELL = 'le-shell-' + BUILD
 const CONTENT = 'le-content'
+const SPEAKING = 'le-speaking-' + BUILD
+
+const hex = (buf) => [...new Uint8Array(buf)].map((x) => x.toString(16).padStart(2, '0')).join('')
+/** This build's Coach chunk, checked by SHA-256, only where a model pack was downloaded. A failure fails the install (tried again later). */
+async function saveCoachChunk(list) {
+  if (!(await caches.keys()).some((n) => n.startsWith('le-model-'))) return
+  const cache = await caches.open(SPEAKING)
+  for (const e of (list.speaking || []).filter((x) => x.url.startsWith('/assets/speaking/'))) {
+    const res = await fetch(e.url, { cache: 'reload' })
+    const buf = res.ok ? await res.arrayBuffer() : null
+    if (!buf || hex(await crypto.subtle.digest('SHA-256', buf)) !== e.sha256) throw new Error('Coach chunk ' + e.url)
+    await cache.put(e.url, new Response(buf, { headers: { 'content-type': e.url.endsWith('.js') ? 'text/javascript' : 'text/plain', 'x-sha256': e.sha256 } }))
+  }
+}
 
 const manifest = () => caches.open(SHELL).then((c) => c.match('/asset-manifest.json')).then((r) => r && r.json())
 
@@ -19,6 +36,7 @@ self.addEventListener('install', (e) => {
       if (list.build !== BUILD) throw new Error('asset-manifest.json is from another build') // a deploy is half done: try later
       const cache = await caches.open(SHELL)
       await cache.addAll(list.shell.map((x) => new Request(x.url, { cache: 'reload' })))
+      await saveCoachChunk(list)
       await cache.put('/asset-manifest.json', res)
     })(),
   )
@@ -31,7 +49,9 @@ self.addEventListener('message', (e) => {
 self.addEventListener('activate', (e) => {
   e.waitUntil(
     (async () => {
-      for (const name of await caches.keys()) if (name.startsWith('le-shell-') && name !== SHELL) await caches.delete(name)
+      // Older builds' shells and Coach chunks. Model packs (le-model-*) are never deleted here: only the page removes them.
+      for (const name of await caches.keys())
+        if ((name.startsWith('le-shell-') && name !== SHELL) || (name.startsWith('le-speaking-') && name !== SPEAKING)) await caches.delete(name)
       // Saved pictures and MP3s this build no longer lists, or lists with another hash.
       const list = await manifest()
       if (list) {
@@ -54,8 +74,9 @@ self.addEventListener('fetch', (e) => {
   if (req.method !== 'GET' || url.origin !== location.origin || !url.protocol.startsWith('http')) return
   if (req.mode === 'navigate') return e.respondWith(fetch(req).catch(() => shell('/')))
   if (url.pathname === '/asset-manifest.json') return e.respondWith(fetch(req).catch(() => shell('/asset-manifest.json')))
-  if (url.pathname.startsWith('/assets/') || url.pathname.startsWith('/icons/') || url.pathname === '/manifest.webmanifest')
+  if (url.pathname.startsWith('/assets/') || url.pathname.startsWith('/icons/') || url.pathname.startsWith('/models/') || url.pathname === '/manifest.webmanifest')
     // Any saved shell, the waiting new one included: a page reloaded after a deploy asks for the new build's files.
+    // /assets/speaking/ and /models/: the Coach chunk and model pack, once downloaded (D2).
     return e.respondWith(caches.match(url.pathname).then((hit) => hit || fetch(req)))
   if (url.pathname.startsWith('/content/')) return e.respondWith(content(req, url.pathname))
 })

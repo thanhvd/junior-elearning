@@ -46,6 +46,21 @@ self.addEventListener('activate', (e) => e.waitUntil(caches.keys().then((k) => P
 
 `npm run build` chạy `scripts/fetch-models.mjs` trước `vite build`: đọc `speaking-models.lock.json`, tải model Whisper (tiny.en + base.en, q8) từ `https://huggingface.co/<id>/resolve/<revision>/…` (chuyển hướng sang CDN của Hugging Face, chỉ HTTPS ra ngoài như `npm ci`) vào `public/models/` của checkout deploy, copy runtime ONNX từ `node_modules`, kiểm SHA-256 từng tệp. `public/models/` bị gitignore nên **ở lại giữa các lần deploy**: chỉ lần đầu (hoặc khi lock đổi revision/phiên bản) mới tải ≈ 130 MiB; các lần sau chỉ băm lại (≈ 1 s). Tệp thừa (revision cũ) bị xoá để `dist/models` đúng bằng lock. Tải hỏng/sai hash → build thoát 1 nêu tên tệp, trước bước rsync: site cũ giữ nguyên, Actions đỏ. Nếu server không tới được huggingface.co: chạy `npm run models` ở máy dev rồi `rsync -a public/models/ <server>:~/deploy/junior-elearning/public/models/` và chạy lại deploy (script chỉ kiểm hash, không cần mạng khi đủ tệp). `nginx.conf` phục vụ `/models/` 1 năm immutable (đường dẫn chứa revision/phiên bản), `.mjs` là JavaScript, `.wasm` là `application/wasm`; `--check` kiểm một tệp `.onnx`, `.wasm`, `.mjs` (type, kích thước, cache, noindex) và việc model không nằm trong shell của service worker.
 
+### Speaking Coach trên máy (`p6-local-inference`)
+
+Máy chỉ tải khi phụ huynh bấm "Download model" (Parent Hub · Local Speaking Coach), vào Cache Storage `le-model-<id>@<revision>` + `le-model-ort-<phiên bản>`, chunk worker vào `le-speaking-<build>`; kiểm SHA-256 từng tệp:
+
+| Gói | Tệp | Tải về máy |
+|---|---|---|
+| Tiny English (`Xenova/whisper-tiny.en`) | `config.json`, `generation_config.json`, `preprocessor_config.json`, `tokenizer.json`, `tokenizer_config.json`, `onnx/encoder_model_quantized.onnx`, `onnx/decoder_model_merged_quantized.onnx`, `README.md`, `LICENSE`, `LICENSE-whisper` | ≈ 67 MB (cùng runtime) |
+| Base English (`Xenova/whisper-base.en`) | như trên | ≈ 101 MB (cùng runtime) |
+| Runtime ONNX (`/models/ort/<phiên bản>/`) | `ort-wasm-simd-threaded.asyncify.{mjs,wasm}` (mặc định), Safari < 26 không có WebGPU lấy `ort-wasm-simd-threaded.{mjs,wasm}`; `LICENSE` | 14–27 MB, tính trong số trên |
+| Chunk worker (`/assets/speaking/`) | `asr.worker-<hash>.js` + `THIRD-PARTY-LICENSES.txt` | ≈ 0.5 MB |
+
+Header (`nginx.conf`, `headers.conf`): `/assets/speaking/` có CSP riêng của worker `default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self'` (CSP meta của trang giữ nguyên, không có `wasm-unsafe-eval`); mọi trang có `Permissions-Policy: microphone=(self), camera=(), geolocation=()`. `--check` kiểm cả hai.
+
+**Tắt Coach khẩn:** sửa `src/speaking/policy.json` → `"enabled": false`, commit, push `main` (auto-deploy). Mục Hub và micro biến mất ở lần mở sau; gói model đã tải nằm yên trong Cache Storage (không ai bị xoá dữ liệu), phụ huynh gỡ bằng "Remove offline model" khi bật lại. Không bao giờ deploy với `VITE_COACH` (deploy.sh từ chối).
+
 **Checkout deploy:** `~/deploy/junior-elearning` (bản clone riêng, chỉ để deploy — không sửa file trong đó). `~/projects/junior-elearning` là chỗ làm việc; `scripts/deploy.sh` ở đó sẽ từ chối publish.
 
 ## Deploy / redeploy
