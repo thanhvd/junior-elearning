@@ -7,6 +7,7 @@
 // The five sample cards are the bank's items (same ids) with the prototype's own words and simulated answers.
 import { useEffect, useReducer, useRef, type CSSProperties } from 'react'
 import type { CardResult } from '../speaking/game/coachController.ts'
+import { STATUS_NAMES } from '../speaking/reports/speakingMetrics.ts'
 import { CoachSummary, Metrics } from './CoachSummary.tsx'
 
 interface SampleCard {
@@ -34,7 +35,6 @@ const CARDS: SampleCard[] = [
   { id: 'PC1-04', group: 'Little Scientist', icon: '🌱', science: true, q: 'What do plants need to grow well?', example: 'They need light and water.', good: 'Plants need water and sunlight.', partial: 'Water.', wrong: 'Only stones.', hint: 'Can you name one more thing?', correct: 'You named both things!' },
   { id: 'PC3-04', group: 'Little Scientist', icon: '✋', big: '🖐️', q: 'Show bend, twist, stretch and compress.', example: 'Show each action to a grown-up.', good: 'Bend, twist, stretch and compress.', partial: 'Bend and twist.', wrong: 'Stretch.', hint: 'Show how you do it.', manual: true },
 ]
-const STATUS_NAMES: Record<string, string> = { verified: 'Verified', partial: 'Keep practising', retry: 'Try again', uncertain: 'Needs a check', 'parent-required': 'Parent check', skipped: 'Skipped', technical: 'Audio issue' }
 const SCENARIOS: [Scenario, string][] = [['good', 'Correct answer'], ['partial', 'Incomplete answer'], ['wrong', 'Clear mismatch'], ['unclear', 'Unclear speech'], ['silent', 'Microphone issue']]
 const GAMES: [string, string, string, number, string][] = [
   ['🖼️', 'Picture Detective', 'Look at a picture and say a sentence.', 0, '#edf8ff'],

@@ -1,6 +1,6 @@
 // Speaking Coach consent per player (p6-local-inference D6, inventory B01): `hk1:v1:{profileId}:coach`, Off by default,
-// turned on only in Parent Hub. Holds the switch, the chosen model, "Save speaking text" (Off until p6-history-parent-hub)
-// and when a grown-up turned it on. No name, no voice data. Not in backups (backup.ts exports draft/attempt/review only):
+// turned on only in Parent Hub. Holds the switch, the chosen model, "Save speaking text" (Off by default, D7) and when a
+// grown-up turned it on. No name, no voice data. Not in backups (backup.ts never exports `:coach`):
 // turning it on again after a restore is the grown-up's choice on that device. The model pack itself is per device.
 import type { Store } from '../storage.ts'
 import { deviceRule } from './asr/backend.ts'
@@ -18,7 +18,7 @@ export function readCoach(store: Store, profileId: string): CoachProfileSettings
   return {
     enabled: ok && s!.enabled === true,
     modelId: ok && MODEL_IDS.includes(s!.modelId as string) ? (s!.modelId as string) : defaultModel(),
-    saveText: false,
+    saveText: ok && s!.saveText === true,
     consentAt: ok && typeof s!.consentAt === 'string' ? s!.consentAt : null,
   }
 }
@@ -26,7 +26,7 @@ export function readCoach(store: Store, profileId: string): CoachProfileSettings
 /** Saved through the store (revision check, the usual warning when the device refuses). */
 export function saveCoach(store: Store, profileId: string, next: CoachProfileSettings) {
   const consentAt = next.enabled ? (next.consentAt ?? new Date().toISOString()) : null
-  return store.write(coachKey(profileId), { ...next, saveText: false, consentAt })
+  return store.write(coachKey(profileId), { ...next, consentAt })
 }
 
 /** The Coach may listen only when all of these hold (D6); otherwise the existing Speak together / self-rating paths. */

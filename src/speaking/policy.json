@@ -1,6 +1,7 @@
 {
   "enabled": false,
   "policyVersion": "p6-policy-2",
+  "rememberedPolicy": false,
   "cohorts": [
     {"modelId": "Xenova/whisper-tiny.en", "family": "number", "device": "desktop-wasm", "level": "pilot", "evidence": "synthetic", "allow": ["verified", "partial"]},
     {"modelId": "Xenova/whisper-tiny.en", "family": "picture", "device": "desktop-wasm", "level": "pilot", "evidence": "synthetic", "allow": ["verified", "partial"]},

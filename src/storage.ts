@@ -1,4 +1,5 @@
-// Device storage for hk1:v1:* keys. Never deletes data (only `discard`, for the keys a failed restore just wrote, and `probeStorage`, for its own test key);
+// Device storage for hk1:v1:* keys. Never deletes data (only `discard`, for the keys a failed restore just wrote, `probeStorage`, for its own test key,
+// and `clearSpeakText`, for one player's saved speaking text);
 // never overwrites a newer revision written by another tab; keeps working in memory when the browser refuses to save.
 import { logEvent } from './log.ts'
 
@@ -171,8 +172,8 @@ export function createStore(backend: Backend | null, now: () => number = Date.no
   }
 
   /**
-   * Removes keys from the device and this page. Only for the keys one restore wrote before it failed (p5-backup-restore D5):
-   * never call it with anything else, so history is never deleted.
+   * Removes keys from the device and this page. Only for the keys one restore wrote before it failed (p5-backup-restore D5)
+   * and for `clearSpeakText`: never call it with anything else, so history is never deleted.
    */
   function discard(written: string[]) {
     for (const key of written) {
@@ -186,11 +187,23 @@ export function createStore(backend: Backend | null, now: () => number = Date.no
     }
   }
 
+  /**
+   * Phase 6 "Clear saved speaking text" (p6-history-parent-hub D7): removes this player's `speak-text:` keys, and nothing
+   * else — the only removeItem besides `discard` and `probeStorage`. Returns how many there were.
+   */
+  function clearSpeakText(profileId: string): number {
+    if (!/^[A-Za-z0-9_-]+$/.test(profileId)) return 0
+    const found = keys(`${profileId}:speak-text:`)
+    discard(found)
+    return found.length
+  }
+
   return {
     read,
     write,
     keys,
     discard,
+    clearSpeakText,
     externalChange,
     status: () => status,
     subscribe(l: () => void) {

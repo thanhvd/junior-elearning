@@ -22,7 +22,12 @@ export interface DeviceRule {
   warmTimeoutMs: number
   maxDownloadMiB: number
 }
-export interface CoachPolicy extends AssessmentPolicy { enabled: boolean; devicePolicy: Record<DeviceClass, DeviceRule> }
+export interface CoachPolicy extends AssessmentPolicy {
+  enabled: boolean
+  devicePolicy: Record<DeviceClass, DeviceRule>
+  /** "Answer remembered" (PHASE-6 §7.3): shown only once the owner approves the policy. Off when missing. */
+  rememberedPolicy?: boolean
+}
 
 export class PolicyError extends Error {
   constructor(readonly field: string) {
@@ -64,7 +69,8 @@ export function parsePolicy(x: unknown): CoachPolicy {
       && Object.keys(r).every((x) => ['model', 'backends', 'autoEligible', 'warmTimeoutMs', 'maxDownloadMiB'].includes(x))
     if (!ok) throw new PolicyError(`devicePolicy.${k}`)
   }
-  const extra = Object.keys(p).find((k) => !['enabled', 'policyVersion', 'cohorts', 'devicePolicy'].includes(k))
+  if (p.rememberedPolicy !== undefined && typeof p.rememberedPolicy !== 'boolean') throw new PolicyError('rememberedPolicy')
+  const extra = Object.keys(p).find((k) => !['enabled', 'policyVersion', 'cohorts', 'devicePolicy', 'rememberedPolicy'].includes(k))
   if (extra) throw new PolicyError(extra)
   return p as unknown as CoachPolicy
 }

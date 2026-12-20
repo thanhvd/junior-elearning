@@ -26,12 +26,15 @@ describe('coach settings', () => {
     expect(b.data.get(PREFIX + coachKey(a.profileId))).not.toContain('Minh')
   })
 
-  it('turning it off clears the consent time; saveText stays Off', () => {
+  it('turning it off clears the consent time; "Save speaking text" is kept as the grown-up set it (D7), Off by default', () => {
     const s = createStore(fakeBackend())
-    saveCoach(s, 'p-000001', { enabled: true, modelId: defaultModel(), saveText: true, consentAt: null })
     expect(readCoach(s, 'p-000001').saveText).toBe(false)
+    saveCoach(s, 'p-000001', { enabled: true, modelId: defaultModel(), saveText: true, consentAt: null })
+    expect(readCoach(s, 'p-000001').saveText).toBe(true)
     saveCoach(s, 'p-000001', { ...readCoach(s, 'p-000001'), enabled: false })
-    expect(readCoach(s, 'p-000001')).toMatchObject({ enabled: false, consentAt: null })
+    expect(readCoach(s, 'p-000001')).toMatchObject({ enabled: false, consentAt: null, saveText: true })
+    saveCoach(s, 'p-000001', { ...readCoach(s, 'p-000001'), saveText: false })
+    expect(readCoach(s, 'p-000001').saveText).toBe(false)
   })
 
   it('damaged or unknown values → Off / default model', () => {

@@ -2,7 +2,7 @@
 // PHASE-6 §6.3: each card's final result; the denominator holds only cards the AI could conclude on (a microphone problem
 // never counts). Pronunciation is never scored in this version.
 import type { CardResult } from '../speaking/game/coachController.ts'
-import { summaryOf } from '../speaking/game/coachController.ts'
+import { summaryOf } from '../speaking/reports/speakingMetrics.ts'
 
 /** S3/S4 (also the Speaking report's, R05). */
 export function Metrics({ results }: { results: CardResult[] }) {

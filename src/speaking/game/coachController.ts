@@ -59,7 +59,8 @@ export interface Deps {
   prepareAudio(blob: Blob, maxMs: number): Promise<PreparedAudio>
   transcribe(ctx: VoiceContext, pcm: Float32Array, signal: AbortSignal, flags: string[]): Promise<AsrEvidence>
   evaluate(evidence: AsrEvidence, rubric: BuiltRubric, ctx: EvaluationContext): SpeakingAssessment
-  commit(attempt: SpeakingAttemptV1 & { policyVersion: string }): CommitResult
+  /** Saves the try once. `heard`: what recognition heard, in memory only: saved (as `…:speak-text:`) only when a grown-up turned on "Save speaking text" and it passes the safe-text check (D7). */
+  commit(attempt: SpeakingAttemptV1 & { policyVersion: string; processingMs?: number }, heard?: string): CommitResult
   setReplay(blob: Blob): void
   clearReplay(): void
   log(code: string, detail: string): void
@@ -230,13 +231,13 @@ export class CoachController {
 
   /** Saves the try once (`…:speak:{attemptId}`), then shows the feedback, also when the device refused to save it. */
   private finish(ctx: VoiceContext, assessment: SpeakingAssessment, durationMs: number, ev: AsrEvidence | null, rubric: BuiltRubric | undefined, heard: string | null = null, mode: 'local-ai' | 'parent' = 'local-ai') {
-    const attempt: SpeakingAttemptV1 & { policyVersion: string } = {
+    const attempt: SpeakingAttemptV1 & { policyVersion: string; processingMs?: number } = {
       schemaVersion: 1, attemptId: ctx.attemptId, profileId: ctx.profileId, roundId: ctx.roundId, itemId: ctx.itemId, stepId: ctx.stepId, sequence: ++this.seq,
       completedAt: new Date(this.deps.now()).toISOString(), durationMs, mode, rubricVersion: rubric?.rubricVersion ?? '',
       ...(ev && { model: { id: ev.modelId, revision: ev.modelRevision, engineVersion: ev.engineVersion, backend: ev.backend, assessmentPolicyVersion: this.deps.policy.policyVersion } }),
-      hintBeforeAttempt: this.v.hintUsed, assessment, policyVersion: this.deps.policy.policyVersion,
+      hintBeforeAttempt: this.v.hintUsed, assessment, policyVersion: this.deps.policy.policyVersion, ...(ev && { processingMs: Math.round(ev.processingMs) }),
     }
-    const saved = this.deps.commit(attempt)
+    const saved = this.deps.commit(attempt, ev?.rawText)
     const verdict = assessment.verdict
     if (verdict !== 'technical-error') {
       const prev = this.steps[this.v.step]
@@ -334,17 +335,5 @@ export class CoachController {
 /** Skip card (P40, B04): the card is kept as skipped, with whatever was tried before. */
 export const skippedResult = (c: CoachController | null): CardResult => ({ ...(c?.cardResult() ?? { verdict: 'skipped', scope: 'none', mode: 'local-ai', attemptIds: [], hintBeforeAttempt: false }), verdict: 'skipped', scope: 'none', skipped: true })
 
-/** Round finished counts (PHASE-6 §6.3, inventory S3/S4, prototype counts()): each card's final result. */
-export function summaryOf(results: CardResult[]) {
-  const n = (...v: Verdict[]) => results.filter((r) => v.includes(r.verdict)).length
-  const answer = results.filter((r) => r.scope === 'answer')
-  return {
-    verified: n('verified'),
-    practise: n('partial', 'retry'),
-    check: n('uncertain', 'parent-required'),
-    skipped: n('skipped'),
-    /** "AI-verified answers: {v} of {a} checked": cards the AI could conclude on the answer; a microphone problem never counts. */
-    v: answer.filter((r) => r.verdict === 'verified').length,
-    a: answer.filter((r) => ['verified', 'partial', 'retry'].includes(r.verdict)).length,
-  }
-}
+/** Round finished counts (PHASE-6 §6.3, inventory S3/S4): one source with the Speaking report, speakingMetrics.ts. */
+export { summaryOf } from '../reports/speakingMetrics.ts'
