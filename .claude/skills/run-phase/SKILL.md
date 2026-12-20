@@ -22,7 +22,10 @@ Reply to the user in Vietnamese, briefly, after each step: what is done (commit,
 
 1. **Pull before push.** The user also commits from another machine. Run `git pull --rebase origin main` before work starts and again before every push. If the pull brings anything new, run the gates again before pushing.
 2. **Every push to `main` auto-deploys** (GitHub Actions → SSH → `scripts/auto-deploy.sh` on the server). Push only green commits, with a plain `git push origin main`. Never force-push, never use `--no-verify`, and never deploy from this Mac. After each push, wait about 90 s, then run `scripts/deploy.sh --check https://junior-elearning.thanhvu.work` and confirm that the live `index-*.js` (and the build id) match local `dist/`.
-3. **Gates, all green:** `npm test`, `npx tsc -b`, `npm run build`, `npx playwright test` (all projects). Also `openspec validate --all --strict`. The number of `expect(` calls in any spec must never go down. If a test is flaky, re-run it once and report it.
+3. **Gates (speed policy, user-approved 2026-12-21).**
+   - **Apply agent: targeted gates only.** Run `npm test`, `npx tsc -b`, and `npx playwright test --project=chromium <the spec files the change touches or adds>`. Do not run the full Playwright suite, WebKit, or `release-check`. Commit, but **do not push**: unpushed work never reaches the live site untested.
+   - **Verify agent: the full gates, once, at the end.** That means `npm run release-check`, which covers vitest, tsc, build, all Playwright projects and openspec, and must exit 0. Then `openspec validate --all --strict`. Then push the apply and verify commits together and run the live check.
+   - The number of `expect(` calls must never go down. If a test is flaky, re-run it once and report it.
 4. **Commits** end with a blank line plus `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`. Never stage `.agents/`, `AGENTS.md`, `docs/`, evidence or design-shot folders.
 5. **The design is exact.** `docs/PHASE-N.html` is the approved look and behaviour, not just a data source.
    - Build every screen, state, element, button, label, icon, animation and hover/pressed/focus/selected/disabled effect in it.
@@ -30,6 +33,7 @@ Reply to the user in Vietnamese, briefly, after each step: what is done (commit,
    - A deviation is allowed only when a CLAUDE.md hard rule forces it (48 px targets, en-GB, privacy). List each one in `design.md` under "Lệch so với design (cần user duyệt)" and in the report to the user.
 6. **Reading prototypes.** The PHASE-1..5 HTML files are 2–15 MB of base64: never read them whole. Drive them with Playwright on `file://`, or grep/`sed -n` small ranges. A small prototype (< 200 KB) may be read.
 7. **Visual checks.**
+   - Compare **only the screens the change touches**: both widths, with `--probe` at 1280. The verify agent compares those same screens independently. Docs-only or research changes with no UI skip compare.
    - Run `npm run compare -- <screens> [--mobile] [--probe]` against a preview build: `npm run build && npx vite preview --port 4174` with `APP_URL=http://localhost:4174`. Playwright owns :4173. The :5173 dev server is not ours, so leave it alone.
    - Playwright runs clear `test-results/`, so run compare again after e2e.
    - Stop any server you start.
@@ -56,7 +60,7 @@ Brief the planner to work as follows.
 - any notes the previous verify agent left (file locations, patterns, gotchas);
 - the screens to compare, and the hover/pressed/focus states to match.
 
-Tick tasks as they are done. Update the CLAUDE.md Status line when it changes. Commit with a descriptive message, then pull, push and run the live check. **Do not archive.** Report: commits, what now works, decisions, unticked manual tasks, gate counts, live check, and notes for the verifier.
+Tick tasks as they are done. Update the CLAUDE.md Status line when it changes. Commit with a descriptive message, using only the targeted gates (rule 3). **Do not push and do not archive.** Report: commits, what now works, decisions, unticked manual tasks, targeted gate counts, and notes for the verifier.
 
 **Verify + archive agent.** This is a sceptical review, not a rubber stamp. Brief it to:
 1. Pull, then use the `openspec-verify-change` skill.
@@ -65,7 +69,7 @@ Tick tasks as they are done. Update the CLAUDE.md Status line when it changes. C
 4. Check whether any design element is missing. Reverse any "left out" decision that no hard rule forces.
 5. Make minimal fixes, with a test for each real bug. Commit "Fix … found in <change> verify".
 6. Archive with the `openspec-archive-change` skill, syncing the specs. Run `openspec validate --all --strict`. Commit "Archive <change> and add its main specs".
-7. Pull, push, and run the live check.
+7. Run the full gates once (`npm run release-check`, exit 0). Then pull, push the apply and verify commits together, and run the live check.
 8. Report: bugs and evidence, decisions kept or reversed, gates, live check, and notes for the next change.
 
 The **release-gate** change of a phase (sign-off by the parent) stays unarchived until the user approves it.
