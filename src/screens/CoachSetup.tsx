@@ -1,5 +1,5 @@
 // Parent Hub · Local Speaking Coach (p6-local-inference D7): the Setup screen of docs/PHASE-6.html inside the Hub frame
-// (inventory U01–U17; real-mode words: deviations L12, L14). Consent per player (`…:coach`), model choice, the offline
+// (inventory U01–U19; real-mode words: deviations L12, L14). Consent per player (`…:coach`), model choice, the offline
 // model pack (download / cancel / remove, byte progress), a real microphone check, and the fixed Off / Planned rows.
 // The microphone opens only on "Check microphone"; the model downloads only on "Download model".
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
@@ -163,6 +163,19 @@ export function CoachSetup(props: { store: Store; player: Profile | null; onBack
         </div>
         <span className="tag blue">Off</span>
       </div>
+      {/* U18, U19 (L14, D7): saved text is Off by default; clearing removes this player's saved text only */}
+      <div className="setting">
+        <div>
+          <b>Save speaking text</b>
+          <p>Keep short answers for closed questions, like colours and numbers.</p>
+        </div>
+        <button type="button" className={`switch${settings.saveText ? ' on' : ''}`} role="switch" aria-label="Save speaking text" aria-checked={settings.saveText} onClick={() => save({ ...settings, saveText: !settings.saveText })}>
+          <i />
+        </button>
+      </div>
+      <button type="button" className="secondary" style={{ justifySelf: 'start' }} onClick={() => (store.clearSpeakText(player.profileId), setMsg('Saved speaking text cleared.'))}>
+        Clear saved speaking text
+      </button>
       <div className="setting">
         <div>
           <b>Pronunciation assessment</b>

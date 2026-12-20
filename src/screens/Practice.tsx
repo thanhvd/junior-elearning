@@ -790,6 +790,7 @@ export function ProgressScreen(props: { progress: Progress; onLesson: (l: Lesson
                 <li>Corrected · {x.corrected}</li>
                 <li>{ratioText('On my own · Parent', x.ownParent)}</li>
                 <li>{ratioText('On my own · Self', x.ownSelf)}</li>
+                {x.aiChecked !== undefined && <li>Answer checked by AI · {x.aiChecked}</li>}
               </ul>
             </div>
           )

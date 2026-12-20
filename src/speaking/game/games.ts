@@ -85,7 +85,7 @@ export function nextRound(cards: CoachCard[], last: ReadonlyMap<string, Verdict>
   return [...fresh, ...again, ...rest].slice(0, size)
 }
 
-/** "Review speaking" (Today, A3): cards whose last result asks for more practice (partial, retry, uncertain), oldest deck order first. */
-export function reviewCards(last: ReadonlyMap<string, Verdict>, size = ROUND_SIZE): CoachCard[] {
-  return [...last].filter(([, v]) => AGAIN.has(v)).flatMap(([id]) => toCard(id, gameOfItem(id).title) ?? []).slice(0, size)
+/** "Review speaking" (Today, A3): the cards My review list asks for (review.ts speakingReview, D4), at most a round. */
+export function reviewCards(itemIds: string[], size = ROUND_SIZE): CoachCard[] {
+  return itemIds.flatMap((id) => toCard(id, gameOfItem(id).title) ?? []).slice(0, size)
 }

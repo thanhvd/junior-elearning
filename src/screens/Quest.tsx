@@ -69,7 +69,8 @@ export function QuestMap(props: {
   const noSeed = st ? st.stages.filter((s) => s.record && !props.garden.seeded.has(s.record.attemptId)).map((s) => s.label) : []
   const count = quest && next && !next.record ? stopCount(quest, next) : null
   const unit = nextNo === 6 ? 'missions' : nextNo === 7 ? 'cards' : 'questions'
-  const { seeds, flowers, stickers } = props.garden
+  const { seeds, flowers, stickers: questStickers, speaking } = props.garden
+  const stickers = [...questStickers, ...speaking]
   return (
     <div className="home-wide quest-home">
       <div className="between top">

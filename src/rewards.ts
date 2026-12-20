@@ -12,10 +12,33 @@ export interface Garden {
   stickers: { questId: string; questNo: number }[]
   /** attemptIds of stage records that gave a seed. */
   seeded: Set<string>
+  /** Speaking Coach stickers by name ("Brave Speaker", "Science Speaker", "Picture Detective"). */
+  speaking: string[]
+}
+
+/** What the Speaking stickers are rebuilt from: finished Coach rounds and saved tries (p6-history-parent-hub D5). */
+export interface SpeakingRecords {
+  rounds: { attemptId: string; source: { kind: string; game?: string }; cards: { skipped: boolean }[] }[]
+  tries: { itemId: string; assessment: { verdict: string } }[]
+}
+
+/**
+ * Speaking stickers (PHASE-6 §3.6): rebuilt every time, never saved, so a retry, Next twice, a second tab or a restored copy
+ * never adds one. A round counts once by its id, only with a card really spoken. Never a seed, flower or score.
+ */
+export function speakingStickers(s?: SpeakingRecords): string[] {
+  if (!s) return []
+  const done = new Map(s.rounds.filter((r) => r.cards.some((c) => !c.skipped)).map((r) => [r.attemptId, r]))
+  const decks = new Set(s.tries.filter((t) => t.assessment.verdict !== 'technical-error').map((t) => t.itemId.split('-')[0]))
+  return [
+    done.size >= 3 && 'Brave Speaker',
+    ['PC1', 'PC2', 'PC3'].every((d) => decks.has(d)) && 'Science Speaker',
+    [...done.values()].some((r) => r.source.kind === 'game' && r.source.game === 'picture') && 'Picture Detective',
+  ].filter((x): x is string => !!x)
 }
 
 /** A seed for a finished stage with at least one answer or one card not Skipped (Not assessed counts as taking part). */
-export function gardenOf(records: AttemptRecord[], reviews: ReviewRecord[]): Garden {
+export function gardenOf(records: AttemptRecord[], reviews: ReviewRecord[], speaking?: SpeakingRecords): Garden {
   const byStage = new Map<string, AttemptRecord>() // `${questId}:${stage}` → its first seeded record
   for (const r of records) {
     const q = r.quest
@@ -40,5 +63,6 @@ export function gardenOf(records: AttemptRecord[], reviews: ReviewRecord[]): Gar
     flowers: new Set(reviews.map((v) => v.rewardId).filter(Boolean)).size,
     stickers: [...perQuest].filter(([, p]) => p.n === 7).map(([questId, p]) => ({ questId, questNo: p.questNo })).sort((a, b) => a.questNo - b.questNo),
     seeded: new Set(seededRecords.map((r) => r.attemptId)),
+    speaking: speakingStickers(speaking),
   }
 }

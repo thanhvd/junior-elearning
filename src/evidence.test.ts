@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { buildRecord, type AttemptRecord, type CardRow } from './attempts.ts'
 import { mockTest1, mockTest2, scienceMiniTest } from './content/index.ts'
 import type { Content } from './content/types.ts'
-import { itemEvents, schedule, seenIndex, type ItemEvent, type ReviewRecord, type Result } from './evidence.ts'
+import { aiChecked, itemEvents, schedule, seenIndex, type ItemEvent, type ReviewRecord, type Result } from './evidence.ts'
 import { applyAction, createDraft, type Outcome } from './session.ts'
 
 const tests = [mockTest1, mockTest2, scienceMiniTest]
@@ -121,5 +121,16 @@ describe('review records as evidence (p4-review-queue D1)', () => {
   it('a review older than a record sorts before it', () => {
     const events = itemEvents([practice([['E8-03', 'first-try']], 5 * DAY)], tests, [review('E8-03', 'help', 2 * DAY)])
     expect(events.map((e) => e.at)).toEqual([2 * DAY, 5 * DAY])
+  })
+})
+
+describe('"Answer checked by AI" (p6-history-parent-hub D4, item-evidence)', () => {
+  const t = (itemId: string, verdict: string, scope: string, hint = false) => ({ itemId, hintBeforeAttempt: hint, assessment: { verdict, scope } })
+  it('verified on the answer without the example first; language only, partial, uncertain, technical or with the example never count', () => {
+    expect([...aiChecked([t('P2C-01', 'verified', 'answer'), t('P2C-02', 'verified', 'language-only'), t('P2C-03', 'partial', 'answer'), t('P2C-04', 'uncertain', 'none'), t('P2C-05', 'technical-error', 'none'), t('P2C-06', 'verified', 'answer', true)])]).toEqual(['P2C-01'])
+  })
+  it('is never a review or a result: item evidence and the schedule stay as they were', () => {
+    expect(itemEvents([], tests, [])).toEqual([])
+    expect(seenIndex(itemEvents([], tests, [])).size).toBe(0)
   })
 })

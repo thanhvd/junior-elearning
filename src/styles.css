@@ -1192,6 +1192,10 @@ header .coach-nav .nav { margin: 0; flex-wrap: nowrap; }
 .p6 .badge.verified { background: #ddf4e6; color: #136e49; }
 .p6 .badge.partial, .p6 .badge.retry { background: #fff0d5; color: #875808; }
 .p6 .badge.uncertain, .p6 .badge.parent-required { background: #e8f0fa; }
+/* Speaking report additions (p6-history-parent-hub D3): filters as the prototype's select, the §7.3 measures folded in a .subtle */
+.p6 .report-filters select { min-height: 48px; border: 1px solid #d8e5ec; border-radius: 14px; background: #fff; padding: 0 12px; }
+.p6 .measures summary { cursor: pointer; font-weight: 850; line-height: 48px; } /* the browser’s disclosure triangle kept; a 48 px row */
+.p6 .measures .table { margin-top: 8px; }
 .p6 .elapsed { font-size: 14px; font-variant-numeric: tabular-nums; } /* L7: the count-up time under "Speak slowly and clearly." (not .clock: the test timer's pill) */
 @media (max-width: 850px) {
   .p6 .nav { justify-content: flex-start; }

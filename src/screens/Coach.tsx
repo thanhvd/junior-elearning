@@ -13,12 +13,14 @@ import type { Profile } from '../profiles.ts'
 import type { Store } from '../storage.ts'
 import { evaluate } from '../speaking/assessment/evaluate.ts'
 import { buildRubrics, type Overlay } from '../speaking/assessment/rubrics.ts'
+import { safeText } from '../speaking/assessment/safeText.ts'
 import { cancelAll, startCapture } from '../speaking/audio/capture.ts'
 import { prepareAudio } from '../speaking/audio/prepare.ts'
 import { clear as clearReplay, setLatest } from '../speaking/audio/replay.ts'
 import { asr } from '../speaking/asr/asrClient.ts'
 import { AsrError, deviceClass } from '../speaking/asr/backend.ts'
 import { modelState, refreshModel, subscribeModels, supported } from '../speaking/asr/modelCache.ts'
+import { speakingReview } from '../review.ts'
 import { readCoach } from '../speaking/coachSettings.ts'
 import type { AsrEvidence, VoiceContext } from '../speaking/contracts.ts'
 import { coachEnabled, policy } from '../speaking/flag.ts'
@@ -87,7 +89,13 @@ function useCoach(store: Store, pid: string) {
       return ev
     },
     evaluate,
-    commit: (a) => adapter.commitAttempt(a),
+    commit: (a, heard) => {
+      const r = adapter.commitAttempt(a)
+      // "Save speaking text" (D7): only when a grown-up turned it on and the words pass the safe-text check; text only, never the try.
+      const text = r.ok && heard && readCoach(store, pid).saveText ? safeText(heard, RUBRICS.get(a.itemId), !!toCard(a.itemId, '')?.items[0].image) : null
+      if (text) adapter.saveText({ profileId: a.profileId, attemptId: a.attemptId, text })
+      return r
+    },
     setReplay: setLatest,
     clearReplay,
     log: (code, detail) => logEvent(code as LogCode, detail),
@@ -123,7 +131,7 @@ export function Coach(props: {
   const open = adapter.drafts(pid)[0] ?? null
 
   function cardsOf(s: RoundSource): Card[] {
-    if (s.kind === 'review') return reviewCards(adapter.history(pid))
+    if (s.kind === 'review') return reviewCards(speakingReview(adapter.attempts(pid), adapter.marks(pid), Date.now()).round)
     if (s.kind === 'lesson') {
       const l = lessons.find((x) => x.id === s.lessonId)
       const r = l && lessonRounds(l).find((x) => x.round === s.round)

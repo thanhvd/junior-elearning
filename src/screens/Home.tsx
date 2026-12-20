@@ -21,7 +21,8 @@ export function Home(props: {
   onQuest: () => void
   onTests: () => void
 }) {
-  const { seeds, flowers, stickers } = props.garden
+  const { seeds, flowers, stickers: questStickers, speaking } = props.garden
+  const stickers = [...questStickers, ...speaking]
   const counts = [
     [seeds, 'Seeds'],
     [flowers, 'Flowers'],

@@ -15,6 +15,8 @@ export interface AreaProgress {
   /** Spoken cards whose latest rating by this rater is On my own, of cards this rater rated own / help / practice. */
   ownSelf: Ratio
   ownParent: Ratio
+  /** "Answer checked by AI" (Speaking Coach on): cards of the area the AI verified; apart from Parent and Self. */
+  aiChecked?: number
 }
 export interface ProgressRow { cardId: string; lessonId: string; reason: Outcome; source?: Source }
 export interface Progress {
@@ -29,7 +31,7 @@ const PRACTISE: Outcome[] = ['answer-shown', 'practice', 'help', 'corrected']
 const RATED: Outcome[] = ['own', 'help', 'practice']
 
 // ponytail: recomputed on every open; a few hundred small records take a few ms. Cache by record count if it ever shows.
-export function progressOf(records: AttemptRecord[], lessons: Lesson[]): Progress {
+export function progressOf(records: AttemptRecord[], lessons: Lesson[], ai?: Set<string>): Progress {
   const cardHome = new Map(lessons.flatMap((l) => l.cards.map((c) => [c.id, { lesson: l, card: c }] as const)))
   const practice = records
     .filter((r) => r.mode === 'practice' && r.cards)
@@ -70,6 +72,7 @@ export function progressOf(records: AttemptRecord[], lessons: Lesson[]): Progres
     corrected: [...corrected].filter((id) => area.get(id) === a).length,
     ownSelf: ratio(rated.self, a, (o) => o === 'own'),
     ownParent: ratio(rated.parent, a, (o) => o === 'own'),
+    ...(ai && { aiChecked: [...ai].filter((id) => cardHome.get(id)?.lesson.area === a).length }),
   })
   const rows = [...latest.values()]
   return {

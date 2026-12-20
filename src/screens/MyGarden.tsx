@@ -14,7 +14,8 @@ export function MyGarden(props: {
   onQuest: () => void
   onHome: () => void
 }) {
-  const { beds, flowers, stickers, seeds } = props.garden
+  const { beds, flowers, stickers, seeds, speaking } = props.garden
+  const count = stickers.length + speaking.length
   return (
     <section className="card stack results-card my-garden">
       <div className="between">
@@ -37,7 +38,7 @@ export function MyGarden(props: {
         </p>
         <p className="sum-box sum-stickers">
           <Art svg={trophyIcon} />
-          {stickers.length} sticker{stickers.length === 1 ? '' : 's'}
+          {count} sticker{count === 1 ? '' : 's'}
         </p>
       </div>
       <ul className="beds" aria-label="Beds">
@@ -56,11 +57,16 @@ export function MyGarden(props: {
         ))}
       </ul>
       <h3>Stickers</h3>
-      {stickers.length ? (
+      {count ? (
         <ul className="stickers">
           {stickers.map((s) => (
             <li key={s.questId} className="sticker">
               <Art svg={trophyIcon} /> Quest {s.questNo}
+            </li>
+          ))}
+          {speaking.map((name) => (
+            <li key={name} className="sticker">
+              <Art svg={trophyIcon} /> {name}
             </li>
           ))}
         </ul>

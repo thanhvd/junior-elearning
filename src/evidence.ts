@@ -100,3 +100,10 @@ export function schedule(events: ItemEvent[]): Schedule {
   }
   return { streak, mastered: streak >= 2, latest, latestAt, ...(streak > 0 ? { due: lastOwn + GAP[Math.min(streak, 3)] * HOUR } : {}) }
 }
+
+/**
+ * "Answer checked by AI" (p6-history-parent-hub D4, PHASE-6 §7.3): items the Speaking Coach verified on the answer with the
+ * example not opened first. Its own kind of evidence: never On my own or With help, never mastery from an unchecked try.
+ */
+export const aiChecked = (tries: { itemId: string; hintBeforeAttempt: boolean; assessment: { verdict: string; scope: string } }[]) =>
+  new Set(tries.filter((t) => t.assessment.verdict === 'verified' && t.assessment.scope === 'answer' && !t.hintBeforeAttempt).map((t) => t.itemId))

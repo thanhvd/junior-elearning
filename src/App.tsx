@@ -24,8 +24,8 @@ import { progressOf } from './progress.ts'
 import { newQuest, QUEST_DRAFT, questBroken, questStage, questStatus, questTestId, stageLabel, type QuestDraft } from './quest.ts'
 import { QuestMap } from './screens/Quest.tsx'
 import { ReviewList } from './screens/Review.tsx'
-import { reviewKey, reviewQueue } from './review.ts'
-import type { ReviewRecord } from './evidence.ts'
+import { reviewKey, reviewQueue, speakingReview } from './review.ts'
+import { aiChecked, type ReviewRecord } from './evidence.ts'
 import { applySettings, readSettings, saveSettings, type Settings } from './settings.ts'
 import { todayOf, type Step } from './today.ts'
 import { Today } from './screens/Today.tsx'
@@ -48,11 +48,13 @@ const Coach = lazy(() => import('./screens/Coach.tsx').then((m) => ({ default: m
 // Coach preview (p6-coach-ui-games UI-D1): docs/PHASE-6.html with simulated results, opened from Local Speaking Coach.
 const StageCoach = lazy(() => import('./screens/Coach.tsx').then((m) => ({ default: m.StageCoach })))
 const CoachPreview = lazy(() => import('./screens/CoachPreview.tsx').then((m) => ({ default: m.CoachPreview })))
+// Parent Hub · Speaking report (p6-history-parent-hub D3): its own chunk, with the §7.3 numbers.
+const SpeakingReport = lazy(() => import('./screens/SpeakingReport.tsx').then((m) => ({ default: m.SpeakingReport })))
 const coachWork = (f: (m: typeof import('./speaking/asr/asrClient.ts')) => void) => void import('./speaking/asr/asrClient.ts').then(f)
 const rounds = new Map(allRounds().map((r) => [r.testId, r]))
 /** 'garden' is Home (app-shell); 'discovery', 'tests', 'practice' and 'quest' are the area screens it opens. */
 type Screen = 'welcome' | 'players' | 'garden' | 'discovery' | 'tests' | 'stage' | 'results' | 'history' | 'practice' | 'play' | 'progress' | 'quest' | 'review' | 'my-garden' | 'report'
-  | 'overview' | 'plan' | 'backup' | 'device' | 'settings' | 'about' | 'coach-setup' | 'coach' | 'coach-preview'
+  | 'overview' | 'plan' | 'backup' | 'device' | 'settings' | 'about' | 'coach-setup' | 'coach' | 'coach-preview' | 'speaking-report'
 type Menu = null | 'player' | 'edit' | 'gate' | 'check' | 'rounds'
 /** Where a result opened from goes back to with its main button (quest stages), and that button's words. */
 const RETURN = { review: 'Back to my list', report: 'Back to report', overview: 'Back to Overview', plan: 'Back to Review plan', history: 'Back to Results' } as const
@@ -61,7 +63,7 @@ type ReturnTo = keyof typeof RETURN | null
 const areaOf = (testId: string): Screen =>
   testId === discoveryGarden.testId ? 'discovery' : testId.startsWith('quest-s') ? 'quest' : testId.startsWith('practice-') ? 'practice' : 'tests'
 const SECTION: Record<Section, Screen> = {
-  Overview: 'overview', Results: 'history', 'Practice progress': 'progress', 'Local Speaking Coach': 'coach-setup', 'Quest report': 'report', 'Review plan': 'plan', Backup: 'backup', 'Device check': 'device', Settings: 'settings', About: 'about',
+  Overview: 'overview', Results: 'history', 'Practice progress': 'progress', 'Local Speaking Coach': 'coach-setup', 'Speaking report': 'speaking-report', 'Quest report': 'report', 'Review plan': 'plan', Backup: 'backup', 'Device check': 'device', Settings: 'settings', About: 'about',
 }
 
 export function App() {
@@ -305,7 +307,8 @@ export function App() {
     .sort((a, b) => b.updatedAt - a.updatedAt)[0]
   const continuePractice = latestPractice ? () => openRound(latestPractice.testId) : null
   const submitted = () => new Set(listAttempts(store, player!.profileId).map((x) => x.record.testId))
-  const progress = () => progressOf(listAttempts(store, player!.profileId).map((x) => x.record), lessons)
+  /** With the Coach on, Practice progress also counts "Answer checked by AI", apart from Parent and Self (item-evidence). */
+  const progress = () => progressOf(listAttempts(store, player!.profileId).map((x) => x.record), lessons, coachEnabled() ? aiChecked(storeAdapter(store).attempts(player!.profileId)) : undefined)
   /** From a test's results: the practice that follows links back to that round. */
   function practiseFrom(lesson?: Lesson) {
     fromAttempt.current = viewing!.record.attemptId
@@ -321,9 +324,10 @@ export function App() {
     store
       .keys(`${player!.profileId}:review:`)
       .map((k) => store.read<ReviewRecord>(k))
-      .filter((v): v is ReviewRecord => v?.profileId === player!.profileId && typeof v.at === 'number' && typeof v.itemId === 'string')
+      // A grown-up's Speaking report level (p6-history-parent-hub D1) is not a Garden Quest review: the Speaking report reads it.
+      .filter((v): v is ReviewRecord => v?.profileId === player!.profileId && typeof v.at === 'number' && typeof v.itemId === 'string' && (v.kind as string) !== 'speaking-parent')
   /** Seeds, flowers and stickers: worked out from records every time, never saved (D1). */
-  const garden = () => gardenOf(records(), reviews())
+  const garden = () => gardenOf(records(), reviews(), coachEnabled() ? { rounds: storeAdapter(store).rounds(player!.profileId), tries: storeAdapter(store).attempts(player!.profileId) } : undefined)
   const openQuest = () => (!quest || questNow()!.complete ? startQuest() : setScreen('quest'))
   /** A bed opens that stage of the open quest, else the latest result of the stage, else the map. */
   function openBed(k: number) {
@@ -448,7 +452,7 @@ export function App() {
   const speakingToday = () => {
     if (!coachOn || !player) return null
     const a = storeAdapter(store)
-    const review = [...a.history(player.profileId).values()].filter((v) => v === 'partial' || v === 'retry' || v === 'uncertain').length
+    const review = speakingReview(a.attempts(player.profileId), a.marks(player.profileId), Date.now()).round.length
     return { open: a.drafts(player.profileId).map((d) => ({ roundId: d.roundId, title: d.title, n: d.position + 1, of: d.cards.length, updatedAt: d.updatedAt })), review }
   }
   /** Today's main button, a "See all" row or a plan step: each opens an activity that already exists (D3). */
@@ -715,8 +719,8 @@ export function App() {
               store={store}
               player={player}
               quest={quest?.snapshot ?? null}
-              // "For parents" / "Review my cards": the Speaking report is p6-history-parent-hub's; until then Overview.
-              onGate={(to) => openGate(to === 'setup' ? 'Local Speaking Coach' : 'Overview')}
+              // "For parents" / "Review my cards": the Speaking report; "Setup": Local Speaking Coach (both through the check, L2).
+              onGate={(to) => openGate(to === 'setup' ? 'Local Speaking Coach' : 'Speaking report')}
               onDecks={() => (setArea('speaking'), setScreen('practice'))}
             />
           </Suspense>
@@ -735,12 +739,18 @@ export function App() {
                 progress={progress()}
                 now={Date.now()}
                 onOpen={(id) => showRound(id, 'plan')}
+                speaking={coachEnabled() ? speakingReview(storeAdapter(store).attempts(player.profileId), storeAdapter(store).marks(player.profileId), Date.now()) : null}
               />
             )}
             {screen === 'backup' && <BackupScreen store={store} player={player} profiles={profiles} onRestored={() => setProfiles(store.read<Profile[]>('profiles') ?? [])} />}
             {screen === 'coach-setup' && (
               <Suspense fallback={<p>Loading…</p>}>
                 <CoachSetup key={player?.profileId ?? ''} store={store} player={player} onPreview={() => setScreen('coach-preview')} onBack={() => (setInHub(false), player ? setScreen('coach') : (setArea('speaking'), setScreen('practice')))} />
+              </Suspense>
+            )}
+            {screen === 'speaking-report' && player && coachEnabled() && (
+              <Suspense fallback={<p>Loading…</p>}>
+                <SpeakingReport key={player.profileId} store={store} player={player} onSettings={() => openSection('Local Speaking Coach')} />
               </Suspense>
             )}
             {screen === 'device' && <DeviceCheck settings={settings} coachModels={coachModels()} />}

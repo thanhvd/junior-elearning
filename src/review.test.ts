@@ -4,7 +4,7 @@ import { mockTest1 } from './content/index.ts'
 import type { ChoiceGroup, Content, LabelGroup, QuestRound } from './content/types.ts'
 import type { ReviewRecord } from './evidence.ts'
 import { newQuest, questBanks, questStage, type QuestDraft } from './quest.ts'
-import { buildReview, reviewCard, reviewQueue, type QueueRow } from './review.ts'
+import { buildReview, reviewCard, reviewQueue, speakingReview, type QueueRow } from './review.ts'
 import { applyAction, createDraft, type Draft, type OralLog } from './session.ts'
 
 const HOUR = 3_600_000
@@ -177,5 +177,28 @@ describe('buildReview (D6)', () => {
     review([src], [], 'leaf', T0 + HOUR)
     review([src], [fix], 'flower', fix.nextDue!, 'memory-check')
     expect(JSON.stringify(src)).toBe(json)
+  })
+})
+
+describe('Speaking Coach cards (p6-history-parent-hub D4, review-queue)', () => {
+  const t = (itemId: string, verdict: string, h: number, hint = false) => ({ itemId, completedAt: new Date(T0 + h * HOUR).toISOString(), hintBeforeAttempt: hint, assessment: { verdict, scope: ['verified', 'partial', 'retry'].includes(verdict) ? 'answer' : 'none' } })
+  const m = (itemId: string, outcome: 'independent' | 'help', h: number) => ({ itemId, at: T0 + h * HOUR, outcome })
+
+  it('partial / retry → to practise now; uncertain or a parent check with no level → Needs a check; a microphone problem or Skip → neither', () => {
+    const q = speakingReview([t('PC1-03', 'partial', 0), t('P2C-01', 'retry', 0), t('P6-01', 'uncertain', 0), t('P5M-02', 'parent-required', 0), t('P2C-02', 'technical-error', 0), t('P2C-03', 'skipped', 0)], [], T0 + HOUR)
+    expect(q.practise.map((r) => r.itemId)).toEqual(['PC1-03', 'P2C-01'])
+    expect(q.practise[0].due).toBeUndefined() // due now
+    expect(q.check).toEqual([{ itemId: 'P6-01', verdict: 'uncertain' }, { itemId: 'P5M-02', verdict: 'parent-required' }])
+    expect(q.round).toEqual(['PC1-03', 'P2C-01', 'P6-01']) // "Review speaking" (today-plan): partial, retry, uncertain
+  })
+
+  it('1–3–7 days by item id: a verified answer without the example is due after a day, then 3; a grown-up level counts, the AI label never changes', () => {
+    const tries = [t('PC1-03', 'partial', 0), t('PC1-03', 'verified', 1)]
+    expect(speakingReview(tries, [], T0 + 2 * HOUR).practise).toEqual([])
+    expect(speakingReview(tries, [], T0 + 25 * HOUR).practise).toEqual([{ itemId: 'PC1-03', due: T0 + 25 * HOUR }])
+    expect(speakingReview([...tries, t('PC1-03', 'verified', 30)], [], T0 + 40 * HOUR).practise).toEqual([]) // next check at +72 h
+    expect(speakingReview([t('PC1-03', 'verified', 0, true)], [], T0 + HOUR).practise.map((r) => r.itemId)).toEqual(['PC1-03']) // with the example: practise again
+    expect(speakingReview([t('P6-01', 'uncertain', 0)], [m('P6-01', 'help', 1)], T0 + 2 * HOUR)).toEqual({ practise: [{ itemId: 'P6-01' }], check: [], round: ['P6-01'] })
+    expect(speakingReview([t('P6-01', 'uncertain', 0)], [m('P6-01', 'independent', 1)], T0 + 2 * HOUR)).toEqual({ practise: [], check: [], round: [] })
   })
 })

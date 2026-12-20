@@ -776,6 +776,50 @@ Object.assign(SCREENS, {
   ),
 })
 
+// p6-history-parent-hub 3.4 (inventory R01–R16, S19–S21): Parent Hub · Speaking report beside the prototype's "For parents"
+// screen, before a round, after a simulated round, and after "With help". The app plays the same steps in the real Coach
+// (FAKE recognition, same scratch build on :4174 as the -real screens), then its "For parents" goes through the grown-up
+// check (L2) to the report inside the Hub panel (L1). Only L1, L12, L13, L17 and the additions of design D3 may differ.
+const appGateSolve = async (p) => {
+  const [, a, b] = (await p.getByText(/What is \d × \d\?/).innerText()).match(/(\d) × (\d)/)
+  await p.getByRole('dialog').getByRole('textbox').fill(String(a * b))
+  await p.getByRole('button', { name: 'Open Parent Hub' }).click()
+  await p.locator('.coach-report').waitFor()
+}
+const appReport = (...steps) => async (p) => {
+  await appPlay(...steps)(p)
+  await byText(p, 'For parents')
+  await appGateSolve(p)
+}
+const REPORT_PROBE = [
+  ['tag', '.card > .between .tag', '.coach-report > .between .tag'],
+  ['h1', 'main h1', '.coach-report h1'],
+  ['sub', '.card > .between p', '.coach-report > .between p'],
+  ['settings', '.card > .between .secondary', '.coach-report > .between .secondary', BUTTON],
+  ['stat', '.stat', '.coach-report .stat'],
+  ['stat-n', '.stat strong', '.coach-report .stat strong'],
+  ['line', '.stats + .subtle', '.coach-report .stats + .subtle'],
+  ['h3', '.table h3', '.coach-report .table h3'],
+  ['entry', '.table .entry', '.coach-report > .table > .entry'],
+  ['entry-small', '.entry .small', '.coach-report article.entry .small'],
+  ['badge', '.badge', '.coach-report .badge'],
+  ['level', '.entry .plain', '.coach-report .entry .plain', BUTTON],
+  ['empty', '.table .subtle', '.coach-report > .table > .subtle'],
+  ['privacy', '.table + .subtle', '.coach-report > .table + .subtle'],
+  ['clear', '.card > .secondary', '.coach-report > .secondary', BUTTON],
+]
+const report = (proto, app, init = real()) => ({ proto: { n: 6, steps: protoP6(...proto) }, app: { steps: app, init: [coachInit, init] }, probe: REPORT_PROBE })
+const ROUND3 = [protoSpeak6, 'Show an example', 'Next →', protoScenario('Incomplete answer'), protoSpeak6, 'Next →', 'Skip card']
+Object.assign(SCREENS, {
+  'p6-report-empty': report(['For parents'], appReport()),
+  'p6-report': report([...ROUND3, 'For parents'], appReport(appSpeakOnce, (p) => byText(p, 'Show an example'), (p) => byText(p, 'Next →'), appSpeakOnce, (p) => byText(p, 'Next →'), (p) => byText(p, 'Skip card')), real({ 'P6-02': 'It a robot.' })),
+  'p6-report-marked': report([protoSpeak6, 'Next →', 'For parents', (p) => p.getByRole('button', { name: 'With help' }).first().click()], async (p) => {
+    await appReport(appSpeakOnce, (p) => byText(p, 'Next →'))(p)
+    await p.getByRole('button', { name: 'With help' }).first().click()
+    await p.waitForTimeout(250)
+  }),
+})
+
 // p6-coach-ui-games 6, 9.1 (UI-D1, UI-D8): the Coach preview, docs/PHASE-6.html rebuilt word for word, must match it 1:1
 // (system font aside). The family is Maya and Alex, as the prototype's "Demo player" list; the preview opens from Parent Hub ·
 // Local Speaking Coach (Coach on: dev server with ?coach=1, or a VITE_COACH=1 build). The same steps then run on both sides.

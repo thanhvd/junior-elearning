@@ -135,3 +135,34 @@ export function buildReview(row: QueueRow, card: Exclude<ReviewCard, { error: st
 }
 
 export const reviewKey = (profileId: string, reviewId: string) => `${profileId}:review:${reviewId}`
+
+type SpeakTry = { itemId: string; completedAt: string; hintBeforeAttempt: boolean; assessment: { verdict: string; scope: string } }
+/**
+ * Speaking Coach cards (p6-history-parent-hub D4, PHASE-6 §7.3). Pure. `practise`: the card's latest counted result asks for
+ * more (partial, retry, or a grown-up's With help / Needs practice) or its 1–3–7 day check is due (a verified answer
+ * without the example, or a grown-up's On my own, counts as on its own for the schedule, never as a label). `check`: the
+ * latest result is uncertain or a parent check with no grown-up level after it. A microphone problem, Skip or cancel adds
+ * nothing to either list. `round`: what the Coach's "Review speaking" plays again (today-plan: partial, retry, uncertain).
+ */
+export function speakingReview(tries: SpeakTry[], marks: { itemId: string; at: number; outcome: Result }[], now: number) {
+  const events = new Map<string, ItemEvent[]>()
+  const last = new Map<string, { verdict: string; at: number }>()
+  const add = (itemId: string, at: number, result: Result) => events.set(itemId, [...(events.get(itemId) ?? []), { itemId, at, attemptId: '', result }])
+  for (const t of tries) {
+    const v = t.assessment.verdict
+    if (v === 'technical-error' || v === 'skipped') continue
+    const at = Date.parse(t.completedAt)
+    add(t.itemId, at, v === 'verified' && t.assessment.scope === 'answer' ? (t.hintBeforeAttempt ? 'help' : 'independent') : v === 'partial' || v === 'retry' ? 'help' : 'none')
+    last.set(t.itemId, { verdict: v, at })
+  }
+  for (const m of marks) for (const id of m.itemId.split('+')) add(id, m.at, m.outcome)
+  const practise: { itemId: string; due?: number }[] = []
+  const check: { itemId: string; verdict: string }[] = []
+  for (const [itemId, ev] of events) {
+    const s = schedule(ev)
+    const l = last.get(itemId)
+    if (s.latest === 'help' || (s.due !== undefined && now >= s.due)) practise.push({ itemId, ...(s.due !== undefined && { due: s.due }) })
+    else if (l && (l.verdict === 'uncertain' || l.verdict === 'parent-required') && !marks.some((m) => m.itemId.split('+').includes(itemId) && m.at >= l.at)) check.push({ itemId, verdict: l.verdict })
+  }
+  return { practise, check, round: [...practise.map((x) => x.itemId), ...check.filter((c) => c.verdict === 'uncertain').map((c) => c.itemId)] }
+}

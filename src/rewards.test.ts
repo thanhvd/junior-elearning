@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import type { ReviewRecord } from './evidence.ts'
 import { q1, science, stage } from './quest-fixtures.ts'
-import { gardenOf } from './rewards.ts'
+import { gardenOf, speakingStickers } from './rewards.ts'
 
 const flower = (rewardId?: string) => ({ reviewId: Math.random().toString(), rewardId }) as ReviewRecord
 
@@ -59,5 +59,31 @@ describe('gardenOf (D1)', () => {
     gardenOf(records, [])
     expect(JSON.stringify(records)).toBe(before)
     expect(records[0].score).toMatchObject({ correct: 3, wrong: 1, blank: 26 })
+  })
+})
+
+describe('Speaking stickers (p6-history-parent-hub D5, quest-rewards)', () => {
+  const round = (attemptId: string, game = 'colours', skipped = false) => ({ attemptId, source: { kind: 'game', game }, cards: [{ skipped }] })
+  const t = (itemId: string, verdict = 'verified') => ({ itemId, assessment: { verdict } })
+
+  it('Brave Speaker after 3 rounds with a card spoken; a retry, the same round twice (Next twice, a second tab) never adds one', () => {
+    expect(speakingStickers({ rounds: [round('r1'), round('r2')], tries: [] })).toEqual([])
+    expect(speakingStickers({ rounds: [round('r1'), round('r1'), round('r2'), round('r2'), round('r3', 'colours', true)], tries: [] })).toEqual([])
+    expect(speakingStickers({ rounds: [round('r1'), round('r2'), round('r3')], tries: Array.from({ length: 5 }, () => t('P2C-01')) })).toEqual(['Brave Speaker'])
+  })
+
+  it('Science Speaker after speaking in PC1, PC2 and PC3 (a microphone problem is not speaking); Picture Detective after one Picture Detective round', () => {
+    expect(speakingStickers({ rounds: [], tries: [t('PC1-01'), t('PC2-01'), t('PC3-01', 'technical-error')] })).toEqual([])
+    expect(speakingStickers({ rounds: [], tries: [t('PC1-01'), t('PC2-01', 'partial'), t('PC3-01', 'parent-required')] })).toEqual(['Science Speaker'])
+    expect(speakingStickers({ rounds: [round('r1', 'picture', true)], tries: [] })).toEqual([])
+    expect(speakingStickers({ rounds: [round('r1', 'picture')], tries: [] })).toEqual(['Picture Detective'])
+  })
+
+  it('never a seed, flower or quest sticker; Coach off → none; a restored copy is another player, so one player never gets two', () => {
+    const r = science(q1)
+    const plain = gardenOf([r], [])
+    const withSpeaking = gardenOf([r], [], { rounds: [round('r1', 'picture'), round('r2'), round('r3')], tries: [t('PC1-01'), t('PC2-01'), t('PC3-01')] })
+    expect(withSpeaking).toEqual({ ...plain, speaking: ['Brave Speaker', 'Science Speaker', 'Picture Detective'] })
+    expect(plain.speaking).toEqual([])
   })
 })

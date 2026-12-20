@@ -108,3 +108,17 @@ describe('seeds (1.2)', () => {
     expect(score(discoveryGarden, answers)).toEqual(before)
   })
 })
+
+describe('"Answer checked by AI" in Practice progress (p6-history-parent-hub item-evidence)', () => {
+  it('3 AI-verified cards and no grown-up rating: On my own · Parent and · Self do not move; Answer checked by AI is 3', () => {
+    const ids = lessons.filter((l) => l.area === 'speaking').flatMap((l) => l.cards).filter((c) => c.kind === 'oral').slice(0, 3).map((c) => c.id)
+    const before = progressOf([], lessons)
+    const after = progressOf([], lessons, new Set(ids))
+    expect(after.areas.speaking.ownParent).toEqual(before.areas.speaking.ownParent)
+    expect(after.areas.speaking.ownSelf).toEqual(before.areas.speaking.ownSelf)
+    expect(after.areas.speaking.seen).toEqual(before.areas.speaking.seen)
+    expect(after.areas.speaking.aiChecked).toBe(3)
+    expect(after.areas.english.aiChecked).toBe(0)
+    expect(before.areas.speaking.aiChecked).toBeUndefined() // Coach off: the line is not there
+  })
+})

@@ -8,7 +8,7 @@ import type { Profile } from '../profiles.ts'
 import { sourceText, type Progress, type ProgressRow } from '../progress.ts'
 import { questBanks, stageLabel } from '../quest.ts'
 import type { Garden } from '../rewards.ts'
-import { questItems, reviewCard, type Queue, type QueueRow } from '../review.ts'
+import { questItems, reviewCard, type Queue, type QueueRow, type speakingReview } from '../review.ts'
 import type { Settings } from '../settings.ts'
 import type { Step, Today } from '../today.ts'
 import { coachEnabled } from '../speaking/flag.ts'
@@ -18,7 +18,7 @@ import { LABEL, tallyText } from './Practice.tsx'
 import { when } from './Results.tsx'
 import { mainLabel } from './Today.tsx'
 
-export type Section = 'Overview' | 'Results' | 'Practice progress' | 'Local Speaking Coach' | 'Quest report' | 'Review plan' | 'Backup' | 'Device check' | 'Settings' | 'About'
+export type Section = 'Overview' | 'Results' | 'Practice progress' | 'Local Speaking Coach' | 'Speaking report' | 'Quest report' | 'Review plan' | 'Backup' | 'Device check' | 'Settings' | 'About'
 
 /** Stops a tap by mistake, not a person: a times-table question a Grade 1 child has not learnt yet (D4). */
 export function Gate(props: { onPass: () => void; onClose: () => void }) {
@@ -69,15 +69,16 @@ export function Head(props: { title: string; note?: string }) {
 }
 
 const EMOJI: Record<Section, string> = {
-  Overview: '📊', Results: '📝', 'Practice progress': '🌱', 'Local Speaking Coach': '🎙️', 'Quest report': '🗺️', 'Review plan': '🌼', Backup: '💾', 'Device check': '🔊', Settings: '⚙️', About: 'ℹ️',
+  Overview: '📊', Results: '📝', 'Practice progress': '🌱', 'Local Speaking Coach': '🎙️', 'Speaking report': '🗣️', 'Quest report': '🗺️', 'Review plan': '🌼', Backup: '💾', 'Device check': '🔊', Settings: '⚙️', About: 'ℹ️',
 }
 
 /** Parent Hub as one screen (D6): a side nav of sections and a panel with the open one. Changing section never asks the check again. */
 export function HubShell(props: { player: Profile | null; section: Section; onSection: (s: Section) => void; onBack: () => void; children: ReactNode }) {
-  // The Speaking Coach section only while its flag is on (p6-local-inference D7): with it off the Hub is as before Phase 6.
+  // The Speaking Coach sections only while its flag is on (p6-local-inference D7): with it off the Hub is as before Phase 6.
+  // The Speaking report is one player's (p6-history-parent-hub D3).
   const coach: Section[] = coachEnabled() ? ['Local Speaking Coach'] : []
   const list: Section[] = props.player
-    ? ['Overview', 'Results', 'Practice progress', ...coach, 'Quest report', 'Review plan', 'Backup', 'Device check', 'Settings', 'About']
+    ? ['Overview', 'Results', 'Practice progress', ...coach, ...(coach.length ? ['Speaking report' as const] : []), 'Quest report', 'Review plan', 'Backup', 'Device check', 'Settings', 'About']
     : [...coach, 'Backup', 'Device check', 'Settings', 'About']
   return (
     <div className="parent-shell">
@@ -159,16 +160,26 @@ export function Overview(props: { today: Today; recent: AttemptRecord[]; garden:
         </button>
       ))}
       <h3>Garden</h3>
-      <p>{g.seeds + g.flowers + g.stickers.length ? `${plural(g.seeds, 'seed')} · ${plural(g.flowers, 'flower')} · ${plural(g.stickers.length, 'sticker')}` : 'No seeds yet.'}</p>
+      <p>{g.seeds + g.flowers + g.stickers.length + g.speaking.length ? `${plural(g.seeds, 'seed')} · ${plural(g.flowers, 'flower')} · ${plural(g.stickers.length + g.speaking.length, 'sticker')}` : 'No seeds yet.'}</p>
     </>
   )
 }
 
+const deckName = (itemId: string) => lessons.find((l) => l.cards.some((c) => c.id === itemId))?.title ?? ''
 const DAY = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
 const dueText = (due: number, now: number) => (due <= new Date(now).setHours(23, 59, 59, 999) ? 'Due today' : `Due ${DAY.format(due)}`)
 
 /** Read only (D4): what My review list and Practice progress would ask next. Never writes a review. */
-export function ReviewPlan(props: { queue: Queue; records: AttemptRecord[]; reviews: ReviewRecord[]; progress: Progress; now: number; onOpen: (attemptId: string) => void }) {
+export function ReviewPlan(props: {
+  queue: Queue
+  records: AttemptRecord[]
+  reviews: ReviewRecord[]
+  progress: Progress
+  now: number
+  onOpen: (attemptId: string) => void
+  /** Speaking Coach on (p6-history-parent-hub D4): its cards to practise and its "Needs a check" list, apart from the rest. */
+  speaking?: ReturnType<typeof speakingReview> | null
+}) {
   const { queue, now } = props
   const quest = (row: Pick<QueueRow, 'itemId' | 'source'>) => {
     const card = reviewCard(row.source, row.itemId, questBanks)
@@ -209,6 +220,8 @@ export function ReviewPlan(props: { queue: Queue; records: AttemptRecord[]; revi
       {block('Finish later', queue['finish-later'].map((r) => row(r.itemId, `${r.itemId} · ${r.reason}`, quest(r), r.source.attemptId)))}
       {block('Cards to practise', practice(props.progress.toPractise))}
       {block('Not checked yet', practice(props.progress.notChecked))}
+      {props.speaking && block('Speaking to practise', props.speaking.practise.map((r) => row(r.itemId, `${r.itemId} · ${r.due === undefined || r.due <= now ? 'Due today' : dueText(r.due, now)}`, deckName(r.itemId))))}
+      {props.speaking && block('Needs a check', props.speaking.check.map((r) => row(r.itemId, `${r.itemId} · ${r.verdict === 'uncertain' ? 'Needs a check' : 'Parent check'}`, deckName(r.itemId))))}
     </>
   )
 }

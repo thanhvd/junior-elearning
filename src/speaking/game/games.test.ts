@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { lessons } from '../../content/practice.ts'
 import { questBlueprint } from '../../quest.ts'
+import { speakingReview } from '../../review.ts'
 import { challengeCards, GAMES, gameOfItem, nextRound, pool, questionOf, reviewCards, ROUND_SIZE, toCard } from './games.ts'
 
 const ids = (cards: { id: string }[]) => cards.map((c) => c.id)
@@ -69,12 +70,15 @@ describe('Speaking Coach games (UI-D3)', () => {
 })
 
 describe('reviewCards ("Review speaking", A3)', () => {
-  it('only cards whose last result asks for more practice, at most a round, each with its game as title', () => {
-    const last = new Map([['P2C-01', 'verified'], ['P2C-02', 'partial'], ['P6-01', 'uncertain'], ['PC1-04', 'retry'], ['P5M-02', 'parent-required']] as const)
-    const r = reviewCards(last)
-    expect(r.map((c) => c.id)).toEqual(['P2C-02', 'P6-01', 'PC1-04'])
-    expect(r.map((c) => c.title)).toEqual(['Colours & Numbers', 'Picture Detective', 'Little Scientist'])
-    expect(reviewCards(new Map(Array.from({ length: 9 }, (_, i) => [`P2C-0${i + 1}`, 'retry'] as const)))).toHaveLength(5)
-    expect(reviewCards(new Map())).toEqual([])
+  it('only the cards My review list asks for (partial, retry; uncertain is "Needs a check"), at most a round, each with its game as title', () => {
+    const at = (s: number) => new Date(Date.UTC(2026, 11, 20, 2, 0, s)).toISOString()
+    const t = (itemId: string, verdict: string, s: number) => ({ itemId, completedAt: at(s), hintBeforeAttempt: false, assessment: { verdict, scope: verdict === 'uncertain' || verdict === 'parent-required' ? 'none' : 'answer' } })
+    const q = speakingReview([t('P2C-01', 'verified', 1), t('P2C-02', 'partial', 2), t('P6-01', 'uncertain', 3), t('PC1-04', 'retry', 4), t('P5M-02', 'parent-required', 5)], [], Date.UTC(2026, 11, 20, 3))
+    const r = reviewCards(q.practise.map((x) => x.itemId))
+    expect(r.map((c) => c.id)).toEqual(['P2C-02', 'PC1-04'])
+    expect(r.map((c) => c.title)).toEqual(['Colours & Numbers', 'Little Scientist'])
+    expect(q.check.map((x) => x.itemId)).toEqual(['P6-01', 'P5M-02'])
+    expect(reviewCards(Array.from({ length: 9 }, (_, i) => `P2C-0${i + 1}`))).toHaveLength(5)
+    expect(reviewCards([])).toEqual([])
   })
 })
