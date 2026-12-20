@@ -28,6 +28,7 @@ Trước khi áp: archive `p6-inventory-compat`, `p6-model-spike` (cần transcr
 - [x] 5.1 `src/speaking/coverage.test.ts`: luôn kiểm 100% item có phân loại, 15/15 PC, 207/207 PW, không item vừa thiếu vừa auto, mọi rubric auto có ít nhất một ví dụ đúng và một sai được test; với `COVERAGE_REPORT=1` ghi `openspec/changes/p6-coverage-evaluation/coverage.md` (itemId, deck, kind, mode, status, valid examples, invalid examples, version, reviewer, chênh lệch baseline)
 - [x] 5.2 Duyệt máy (D5 bước 1): đối chiếu khóa với `docs/*.pdf`/`*.docx` cho mọi rubric suy từ bank; ghi `reviewedBy: "source-check"` hoặc lý do giữ draft
 - [ ] 5.3 **Thủ công (chủ dự án):** xem `review.md` + `coverage.md`, ký các mục "Cần duyệt" (D5 bước 2); agent cập nhật `status`/`reviewedBy: "owner"` theo chữ ký; mục chưa ký giữ nguyên mức
+  - **Còn mở khi archive (việc thủ công của chủ dự án, không chặn archive):** 22 dòng trong bảng "Cần duyệt" của `review.md` (thư mục archive này). Cho tới khi ký, 17 rubric `draft` (P3-01/03/04, 14 câu PC) là Parent check, alias draft không dùng; không có gì draft được tự chấm (`rubric-draft-auto` chặn build). Sau khi ký, agent sửa `src/content/speaking-rubrics.json` và chạy lại `COVERAGE_REPORT=1 npx vitest run src/speaking/coverage.test.ts` (ghi `coverage.md` vào thư mục archive).
 
 ## 6. Hiệu chỉnh tổng hợp (1–2 giờ)
 
