@@ -196,7 +196,7 @@ for (const [label, width, height, text] of [['360×800, Extra large', 360, 800, 
     await fits(page, 'Device check', button(page, 'Save for offline use'))
   })
 
-test('rollback contract: what this build saves keeps envelope v: 1 and schemaVersion: 1, and the same records opened in a fresh browser show the player, the round in progress and the result', async ({ page, browser }) => {
+test('rollback contract: what this build saves keeps envelope v: 1 and records at schemaVersion: 1 (backup files 2), and the same records opened in a fresh browser show the player, the round in progress and the result', async ({ page, browser }) => {
   await page.goto('/')
   await newPlayer(page)
   // A finished Discovery Garden (one answer) and a Mock Test 1 in progress.
@@ -226,12 +226,13 @@ test('rollback contract: what this build saves keeps envelope v: 1 and schemaVer
     expect(Number.isInteger(env.rev), k).toBe(true)
     if (env.data && typeof env.data === 'object' && 'schemaVersion' in env.data) expect(env.data.schemaVersion, k).toBe(1)
   }
-  // A backup made now is the format every 1.x build restores.
+  // A backup made now is schemaVersion 2 (p6-history-parent-hub D6: adds speak: tries); builds before it refuse it as newer,
+  // so a rollback keeps the device records above but not files exported after this build (deploy/README.md).
   await openHub(page)
   await nav(page).getByRole('button', { name: 'Backup' }).click()
   const [d] = await Promise.all([page.waitForEvent('download'), button(page, 'Export all family data').click()])
   const file = JSON.parse(await (await d.createReadStream()).toArray().then((c) => Buffer.concat(c).toString('utf8')))
-  expect(file).toMatchObject({ format: 'little-explorer-backup', schemaVersion: 1 })
+  expect(file).toMatchObject({ format: 'little-explorer-backup', schemaVersion: 2 })
 
   // Same origin, another build: only the saved records carry over.
   const other = await browser.newContext({ viewport: { width: 1024, height: 768 } })

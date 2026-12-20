@@ -51,7 +51,7 @@ describe('export', () => {
   it('one player: only Mây, every record of hers, nothing of Nắng', async () => {
     const { s } = family()
     const f = await exportBackup(s, 'player', [MAY], T0)
-    expect(f).toMatchObject({ format: 'little-explorer-backup', schemaVersion: 1, appVersion: __APP_VERSION__, exportedAt: '2026-12-19T04:00:00.000Z', scope: 'player' })
+    expect(f).toMatchObject({ format: 'little-explorer-backup', schemaVersion: 2, appVersion: __APP_VERSION__, exportedAt: '2026-12-19T04:00:00.000Z', scope: 'player' })
     expect(f.profiles.map((p) => p.profile.displayName)).toEqual(['Mây'])
     expect(Object.keys(f.profiles[0].records)).toEqual(['attempt:att-may-1', 'attempt:att-may-2', 'draft:mock-test-2', 'review:rev-may-1'])
     expect(f.profiles[0].records['attempt:att-may-1']).toEqual(attempt(MAY, 'att-may-1'))
@@ -96,7 +96,7 @@ describe('check', () => {
     expect(plan).toMatchObject({ scope: 'family', exportedAt: '2026-12-19T04:00:00.000Z', appVersion: __APP_VERSION__ })
   })
 
-  it('a player already on this device becomes a copy with a new id', async () => {
+  it('a player already on this device becomes a copy with new player, round and review ids, linked as before (D6)', async () => {
     const { s } = family()
     const plan = await ok(JSON.stringify(await exportBackup(s, 'player', [MAY], T0)), [profile(MAY, 'Mây')])
     const p = plan.players[0]
@@ -104,7 +104,13 @@ describe('check', () => {
     expect(p.profile.profileId).not.toBe(MAY)
     expect(p.profile.displayName).toBe('Mây (copy)')
     for (const r of Object.values(p.records) as { profileId: string }[]) expect(r.profileId).toBe(p.profile.profileId)
-    expect((p.records['attempt:att-may-2'] as { parentAttemptId: string }).parentAttemptId).toBe('att-may-1')
+    const recs = p.records as Record<string, { attemptId?: string; parentAttemptId?: string; reviewId?: string; sourceAttemptId?: string }>
+    expect(JSON.stringify(recs)).not.toMatch(/att-may|drf-may|rev-may/)
+    const [one, two] = Object.keys(recs).filter((k) => k.startsWith('attempt:')).map((k) => recs[k]).sort((a) => (a.parentAttemptId ? 1 : -1))
+    expect(two.parentAttemptId).toBe(one.attemptId)
+    for (const [k, r] of Object.entries(recs)) if (!k.startsWith('draft:')) expect(k.split(':')[1]).toBe(r.attemptId ?? r.reviewId)
+    expect(Object.values(recs).find((r) => r.reviewId)!.sourceAttemptId).toBe(one.attemptId)
+    expect(Object.keys(recs)).toContain('draft:mock-test-2') // keys named by test stay
     // Saved under that id with no player in the list (an unreadable list): a copy too
     expect((await checkBackup(JSON.stringify(await exportBackup(s, 'player', [MAY], T0)), [], (id) => id === MAY)) as { ok: Plan }).toMatchObject({ ok: { players: [{ copyOf: MAY }] } })
   })
@@ -127,7 +133,7 @@ describe('check', () => {
     const cases: [string, string][] = [
       [JSON.stringify(good).slice(0, 200), ERRORS.notBackup],
       [JSON.stringify({ ...good, format: 'other' }), ERRORS.notBackup],
-      [await edit((f) => void ((f as { schemaVersion: number }).schemaVersion = 2)), ERRORS.newer],
+      [await edit((f) => void ((f as { schemaVersion: number }).schemaVersion = 3)), ERRORS.newer],
       [JSON.stringify({ ...good, profiles: [{ ...good.profiles[0], records: { ...good.profiles[0].records, 'attempt:att-may-1': attempt(MAY, 'att-may-1', { score: { correct: 48, total: 48 } }) } }, good.profiles[1]] }), ERRORS.damaged],
       [await edit((f) => void (f.profiles[1].profile.profileId = MAY)), ERRORS.twice],
       [await edit((f) => void (f.profiles[0].records['attempt:att-may-1'] = attempt(NANG, 'att-may-1'))), ERRORS.damaged],
@@ -195,8 +201,11 @@ describe('restore', () => {
     expect(under(b, MAY)).toEqual(before)
     const id = plan.players[0].profile.profileId
     expect(s.read<Profile[]>('profiles')!.map((p) => p.displayName)).toEqual(['Mây', 'Nắng', 'Mây (copy)'])
-    expect(s.read(`${id}:attempt:att-may-2`)).toMatchObject({ profileId: id, attemptId: 'att-may-2', parentAttemptId: 'att-may-1' })
-    expect(s.read(`${id}:review:rev-may-1`)).toMatchObject({ profileId: id, sourceAttemptId: 'att-may-1' })
+    const rounds = s.keys(`${id}:attempt:`).map((k) => s.read<{ attemptId: string; parentAttemptId?: string }>(k)!)
+    const second = rounds.find((r) => r.parentAttemptId)!
+    expect(rounds.map((r) => r.attemptId)).toContain(second.parentAttemptId)
+    expect(s.read(`${id}:attempt:${second.attemptId}`)).toMatchObject({ profileId: id, attemptId: second.attemptId })
+    expect(s.keys(`${id}:review:`).map((k) => s.read<{ sourceAttemptId: string }>(k)!.sourceAttemptId)).toEqual([second.parentAttemptId])
     // A family file with Mây and her copy (same round ids) is still a good backup
     const all = s.read<Profile[]>('profiles')!.map((p) => p.profileId)
     expect(await checkBackup(JSON.stringify(await exportBackup(s, 'family', all, T0)), [])).toHaveProperty('ok')
@@ -362,7 +371,7 @@ describe('found in verify', () => {
     expect(new Set(list.map((p) => p.profileId)).size).toBe(4)
     for (const [k, v] of before) expect(b.data.get(k)).toBe(v)
     // contentVersion and the submitted answers come back as they were
-    expect(s.read<{ contentVersion: string }>(`${list[3].profileId}:attempt:att-may-1`)!.contentVersion).toBe('m1-v1')
+    expect(s.keys(`${list[3].profileId}:attempt:`).map((k) => s.read<{ contentVersion: string }>(k)!.contentVersion)).toEqual(['m1-v1', 'm1-v1'])
   })
 
   it('Speaking Coach records (p6-coach-ui-games verify): a stage with `ai` beside the grown-up rating, a speaking round and its draft come back as they were', async () => {
@@ -388,5 +397,100 @@ describe('found in verify', () => {
     expect(applyRestore(s2, await ok(text))).toBe('ok')
     const under = (x: ReturnType<typeof fakeBackend>) => [...x.data.entries()].filter(([k]) => k.startsWith(PREFIX + MAY + ':')).map(([k, v]) => [k, JSON.parse(v).data]).sort()
     expect(under(b2)).toEqual(under(b))
+  })
+})
+
+describe('schemaVersion 2: Speaking records (p6-history-parent-hub C08, D6)', () => {
+  const assessment = (verdict: string) => ({ verdict, scope: verdict === 'verified' ? 'answer' : 'none', content: 'correct', grammar: 'acceptable', reasonCodes: [], matchedConceptIds: [], feedbackKey: 'speaking.verified', pronunciation: null })
+  const speak = (attemptId: string, roundId: string, verdict = 'verified') => ({
+    schemaVersion: 1, attemptId, profileId: MAY, roundId, itemId: 'P2C-01', stepId: 'main', sequence: 1, completedAt: '2026-12-19T04:00:00.000Z', durationMs: 900,
+    mode: 'local-ai', rubricVersion: 'p6-r1', model: { id: 'Xenova/whisper-base.en', revision: 'r', engineVersion: '4.3.2', backend: 'wasm', assessmentPolicyVersion: 'p6-policy-2' },
+    hintBeforeAttempt: false, assessment: assessment(verdict), policyVersion: 'p6-policy-2',
+  })
+  const round = (attemptId: string, ids: string[]) => ({
+    attemptId, profileId: MAY, testId: 'speak-colours', title: 'Colours & Numbers', mode: 'speaking', contentVersion: 'p3-v1', rubricVersion: 'p6-r1', policyVersion: 'p6-policy-2',
+    source: { kind: 'game', game: 'colours' }, startedAt: T0, submittedAt: T0 + 1, answers: {}, score: { correct: 0, total: 0, wrong: 0, blank: 0 }, groups: [],
+    cards: [{ id: 'P2C-01', title: 'Colours & Numbers', outcome: 'not-assessed', ai: { verdict: 'verified', scope: 'answer', attemptIds: ids }, mode: 'local-ai', hintBeforeAttempt: false, skipped: false }],
+  })
+  /** Mây after a Coach round (two tries, one saved text), an open Coach round with one try, her Coach settings, and a grown-up's level. */
+  function coachFamily() {
+    const { b, s } = family()
+    s.write(`${MAY}:speak:spk-may-1`, speak('spk-may-1', 'rnd-may-1', 'partial'))
+    s.write(`${MAY}:speak:spk-may-2`, speak('spk-may-2', 'rnd-may-1'))
+    s.write(`${MAY}:speak-text:spk-may-2`, { profileId: MAY, attemptId: 'spk-may-2', text: 'it is red' })
+    s.write(`${MAY}:attempt:rnd-may-1`, round('rnd-may-1', ['spk-may-1', 'spk-may-2']))
+    s.write(`${MAY}:speak:spk-may-3`, speak('spk-may-3', 'rnd-may-2'))
+    s.write(`${MAY}:draft:speak-rnd-may-2`, { attemptId: 'rnd-may-2', testId: 'speak-colours', status: 'in-progress', answers: {}, profileId: MAY, roundId: 'rnd-may-2', source: { kind: 'game', game: 'colours' }, title: 'Colours & Numbers', cards: [{ id: 'P2C-01', title: 'Colours & Numbers' }], position: 1, results: { 'P2C-01': { verdict: 'verified', scope: 'answer', mode: 'local-ai', attemptIds: ['spk-may-3'], hintBeforeAttempt: false, skipped: false } }, contentVersion: 'p3-v1', startedAt: T0, updatedAt: T0 })
+    s.write(`${MAY}:review:rev-may-2`, { schemaVersion: 1, kind: 'speaking-parent', reviewId: 'rev-may-2', profileId: MAY, attemptId: 'rnd-may-1', itemId: 'P2C-01', level: 'help', outcome: 'help', aiVerdict: 'verified', at: T0 + 2 })
+    s.write(`${MAY}:coach`, { enabled: true, modelId: 'Xenova/whisper-base.en', saveText: true, consentAt: '2026-12-19T04:00:00.000Z' })
+    return { b, s }
+  }
+
+  it('exports speak: and speak-text: of the chosen player, never :coach, audio or what was heard; restores on an empty device as it was', async () => {
+    const { b, s } = coachFamily()
+    const f = await exportBackup(s, 'player', [MAY], T0)
+    expect(f.schemaVersion).toBe(2)
+    const keys = Object.keys(f.profiles[0].records)
+    expect(keys).toEqual(expect.arrayContaining(['speak:spk-may-1', 'speak:spk-may-2', 'speak:spk-may-3', 'speak-text:spk-may-2', 'attempt:rnd-may-1', 'draft:speak-rnd-may-2', 'review:rev-may-2']))
+    expect(keys.some((k) => k.includes('coach'))).toBe(false)
+    const text = JSON.stringify(f)
+    for (const bad of ['blob:', 'base64', 'data:', 'saveText', 'rawText', 'safeTranscript', NANG]) expect(text).not.toContain(bad)
+    expect(JSON.stringify(f.profiles[0].records)).not.toContain('Mây') // the name is in the profile only
+    const b2 = fakeBackend()
+    const s2 = createStore(b2)
+    expect(applyRestore(s2, await ok(JSON.stringify(f)))).toBe('ok')
+    const under = (x: ReturnType<typeof fakeBackend>) => [...x.data.entries()].filter(([k]) => k.startsWith(PREFIX + MAY + ':') && !k.endsWith(':coach')).map(([k, v]) => [k, JSON.parse(v).data]).sort()
+    expect(under(b2)).toEqual(under(b))
+    expect(b2.data.has(PREFIX + `${MAY}:coach`)).toBe(false)
+  })
+
+  it('a copy gets new round and try ids, the same in keys, round cards, drafts, saved text and levels; item ids stay', async () => {
+    const { s } = coachFamily()
+    const plan = await ok(JSON.stringify(await exportBackup(s, 'player', [MAY], T0)), s.read<Profile[]>('profiles')!)
+    const r = plan.players[0].records as Record<string, Record<string, unknown>>
+    expect(JSON.stringify(r)).not.toMatch(/spk-may|rnd-may|rev-may/)
+    const tries = Object.entries(r).filter(([k]) => k.startsWith('speak:'))
+    expect(tries).toHaveLength(3)
+    for (const [k, t] of tries) {
+      expect(k).toBe(`speak:${t.attemptId}`)
+      expect(t.itemId).toBe('P2C-01')
+      expect(r[`attempt:${t.roundId}`] ?? r[`draft:speak-${t.roundId}`]).toBeDefined()
+    }
+    const done = Object.values(r).find((x) => x.mode === 'speaking') as { attemptId: string; cards: { ai: { attemptIds: string[] } }[] }
+    for (const id of done.cards[0].ai.attemptIds) expect(r[`speak:${id}`]).toMatchObject({ roundId: done.attemptId })
+    const [textKey, saved] = Object.entries(r).find(([k]) => k.startsWith('speak-text:'))!
+    expect(r[`speak:${saved.attemptId}`]).toBeDefined()
+    expect(textKey).toBe(`speak-text:${saved.attemptId}`)
+    expect(Object.values(r).find((x) => x.kind === 'speaking-parent')).toMatchObject({ attemptId: done.attemptId, itemId: 'P2C-01' })
+    // Restored next to the original: both players' records stay apart and whole
+    expect(applyRestore(s, plan)).toBe('ok')
+    expect(s.keys(`${MAY}:speak:`)).toHaveLength(3)
+    expect(s.keys(`${plan.players[0].profile.profileId}:speak:`)).toHaveLength(3)
+  })
+
+  it('refuses a newer schema, a try in no round of the file, text with no try, a try carrying what was heard, odd saved text; still reads v1', async () => {
+    const { s } = coachFamily()
+    const good = await exportBackup(s, 'player', [MAY], T0)
+    const { checksum: _, ...base } = structuredClone(good)
+    const edit = (fn: (f: typeof base) => void) => {
+      const f = structuredClone(base)
+      fn(f)
+      return sign(f)
+    }
+    const recs = (f: typeof base) => f.profiles[0].records as Record<string, Record<string, unknown>>
+    const cases: [string, string][] = [
+      [await edit((f) => void ((f as { schemaVersion: number }).schemaVersion = 3)), ERRORS.newer],
+      [await edit((f) => void (recs(f)['speak:spk-may-9'] = speak('spk-may-9', 'rnd-nowhere'))), ERRORS.damaged],
+      [await edit((f) => void (recs(f)['speak-text:spk-may-9'] = { profileId: MAY, attemptId: 'spk-may-9', text: 'red' })), ERRORS.damaged],
+      [await edit((f) => void (recs(f)['speak:spk-may-1'].safeTranscript = 'my name is Minh')), ERRORS.damaged],
+      [await edit((f) => void (recs(f)['speak-text:spk-may-2'].text = '<img src=x>')), ERRORS.damaged],
+      [await edit((f) => void (recs(f)['speak:spk-may-1'].profileId = NANG)), ERRORS.damaged],
+    ]
+    for (const [text, error] of cases) expect(await checkBackup(text, [])).toEqual({ error })
+    // A version 1 file (no Speaking records) still restores
+    expect(await checkBackup(await edit((f) => void ((f as { schemaVersion: number }).schemaVersion = 1)), [])).toHaveProperty('ok')
+    const v1 = (await import('../e2e/fixtures/p6-baseline-backup.json')).default
+    expect(v1.schemaVersion).toBe(1)
+    expect(await checkBackup(JSON.stringify(v1), [])).toHaveProperty('ok')
   })
 })

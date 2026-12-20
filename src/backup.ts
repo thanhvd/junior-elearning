@@ -1,5 +1,7 @@
 // Backup and restore (p5-backup-restore): export players and their records to a JSON file, check a file, plan a restore
 // that never overwrites, and apply it all or nothing. Only `applyRestore` and `exportBackup` touch the store.
+// schemaVersion 2 (p6-history-parent-hub D6) adds the Speaking Coach's tries (`speak:`) and saved text (`speak-text:`);
+// never its settings (`:coach`), audio or what was heard. Version 1 files still restore.
 import { AVATARS, NAME_MAX, cleanName, newId, normalizeName, type AvatarId, type Profile } from './profiles.ts'
 import type { Store } from './storage.ts'
 
@@ -9,14 +11,14 @@ export const MAX_PLAYERS = 20
 const COPY = ' (copy)'
 
 export type Scope = 'player' | 'family'
-/** Records keyed by what follows `{profileId}:` (`draft:mock-test-1`, `attempt:…`, `review:…`); values are the saved `data`. */
+/** Records keyed by what follows `{profileId}:` (`draft:mock-test-1`, `attempt:…`, `review:…`, `speak:…`, `speak-text:…`); values are the saved `data`. */
 export interface BackupPlayer {
   profile: Profile
   records: Record<string, unknown>
 }
 export interface BackupFile {
   format: typeof FORMAT
-  schemaVersion: 1
+  schemaVersion: 1 | 2
   appVersion: string
   exportedAt: string
   scope: Scope
@@ -27,7 +29,7 @@ export interface Plan {
   scope: Scope
   exportedAt: string
   appVersion: string
-  /** `copyOf`: the id already on this device; `profile` then has a new id and a "(copy)" name, and every record carries it. */
+  /** `copyOf`: the id already on this device; `profile` then has a new id and a "(copy)" name, every record carries it, and its round, review and try ids are new too. */
   players: (BackupPlayer & { copyOf?: string })[]
 }
 
@@ -104,13 +106,13 @@ export function sha256(data: Uint8Array): Uint8Array {
   return new Uint8Array(out.buffer)
 }
 
-const KIND = /^(draft|attempt|review):[A-Za-z0-9_-]{1,80}$/
+const KIND = /^(draft|attempt|review|speak|speak-text):[A-Za-z0-9_-]{1,80}$/
 /** Picture data or a web address: records hold paths and words only, and nothing may make the app load from off the device. */
 const OFF_DEVICE = /^\s*((data|https?|ftp|file|blob|javascript|vbscript):|\/\/|\\\\)|;base64,/i
 const offDevice = (v: unknown): boolean => (typeof v === 'string' ? OFF_DEVICE.test(v) : !!v && typeof v === 'object' && Object.values(v).some(offDevice))
 const ID = /^[A-Za-z0-9_-]{6,64}$/
 
-/** The players' drafts, submitted records and reviews: never settings, quarantined copies or anything rebuilt (rewards, progress). */
+/** The players' drafts, submitted records, reviews and Speaking tries: never settings (`:coach`), quarantined copies or anything rebuilt (rewards, progress). */
 export async function exportBackup(store: Store, scope: Scope, profileIds: string[], now = Date.now()): Promise<BackupFile> {
   const all = store.read<Profile[]>('profiles') ?? []
   const profiles = all
@@ -125,7 +127,7 @@ export async function exportBackup(store: Store, scope: Scope, profileIds: strin
       }
       return { profile: p, records }
     })
-  const file = { format: FORMAT, schemaVersion: 1 as const, appVersion: __APP_VERSION__, exportedAt: new Date(now).toISOString(), scope, profiles }
+  const file = { format: FORMAT, schemaVersion: 2 as const, appVersion: __APP_VERSION__, exportedAt: new Date(now).toISOString(), scope, profiles }
   return { ...file, checksum: await checksum(file) }
 }
 
@@ -147,8 +149,12 @@ const isObj = (v: unknown): v is Record<string, unknown> => !!v && typeof v === 
 const isStr = (v: unknown): v is string => typeof v === 'string'
 const isNum = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v)
 
-/** Does one record have the shape the app reads? Its tail is the part of the key after `draft:` / `attempt:` / `review:`. */
+/** Does one record have the shape the app reads? Its tail is the part of the key after `draft:` / `attempt:` / `review:` / `speak:` / `speak-text:`. */
 function recordOk(kind: string, tail: string, r: Record<string, unknown>): boolean {
+  // A try: never with what was heard (its safeTranscript stays empty); saved text is short, apart, and only words.
+  if (kind === 'speak')
+    return r.attemptId === tail && r.schemaVersion === 1 && isStr(r.roundId) && isStr(r.itemId) && isStr(r.completedAt) && isObj(r.assessment) && isStr(r.assessment.verdict) && !r.safeTranscript
+  if (kind === 'speak-text') return r.attemptId === tail && isStr(r.text) && /^[a-z0-9' ]{1,80}$/.test(r.text)
   if (kind === 'attempt')
     return r.attemptId === tail && isStr(r.testId) && isStr(r.contentVersion) && isNum(r.submittedAt) && isObj(r.score) && isNum(r.score.correct) && isNum(r.score.total) && isObj(r.answers) && Array.isArray(r.groups)
   if (kind === 'review') return r.reviewId === tail && isStr(r.itemId) && isNum(r.at)
@@ -177,8 +183,8 @@ async function check(text: string, existing: Profile[], hasData: (profileId: str
     return { error: ERRORS.notBackup }
   }
   if (!isObj(f) || f.format !== FORMAT) return { error: ERRORS.notBackup }
-  if (isNum(f.schemaVersion) && f.schemaVersion > 1) return { error: ERRORS.newer }
-  if (f.schemaVersion !== 1 || (f.scope !== 'player' && f.scope !== 'family') || !Array.isArray(f.profiles)) return { error: ERRORS.notBackup }
+  if (isNum(f.schemaVersion) && f.schemaVersion > 2) return { error: ERRORS.newer }
+  if ((f.schemaVersion !== 1 && f.schemaVersion !== 2) || (f.scope !== 'player' && f.scope !== 'family') || !Array.isArray(f.profiles)) return { error: ERRORS.notBackup }
   if (f.scope === 'player' && f.profiles.length !== 1) return { error: ERRORS.damaged }
   if (!isStr(f.checksum) || (await checksum(f)) !== f.checksum) return { error: ERRORS.damaged }
   if (!isStr(f.exportedAt) || !isStr(f.appVersion)) return { error: ERRORS.damaged }
@@ -196,6 +202,11 @@ async function check(text: string, existing: Profile[], hasData: (profileId: str
       if (!KIND.test(key) || !isObj(r) || r.profileId !== p.profileId || !recordOk(key.split(':')[0], key.slice(key.indexOf(':') + 1), r) || offDevice(r))
         return { error: ERRORS.damaged }
     }
+    // A try belongs to a round of this player in the file, saved text to a try: a wrong link is damage.
+    const recs = entry.records as Record<string, Record<string, unknown>>
+    const rounds = new Set(Object.entries(recs).filter(([k]) => k.startsWith('attempt:') || k.startsWith('draft:')).map(([, r]) => r.attemptId))
+    for (const [key, r] of Object.entries(recs))
+      if ((key.startsWith('speak:') && !rounds.has(r.roundId)) || (key.startsWith('speak-text:') && !recs[`speak:${r.attemptId}`])) return { error: ERRORS.damaged }
     // Only the fields a profile has: a name, a buddy, an id and when it was made.
     const profile: Profile = { profileId: p.profileId, displayName: name, normalizedName: normalizeName(name), avatarId: p.avatarId as AvatarId, createdAt: p.createdAt, version: 1 }
     players.push({ profile, records: entry.records })
@@ -217,14 +228,30 @@ async function check(text: string, existing: Profile[], hasData: (profileId: str
       appVersion: f.appVersion,
       players: players.map(({ profile, records }) => {
         if (!existing.some((x) => x.profileId === profile.profileId) && !hasData(profile.profileId)) return { profile, records }
-        // Design D4: only the player id changes; round, review and quest ids stay, as every key sits under the player id.
+        // A copy (p6-history-parent-hub D6, PHASE-6 §7.2.7): a new player id, and new round, review and try ids, the same
+        // everywhere (keys, links, reward ids); item and quest ids stay.
         const id = newId()
         const displayName = copyName(profile.displayName)
-        const moved = Object.fromEntries(Object.entries(records).map(([k, r]) => [k, { ...(r as object), profileId: id }]))
+        const moved = Object.fromEntries(Object.entries(remap(records)).map(([k, r]) => [k, { ...(r as object), profileId: id }]))
         return { profile: { ...profile, profileId: id, displayName, normalizedName: normalizeName(displayName) }, records: moved, copyOf: profile.profileId }
       }),
     },
   }
+}
+
+/** New round, review and try ids for a copy: one new id per old id, replaced in keys and in every string that is that id or a `:` part of one. */
+function remap(records: Record<string, unknown>): Record<string, unknown> {
+  const ids = new Map<string, string>()
+  const add = (v: unknown) => isStr(v) && !ids.has(v) && ids.set(v, newId())
+  for (const [k, r] of Object.entries(records) as [string, Record<string, unknown>][]) {
+    if (!k.startsWith('draft:')) add(k.slice(k.indexOf(':') + 1))
+    add(r.attemptId)
+    if (k.startsWith('speak:')) add(r.roundId)
+  }
+  const part = (x: string) => ids.get(x) ?? (x.startsWith('speak-') && ids.get(x.slice(6)) ? `speak-${ids.get(x.slice(6))}` : x)
+  const str = (s: string) => s.split(':').map(part).join(':')
+  const walk = (v: unknown): unknown => (isStr(v) ? str(v) : Array.isArray(v) ? v.map(walk) : isObj(v) ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, walk(x)])) : v)
+  return Object.fromEntries(Object.entries(records).map(([k, r]) => [str(k), walk(r)]))
 }
 
 /**

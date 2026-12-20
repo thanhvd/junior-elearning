@@ -3,6 +3,7 @@
 import { readFileSync } from 'node:fs'
 import { expect, test, type Download, type Page } from '@playwright/test'
 import { myResults, newPlayer, openDiscovery } from './helpers.ts'
+import { openCoach, speak, stubCoach } from './coach-helpers.ts'
 
 const VERSION: string = JSON.parse(readFileSync('package.json', 'utf8')).version
 const button = (page: Page, name: string) => page.getByRole('button', { name, exact: true })
@@ -71,7 +72,7 @@ test('3.1: a new device has family export and restore; a player adds "Export thi
   expect(d.suggestedFilename()).toBe(`little-explorer-family-${day}.json`)
   const file = JSON.parse(await text(d))
   expect(file.checksum).toMatch(/^[0-9a-f]{64}$/)
-  expect(file).toMatchObject({ format: 'little-explorer-backup', schemaVersion: 1, appVersion: VERSION, scope: 'family' })
+  expect(file).toMatchObject({ format: 'little-explorer-backup', schemaVersion: 2, appVersion: VERSION, scope: 'family' })
   expect(file.profiles.map((p: { profile: { displayName: string } }) => p.profile.displayName)).toEqual(['Mây'])
   const one = await save(page, 'Export this player')
   expect(one.suggestedFilename()).toBe(`little-explorer-player-${day}.json`)
@@ -136,7 +137,7 @@ test('B03: a broken, newer or too big file is refused with a reason and nothing 
   const cases: [string | Buffer, string][] = [
     [good.slice(0, good.length / 2), 'This file is not a Little Explorer backup.'],
     [JSON.stringify({ ...JSON.parse(good), format: 'something-else' }), 'This file is not a Little Explorer backup.'],
-    [JSON.stringify({ ...JSON.parse(good), schemaVersion: 2 }), 'This backup is from a newer version of the app.'],
+    [JSON.stringify({ ...JSON.parse(good), schemaVersion: 3 }), 'This backup is from a newer version of the app.'],
     [JSON.stringify({ ...JSON.parse(good), exportedAt: '2020-01-01T00:00:00.000Z' }), 'This file has been changed or damaged.'],
     [Buffer.alloc(6 * 1024 * 1024, 32), 'This file is too big. Export one player at a time.'],
   ]
@@ -186,6 +187,50 @@ test('B04: the same file on the same device comes back as a copy; Cancel first c
   await page.locator('[data-spot="teacher"]').click()
   expect(await recordsOf(page, profileId)).toEqual(mine)
   expect(JSON.stringify(await recordsOf(page, copy))).toContain('Lucy')
+})
+
+test('p6 B01, B08 (schemaVersion 2): a Coach round is in the file as speak: tries, never :coach or audio; restored, the Speaking report is the same', async ({ page }) => {
+  await stubCoach(page)
+  await openCoach(page)
+  await button(page, 'Continue →').click()
+  await speak(page, 'She’s riding a horse. The horse is brown.')
+  await button(page, 'Next →').click()
+  for (let i = 0; i < 4; i++) await button(page, 'Skip card').click()
+  await button(page, 'Review my cards').click()
+  const [, a, b] = (await gate(page).getByText(/What is \d × \d\?/).innerText()).match(/(\d) × (\d)/)!
+  await gate(page).getByRole('textbox').fill(String(Number(a) * Number(b)))
+  await gate(page).getByRole('button', { name: 'Open Parent Hub' }).click()
+  const rows = page.locator('.coach-report > .table > .entry')
+  await expect(rows).toHaveCount(5)
+  const report = await rows.allInnerTexts()
+  await page.getByRole('navigation', { name: 'Parent Hub' }).getByRole('button', { name: 'Backup' }).click()
+  const file = await text(await save(page, 'Export this player'))
+  const json = JSON.parse(file)
+  expect(json.schemaVersion).toBe(2)
+  const tails = Object.keys(json.profiles[0].records)
+  expect(tails.filter((k) => k.startsWith('speak:'))).toHaveLength(1)
+  expect(tails.some((k) => k.includes('coach') || k.startsWith('speak-text:'))).toBe(false) // settings never; no text was saved
+  const recs = JSON.stringify(json.profiles[0].records)
+  // matchedConceptIds are the rubric's own ids ("she is riding a horse"), never the words heard
+  for (const bad of ['blob:', 'base64', 'data:audio', 'She’s riding', 'The horse is brown', 'Mây']) expect(recs).not.toContain(bad)
+
+  await page.evaluate(() => localStorage.clear())
+  await page.reload()
+  await openBackup(page)
+  await choose(page, 'backup.json', file)
+  await expect(preview(page)).toContainText('Will be added: Mây')
+  await expect(preview(page)).toContainText('1 speaking try')
+  await button(page, 'Restore backup').click()
+  await expect(page.getByRole('status')).toHaveText('Restored. Choose the player to keep going.')
+  await button(page, 'Back').click()
+  await button(page, 'Mây').click()
+  await button(page, 'For parents').click()
+  const [, c, d] = (await gate(page).getByText(/What is \d × \d\?/).innerText()).match(/(\d) × (\d)/)!
+  await gate(page).getByRole('textbox').fill(String(Number(c) * Number(d)))
+  await gate(page).getByRole('button', { name: 'Open Parent Hub' }).click()
+  await page.getByRole('navigation', { name: 'Parent Hub' }).getByRole('button', { name: 'Speaking report' }).click()
+  await expect(rows).toHaveCount(5)
+  expect(await rows.allInnerTexts()).toEqual(report)
 })
 
 test('a name with HTML shows as plain text in the preview', async ({ page }) => {

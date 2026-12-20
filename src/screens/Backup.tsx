@@ -21,12 +21,13 @@ export const saveFamily = async (store: Store) =>
   download(await exportBackup(store, 'family', (store.read<Profile[]>('profiles') ?? []).map((p) => p.profileId)))
 
 const DAY = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' })
-const count = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`
+const count = (n: number, word: string, words = `${word}s`) => `${n} ${n === 1 ? word : words}`
 
 function counts(records: Record<string, unknown>) {
   const keys = Object.keys(records)
   const open = keys.filter((k) => k.startsWith('draft:') && (records[k] as { status?: string }).status === 'in-progress').length
-  return `${count(keys.filter((k) => k.startsWith('attempt:')).length, 'result')} · ${count(open, 'round')} in progress · ${count(keys.filter((k) => k.startsWith('review:')).length, 'review')}`
+  const speak = keys.filter((k) => k.startsWith('speak:')).length // backup v2 (p6-history-parent-hub D6): shown only when there are some
+  return `${count(keys.filter((k) => k.startsWith('attempt:')).length, 'result')} · ${count(open, 'round')} in progress · ${count(keys.filter((k) => k.startsWith('review:')).length, 'review')}${speak ? ` · ${count(speak, 'speaking try', 'speaking tries')}` : ''}`
 }
 
 export function BackupScreen(props: { store: Store; player: Profile | null; profiles: Profile[]; onRestored: () => void }) {
