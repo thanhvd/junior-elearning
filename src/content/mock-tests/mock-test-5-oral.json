@@ -1,0 +1,163 @@
+{
+  "testId": "mock-test-5-oral",
+  "title": "Mock Test 5 · Speaking",
+  "contentVersion": "m5-or-v1",
+  "pack": "m5",
+  "groups": [],
+  "cards": [
+    {
+      "id": "M5.O1",
+      "source": {
+        "doc": "P",
+        "where": "1 · Talk about yourself"
+      },
+      "kind": "oral",
+      "bank": [
+        "P1-05"
+      ],
+      "prompt": "Have you got a pet?",
+      "example": "Yes, I have. / No, I haven’t.",
+      "criterion": "Answers in a sentence like the example, with their own answer. Any true answer is right."
+    },
+    {
+      "id": "M5.O2",
+      "source": {
+        "doc": "P",
+        "where": "1 · Colours"
+      },
+      "kind": "oral",
+      "bank": [
+        "P2C-03",
+        "P2N-12"
+      ],
+      "prompt": "What colour is it? What number is it?",
+      "example": "It’s yellow. · Twelve.",
+      "criterion": "Says the colour. · Says the number.",
+      "big": "12",
+      "swatch": "#ffde27"
+    },
+    {
+      "id": "M5.O3",
+      "source": {
+        "doc": "P",
+        "where": "2A · Things at home",
+        "question": "14"
+      },
+      "kind": "oral",
+      "bank": [
+        "PW04-14"
+      ],
+      "prompt": "Look and say the word.",
+      "image": "/content/practice/pw04-14.jpg",
+      "example": "mirror",
+      "criterion": "Says the word for the picture."
+    },
+    {
+      "id": "M5.O4",
+      "source": {
+        "doc": "P",
+        "where": "5 · Where is it?"
+      },
+      "kind": "oral",
+      "bank": [
+        "P5W-02"
+      ],
+      "prompt": "Where’s the rubber?",
+      "tip": "Put a rubber in a pencil case.",
+      "example": "It’s in a pencil case.",
+      "criterion": "Puts the rubber there and says where it is."
+    },
+    {
+      "id": "M5.O5",
+      "source": {
+        "doc": "P",
+        "where": "4 · Ask and answer",
+        "question": "4"
+      },
+      "kind": "oral",
+      "bank": [
+        "P4-05"
+      ],
+      "prompt": "Have you got a sister?",
+      "example": "Yes, I have. / No, I haven’t.",
+      "criterion": "Answers in a sentence like the example."
+    },
+    {
+      "id": "M5.O6",
+      "source": {
+        "doc": "P",
+        "where": "6 · Look, think and speak"
+      },
+      "kind": "oral",
+      "bank": [
+        "P6-05",
+        "P6-starters"
+      ],
+      "prompt": "Look and describe.",
+      "example": "It’s … / They’re … · There is … / There are … · He’s … / She’s …",
+      "criterion": "Answers with what the question asks for.",
+      "image": "/content/mock-tests/v1/m5/o6.svg"
+    },
+    {
+      "id": "M5.O7",
+      "source": {
+        "doc": "S",
+        "where": "Parent Check/p20"
+      },
+      "kind": "oral",
+      "bank": [
+        "PC1-03",
+        "U1C-roots",
+        "U1C-stem",
+        "U1C-leaf",
+        "U1C-flower"
+      ],
+      "prompt": "Name four plant parts.",
+      "example": "roots — Take in water from the soil. · stem — Holds the plant up. · leaf — Makes food for the plant. · flower — Helps make seeds.",
+      "criterion": "Answers with what the question asks for."
+    },
+    {
+      "id": "M5.O8",
+      "source": {
+        "doc": "S",
+        "where": "Parent Check/p20"
+      },
+      "kind": "oral",
+      "bank": [
+        "PC2-03",
+        "U2A-hear",
+        "U2A"
+      ],
+      "prompt": "What do we use to hear?",
+      "example": "hear — Use your ears to hear. · We hear sounds with our ears.",
+      "criterion": "Answers with what the question asks for."
+    },
+    {
+      "id": "M5.O9",
+      "source": {
+        "doc": "S",
+        "where": "Parent Check/p20"
+      },
+      "kind": "oral",
+      "bank": [
+        "PC3-03",
+        "U3C-hard",
+        "U3C-soft"
+      ],
+      "prompt": "Name something hard and something soft.",
+      "example": "hard — Not easy to press. (rock) · soft — Easy to press. (cotton)",
+      "criterion": "Answers with what the question asks for."
+    }
+  ],
+  "headings": [
+    "About me",
+    "Colours and numbers",
+    "Name it",
+    "Where is it?",
+    "Ask and answer",
+    "Describe a picture",
+    "Living things",
+    "Sound",
+    "Materials"
+  ]
+}

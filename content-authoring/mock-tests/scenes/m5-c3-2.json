@@ -1,0 +1,22 @@
+{
+  "asset": "m5-c3-2",
+  "file": "m5/c3-2.svg",
+  "size": [
+    600,
+    450
+  ],
+  "alt": "Picture for a question.",
+  "backdrop": "plain",
+  "items": [
+    {
+      "kind": "fact",
+      "entity": "m5-c3:s2",
+      "thing": "ruler",
+      "x": 110,
+      "y": 150,
+      "w": 380,
+      "h": 200,
+      "colour": "#5dba5b"
+    }
+  ]
+}

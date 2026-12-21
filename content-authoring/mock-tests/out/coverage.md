@@ -178,6 +178,16 @@ Scored items and speaking cards only: examples and distractors are not counted (
 | m4 | M4.O7 | O7 | PC1-02 | speaking · Speak Like a Scientist |
 | m4 | M4.O8 | O8 | PC2-02 | speaking · Speak Like a Scientist |
 | m4 | M4.O9 | O9 | PC3-02 | speaking · Speak Like a Scientist |
+| m5 | M5.L1.01 | L1 | facts m5-l1-p1-name, m5-l1-p6-name | – |
+| m5 | M5.L1.02 | L1 | facts m5-l1-p2-name, m5-l1-p6-name | – |
+| m5 | M5.L1.03 | L1 | facts m5-l1-p3-name, m5-l1-p6-name | – |
+| m5 | M5.L1.04 | L1 | facts m5-l1-p4-name, m5-l1-p6-name | – |
+| m5 | M5.L1.05 | L1 | facts m5-l1-p5-name, m5-l1-p6-name | – |
+| m5 | M5.L2.01 | L2 | facts m5-l2-t1, m5-l2-t6 | – |
+| m5 | M5.L2.02 | L2 | facts m5-l2-t2, m5-l2-t6 | – |
+| m5 | M5.L2.03 | L2 | facts m5-l2-t3, m5-l2-t6 | – |
+| m5 | M5.L2.04 | L2 | facts m5-l2-t4, m5-l2-t6 | – |
+| m5 | M5.L2.05 | L2 | facts m5-l2-t5, m5-l2-t6 | – |
 | m5 | M5.R1.01 | R1 | EV1-07, EV1-04 | english · Picture words |
 | m5 | M5.R1.02 | R1 | EV1-10, EV1-08 | english · Picture words |
 | m5 | M5.R1.03 | R1 | EV1-11, EV1-03 | english · Picture words |
@@ -191,13 +201,40 @@ Scored items and speaking cards only: examples and distractors are not counted (
 | m5 | M5.R2.03 | R2 | EV3-09 | english · Picture words |
 | m5 | M5.R2.04 | R2 | PW04-13 | speaking · Look and Say |
 | m5 | M5.R2.05 | R2 | PW04-10 | speaking · Look and Say |
+| m5 | M5.R3.01 | R3 | facts m5-r3-in | – |
+| m5 | M5.R3.02 | R3 | facts m5-r3-room | – |
+| m5 | M5.R3.03 | R3 | facts m5-r3-windows | – |
+| m5 | M5.R3.04 | R3 | facts m5-r3-teddy | – |
+| m5 | M5.R3.05 | R3 | facts m5-r3-sleep | – |
 | m5 | M5.R4.01 | R4 | E4-08 | english · Workbook games |
 | m5 | M5.R4.02 | R4 | E4-06 | english · Workbook games |
 | m5 | M5.R4.03 | R4 | EV1-01 | english · Picture words |
 | m5 | M5.R4.04 | R4 | EV3-08 | english · Picture words |
 | m5 | M5.R4.05 | R4 | EV4-10 | english · Picture words |
+| m5 | M5.R5.01 | R5 | facts m5-r5-where | – |
+| m5 | M5.R5.02 | R5 | facts m5-r5-there | – |
+| m5 | M5.R5.03 | R5 | facts m5-r5-they | – |
+| m5 | M5.R5.04 | R5 | facts m5-r5-can | – |
+| m5 | M5.R5.05 | R5 | E7-01 | english · Workbook games |
+| m5 | M5.R6.01 | R6 | facts m5-r6-matrix | english · Workbook games |
+| m5 | M5.R6.02 | R6 | facts m5-r6-matrix | speaking · Ask and Answer |
+| m5 | M5.R6.03 | R6 | facts m5-r6-matrix | english · Workbook games |
+| m5 | M5.R6.04 | R6 | facts m5-r6-matrix | speaking · Ask and Answer |
+| m5 | M5.R6.05 | R6 | facts m5-r6-doing, m5-r6-matrix | – |
+| m5 | M5.R7.01 | R7 | facts m5-r7-lamp | – |
+| m5 | M5.R7.02 | R7 | facts m5-r7-chairs | – |
+| m5 | M5.R7.03 | R7 | facts m5-r7-book | – |
+| m5 | M5.R7.04 | R7 | facts m5-r7-girl | – |
+| m5 | M5.R7.05 | R7 | facts m5-r7-box | – |
+| m5 | M5.S.A1.01 | A1 | S.A1.01 | – |
+| m5 | M5.S.A1.02 | A1 | S.A1.02 | – |
+| m5 | M5.S.A1.03 | A1 | S.A1.03 | – |
 | m5 | M5.S.A2.01 | A2 | S1C-05 | science · Living things |
 | m5 | M5.S.A2.02 | A2 | S1C-06 | science · Living things |
+| m5 | M5.S.A3.01 | A3 | facts m5-a3-s1 | – |
+| m5 | M5.S.A3.02 | A3 | facts m5-a3-s2 | – |
+| m5 | M5.S.A3.03 | A3 | facts m5-a3-s3 | – |
+| m5 | M5.S.A3.04 | A3 | facts m5-a3-s4 | – |
 | m5 | M5.S.B1.01 | B1 | S2B-02 | science · Sound |
 | m5 | M5.S.B1.02 | B1 | S2B-04 | science · Sound |
 | m5 | M5.S.B1.03 | B1 | S2B-05 | science · Sound |
@@ -209,15 +246,22 @@ Scored items and speaking cards only: examples and distractors are not counted (
 | m5 | M5.S.B2.02 | B2 | S2D-04 | science · Sound |
 | m5 | M5.S.B2.03 | B2 | S2D-05 | science · Sound |
 | m5 | M5.S.B2.04 | B2 | S2D-06 | science · Sound |
+| m5 | M5.S.C1.01 | C1 | S3G-01 | science · Materials |
+| m5 | M5.S.C1.02 | C1 | S3G-02 | science · Materials |
+| m5 | M5.S.C1.03 | C1 | S3G-03 | science · Materials |
+| m5 | M5.S.C1.04 | C1 | S3G-04 | science · Materials |
 | m5 | M5.S.C2.01 | C2 | S3C-01 | science · Materials |
 | m5 | M5.S.C2.02 | C2 | S3C-04 | science · Materials |
 | m5 | M5.S.C2.03 | C2 | S3E-01 | science · Materials |
 | m5 | M5.S.C2.04 | C2 | S3E-02 | science · Materials |
+| m5 | M5.S.C3.01 | C3 | facts m5-c3-s1 | – |
+| m5 | M5.S.C3.02 | C3 | facts m5-c3-s2 | – |
 | m5 | M5.O1 | O1 | P1-05 | speaking · Talk about yourself |
 | m5 | M5.O2 | O2 | P2C-03, P2N-12 | speaking · Colours & Numbers |
 | m5 | M5.O3 | O3 | PW04-14 | speaking · Look and Say |
 | m5 | M5.O4 | O4 | P5W-02 | speaking · Where is it? |
 | m5 | M5.O5 | O5 | P4-05 | speaking · Ask and Answer |
+| m5 | M5.O6 | O6 | P6-05 | speaking · Describe the Picture |
 | m5 | M5.O7 | O7 | PC1-03 | speaking · Speak Like a Scientist |
 | m5 | M5.O8 | O8 | PC2-03 | speaking · Speak Like a Scientist |
 | m5 | M5.O9 | O9 | PC3-03 | speaking · Speak Like a Scientist |
@@ -337,6 +381,6 @@ Scored items and speaking cards only: examples and distractors are not counted (
 |---|---:|---:|---:|
 | m3 | 48/48 | 30/30 | 9/9 |
 | m4 | 48/48 | 30/30 | 9/9 |
-| m5 | 18/48 | 17/30 | 8/9 |
+| m5 | 48/48 | 30/30 | 9/9 |
 | m6 | 18/48 | 22/30 | 9/9 |
 | m7 | 18/48 | 16/30 | 9/9 |

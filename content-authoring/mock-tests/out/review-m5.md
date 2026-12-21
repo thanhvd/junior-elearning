@@ -4,6 +4,34 @@ Answer each item first without looking at the key, then compare. Mark "Needs fix
 
 ## Mock Test 5 · English
 
+### M5.L1 · Listen and draw lines. There is one example.
+
+Instruction: Listen. Tap a name. Then tap the right person. · Picture: /content/mock-tests/v1/m5/scene-1.svg · Audio: /content/mock-tests/v1/m5/listen-1.mp3 · Example: {"name":"Nick","person":{"id":"p6","label":"Boy sitting","at":[0.117,0.953]}}
+
+Hotspots: p1 "Girl reading a story" at 0.333, 0.953 · p2 "Boy next to the window" at 0.267, 0.68 · p3 "Boy sleeping" at 0.857, 0.877 · p4 "Girl next to the sofa" at 0.708, 0.683 · p5 "Girl listening to music" at 0.55, 0.957 · p6 "Boy sitting" at 0.117, 0.953
+
+| Item | Prompt / picture | Options or tiles | Key | Source | Template |
+|---|---|---|---|---|---|
+| M5.L1.01 | – | – | Kim → p1 | M2 · Page 1 · Part A · Task 1 (names) · derived | listen-match-v1 |
+| M5.L1.02 | – | – | Tom → p2 | M1 · Part 1 · Task 1 (names) · derived | listen-match-v1 |
+| M5.L1.03 | – | – | Bill → p3 | M1 · Part 1 · Task 1 (names) · derived | listen-match-v1 |
+| M5.L1.04 | – | – | Alice → p4 | M1 · Part 1 · Task 1 (names) · derived | listen-match-v1 |
+| M5.L1.05 | – | – | Lucy → p5 | M2 · Page 1 · Part A · Task 1 (names) · derived | listen-match-v1 |
+
+### M5.L2 · Listen and colour. There is one example.
+
+Instruction: Listen. Pick a colour. Then tap the right thing. · Picture: /content/mock-tests/v1/m5/scene-2.svg · Audio: /content/mock-tests/v1/m5/listen-2.mp3 · Example: {"target":{"id":"t6","label":"Sofa","at":[0.425,0.5]},"colour":"orange"}
+
+Hotspots: t1 "Lamp" at 0.129, 0.438 · t2 "Chair" at 0.767, 0.488 · t3 "Box" at 0.825, 0.844 · t4 "Rug" at 0.425, 0.85 · t5 "Clock" at 0.496, 0.156 · t6 "Sofa" at 0.425, 0.5
+
+| Item | Prompt / picture | Options or tiles | Key | Source | Template |
+|---|---|---|---|---|---|
+| M5.L2.01 | – | – | t1 → yellow | P · 1 · Colours (yellow) · derived | listen-colour-v1 |
+| M5.L2.02 | – | – | t2 → red | P · 1 · Colours (red) · derived | listen-colour-v1 |
+| M5.L2.03 | – | – | t3 → purple | P · 1 · Colours (purple) · derived | listen-colour-v1 |
+| M5.L2.04 | – | – | t4 → green | P · 1 · Colours (green) · derived | listen-colour-v1 |
+| M5.L2.05 | – | – | t5 → blue | P · 1 · Colours (blue) · derived | listen-colour-v1 |
+
 ### M5.R1 · Look and circle the correct word.
 
 Instruction: Tap the correct word.
@@ -31,6 +59,18 @@ Instruction: Tap the letters to spell the word. · Example: i d r b → bird
 | M5.R2.04 | /content/practice/pw04-13.jpg | t / m / a | mat | P · 2A · Things at home · derived | spell-letters-v1 |
 | M5.R2.05 | /content/practice/pw04-10.jpg | r / o / d / o | door | P · 2A · Things at home · derived | spell-letters-v1 |
 
+### M5.R3 · Read and put a tick (✓) or a cross (✗) in the box.
+
+Instruction: Tap ✓ or ✗.
+
+| Item | Prompt / picture | Options or tiles | Key | Source | Template |
+|---|---|---|---|---|---|
+| M5.R3.01 | The ball is in the box. · /content/mock-tests/v1/m5/r3-1.svg | ✓ / ✗ | ✓ | P · 5 · Where is it? (in a pencil case) + 2A · Toys (ball) + 2A · Things at home (box) · derived | picture-statement-v1 |
+| M5.R3.02 | It is a kitchen. · /content/mock-tests/v1/m5/r3-2.svg | ✓ / ✗ | ✗ | P · 2A · Rooms and places (living room) · derived | picture-statement-v1 |
+| M5.R3.03 | There are two windows. · /content/mock-tests/v1/m5/r3-3.svg | ✓ / ✗ | ✓ | P · 4 · Ask and answer, line 15 (Are there two windows?) · derived | picture-statement-v1 |
+| M5.R3.04 | The teddy bear is big. · /content/mock-tests/v1/m5/r3-4.svg | ✓ / ✗ | ✓ | P · 2A · Toys and descriptions (teddy bear, big, small) · derived | picture-statement-v1 |
+| M5.R3.05 | The girl is reading a book. · /content/mock-tests/v1/m5/r3-5.svg | ✓ / ✗ | ✗ | P · 2B · Daily routines (go to sleep) · derived | picture-statement-v1 |
+
 ### M5.R4 · Write the missing letters in the blanks.
 
 Instruction: Type only the missing letters.
@@ -43,7 +83,53 @@ Instruction: Type only the missing letters.
 | M5.R4.04 | s_o_n · /content/practice/ev3-08.png | – | spoon | E · Page 3 · Vocabulary · derived | mask-v1 |
 | M5.R4.05 | b__ts · /content/practice/ev4-10.png | – | boots | E · Page 4 · Vocabulary · derived | mask-v1 |
 
+### M5.R5 · Put the words in order.
+
+Instruction: Tap the words in the right order. · Example: . / run / can / I → I can run.
+
+| Item | Prompt / picture | Options or tiles | Key | Source | Template |
+|---|---|---|---|---|---|
+| M5.R5.01 | – | are / Where / the cats / ? | Where are the cats? | E · Page 7 · Exercise 6 (Where are your shoes?) + P 2A · Animals (cat) · derived | word-order-v1 |
+| M5.R5.02 | – | the wall / There / . / is / on / a clock | There is a clock on the wall. | E · Page 7 · Exercise 7 (There is a red tractor next to a tree.) + P 2A · Things at home (clock, wall) · derived | word-order-v1 |
+| M5.R5.03 | – | the kitchen / . / in / They / are | They are in the kitchen. | E · Page 7 · Exercise 6 (They’re in the bedroom.) + P 2A · Rooms and places (kitchen) · derived | word-order-v1 |
+| M5.R5.04 | – | ? / do / you / What / can | What can you do? | P · 1 · About me (What can you do?) · derived | word-order-v1 |
+| M5.R5.05 | – | you / are / ? / wearing / What | What are you wearing? | E · Pages 7–8 · Exercise 7 · derived | word-order-v1 |
+
+### M5.R6 · Match the questions and answers. There is one example.
+
+Instruction: Tap the right answer. · Example: Do you like mangoes? → B. Yes, I do.
+
+| Item | Prompt / picture | Options or tiles | Key | Source | Template |
+|---|---|---|---|---|---|
+| M5.R6.01 | Where are your shoes? | A. They’re in the bedroom. / C. She’s reading a story. / D. Yes, it has. / E. It’s a tractor. / F. There is a chair. | A. They’re in the bedroom. | E · Page 7 · Exercise 6 · derived | qa-match-v1 |
+| M5.R6.02 | What can you see? | A. They’re in the bedroom. / C. She’s reading a story. / D. Yes, it has. / E. It’s a tractor. / F. There is a chair. | F. There is a chair. | P · 4 · Ask and answer · derived | qa-match-v1 |
+| M5.R6.03 | What is this? | A. They’re in the bedroom. / C. She’s reading a story. / D. Yes, it has. / E. It’s a tractor. / F. There is a chair. | E. It’s a tractor. | E · Page 7 · Exercise 6 · derived | qa-match-v1 |
+| M5.R6.04 | Has it got four legs? | A. They’re in the bedroom. / C. She’s reading a story. / D. Yes, it has. / E. It’s a tractor. / F. There is a chair. | D. Yes, it has. ⚠ the prompt says the key (source wording?) | P · 4 · Ask and answer · derived | qa-match-v1 |
+| M5.R6.05 | What’s she doing? | A. They’re in the bedroom. / C. She’s reading a story. / D. Yes, it has. / E. It’s a tractor. / F. There is a chair. | C. She’s reading a story. | P · 4 · Ask and answer (What’s he doing? He’s drawing a picture.) + 2B · Hobbies (reading stories) · derived | qa-match-v1 |
+
+### M5.R7 · Look and read. Write YES or NO in the blanks.
+
+Instruction: Look at the picture. Tap YES or NO. · Picture: /content/mock-tests/v1/m5/scene-3.svg
+
+| Item | Prompt / picture | Options or tiles | Key | Source | Template |
+|---|---|---|---|---|---|
+| M5.R7.01 | There is a lamp next to the sofa. | YES / NO | YES | P · 5 · Where is it? (next to a book) + 2A · Things at home (lamp, sofa) · derived | shared-scene-yesno-v1 |
+| M5.R7.02 | There are six chairs. | YES / NO | NO | P · 4 · Ask and answer, line 14 (There are two chairs.) + 2A · Things at home (chair) · derived | shared-scene-yesno-v1 |
+| M5.R7.03 | The book is under the table. | YES / NO | NO | E · Page 2 · Vocabulary (on) + P 2A · Things at home (table) + 2B · Hobbies (reading stories) · derived | shared-scene-yesno-v1 |
+| M5.R7.04 | The girl is sleeping on the sofa. | YES / NO | NO | E · Page 3 · Vocabulary (sit) + P 2A · Things at home (sofa) · derived | shared-scene-yesno-v1 |
+| M5.R7.05 | The box is orange. | YES / NO | YES | P · 1 · Colours (orange) + 2A · Things at home (box) · derived | shared-scene-yesno-v1 |
+
 ## Mock Test 5 · Science
+
+### M5.S.A1 · Write L (living) or N (non-living).
+
+Instruction: Tap L or N.
+
+| Item | Prompt / picture | Options or tiles | Key | Source | Template |
+|---|---|---|---|---|---|
+| M5.S.A1.01 | /content/mock-tests/v1/m5/a1-1.svg | L · Living / N · Non-living | L · Living | S · Page 17 · Mini Test A · Task 1 · reuse: Same booklet fact; a new picture shows it (plan §4.4). | science-bank-v1 |
+| M5.S.A1.02 | /content/mock-tests/v1/m5/a1-2.svg | L · Living / N · Non-living | N · Non-living | S · Page 17 · Mini Test A · Task 1 · reuse: Same booklet fact; a new picture shows it (plan §4.4). | science-bank-v1 |
+| M5.S.A1.03 | /content/mock-tests/v1/m5/a1-3.svg | L · Living / N · Non-living | L · Living | S · Page 17 · Mini Test A · Task 1 · reuse: Same booklet fact; a new picture shows it (plan §4.4). | science-bank-v1 |
 
 ### M5.S.A2 · Write A (animal) or P (plant).
 
@@ -53,6 +139,19 @@ Instruction: Tap A or P.
 |---|---|---|---|---|---|
 | M5.S.A2.01 | /content/practice/s1b-05.jpg | A · Animal / P · Plant | A · Animal | S · U1B/p3 | science-bank-v1 |
 | M5.S.A2.02 | /content/practice/s1b-03.jpg | A · Animal / P · Plant | P · Plant | S · U1B/p3 | science-bank-v1 |
+
+### M5.S.A3 · Label the plant.
+
+Instruction: Pick a word. Then tap the right box. · Picture: /content/mock-tests/v1/m5/plant-1.svg
+
+Hotspots: s1 "Box 1" at 0.167, 0.138 · s2 "Box 2" at 0.844, 0.413 · s3 "Box 3" at 0.167, 0.525 · s4 "Box 4" at 0.167, 0.825
+
+| Item | Prompt / picture | Options or tiles | Key | Source | Template |
+|---|---|---|---|---|---|
+| M5.S.A3.01 | – | – | s1 → flower | S · U1C/p4 (parts of a plant) · derived | plant-label-v1 |
+| M5.S.A3.02 | – | – | s2 → leaf | S · U1C/p4 (parts of a plant) · derived | plant-label-v1 |
+| M5.S.A3.03 | – | – | s3 → stem | S · U1C/p4 (parts of a plant) · derived | plant-label-v1 |
+| M5.S.A3.04 | – | – | s4 → roots | S · U1C/p4 (parts of a plant) · derived | plant-label-v1 |
 
 ### M5.S.B1 · Can it usually make a sound? Tick Yes or No.
 
@@ -79,6 +178,17 @@ Instruction: Tap Loud or Quiet.
 | M5.S.B2.03 | A big drum played loudly | Loud / Quiet | Loud | S · U2C/p8 | science-bank-v1 |
 | M5.S.B2.04 | A quiet ticking clock | Loud / Quiet | Quiet ⚠ the prompt says the key (source wording?) | S · U2C/p8 | science-bank-v1 |
 
+### M5.S.C1 · Write the material.
+
+Instruction: Type the material.
+
+| Item | Prompt / picture | Options or tiles | Key | Source | Template |
+|---|---|---|---|---|---|
+| M5.S.C1.01 | /content/mock-tests/v1/m5/c1-1.svg | wood / plastic / metal / paper / glass / fabric / rubber / stone | glass | S · U3G/p16 | science-bank-v1 |
+| M5.S.C1.02 | /content/mock-tests/v1/m5/c1-2.svg | wood / plastic / metal / paper / glass / fabric / rubber / stone | metal | S · U3G/p16 | science-bank-v1 |
+| M5.S.C1.03 | /content/mock-tests/v1/m5/c1-3.svg | wood / plastic / metal / paper / glass / fabric / rubber / stone | paper | S · U3G/p16 | science-bank-v1 |
+| M5.S.C1.04 | /content/mock-tests/v1/m5/c1-4.svg | wood / plastic / metal / paper / glass / fabric / rubber / stone | plastic | S · U3G/p16 | science-bank-v1 |
+
 ### M5.S.C2 · Circle one correct property.
 
 Instruction: Tap the correct word.
@@ -90,6 +200,15 @@ Instruction: Tap the correct word.
 | M5.S.C2.03 | Umbrella · /content/practice/s3e-01.jpg | waterproof / absorbent | waterproof | S · U3E/p14 | science-bank-v1 |
 | M5.S.C2.04 | Sponge · /content/practice/s3e-01.jpg | waterproof / absorbent | absorbent | S · U3E/p14 | science-bank-v1 |
 
+### M5.S.C3 · Write bent or twisted.
+
+Instruction: Type bent or twisted.
+
+| Item | Prompt / picture | Options or tiles | Key | Source | Template |
+|---|---|---|---|---|---|
+| M5.S.C3.01 | /content/mock-tests/v1/m5/c3-1.svg | bent / twisted | twisted | S · U3F/p15 · Changing shapes (twist — Turn the ends in different ways.) · derived | bend-twist-v1 |
+| M5.S.C3.02 | /content/mock-tests/v1/m5/c3-2.svg | bent / twisted | bent | S · U3F/p15 · Changing shapes (bend — Make a curve.) · derived | bend-twist-v1 |
+
 ## Mock Test 5 · Speaking
 
 | Card | Heading | Prompt | Picture | Example (shown after rating) | Criterion | From |
@@ -99,58 +218,110 @@ Instruction: Tap the correct word.
 | M5.O3 | Name it | Look and say the word. | /content/practice/pw04-14.jpg | mirror | Says the word for the picture. | PW04-14 |
 | M5.O4 | Where is it? | Where’s the rubber? | – | It’s in a pencil case. | Puts the rubber there and says where it is. | P5W-02 |
 | M5.O5 | Ask and answer | Have you got a sister? | – | Yes, I have. / No, I haven’t. | Answers in a sentence like the example. | P4-05 |
+| M5.O6 | Describe a picture | Look and describe. | /content/mock-tests/v1/m5/o6.svg | It’s … / They’re … · There is … / There are … · He’s … / She’s … | Answers with what the question asks for. | P6-05 |
 | M5.O7 | Living things | Name four plant parts. | – | roots — Take in water from the soil. · stem — Holds the plant up. · leaf — Makes food for the plant. · flower — Helps make seeds. | Answers with what the question asks for. | PC1-03 |
 | M5.O8 | Sound | What do we use to hear? | – | hear — Use your ears to hear. · We hear sounds with our ears. | Answers with what the question asks for. | PC2-03 |
 | M5.O9 | Materials | Name something hard and something soft. | – | hard — Not easy to press. (rock) · soft — Easy to press. (cotton) | Answers with what the question asks for. | PC3-03 |
 
-## Not compiled yet
+## Mock Test 5 · Listening scripts
 
-- English L1: M5.L1: missing picture
-- English L1: M5.L1: missing recording
-- English L1: M5.L1 example: missing example fact
-- English L1: M5.L1.01 (reading a story): missing fact
-- English L1: M5.L1.02 (next to the window): missing fact
-- English L1: M5.L1.03 (sleeping): missing fact
-- English L1: M5.L1.04 (next to the sofa): missing fact
-- English L1: M5.L1.05 (listening to music): missing fact
-- English L2: M5.L2: missing picture
-- English L2: M5.L2: missing recording
-- English L2: M5.L2 example: missing example fact
-- English L2: M5.L2.01 (lamp – yellow): missing fact
-- English L2: M5.L2.02 (chair – red): missing fact
-- English L2: M5.L2.03 (box – purple): missing fact
-- English L2: M5.L2.04 (rug – green): missing fact
-- English L2: M5.L2.05 (clock – blue): missing fact
-- English R3: M5.R3.01 (in or on): missing fact
-- English R3: M5.R3.02 (room): missing fact
-- English R3: M5.R3.03 (number): missing fact
-- English R3: M5.R3.04 (big or small): missing fact
-- English R3: M5.R3.05 (action): missing fact
-- English R5: M5.R5.01 (Where are …?): missing fact
-- English R5: M5.R5.02 (There is …): missing fact
-- English R5: M5.R5.03 (They are …): missing fact
-- English R5: M5.R5.04 (What can …?): missing fact
-- English R5: M5.R5 example: missing fact
-- English R6: M5.R6.05 (What’s she doing): missing fact
-- English R6: M5.R6: missing compatibility matrix fact
-- English R7: M5.R7: missing scene picture
-- English R7: M5.R7.01 (lamp): missing fact
-- English R7: M5.R7.02 (number of chairs): missing fact
-- English R7: M5.R7.03 (book on the table): missing fact
-- English R7: M5.R7.04 (person sitting): missing fact
-- English R7: M5.R7.05 (box colour): missing fact
-- Science A1: M5.S.A1.01: missing variant picture
-- Science A1: M5.S.A1.02: missing variant picture
-- Science A1: M5.S.A1.03: missing variant picture
-- Science A3: M5.S.A3: missing plant picture
-- Science A3: M5.S.A3.01 (Plant form C: flower): missing fact
-- Science A3: M5.S.A3.02 (Plant form C: leaf): missing fact
-- Science A3: M5.S.A3.03 (Plant form C: stem): missing fact
-- Science A3: M5.S.A3.04 (Plant form C: roots): missing fact
-- Science C1: M5.S.C1.01: missing variant picture
-- Science C1: M5.S.C1.02: missing variant picture
-- Science C1: M5.S.C1.03: missing variant picture
-- Science C1: M5.S.C1.04: missing variant picture
-- Science C3: M5.S.C3.01 (Form C: bent): missing fact
-- Science C3: M5.S.C3.02 (Form C: twisted): missing fact
-- Speaking O6: M5.O6: missing picture
+Listen to the whole MP3 with the picture open: every line, the example and both rounds. The WER is a Whisper tiny.en round trip (machine check only).
+
+### M5.L1 · /content/mock-tests/v1/m5/listen-1.mp3
+
+216.8 s · voices bf_emma, bm_george · max -3.8 dB · mean -25.8 dB · WER 0.026 (267 words) · kokoro-js@1.2.1 + onnx-community/Kokoro-82M-v1.0-ONNX@1939ad2a (q8), speed 0.9 · Apache-2.0 · m5-scene-1@5adaa0d1017b · m5-listen-1-v1@069424b9d092 · reviewer: –
+
+| # | Voice | Line | Facts | Pause (s) |
+|---|---|---|---|---|
+| 1 | bf_emma | Listen and draw lines. There is one example. | – | 1.5 |
+| 2 | bm_george | Look at the picture. Can you see the boy? He is sitting. | m5-l1-p6-pose | 0.7 |
+| 3 | bf_emma | Yes, I can. What’s his name? | – | 0.7 |
+| 4 | bm_george | His name is Nick. | m5-l1-p6-name | 1 |
+| 5 | bf_emma | Can you see the line? This is an example. Now you listen and draw lines. | – | 3 |
+| 6 | bm_george | Can you see the girl? She is reading a story. | m5-l1-p1-action | 0.7 |
+| 7 | bf_emma | Yes, I can. What’s her name? | – | 0.7 |
+| 8 | bm_george | Her name is Kim. | m5-l1-p1-name | 8 |
+| 9 | bm_george | Can you see the boy? He is next to the window. | m5-l1-p2-position | 0.7 |
+| 10 | bf_emma | Yes, I can. What’s his name? | – | 0.7 |
+| 11 | bm_george | His name is Tom. | m5-l1-p2-name | 8 |
+| 12 | bm_george | Can you see the boy? He is sleeping. | m5-l1-p3-action | 0.7 |
+| 13 | bf_emma | Yes, I can. What’s his name? | – | 0.7 |
+| 14 | bm_george | His name is Bill. | m5-l1-p3-name | 8 |
+| 15 | bm_george | Can you see the girl? She is next to the sofa. | m5-l1-p4-position | 0.7 |
+| 16 | bf_emma | Yes, I can. What’s her name? | – | 0.7 |
+| 17 | bm_george | Her name is Alice. | m5-l1-p4-name | 8 |
+| 18 | bm_george | Can you see the girl? She is listening to music. | m5-l1-p5-action | 0.7 |
+| 19 | bf_emma | Yes, I can. What’s her name? | – | 0.7 |
+| 20 | bm_george | Her name is Lucy. | m5-l1-p5-name | 8 |
+| 21 | bf_emma | Now listen again. | – | 2 |
+| 22 | bm_george | Can you see the girl? She is reading a story. | m5-l1-p1-action | 0.7 |
+| 23 | bf_emma | Yes, I can. What’s her name? | – | 0.7 |
+| 24 | bm_george | Her name is Kim. | m5-l1-p1-name | 8 |
+| 25 | bm_george | Can you see the boy? He is next to the window. | m5-l1-p2-position | 0.7 |
+| 26 | bf_emma | Yes, I can. What’s his name? | – | 0.7 |
+| 27 | bm_george | His name is Tom. | m5-l1-p2-name | 8 |
+| 28 | bm_george | Can you see the boy? He is sleeping. | m5-l1-p3-action | 0.7 |
+| 29 | bf_emma | Yes, I can. What’s his name? | – | 0.7 |
+| 30 | bm_george | His name is Bill. | m5-l1-p3-name | 8 |
+| 31 | bm_george | Can you see the girl? She is next to the sofa. | m5-l1-p4-position | 0.7 |
+| 32 | bf_emma | Yes, I can. What’s her name? | – | 0.7 |
+| 33 | bm_george | Her name is Alice. | m5-l1-p4-name | 8 |
+| 34 | bm_george | Can you see the girl? She is listening to music. | m5-l1-p5-action | 0.7 |
+| 35 | bf_emma | Yes, I can. What’s her name? | – | 0.7 |
+| 36 | bm_george | Her name is Lucy. | m5-l1-p5-name | 8 |
+| 37 | bf_emma | That is the end of the first part. | – | 1 |
+
+### M5.L2 · /content/mock-tests/v1/m5/listen-2.mp3
+
+231.1 s · voices bf_emma, bm_george · max -3.4 dB · mean -26.7 dB · WER 0.027 (224 words) · kokoro-js@1.2.1 + onnx-community/Kokoro-82M-v1.0-ONNX@1939ad2a (q8), speed 0.9 · Apache-2.0 · m5-scene-2@33bba3c3bcca · m5-listen-2-v1@4da65f784f80 · reviewer: –
+
+| # | Voice | Line | Facts | Pause (s) |
+|---|---|---|---|---|
+| 1 | bf_emma | Listen and colour. There is one example. | – | 1.5 |
+| 2 | bm_george | Look at the picture. Can you see the sofa? | m5-l2-t6-thing | 0.7 |
+| 3 | bf_emma | Yes, I can. | – | 0.7 |
+| 4 | bm_george | Colour the sofa orange. | m5-l2-t6-thing, m5-l2-t6 | 0.7 |
+| 5 | bf_emma | OK. The sofa is orange. | m5-l2-t6-thing, m5-l2-t6 | 1 |
+| 6 | bf_emma | Can you see the orange sofa? This is an example. Now you listen and colour. | m5-l2-t6-thing, m5-l2-t6 | 3 |
+| 7 | bm_george | Can you see the lamp? | m5-l2-t1-thing | 0.7 |
+| 8 | bf_emma | Yes, I can. | – | 0.7 |
+| 9 | bm_george | Colour the lamp yellow. | m5-l2-t1-thing, m5-l2-t1 | 0.7 |
+| 10 | bf_emma | OK. The lamp is yellow. | m5-l2-t1-thing, m5-l2-t1 | 8 |
+| 11 | bm_george | Can you see the chair? | m5-l2-t2-thing | 0.7 |
+| 12 | bf_emma | Yes, I can. | – | 0.7 |
+| 13 | bm_george | Colour the chair red. | m5-l2-t2-thing, m5-l2-t2 | 0.7 |
+| 14 | bf_emma | OK. The chair is red. | m5-l2-t2-thing, m5-l2-t2 | 8 |
+| 15 | bm_george | Can you see the box? | m5-l2-t3-thing | 0.7 |
+| 16 | bf_emma | Yes, I can. | – | 0.7 |
+| 17 | bm_george | Colour the box purple. | m5-l2-t3-thing, m5-l2-t3 | 0.7 |
+| 18 | bf_emma | OK. The box is purple. | m5-l2-t3-thing, m5-l2-t3 | 8 |
+| 19 | bm_george | Can you see the rug? | m5-l2-t4-thing | 0.7 |
+| 20 | bf_emma | Yes, I can. | – | 0.7 |
+| 21 | bm_george | Colour the rug green. | m5-l2-t4-thing, m5-l2-t4 | 0.7 |
+| 22 | bf_emma | OK. The rug is green. | m5-l2-t4-thing, m5-l2-t4 | 8 |
+| 23 | bm_george | Can you see the clock? | m5-l2-t5-thing | 0.7 |
+| 24 | bf_emma | Yes, I can. | – | 0.7 |
+| 25 | bm_george | Colour the clock blue. | m5-l2-t5-thing, m5-l2-t5 | 0.7 |
+| 26 | bf_emma | OK. The clock is blue. | m5-l2-t5-thing, m5-l2-t5 | 8 |
+| 27 | bf_emma | Now listen again. | – | 2 |
+| 28 | bm_george | Can you see the lamp? | m5-l2-t1-thing | 0.7 |
+| 29 | bf_emma | Yes, I can. | – | 0.7 |
+| 30 | bm_george | Colour the lamp yellow. | m5-l2-t1-thing, m5-l2-t1 | 0.7 |
+| 31 | bf_emma | OK. The lamp is yellow. | m5-l2-t1-thing, m5-l2-t1 | 8 |
+| 32 | bm_george | Can you see the chair? | m5-l2-t2-thing | 0.7 |
+| 33 | bf_emma | Yes, I can. | – | 0.7 |
+| 34 | bm_george | Colour the chair red. | m5-l2-t2-thing, m5-l2-t2 | 0.7 |
+| 35 | bf_emma | OK. The chair is red. | m5-l2-t2-thing, m5-l2-t2 | 8 |
+| 36 | bm_george | Can you see the box? | m5-l2-t3-thing | 0.7 |
+| 37 | bf_emma | Yes, I can. | – | 0.7 |
+| 38 | bm_george | Colour the box purple. | m5-l2-t3-thing, m5-l2-t3 | 0.7 |
+| 39 | bf_emma | OK. The box is purple. | m5-l2-t3-thing, m5-l2-t3 | 8 |
+| 40 | bm_george | Can you see the rug? | m5-l2-t4-thing | 0.7 |
+| 41 | bf_emma | Yes, I can. | – | 0.7 |
+| 42 | bm_george | Colour the rug green. | m5-l2-t4-thing, m5-l2-t4 | 0.7 |
+| 43 | bf_emma | OK. The rug is green. | m5-l2-t4-thing, m5-l2-t4 | 8 |
+| 44 | bm_george | Can you see the clock? | m5-l2-t5-thing | 0.7 |
+| 45 | bf_emma | Yes, I can. | – | 0.7 |
+| 46 | bm_george | Colour the clock blue. | m5-l2-t5-thing, m5-l2-t5 | 0.7 |
+| 47 | bf_emma | OK. The clock is blue. | m5-l2-t5-thing, m5-l2-t5 | 8 |
+| 48 | bf_emma | That is the end of the second part. | – | 1 |

@@ -94,5 +94,53 @@
       "words": 224
     },
     "reviewer": null
+  },
+  {
+    "path": "/content/mock-tests/v1/m5/listen-1.mp3",
+    "sha256": "8d8027764697cd32f6c04ed514741e412101252a4bea0e1fdd309e5381e05996",
+    "durationSec": 216.8,
+    "channels": 1,
+    "sampleRate": 24000,
+    "bitRate": 64000,
+    "maxVolumeDb": -3.8,
+    "meanVolumeDb": -25.8,
+    "voices": [
+      "bf_emma",
+      "bm_george"
+    ],
+    "tool": "kokoro-js@1.2.1 + onnx-community/Kokoro-82M-v1.0-ONNX@1939ad2a (q8), speed 0.9",
+    "licence": "Apache-2.0",
+    "sceneVersion": "m5-scene-1@5adaa0d1017b",
+    "scriptVersion": "m5-listen-1-v1@069424b9d092",
+    "wer": {
+      "model": "whisper-tiny.en (q8, public/models)",
+      "value": 0.026,
+      "words": 267
+    },
+    "reviewer": null
+  },
+  {
+    "path": "/content/mock-tests/v1/m5/listen-2.mp3",
+    "sha256": "c9fd914bb10dcf56ed18efea63ac751b3b8e22a10f0bda8f25a6644a7d865225",
+    "durationSec": 231.1,
+    "channels": 1,
+    "sampleRate": 24000,
+    "bitRate": 64000,
+    "maxVolumeDb": -3.4,
+    "meanVolumeDb": -26.7,
+    "voices": [
+      "bf_emma",
+      "bm_george"
+    ],
+    "tool": "kokoro-js@1.2.1 + onnx-community/Kokoro-82M-v1.0-ONNX@1939ad2a (q8), speed 0.9",
+    "licence": "Apache-2.0",
+    "sceneVersion": "m5-scene-2@33bba3c3bcca",
+    "scriptVersion": "m5-listen-2-v1@4da65f784f80",
+    "wer": {
+      "model": "whisper-tiny.en (q8, public/models)",
+      "value": 0.027,
+      "words": 224
+    },
+    "reviewer": null
   }
 ]

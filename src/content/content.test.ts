@@ -279,7 +279,7 @@ describe('pack registry (mt37-pack3 task 4.1, design D3)', () => {
     expect(oralExams[0]).toEqual(m3Oral)
   })
   it('names three real parts per pack, each part in one pack only, with titles "Mock Test N · English / Science / Speaking"', () => {
-    expect(packs.map((p) => [p.pack, p.n, p.title, p.released])).toEqual([['m3', 3, 'School Day', false], ['m4', 4, 'A Day on the Farm', false]])
+    expect(packs.map((p) => [p.pack, p.n, p.title, p.released])).toEqual([['m3', 3, 'School Day', false], ['m4', 4, 'A Day on the Farm', false], ['m5', 5, 'At Home', false]])
     expect(packs[0]).toEqual({ pack: 'm3', n: 3, title: 'School Day', english: 'mock-test-3-english', science: 'mock-test-3-science', oral: 'mock-test-3-oral', art: 2, released: false })
     for (const p of packs) {
       expect(allTests.find((t) => t.testId === p.english)?.title).toBe(`Mock Test ${p.n} · English`)
@@ -340,7 +340,7 @@ describe('content files', () => {
   })
 
   it('ships only files some content or practice round uses', () => {
-    const used = new Set([...[...allTests, ...allRounds()].flatMap(contentFiles), ...Object.values(covers)])
+    const used = new Set([...[...allTests, ...oralExams, ...allRounds()].flatMap(contentFiles), ...Object.values(covers)]) // oral cards: the Mock Test 5 O6 picture (mt37-packs-4-7)
     const all = readdirSync('public/content', { recursive: true, withFileTypes: true })
       .filter((f) => f.isFile())
       .map((f) => `${f.parentPath.slice('public'.length)}/${f.name}`)

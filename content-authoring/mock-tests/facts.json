@@ -1559,6 +1559,802 @@
       },
       "reviewer": null,
       "status": "draft"
+    },
+    {
+      "id": "m5-l1-p1-name",
+      "kind": "scene",
+      "entity": "m5-l1:p1",
+      "attribute": "name",
+      "value": "Kim",
+      "spot": {
+        "label": "Girl reading a story",
+        "at": [
+          0.333,
+          0.953
+        ]
+      },
+      "source": {
+        "doc": "M2",
+        "where": "Page 1 · Part A · Task 1 (names)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m5-l1-p1-action",
+      "kind": "scene",
+      "entity": "m5-l1:p1",
+      "attribute": "action",
+      "value": "reading a story",
+      "source": {
+        "doc": "P",
+        "where": "2B · Hobbies (reading stories)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m5-l1-p2-name",
+      "kind": "scene",
+      "entity": "m5-l1:p2",
+      "attribute": "name",
+      "value": "Tom",
+      "spot": {
+        "label": "Boy next to the window",
+        "at": [
+          0.267,
+          0.68
+        ]
+      },
+      "source": {
+        "doc": "M1",
+        "where": "Part 1 · Task 1 (names)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m5-l1-p2-position",
+      "kind": "scene",
+      "entity": "m5-l1:p2",
+      "attribute": "position",
+      "value": "next to the window",
+      "source": {
+        "doc": "P",
+        "where": "5 · Where is it? (next to a book) + 2A · Things at home (window)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m5-l1-p3-name",
+      "kind": "scene",
+      "entity": "m5-l1:p3",
+      "attribute": "name",
+      "value": "Bill",
+      "spot": {
+        "label": "Boy sleeping",
+        "at": [
+          0.857,
+          0.877
+        ]
+      },
+      "source": {
+        "doc": "M1",
+        "where": "Part 1 · Task 1 (names)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m5-l1-p3-action",
+      "kind": "scene",
+      "entity": "m5-l1:p3",
+      "attribute": "action",
+      "value": "sleeping",
+      "source": {
+        "doc": "P",
+        "where": "2B · Daily routines (go to sleep)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m5-l1-p4-name",
+      "kind": "scene",
+      "entity": "m5-l1:p4",
+      "attribute": "name",
+      "value": "Alice",
+      "spot": {
+        "label": "Girl next to the sofa",
+        "at": [
+          0.708,
+          0.683
+        ]
+      },
+      "source": {
+        "doc": "M1",
+        "where": "Part 1 · Task 1 (names)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m5-l1-p4-position",
+      "kind": "scene",
+      "entity": "m5-l1:p4",
+      "attribute": "position",
+      "value": "next to the sofa",
+      "source": {
+        "doc": "P",
+        "where": "5 · Where is it? (next to a book) + 2A · Things at home (sofa)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m5-l1-p5-name",
+      "kind": "scene",
+      "entity": "m5-l1:p5",
+      "attribute": "name",
+      "value": "Lucy",
+      "spot": {
+        "label": "Girl listening to music",
+        "at": [
+          0.55,
+          0.957
+        ]
+      },
+      "source": {
+        "doc": "M2",
+        "where": "Page 1 · Part A · Task 1 (names)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m5-l1-p5-action",
+      "kind": "scene",
+      "entity": "m5-l1:p5",
+      "attribute": "action",
+      "value": "listening to music",
+      "source": {
+        "doc": "P",
+        "where": "2B · Hobbies (listening to music)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m5-l1-p6-name",
+      "kind": "scene",
+      "entity": "m5-l1:p6",
+      "attribute": "name",
+      "value": "Nick",
+      "spot": {
+        "label": "Boy sitting",
+        "at": [
+          0.117,
+          0.953
+        ]
+      },
+      "source": {
+        "doc": "M1",
+        "where": "Part 1 · Task 1 (names)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m5-l1-p6-pose",
+      "kind": "scene",
+      "entity": "m5-l1:p6",
+      "attribute": "pose",
+      "value": "sitting",
+      "source": {
+        "doc": "E",
+        "where": "Page 3 · Vocabulary (sit)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m5-l2-t1",
+      "kind": "scene",
+      "entity": "m5-l2:t1",
+      "attribute": "colour",
+      "value": "yellow",
+      "spot": {
+        "label": "Lamp",
+        "at": [
+          0.129,
+          0.438
+        ]
+      },
+      "source": {
+        "doc": "P",
+        "where": "1 · Colours (yellow)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m5-l2-t1-thing",
+      "kind": "scene",
+      "entity": "m5-l2:t1",
+      "attribute": "thing",
+      "value": "lamp",
+      "source": {
+        "doc": "P",
+        "where": "2A · Things at home (lamp)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m5-l2-t2",
+      "kind": "scene",
+      "entity": "m5-l2:t2",
+      "attribute": "colour",
+      "value": "red",
+      "spot": {
+        "label": "Chair",
+        "at": [
+          0.767,
+          0.488
+        ]
+      },
+      "source": {
+        "doc": "P",
+        "where": "1 · Colours (red)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m5-l2-t2-thing",
+      "kind": "scene",
+      "entity": "m5-l2:t2",
+      "attribute": "thing",
+      "value": "chair",
+      "source": {
+        "doc": "P",
+        "where": "2A · Things at home (chair)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m5-l2-t3",
+      "kind": "scene",
+      "entity": "m5-l2:t3",
+      "attribute": "colour",
+      "value": "purple",
+      "spot": {
+        "label": "Box",
+        "at": [
+          0.825,
+          0.844
+        ]
+      },
+      "source": {
+        "doc": "P",
+        "where": "1 · Colours (purple)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m5-l2-t3-thing",
+      "kind": "scene",
+      "entity": "m5-l2:t3",
+      "attribute": "thing",
+      "value": "box",
+      "source": {
+        "doc": "P",
+        "where": "2A · Things at home (box)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m5-l2-t4",
+      "kind": "scene",
+      "entity": "m5-l2:t4",
+      "attribute": "colour",
+      "value": "green",
+      "spot": {
+        "label": "Rug",
+        "at": [
+          0.425,
+          0.85
+        ]
+      },
+      "source": {
+        "doc": "P",
+        "where": "1 · Colours (green)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m5-l2-t4-thing",
+      "kind": "scene",
+      "entity": "m5-l2:t4",
+      "attribute": "thing",
+      "value": "rug",
+      "source": {
+        "doc": "P",
+        "where": "2A · Things at home (rug)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m5-l2-t5",
+      "kind": "scene",
+      "entity": "m5-l2:t5",
+      "attribute": "colour",
+      "value": "blue",
+      "spot": {
+        "label": "Clock",
+        "at": [
+          0.496,
+          0.156
+        ]
+      },
+      "source": {
+        "doc": "P",
+        "where": "1 · Colours (blue)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m5-l2-t5-thing",
+      "kind": "scene",
+      "entity": "m5-l2:t5",
+      "attribute": "thing",
+      "value": "clock",
+      "source": {
+        "doc": "P",
+        "where": "2A · Things at home (clock)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m5-l2-t6",
+      "kind": "scene",
+      "entity": "m5-l2:t6",
+      "attribute": "colour",
+      "value": "orange",
+      "spot": {
+        "label": "Sofa",
+        "at": [
+          0.425,
+          0.5
+        ]
+      },
+      "source": {
+        "doc": "P",
+        "where": "1 · Colours (orange)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m5-l2-t6-thing",
+      "kind": "scene",
+      "entity": "m5-l2:t6",
+      "attribute": "thing",
+      "value": "sofa",
+      "source": {
+        "doc": "P",
+        "where": "2A · Things at home (sofa)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m5-r3-in",
+      "kind": "scene",
+      "entity": "m5-r3-1:ball",
+      "attribute": "position",
+      "value": "in",
+      "domain": "position",
+      "frame": "The ball is {value} the box.",
+      "source": {
+        "doc": "P",
+        "where": "5 · Where is it? (in a pencil case) + 2A · Toys (ball) + 2A · Things at home (box)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m5-r3-room",
+      "kind": "scene",
+      "entity": "m5-r3-2:room",
+      "attribute": "room",
+      "value": "living room",
+      "frame": "It is a {value}.",
+      "source": {
+        "doc": "P",
+        "where": "2A · Rooms and places (living room)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m5-r3-windows",
+      "kind": "scene",
+      "entity": "m5-r3-3:windows",
+      "attribute": "count",
+      "value": "two",
+      "domain": "count",
+      "frame": "There are {value} windows.",
+      "source": {
+        "doc": "P",
+        "where": "4 · Ask and answer, line 15 (Are there two windows?)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m5-r3-teddy",
+      "kind": "scene",
+      "entity": "m5-r3-4:teddy",
+      "attribute": "size",
+      "value": "big",
+      "frame": "The teddy bear is {value}.",
+      "source": {
+        "doc": "P",
+        "where": "2A · Toys and descriptions (teddy bear, big, small)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m5-r3-sleep",
+      "kind": "scene",
+      "entity": "m5-r3-5:girl",
+      "attribute": "action",
+      "value": "sleeping",
+      "frame": "The girl is {value}.",
+      "source": {
+        "doc": "P",
+        "where": "2B · Daily routines (go to sleep)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m5-r5-where",
+      "kind": "sentence",
+      "entity": "m5-r5:where",
+      "attribute": "tiles",
+      "value": [
+        "Where",
+        "are",
+        "the cats",
+        "?"
+      ],
+      "source": {
+        "doc": "E",
+        "where": "Page 7 · Exercise 6 (Where are your shoes?) + P 2A · Animals (cat)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m5-r5-there",
+      "kind": "sentence",
+      "entity": "m5-r5:there",
+      "attribute": "tiles",
+      "value": [
+        "There",
+        "is",
+        "a clock",
+        "on",
+        "the wall",
+        "."
+      ],
+      "source": {
+        "doc": "E",
+        "where": "Page 7 · Exercise 7 (There is a red tractor next to a tree.) + P 2A · Things at home (clock, wall)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m5-r5-they",
+      "kind": "sentence",
+      "entity": "m5-r5:they",
+      "attribute": "tiles",
+      "value": [
+        "They",
+        "are",
+        "in",
+        "the kitchen",
+        "."
+      ],
+      "source": {
+        "doc": "E",
+        "where": "Page 7 · Exercise 6 (They’re in the bedroom.) + P 2A · Rooms and places (kitchen)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m5-r5-can",
+      "kind": "sentence",
+      "entity": "m5-r5:can",
+      "attribute": "tiles",
+      "value": [
+        "What",
+        "can",
+        "you",
+        "do",
+        "?"
+      ],
+      "source": {
+        "doc": "P",
+        "where": "1 · About me (What can you do?)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m5-r5-ex",
+      "kind": "sentence",
+      "entity": "m5-r5:example",
+      "attribute": "tiles",
+      "value": [
+        "I",
+        "can",
+        "run",
+        "."
+      ],
+      "source": {
+        "doc": "P",
+        "where": "1 · About me (What can you do? I can run.)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m5-r6-doing",
+      "kind": "qa",
+      "entity": "m5-r6:doing",
+      "attribute": "pair",
+      "value": [
+        "What’s she doing?",
+        "She’s reading a story."
+      ],
+      "source": {
+        "doc": "P",
+        "where": "4 · Ask and answer (What’s he doing? He’s drawing a picture.) + 2B · Hobbies (reading stories)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m5-r6-matrix",
+      "kind": "qa",
+      "entity": "m5-r6:matrix",
+      "attribute": "compatible",
+      "value": [
+        [
+          "Where are your shoes?",
+          "They’re in the bedroom."
+        ],
+        [
+          "What can you see?",
+          "There is a chair."
+        ],
+        [
+          "What can you see?",
+          "It’s a tractor."
+        ],
+        [
+          "What is this?",
+          "It’s a tractor."
+        ],
+        [
+          "Has it got four legs?",
+          "Yes, it has."
+        ],
+        [
+          "What’s she doing?",
+          "She’s reading a story."
+        ]
+      ],
+      "source": {
+        "doc": "P",
+        "where": "4 · Ask and answer + E Page 7 · Exercise 6 (every pair that fits, checked by hand)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m5-r7-lamp",
+      "kind": "scene",
+      "entity": "m5-r7:lamp",
+      "attribute": "position",
+      "value": "next to",
+      "domain": "position",
+      "frame": "There is a lamp {value} the sofa.",
+      "source": {
+        "doc": "P",
+        "where": "5 · Where is it? (next to a book) + 2A · Things at home (lamp, sofa)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m5-r7-chairs",
+      "kind": "scene",
+      "entity": "m5-r7:chairs",
+      "attribute": "count",
+      "value": "four",
+      "domain": "count",
+      "frame": "There are {value} chairs.",
+      "source": {
+        "doc": "P",
+        "where": "4 · Ask and answer, line 14 (There are two chairs.) + 2A · Things at home (chair)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m5-r7-book",
+      "kind": "scene",
+      "entity": "m5-r7:book",
+      "attribute": "position",
+      "value": "on",
+      "domain": "position",
+      "frame": "The book is {value} the table.",
+      "source": {
+        "doc": "E",
+        "where": "Page 2 · Vocabulary (on) + P 2A · Things at home (table) + 2B · Hobbies (reading stories)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m5-r7-girl",
+      "kind": "scene",
+      "entity": "m5-r7:girl",
+      "attribute": "pose",
+      "value": "sitting",
+      "frame": "The girl is {value} on the sofa.",
+      "source": {
+        "doc": "E",
+        "where": "Page 3 · Vocabulary (sit) + P 2A · Things at home (sofa)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m5-r7-box",
+      "kind": "scene",
+      "entity": "m5-r7:box",
+      "attribute": "colour",
+      "value": "orange",
+      "domain": "colour",
+      "frame": "The box is {value}.",
+      "source": {
+        "doc": "P",
+        "where": "1 · Colours (orange) + 2A · Things at home (box)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m5-a3-s1",
+      "kind": "science",
+      "entity": "m5-a3:s1",
+      "attribute": "part",
+      "value": "flower",
+      "spot": {
+        "label": "Box 1",
+        "at": [
+          0.167,
+          0.138
+        ]
+      },
+      "source": {
+        "doc": "S",
+        "where": "U1C/p4 (parts of a plant)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m5-a3-s2",
+      "kind": "science",
+      "entity": "m5-a3:s2",
+      "attribute": "part",
+      "value": "leaf",
+      "spot": {
+        "label": "Box 2",
+        "at": [
+          0.844,
+          0.413
+        ]
+      },
+      "source": {
+        "doc": "S",
+        "where": "U1C/p4 (parts of a plant)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m5-a3-s3",
+      "kind": "science",
+      "entity": "m5-a3:s3",
+      "attribute": "part",
+      "value": "stem",
+      "spot": {
+        "label": "Box 3",
+        "at": [
+          0.167,
+          0.525
+        ]
+      },
+      "source": {
+        "doc": "S",
+        "where": "U1C/p4 (parts of a plant)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m5-a3-s4",
+      "kind": "science",
+      "entity": "m5-a3:s4",
+      "attribute": "part",
+      "value": "roots",
+      "spot": {
+        "label": "Box 4",
+        "at": [
+          0.167,
+          0.825
+        ]
+      },
+      "source": {
+        "doc": "S",
+        "where": "U1C/p4 (parts of a plant)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m5-c3-s1",
+      "kind": "science",
+      "entity": "m5-c3:s1",
+      "attribute": "state",
+      "value": "twisted",
+      "source": {
+        "doc": "S",
+        "where": "U3F/p15 · Changing shapes (twist — Turn the ends in different ways.)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m5-c3-s2",
+      "kind": "science",
+      "entity": "m5-c3:s2",
+      "attribute": "state",
+      "value": "bent",
+      "source": {
+        "doc": "S",
+        "where": "U3F/p15 · Changing shapes (bend — Make a curve.)"
+      },
+      "reviewer": null,
+      "status": "draft"
     }
   ]
 }

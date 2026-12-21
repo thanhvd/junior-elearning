@@ -765,58 +765,58 @@
     "english": {
       "L1": {
         "template": "listen-match-v1",
-        "image": null,
-        "audio": null,
-        "example": null,
-        "distractor": null,
+        "image": "m5-scene-1",
+        "audio": "m5-listen-1",
+        "example": "m5-l1-p6-name",
+        "distractor": "Dan",
         "slots": [
           {
             "slot": "reading a story",
-            "fact": null
+            "fact": "m5-l1-p1-name"
           },
           {
             "slot": "next to the window",
-            "fact": null
+            "fact": "m5-l1-p2-name"
           },
           {
             "slot": "sleeping",
-            "fact": null
+            "fact": "m5-l1-p3-name"
           },
           {
             "slot": "next to the sofa",
-            "fact": null
+            "fact": "m5-l1-p4-name"
           },
           {
             "slot": "listening to music",
-            "fact": null
+            "fact": "m5-l1-p5-name"
           }
         ]
       },
       "L2": {
         "template": "listen-colour-v1",
-        "image": null,
-        "audio": null,
-        "example": null,
+        "image": "m5-scene-2",
+        "audio": "m5-listen-2",
+        "example": "m5-l2-t6",
         "slots": [
           {
             "slot": "lamp – yellow",
-            "fact": null
+            "fact": "m5-l2-t1"
           },
           {
             "slot": "chair – red",
-            "fact": null
+            "fact": "m5-l2-t2"
           },
           {
             "slot": "box – purple",
-            "fact": null
+            "fact": "m5-l2-t3"
           },
           {
             "slot": "rug – green",
-            "fact": null
+            "fact": "m5-l2-t4"
           },
           {
             "slot": "clock – blue",
-            "fact": null
+            "fact": "m5-l2-t5"
           }
         ]
       },
@@ -849,23 +849,26 @@
         "slots": [
           {
             "slot": "in or on",
-            "fact": null
+            "fact": "m5-r3-in"
           },
           {
             "slot": "room",
-            "fact": null
+            "fact": "m5-r3-room",
+            "false": "kitchen"
           },
           {
             "slot": "number",
-            "fact": null
+            "fact": "m5-r3-windows"
           },
           {
             "slot": "big or small",
-            "fact": null
+            "fact": "m5-r3-teddy",
+            "false": "small"
           },
           {
             "slot": "action",
-            "fact": null
+            "fact": "m5-r3-sleep",
+            "false": "reading a book"
           }
         ]
       },
@@ -891,19 +894,19 @@
         "slots": [
           {
             "slot": "Where are …?",
-            "fact": null
+            "fact": "m5-r5-where"
           },
           {
             "slot": "There is …",
-            "fact": null
+            "fact": "m5-r5-there"
           },
           {
             "slot": "They are …",
-            "fact": null
+            "fact": "m5-r5-they"
           },
           {
             "slot": "What can …?",
-            "fact": null
+            "fact": "m5-r5-can"
           },
           {
             "slot": "What are you wearing?",
@@ -912,7 +915,7 @@
         ],
         "example": {
           "slot": "example",
-          "fact": null
+          "fact": "m5-r5-ex"
         }
       },
       "R6": {
@@ -938,7 +941,7 @@
           },
           {
             "slot": "What’s she doing",
-            "fact": null
+            "fact": "m5-r6-doing"
           }
         ],
         "example": {
@@ -946,31 +949,32 @@
           "bank": "P4-08",
           "alt": 0
         },
-        "matrix": null
+        "matrix": "m5-r6-matrix"
       },
       "R7": {
         "template": "shared-scene-yesno-v1",
-        "scene": null,
+        "scene": "m5-scene-3",
         "slots": [
           {
             "slot": "lamp",
-            "fact": null
+            "fact": "m5-r7-lamp"
           },
           {
             "slot": "number of chairs",
-            "fact": null
+            "fact": "m5-r7-chairs"
           },
           {
             "slot": "book on the table",
-            "fact": null
+            "fact": "m5-r7-book"
           },
           {
             "slot": "person sitting",
-            "fact": null
+            "fact": "m5-r7-girl",
+            "false": "sleeping"
           },
           {
             "slot": "box colour",
-            "fact": null
+            "fact": "m5-r7-box"
           }
         ]
       }
@@ -984,9 +988,9 @@
           "S.A1.03"
         ],
         "images": [
-          null,
-          null,
-          null
+          "m5-a1-1",
+          "m5-a1-2",
+          "m5-a1-3"
         ],
         "reuseReason": "Same booklet fact; a new picture shows it (plan §4.4)."
       },
@@ -999,23 +1003,23 @@
       },
       "A3": {
         "template": "plant-label-v1",
-        "image": null,
+        "image": "m5-plant-1",
         "slots": [
           {
             "slot": "Plant form C: flower",
-            "fact": null
+            "fact": "m5-a3-s1"
           },
           {
             "slot": "Plant form C: leaf",
-            "fact": null
+            "fact": "m5-a3-s2"
           },
           {
             "slot": "Plant form C: stem",
-            "fact": null
+            "fact": "m5-a3-s3"
           },
           {
             "slot": "Plant form C: roots",
-            "fact": null
+            "fact": "m5-a3-s4"
           }
         ]
       },
@@ -1050,10 +1054,10 @@
           "S3G-04"
         ],
         "images": [
-          null,
-          null,
-          null,
-          null
+          "m5-c1-1",
+          "m5-c1-2",
+          "m5-c1-3",
+          "m5-c1-4"
         ],
         "prompt": false
       },
@@ -1070,12 +1074,12 @@
         "template": "bend-twist-v1",
         "slots": [
           {
-            "slot": "Form C: bent",
-            "fact": null
+            "slot": "Form C: twisted",
+            "fact": "m5-c3-s1"
           },
           {
-            "slot": "Form C: twisted",
-            "fact": null
+            "slot": "Form C: bent",
+            "fact": "m5-c3-s2"
           }
         ]
       }
@@ -1117,7 +1121,7 @@
         "cards": [
           "P6-05"
         ],
-        "image": null
+        "image": "m5-o6"
       },
       {
         "slot": "O7",

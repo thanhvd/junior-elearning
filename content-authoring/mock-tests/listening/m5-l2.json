@@ -1,0 +1,375 @@
+{
+  "track": "m5-listen-2",
+  "file": "m5/listen-2.mp3",
+  "group": "M5.L2",
+  "scene": "m5-scene-2",
+  "scriptVersion": 1,
+  "_note": "Lines are templates over facts: every factId’s value is in its line (checked). Instruction lines copy the M1 task wording. Pauses are fixed.",
+  "lines": [
+    {
+      "voice": "bf_emma",
+      "text": "Listen and colour. There is one example.",
+      "pauseAfterSec": 1.5
+    },
+    {
+      "voice": "bm_george",
+      "text": "Look at the picture. Can you see the sofa?",
+      "factIds": [
+        "m5-l2-t6-thing"
+      ],
+      "pauseAfterSec": 0.7
+    },
+    {
+      "voice": "bf_emma",
+      "text": "Yes, I can.",
+      "pauseAfterSec": 0.7
+    },
+    {
+      "voice": "bm_george",
+      "text": "Colour the sofa orange.",
+      "factIds": [
+        "m5-l2-t6-thing",
+        "m5-l2-t6"
+      ],
+      "pauseAfterSec": 0.7
+    },
+    {
+      "voice": "bf_emma",
+      "text": "OK. The sofa is orange.",
+      "factIds": [
+        "m5-l2-t6-thing",
+        "m5-l2-t6"
+      ],
+      "pauseAfterSec": 1
+    },
+    {
+      "voice": "bf_emma",
+      "text": "Can you see the orange sofa? This is an example. Now you listen and colour.",
+      "factIds": [
+        "m5-l2-t6-thing",
+        "m5-l2-t6"
+      ],
+      "pauseAfterSec": 3
+    },
+    {
+      "voice": "bm_george",
+      "text": "Can you see the lamp?",
+      "factIds": [
+        "m5-l2-t1-thing"
+      ],
+      "pauseAfterSec": 0.7
+    },
+    {
+      "voice": "bf_emma",
+      "text": "Yes, I can.",
+      "pauseAfterSec": 0.7
+    },
+    {
+      "voice": "bm_george",
+      "text": "Colour the lamp yellow.",
+      "factIds": [
+        "m5-l2-t1-thing",
+        "m5-l2-t1"
+      ],
+      "pauseAfterSec": 0.7
+    },
+    {
+      "voice": "bf_emma",
+      "text": "OK. The lamp is yellow.",
+      "factIds": [
+        "m5-l2-t1-thing",
+        "m5-l2-t1"
+      ],
+      "pauseAfterSec": 8
+    },
+    {
+      "voice": "bm_george",
+      "text": "Can you see the chair?",
+      "factIds": [
+        "m5-l2-t2-thing"
+      ],
+      "pauseAfterSec": 0.7
+    },
+    {
+      "voice": "bf_emma",
+      "text": "Yes, I can.",
+      "pauseAfterSec": 0.7
+    },
+    {
+      "voice": "bm_george",
+      "text": "Colour the chair red.",
+      "factIds": [
+        "m5-l2-t2-thing",
+        "m5-l2-t2"
+      ],
+      "pauseAfterSec": 0.7
+    },
+    {
+      "voice": "bf_emma",
+      "text": "OK. The chair is red.",
+      "factIds": [
+        "m5-l2-t2-thing",
+        "m5-l2-t2"
+      ],
+      "pauseAfterSec": 8
+    },
+    {
+      "voice": "bm_george",
+      "text": "Can you see the box?",
+      "factIds": [
+        "m5-l2-t3-thing"
+      ],
+      "pauseAfterSec": 0.7
+    },
+    {
+      "voice": "bf_emma",
+      "text": "Yes, I can.",
+      "pauseAfterSec": 0.7
+    },
+    {
+      "voice": "bm_george",
+      "text": "Colour the box purple.",
+      "factIds": [
+        "m5-l2-t3-thing",
+        "m5-l2-t3"
+      ],
+      "pauseAfterSec": 0.7
+    },
+    {
+      "voice": "bf_emma",
+      "text": "OK. The box is purple.",
+      "factIds": [
+        "m5-l2-t3-thing",
+        "m5-l2-t3"
+      ],
+      "pauseAfterSec": 8
+    },
+    {
+      "voice": "bm_george",
+      "text": "Can you see the rug?",
+      "factIds": [
+        "m5-l2-t4-thing"
+      ],
+      "pauseAfterSec": 0.7
+    },
+    {
+      "voice": "bf_emma",
+      "text": "Yes, I can.",
+      "pauseAfterSec": 0.7
+    },
+    {
+      "voice": "bm_george",
+      "text": "Colour the rug green.",
+      "factIds": [
+        "m5-l2-t4-thing",
+        "m5-l2-t4"
+      ],
+      "pauseAfterSec": 0.7
+    },
+    {
+      "voice": "bf_emma",
+      "text": "OK. The rug is green.",
+      "factIds": [
+        "m5-l2-t4-thing",
+        "m5-l2-t4"
+      ],
+      "pauseAfterSec": 8
+    },
+    {
+      "voice": "bm_george",
+      "text": "Can you see the clock?",
+      "factIds": [
+        "m5-l2-t5-thing"
+      ],
+      "pauseAfterSec": 0.7
+    },
+    {
+      "voice": "bf_emma",
+      "text": "Yes, I can.",
+      "pauseAfterSec": 0.7
+    },
+    {
+      "voice": "bm_george",
+      "text": "Colour the clock blue.",
+      "factIds": [
+        "m5-l2-t5-thing",
+        "m5-l2-t5"
+      ],
+      "pauseAfterSec": 0.7
+    },
+    {
+      "voice": "bf_emma",
+      "text": "OK. The clock is blue.",
+      "factIds": [
+        "m5-l2-t5-thing",
+        "m5-l2-t5"
+      ],
+      "pauseAfterSec": 8
+    },
+    {
+      "voice": "bf_emma",
+      "text": "Now listen again.",
+      "pauseAfterSec": 2
+    },
+    {
+      "voice": "bm_george",
+      "text": "Can you see the lamp?",
+      "factIds": [
+        "m5-l2-t1-thing"
+      ],
+      "pauseAfterSec": 0.7
+    },
+    {
+      "voice": "bf_emma",
+      "text": "Yes, I can.",
+      "pauseAfterSec": 0.7
+    },
+    {
+      "voice": "bm_george",
+      "text": "Colour the lamp yellow.",
+      "factIds": [
+        "m5-l2-t1-thing",
+        "m5-l2-t1"
+      ],
+      "pauseAfterSec": 0.7
+    },
+    {
+      "voice": "bf_emma",
+      "text": "OK. The lamp is yellow.",
+      "factIds": [
+        "m5-l2-t1-thing",
+        "m5-l2-t1"
+      ],
+      "pauseAfterSec": 8
+    },
+    {
+      "voice": "bm_george",
+      "text": "Can you see the chair?",
+      "factIds": [
+        "m5-l2-t2-thing"
+      ],
+      "pauseAfterSec": 0.7
+    },
+    {
+      "voice": "bf_emma",
+      "text": "Yes, I can.",
+      "pauseAfterSec": 0.7
+    },
+    {
+      "voice": "bm_george",
+      "text": "Colour the chair red.",
+      "factIds": [
+        "m5-l2-t2-thing",
+        "m5-l2-t2"
+      ],
+      "pauseAfterSec": 0.7
+    },
+    {
+      "voice": "bf_emma",
+      "text": "OK. The chair is red.",
+      "factIds": [
+        "m5-l2-t2-thing",
+        "m5-l2-t2"
+      ],
+      "pauseAfterSec": 8
+    },
+    {
+      "voice": "bm_george",
+      "text": "Can you see the box?",
+      "factIds": [
+        "m5-l2-t3-thing"
+      ],
+      "pauseAfterSec": 0.7
+    },
+    {
+      "voice": "bf_emma",
+      "text": "Yes, I can.",
+      "pauseAfterSec": 0.7
+    },
+    {
+      "voice": "bm_george",
+      "text": "Colour the box purple.",
+      "factIds": [
+        "m5-l2-t3-thing",
+        "m5-l2-t3"
+      ],
+      "pauseAfterSec": 0.7
+    },
+    {
+      "voice": "bf_emma",
+      "text": "OK. The box is purple.",
+      "factIds": [
+        "m5-l2-t3-thing",
+        "m5-l2-t3"
+      ],
+      "pauseAfterSec": 8
+    },
+    {
+      "voice": "bm_george",
+      "text": "Can you see the rug?",
+      "factIds": [
+        "m5-l2-t4-thing"
+      ],
+      "pauseAfterSec": 0.7
+    },
+    {
+      "voice": "bf_emma",
+      "text": "Yes, I can.",
+      "pauseAfterSec": 0.7
+    },
+    {
+      "voice": "bm_george",
+      "text": "Colour the rug green.",
+      "factIds": [
+        "m5-l2-t4-thing",
+        "m5-l2-t4"
+      ],
+      "pauseAfterSec": 0.7
+    },
+    {
+      "voice": "bf_emma",
+      "text": "OK. The rug is green.",
+      "factIds": [
+        "m5-l2-t4-thing",
+        "m5-l2-t4"
+      ],
+      "pauseAfterSec": 8
+    },
+    {
+      "voice": "bm_george",
+      "text": "Can you see the clock?",
+      "factIds": [
+        "m5-l2-t5-thing"
+      ],
+      "pauseAfterSec": 0.7
+    },
+    {
+      "voice": "bf_emma",
+      "text": "Yes, I can.",
+      "pauseAfterSec": 0.7
+    },
+    {
+      "voice": "bm_george",
+      "text": "Colour the clock blue.",
+      "factIds": [
+        "m5-l2-t5-thing",
+        "m5-l2-t5"
+      ],
+      "pauseAfterSec": 0.7
+    },
+    {
+      "voice": "bf_emma",
+      "text": "OK. The clock is blue.",
+      "factIds": [
+        "m5-l2-t5-thing",
+        "m5-l2-t5"
+      ],
+      "pauseAfterSec": 8
+    },
+    {
+      "voice": "bf_emma",
+      "text": "That is the end of the second part.",
+      "pauseAfterSec": 1
+    }
+  ]
+}

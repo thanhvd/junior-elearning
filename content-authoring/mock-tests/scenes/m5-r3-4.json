@@ -1,0 +1,33 @@
+{
+  "asset": "m5-r3-4",
+  "file": "m5/r3-4.svg",
+  "size": [
+    600,
+    450
+  ],
+  "alt": "Picture for a question.",
+  "backdrop": "room",
+  "items": [
+    {
+      "kind": "prop",
+      "thing": "chair",
+      "id": "chair",
+      "x": 400,
+      "y": 250,
+      "w": 110,
+      "h": 170,
+      "colour": "#368ee8"
+    },
+    {
+      "kind": "fact",
+      "entity": "m5-r3-4:teddy",
+      "thing": "teddy",
+      "rel": "chair",
+      "x": 70,
+      "y": 70,
+      "w": 290,
+      "h": 350,
+      "colour": "#c98e68"
+    }
+  ]
+}

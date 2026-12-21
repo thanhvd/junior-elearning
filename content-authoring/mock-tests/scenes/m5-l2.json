@@ -1,0 +1,61 @@
+{
+  "asset": "m5-scene-2",
+  "file": "m5/scene-2.svg",
+  "size": [
+    1200,
+    800
+  ],
+  "alt": "Things in a home.",
+  "backdrop": "room",
+  "items": [
+    {
+      "kind": "thing",
+      "entity": "m5-l2:t5",
+      "x": 520,
+      "y": 50,
+      "w": 150,
+      "h": 150
+    },
+    {
+      "kind": "thing",
+      "entity": "m5-l2:t1",
+      "x": 70,
+      "y": 190,
+      "w": 170,
+      "h": 320
+    },
+    {
+      "kind": "thing",
+      "entity": "m5-l2:t6",
+      "example": true,
+      "x": 290,
+      "y": 280,
+      "w": 440,
+      "h": 240
+    },
+    {
+      "kind": "thing",
+      "entity": "m5-l2:t2",
+      "x": 820,
+      "y": 240,
+      "w": 200,
+      "h": 300
+    },
+    {
+      "kind": "thing",
+      "entity": "m5-l2:t4",
+      "x": 280,
+      "y": 620,
+      "w": 460,
+      "h": 120
+    },
+    {
+      "kind": "thing",
+      "entity": "m5-l2:t3",
+      "x": 880,
+      "y": 590,
+      "w": 220,
+      "h": 170
+    }
+  ]
+}

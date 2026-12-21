@@ -3079,6 +3079,226 @@
   ],
   "m5": [
     {
+      "itemId": "M5.L1.01",
+      "templateId": "listen-match-v1",
+      "generatedFrom": [
+        {
+          "doc": "M2",
+          "where": "Page 1 · Part A · Task 1 (names)"
+        },
+        {
+          "doc": "M1",
+          "where": "Part 1 · Task 1 (names)"
+        }
+      ],
+      "sourceCardIds": [],
+      "factIds": [
+        "m5-l1-p1-name",
+        "m5-l1-p6-name"
+      ],
+      "contentVersion": "m5-en-v1",
+      "reviewer": null,
+      "fingerprint": "72439d0ac39f22a155e914e203bc63d7f42599c53fa35a3b336520f9f48956a6"
+    },
+    {
+      "itemId": "M5.L1.02",
+      "templateId": "listen-match-v1",
+      "generatedFrom": [
+        {
+          "doc": "M1",
+          "where": "Part 1 · Task 1 (names)"
+        },
+        {
+          "doc": "M1",
+          "where": "Part 1 · Task 1 (names)"
+        }
+      ],
+      "sourceCardIds": [],
+      "factIds": [
+        "m5-l1-p2-name",
+        "m5-l1-p6-name"
+      ],
+      "contentVersion": "m5-en-v1",
+      "reviewer": null,
+      "fingerprint": "89039f341af019d335918ed192f760c6a7e426087fc532cab459d1a896046d93"
+    },
+    {
+      "itemId": "M5.L1.03",
+      "templateId": "listen-match-v1",
+      "generatedFrom": [
+        {
+          "doc": "M1",
+          "where": "Part 1 · Task 1 (names)"
+        },
+        {
+          "doc": "M1",
+          "where": "Part 1 · Task 1 (names)"
+        }
+      ],
+      "sourceCardIds": [],
+      "factIds": [
+        "m5-l1-p3-name",
+        "m5-l1-p6-name"
+      ],
+      "contentVersion": "m5-en-v1",
+      "reviewer": null,
+      "fingerprint": "ad9aff964ce00a814bbd6695d4e917d9f537d5b26c3e9c7e39f1cad9ed31bb4d"
+    },
+    {
+      "itemId": "M5.L1.04",
+      "templateId": "listen-match-v1",
+      "generatedFrom": [
+        {
+          "doc": "M1",
+          "where": "Part 1 · Task 1 (names)"
+        },
+        {
+          "doc": "M1",
+          "where": "Part 1 · Task 1 (names)"
+        }
+      ],
+      "sourceCardIds": [],
+      "factIds": [
+        "m5-l1-p4-name",
+        "m5-l1-p6-name"
+      ],
+      "contentVersion": "m5-en-v1",
+      "reviewer": null,
+      "fingerprint": "2840228ffd0578d35e21bfe7e8c9b50578adfc498af2d9674c537ffb55dd0452"
+    },
+    {
+      "itemId": "M5.L1.05",
+      "templateId": "listen-match-v1",
+      "generatedFrom": [
+        {
+          "doc": "M2",
+          "where": "Page 1 · Part A · Task 1 (names)"
+        },
+        {
+          "doc": "M1",
+          "where": "Part 1 · Task 1 (names)"
+        }
+      ],
+      "sourceCardIds": [],
+      "factIds": [
+        "m5-l1-p5-name",
+        "m5-l1-p6-name"
+      ],
+      "contentVersion": "m5-en-v1",
+      "reviewer": null,
+      "fingerprint": "de1674aad90e049f05ac471be2c8c2294e01f1613784540fdea56f012511859e"
+    },
+    {
+      "itemId": "M5.L2.01",
+      "templateId": "listen-colour-v1",
+      "generatedFrom": [
+        {
+          "doc": "P",
+          "where": "1 · Colours (yellow)"
+        },
+        {
+          "doc": "P",
+          "where": "1 · Colours (orange)"
+        }
+      ],
+      "sourceCardIds": [],
+      "factIds": [
+        "m5-l2-t1",
+        "m5-l2-t6"
+      ],
+      "contentVersion": "m5-en-v1",
+      "reviewer": null,
+      "fingerprint": "d3ffdff83e51a39a202485bc4858760e957b2a690bac95554804f0b28cfd560c"
+    },
+    {
+      "itemId": "M5.L2.02",
+      "templateId": "listen-colour-v1",
+      "generatedFrom": [
+        {
+          "doc": "P",
+          "where": "1 · Colours (red)"
+        },
+        {
+          "doc": "P",
+          "where": "1 · Colours (orange)"
+        }
+      ],
+      "sourceCardIds": [],
+      "factIds": [
+        "m5-l2-t2",
+        "m5-l2-t6"
+      ],
+      "contentVersion": "m5-en-v1",
+      "reviewer": null,
+      "fingerprint": "e4773c8683fa6c7d1132ab4e9c8b030622c53f2d417648714943fecca6e4cdeb"
+    },
+    {
+      "itemId": "M5.L2.03",
+      "templateId": "listen-colour-v1",
+      "generatedFrom": [
+        {
+          "doc": "P",
+          "where": "1 · Colours (purple)"
+        },
+        {
+          "doc": "P",
+          "where": "1 · Colours (orange)"
+        }
+      ],
+      "sourceCardIds": [],
+      "factIds": [
+        "m5-l2-t3",
+        "m5-l2-t6"
+      ],
+      "contentVersion": "m5-en-v1",
+      "reviewer": null,
+      "fingerprint": "4239390da0bcd56c458314502ce2ce1fc43e4101b4160840c5bac184e75fc5d3"
+    },
+    {
+      "itemId": "M5.L2.04",
+      "templateId": "listen-colour-v1",
+      "generatedFrom": [
+        {
+          "doc": "P",
+          "where": "1 · Colours (green)"
+        },
+        {
+          "doc": "P",
+          "where": "1 · Colours (orange)"
+        }
+      ],
+      "sourceCardIds": [],
+      "factIds": [
+        "m5-l2-t4",
+        "m5-l2-t6"
+      ],
+      "contentVersion": "m5-en-v1",
+      "reviewer": null,
+      "fingerprint": "7a11b88741d6a7ee13e1e553032a4976550e10c3a7358a9ac495b7b6cfabc151"
+    },
+    {
+      "itemId": "M5.L2.05",
+      "templateId": "listen-colour-v1",
+      "generatedFrom": [
+        {
+          "doc": "P",
+          "where": "1 · Colours (blue)"
+        },
+        {
+          "doc": "P",
+          "where": "1 · Colours (orange)"
+        }
+      ],
+      "sourceCardIds": [],
+      "factIds": [
+        "m5-l2-t5",
+        "m5-l2-t6"
+      ],
+      "contentVersion": "m5-en-v1",
+      "reviewer": null,
+      "fingerprint": "96f65cf820cf88d1da81fab055963f92040828562c097d45f3ba7530d7890555"
+    },
+    {
       "itemId": "M5.R1.01",
       "templateId": "word-choice-v1",
       "generatedFrom": [
@@ -3319,6 +3539,91 @@
       "fingerprint": "d452e8f8237535f971cf5dd090b2064270c0bc9c389b20f71daa098491b6a842"
     },
     {
+      "itemId": "M5.R3.01",
+      "templateId": "picture-statement-v1",
+      "generatedFrom": [
+        {
+          "doc": "P",
+          "where": "5 · Where is it? (in a pencil case) + 2A · Toys (ball) + 2A · Things at home (box)"
+        }
+      ],
+      "sourceCardIds": [],
+      "factIds": [
+        "m5-r3-in"
+      ],
+      "contentVersion": "m5-en-v1",
+      "reviewer": null,
+      "fingerprint": "d30378c2addfb2f700b3f0dff8c2bd9e01170d4f2b2b7cd99f779badf2b9a998"
+    },
+    {
+      "itemId": "M5.R3.02",
+      "templateId": "picture-statement-v1",
+      "generatedFrom": [
+        {
+          "doc": "P",
+          "where": "2A · Rooms and places (living room)"
+        }
+      ],
+      "sourceCardIds": [],
+      "factIds": [
+        "m5-r3-room"
+      ],
+      "contentVersion": "m5-en-v1",
+      "reviewer": null,
+      "fingerprint": "b50cd17d6699a8b12bfe6f525e3059675e8cd0f3a3ba3d5457aceb871788e339"
+    },
+    {
+      "itemId": "M5.R3.03",
+      "templateId": "picture-statement-v1",
+      "generatedFrom": [
+        {
+          "doc": "P",
+          "where": "4 · Ask and answer, line 15 (Are there two windows?)"
+        }
+      ],
+      "sourceCardIds": [],
+      "factIds": [
+        "m5-r3-windows"
+      ],
+      "contentVersion": "m5-en-v1",
+      "reviewer": null,
+      "fingerprint": "4115d3829783ee22771c829130383d17f815b582b36420e281cadb27e11e2f9e"
+    },
+    {
+      "itemId": "M5.R3.04",
+      "templateId": "picture-statement-v1",
+      "generatedFrom": [
+        {
+          "doc": "P",
+          "where": "2A · Toys and descriptions (teddy bear, big, small)"
+        }
+      ],
+      "sourceCardIds": [],
+      "factIds": [
+        "m5-r3-teddy"
+      ],
+      "contentVersion": "m5-en-v1",
+      "reviewer": null,
+      "fingerprint": "150530aad36f53928d7780cd13ee82bdd8c472c11d45521170840bd41478d693"
+    },
+    {
+      "itemId": "M5.R3.05",
+      "templateId": "picture-statement-v1",
+      "generatedFrom": [
+        {
+          "doc": "P",
+          "where": "2B · Daily routines (go to sleep)"
+        }
+      ],
+      "sourceCardIds": [],
+      "factIds": [
+        "m5-r3-sleep"
+      ],
+      "contentVersion": "m5-en-v1",
+      "reviewer": null,
+      "fingerprint": "5f6a5bd0ada850d61f0b3af4495d2cd18c059aab37f2aaf80af05fbce02132e1"
+    },
+    {
       "itemId": "M5.R4.01",
       "templateId": "mask-v1",
       "generatedFrom": [
@@ -3399,6 +3704,345 @@
       "fingerprint": "763836027df0ca7aa2c9ef48af00f05075daca1d7babde88ad618b41f5978ca5"
     },
     {
+      "itemId": "M5.R5.01",
+      "templateId": "word-order-v1",
+      "generatedFrom": [
+        {
+          "doc": "E",
+          "where": "Page 7 · Exercise 6 (Where are your shoes?) + P 2A · Animals (cat)"
+        }
+      ],
+      "sourceCardIds": [],
+      "factIds": [
+        "m5-r5-where"
+      ],
+      "contentVersion": "m5-en-v1",
+      "reviewer": null,
+      "fingerprint": "671e32af1ac2aea5abe5c6c109b4cb263325e00bbd245c4b02419a92278a77d7"
+    },
+    {
+      "itemId": "M5.R5.02",
+      "templateId": "word-order-v1",
+      "generatedFrom": [
+        {
+          "doc": "E",
+          "where": "Page 7 · Exercise 7 (There is a red tractor next to a tree.) + P 2A · Things at home (clock, wall)"
+        }
+      ],
+      "sourceCardIds": [],
+      "factIds": [
+        "m5-r5-there"
+      ],
+      "contentVersion": "m5-en-v1",
+      "reviewer": null,
+      "fingerprint": "b70d85b27ca332902bb5eed2316502919d99b214a842434e2ee7eff829483ca8"
+    },
+    {
+      "itemId": "M5.R5.03",
+      "templateId": "word-order-v1",
+      "generatedFrom": [
+        {
+          "doc": "E",
+          "where": "Page 7 · Exercise 6 (They’re in the bedroom.) + P 2A · Rooms and places (kitchen)"
+        }
+      ],
+      "sourceCardIds": [],
+      "factIds": [
+        "m5-r5-they"
+      ],
+      "contentVersion": "m5-en-v1",
+      "reviewer": null,
+      "fingerprint": "ffcf4fa227f9c214bdb6dc8636ee83b797fb75d20c345ad173ec703f8b822399"
+    },
+    {
+      "itemId": "M5.R5.04",
+      "templateId": "word-order-v1",
+      "generatedFrom": [
+        {
+          "doc": "P",
+          "where": "1 · About me (What can you do?)"
+        }
+      ],
+      "sourceCardIds": [],
+      "factIds": [
+        "m5-r5-can"
+      ],
+      "contentVersion": "m5-en-v1",
+      "reviewer": null,
+      "fingerprint": "16b832244ed3f1746049d354f18c2cc8cc7e3c8cd8acfbf28ded46785205f72f"
+    },
+    {
+      "itemId": "M5.R5.05",
+      "templateId": "word-order-v1",
+      "generatedFrom": [
+        {
+          "bank": "E7-01"
+        }
+      ],
+      "sourceCardIds": [
+        "E7-01"
+      ],
+      "factIds": [],
+      "contentVersion": "m5-en-v1",
+      "reviewer": null,
+      "fingerprint": "41bdd4d23ec9b8875d054dd26195735dcd4dbb4548816d23dc7cccbdb36f5533"
+    },
+    {
+      "itemId": "M5.R6.01",
+      "templateId": "qa-match-v1",
+      "generatedFrom": [
+        {
+          "bank": "E6-07"
+        },
+        {
+          "doc": "P",
+          "where": "4 · Ask and answer + E Page 7 · Exercise 6 (every pair that fits, checked by hand)"
+        }
+      ],
+      "sourceCardIds": [
+        "E6-07"
+      ],
+      "factIds": [
+        "m5-r6-matrix"
+      ],
+      "contentVersion": "m5-en-v1",
+      "reviewer": null,
+      "fingerprint": "855c91ccfadd857358a0670788866294478b8a1350f3029c47d833711efec757"
+    },
+    {
+      "itemId": "M5.R6.02",
+      "templateId": "qa-match-v1",
+      "generatedFrom": [
+        {
+          "bank": "P4-15"
+        },
+        {
+          "doc": "P",
+          "where": "4 · Ask and answer + E Page 7 · Exercise 6 (every pair that fits, checked by hand)"
+        }
+      ],
+      "sourceCardIds": [
+        "P4-15"
+      ],
+      "factIds": [
+        "m5-r6-matrix"
+      ],
+      "contentVersion": "m5-en-v1",
+      "reviewer": null,
+      "fingerprint": "1e61002105f347d4d074c4f9939e98b47b04431307ac8c044b1858da7d8518d5"
+    },
+    {
+      "itemId": "M5.R6.03",
+      "templateId": "qa-match-v1",
+      "generatedFrom": [
+        {
+          "bank": "E6-09"
+        },
+        {
+          "doc": "P",
+          "where": "4 · Ask and answer + E Page 7 · Exercise 6 (every pair that fits, checked by hand)"
+        }
+      ],
+      "sourceCardIds": [
+        "E6-09"
+      ],
+      "factIds": [
+        "m5-r6-matrix"
+      ],
+      "contentVersion": "m5-en-v1",
+      "reviewer": null,
+      "fingerprint": "1cf2a9c8501d98eb1a8bdca88d2659be67917b8afa30be09a1f708e7c81200d4"
+    },
+    {
+      "itemId": "M5.R6.04",
+      "templateId": "qa-match-v1",
+      "generatedFrom": [
+        {
+          "bank": "P4-07"
+        },
+        {
+          "doc": "P",
+          "where": "4 · Ask and answer + E Page 7 · Exercise 6 (every pair that fits, checked by hand)"
+        }
+      ],
+      "sourceCardIds": [
+        "P4-07"
+      ],
+      "factIds": [
+        "m5-r6-matrix"
+      ],
+      "contentVersion": "m5-en-v1",
+      "reviewer": null,
+      "fingerprint": "6ff52c726fc31cb5f72976ccfb221530bfa32aca0c8e2c4bf311d32396741869"
+    },
+    {
+      "itemId": "M5.R6.05",
+      "templateId": "qa-match-v1",
+      "generatedFrom": [
+        {
+          "doc": "P",
+          "where": "4 · Ask and answer (What’s he doing? He’s drawing a picture.) + 2B · Hobbies (reading stories)"
+        },
+        {
+          "doc": "P",
+          "where": "4 · Ask and answer + E Page 7 · Exercise 6 (every pair that fits, checked by hand)"
+        }
+      ],
+      "sourceCardIds": [],
+      "factIds": [
+        "m5-r6-doing",
+        "m5-r6-matrix"
+      ],
+      "contentVersion": "m5-en-v1",
+      "reviewer": null,
+      "fingerprint": "15afa9e239ec8122d018134f49d1e62db98891da10cd5863c02950edefe8ec3f"
+    },
+    {
+      "itemId": "M5.R7.01",
+      "templateId": "shared-scene-yesno-v1",
+      "generatedFrom": [
+        {
+          "doc": "P",
+          "where": "5 · Where is it? (next to a book) + 2A · Things at home (lamp, sofa)"
+        }
+      ],
+      "sourceCardIds": [],
+      "factIds": [
+        "m5-r7-lamp"
+      ],
+      "contentVersion": "m5-en-v1",
+      "reviewer": null,
+      "fingerprint": "808489ff9818aa3a26cd9ac07347df5ddd0fab1b29aa6480bb5415f2b18980e2"
+    },
+    {
+      "itemId": "M5.R7.02",
+      "templateId": "shared-scene-yesno-v1",
+      "generatedFrom": [
+        {
+          "doc": "P",
+          "where": "4 · Ask and answer, line 14 (There are two chairs.) + 2A · Things at home (chair)"
+        }
+      ],
+      "sourceCardIds": [],
+      "factIds": [
+        "m5-r7-chairs"
+      ],
+      "contentVersion": "m5-en-v1",
+      "reviewer": null,
+      "fingerprint": "20f3daf1669f331c1831c2130cfc7cc5b94d1e4ecaa9855f4d90685a50a8f9c7"
+    },
+    {
+      "itemId": "M5.R7.03",
+      "templateId": "shared-scene-yesno-v1",
+      "generatedFrom": [
+        {
+          "doc": "E",
+          "where": "Page 2 · Vocabulary (on) + P 2A · Things at home (table) + 2B · Hobbies (reading stories)"
+        }
+      ],
+      "sourceCardIds": [],
+      "factIds": [
+        "m5-r7-book"
+      ],
+      "contentVersion": "m5-en-v1",
+      "reviewer": null,
+      "fingerprint": "d6afa75842df9ed13c83ae05cc8a2e9da7dafd7d045b7a3703e93bdd93eab27a"
+    },
+    {
+      "itemId": "M5.R7.04",
+      "templateId": "shared-scene-yesno-v1",
+      "generatedFrom": [
+        {
+          "doc": "E",
+          "where": "Page 3 · Vocabulary (sit) + P 2A · Things at home (sofa)"
+        }
+      ],
+      "sourceCardIds": [],
+      "factIds": [
+        "m5-r7-girl"
+      ],
+      "contentVersion": "m5-en-v1",
+      "reviewer": null,
+      "fingerprint": "4c828c089dddbcddcc322656c2fbf23a37578ee922fbd8b397dff870ea6e9200"
+    },
+    {
+      "itemId": "M5.R7.05",
+      "templateId": "shared-scene-yesno-v1",
+      "generatedFrom": [
+        {
+          "doc": "P",
+          "where": "1 · Colours (orange) + 2A · Things at home (box)"
+        }
+      ],
+      "sourceCardIds": [],
+      "factIds": [
+        "m5-r7-box"
+      ],
+      "contentVersion": "m5-en-v1",
+      "reviewer": null,
+      "fingerprint": "b129c2b65e585b445c1e0538cfe10e8ed84df5191217bda3d05586d9e58204be"
+    },
+    {
+      "itemId": "M5.S.A1.01",
+      "templateId": "science-bank-v1",
+      "generatedFrom": [
+        {
+          "bank": "S.A1.01"
+        },
+        {
+          "asset": "m5-a1-1"
+        }
+      ],
+      "sourceCardIds": [
+        "S.A1.01"
+      ],
+      "factIds": [],
+      "contentVersion": "m5-sc-v1",
+      "reviewer": null,
+      "reuseReason": "Same booklet fact; a new picture shows it (plan §4.4).",
+      "fingerprint": "111c6449a7c7306e22ad1eeba22ef831c97af6bb770e7c3dbaebc155f62217a4"
+    },
+    {
+      "itemId": "M5.S.A1.02",
+      "templateId": "science-bank-v1",
+      "generatedFrom": [
+        {
+          "bank": "S.A1.02"
+        },
+        {
+          "asset": "m5-a1-2"
+        }
+      ],
+      "sourceCardIds": [
+        "S.A1.02"
+      ],
+      "factIds": [],
+      "contentVersion": "m5-sc-v1",
+      "reviewer": null,
+      "reuseReason": "Same booklet fact; a new picture shows it (plan §4.4).",
+      "fingerprint": "70a87c88c991c2d0cb5ada6623476db16d94ca90f7fd4ea4248e861a7dbe5087"
+    },
+    {
+      "itemId": "M5.S.A1.03",
+      "templateId": "science-bank-v1",
+      "generatedFrom": [
+        {
+          "bank": "S.A1.03"
+        },
+        {
+          "asset": "m5-a1-3"
+        }
+      ],
+      "sourceCardIds": [
+        "S.A1.03"
+      ],
+      "factIds": [],
+      "contentVersion": "m5-sc-v1",
+      "reviewer": null,
+      "reuseReason": "Same booklet fact; a new picture shows it (plan §4.4).",
+      "fingerprint": "9a069bcdf76e13aebd5b2d61ed7abffce53d760b1cf1b9345a2f1c277741559c"
+    },
+    {
       "itemId": "M5.S.A2.01",
       "templateId": "science-bank-v1",
       "generatedFrom": [
@@ -3429,6 +4073,74 @@
       "contentVersion": "m5-sc-v1",
       "reviewer": null,
       "fingerprint": "46ec4f2277a0e926c2d61863398623310a429a9f0aae6ed1f87d2705063b1f90"
+    },
+    {
+      "itemId": "M5.S.A3.01",
+      "templateId": "plant-label-v1",
+      "generatedFrom": [
+        {
+          "doc": "S",
+          "where": "U1C/p4 (parts of a plant)"
+        }
+      ],
+      "sourceCardIds": [],
+      "factIds": [
+        "m5-a3-s1"
+      ],
+      "contentVersion": "m5-sc-v1",
+      "reviewer": null,
+      "fingerprint": "3e396fb514ce175a499be653b03f7344dcd5ac91f1de9774e71cddc2f397060e"
+    },
+    {
+      "itemId": "M5.S.A3.02",
+      "templateId": "plant-label-v1",
+      "generatedFrom": [
+        {
+          "doc": "S",
+          "where": "U1C/p4 (parts of a plant)"
+        }
+      ],
+      "sourceCardIds": [],
+      "factIds": [
+        "m5-a3-s2"
+      ],
+      "contentVersion": "m5-sc-v1",
+      "reviewer": null,
+      "fingerprint": "586334a25b1983100f318a04dd247455b1ce1a26a98f319c68c18ba280e701fa"
+    },
+    {
+      "itemId": "M5.S.A3.03",
+      "templateId": "plant-label-v1",
+      "generatedFrom": [
+        {
+          "doc": "S",
+          "where": "U1C/p4 (parts of a plant)"
+        }
+      ],
+      "sourceCardIds": [],
+      "factIds": [
+        "m5-a3-s3"
+      ],
+      "contentVersion": "m5-sc-v1",
+      "reviewer": null,
+      "fingerprint": "07451481afb3f22464b71c376503f0c86581d485ca4dae863b3849872ce81f7f"
+    },
+    {
+      "itemId": "M5.S.A3.04",
+      "templateId": "plant-label-v1",
+      "generatedFrom": [
+        {
+          "doc": "S",
+          "where": "U1C/p4 (parts of a plant)"
+        }
+      ],
+      "sourceCardIds": [],
+      "factIds": [
+        "m5-a3-s4"
+      ],
+      "contentVersion": "m5-sc-v1",
+      "reviewer": null,
+      "fingerprint": "ee8c771e7941f09c71f735065394a833f0887f06175c6b24d4766b3b6cef7081"
     },
     {
       "itemId": "M5.S.B1.01",
@@ -3609,6 +4321,82 @@
       "fingerprint": "8c3f18f8ae7806f9b53144d55336baacc4fb1c2ee03981143121b0ed2173cc30"
     },
     {
+      "itemId": "M5.S.C1.01",
+      "templateId": "science-bank-v1",
+      "generatedFrom": [
+        {
+          "bank": "S3G-01"
+        },
+        {
+          "asset": "m5-c1-1"
+        }
+      ],
+      "sourceCardIds": [
+        "S3G-01"
+      ],
+      "factIds": [],
+      "contentVersion": "m5-sc-v1",
+      "reviewer": null,
+      "fingerprint": "293ae944c8feeb0f82762d8a2dc9c1e4e10ebc9e42fbfba1a4bafea9a8bd403f"
+    },
+    {
+      "itemId": "M5.S.C1.02",
+      "templateId": "science-bank-v1",
+      "generatedFrom": [
+        {
+          "bank": "S3G-02"
+        },
+        {
+          "asset": "m5-c1-2"
+        }
+      ],
+      "sourceCardIds": [
+        "S3G-02"
+      ],
+      "factIds": [],
+      "contentVersion": "m5-sc-v1",
+      "reviewer": null,
+      "fingerprint": "12cda32baeb24be60c1418f7d4427e267e1040014726351fbabb68236eae3c4c"
+    },
+    {
+      "itemId": "M5.S.C1.03",
+      "templateId": "science-bank-v1",
+      "generatedFrom": [
+        {
+          "bank": "S3G-03"
+        },
+        {
+          "asset": "m5-c1-3"
+        }
+      ],
+      "sourceCardIds": [
+        "S3G-03"
+      ],
+      "factIds": [],
+      "contentVersion": "m5-sc-v1",
+      "reviewer": null,
+      "fingerprint": "ee114f6e8414d5f3ee55ccd1a4b8ade965327cae780062181eedbb7b9cc9cc0c"
+    },
+    {
+      "itemId": "M5.S.C1.04",
+      "templateId": "science-bank-v1",
+      "generatedFrom": [
+        {
+          "bank": "S3G-04"
+        },
+        {
+          "asset": "m5-c1-4"
+        }
+      ],
+      "sourceCardIds": [
+        "S3G-04"
+      ],
+      "factIds": [],
+      "contentVersion": "m5-sc-v1",
+      "reviewer": null,
+      "fingerprint": "f6c7a12dab3005bc29b4bbc5b27ae4f4f08861196445b503316e6f2022285152"
+    },
+    {
       "itemId": "M5.S.C2.01",
       "templateId": "science-bank-v1",
       "generatedFrom": [
@@ -3671,6 +4459,40 @@
       "contentVersion": "m5-sc-v1",
       "reviewer": null,
       "fingerprint": "4490aff8d728f57f6357812ccd18102bc266a24453e586bcc1c774a8e001368e"
+    },
+    {
+      "itemId": "M5.S.C3.01",
+      "templateId": "bend-twist-v1",
+      "generatedFrom": [
+        {
+          "doc": "S",
+          "where": "U3F/p15 · Changing shapes (twist — Turn the ends in different ways.)"
+        }
+      ],
+      "sourceCardIds": [],
+      "factIds": [
+        "m5-c3-s1"
+      ],
+      "contentVersion": "m5-sc-v1",
+      "reviewer": null,
+      "fingerprint": "3233de6dfc5f51d25afeb8c6a1ac385bd12417bc2c80f439da0f0c5f949b7a85"
+    },
+    {
+      "itemId": "M5.S.C3.02",
+      "templateId": "bend-twist-v1",
+      "generatedFrom": [
+        {
+          "doc": "S",
+          "where": "U3F/p15 · Changing shapes (bend — Make a curve.)"
+        }
+      ],
+      "sourceCardIds": [],
+      "factIds": [
+        "m5-c3-s2"
+      ],
+      "contentVersion": "m5-sc-v1",
+      "reviewer": null,
+      "fingerprint": "45b51285c1df8fe7034c1e928ad7c4c74d358979f6182eadfd175a7dc4fd9b2f"
     },
     {
       "itemId": "M5.O1",
@@ -3755,6 +4577,22 @@
       "contentVersion": "m5-or-v1",
       "reviewer": null,
       "fingerprint": "974c8d1ac45e918561c4307c819755a5ef87604662156f8d71371a6129dc98d9"
+    },
+    {
+      "itemId": "M5.O6",
+      "templateId": "oral-card-v1",
+      "generatedFrom": [
+        {
+          "bank": "P6-05"
+        }
+      ],
+      "sourceCardIds": [
+        "P6-05"
+      ],
+      "factIds": [],
+      "contentVersion": "m5-or-v1",
+      "reviewer": null,
+      "fingerprint": "298c143fa52ba848003b1225ace0f79cde8f7ffe92283d4d897dcdec905377bb"
     },
     {
       "itemId": "M5.O7",

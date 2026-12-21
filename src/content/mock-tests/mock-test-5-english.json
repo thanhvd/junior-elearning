@@ -1,0 +1,993 @@
+{
+  "testId": "mock-test-5-english",
+  "title": "Mock Test 5 · English",
+  "contentVersion": "m5-en-v1",
+  "timeLimitMin": 40,
+  "soundCheck": "/content/sound-check.mp3",
+  "groups": [
+    {
+      "id": "M5.L1",
+      "type": "match",
+      "subject": "english",
+      "section": "Listening",
+      "title": "Listen and draw lines. There is one example.",
+      "instruction": "Listen. Tap a name. Then tap the right person.",
+      "source": {
+        "doc": "M1",
+        "where": "Part 1 · Task 1 · Task 1 audio · format"
+      },
+      "items": [
+        {
+          "id": "M5.L1.01",
+          "source": {
+            "doc": "M2",
+            "where": "Page 1 · Part A · Task 1 (names) · derived"
+          },
+          "ref": "Kim"
+        },
+        {
+          "id": "M5.L1.02",
+          "source": {
+            "doc": "M1",
+            "where": "Part 1 · Task 1 (names) · derived"
+          },
+          "ref": "Tom"
+        },
+        {
+          "id": "M5.L1.03",
+          "source": {
+            "doc": "M1",
+            "where": "Part 1 · Task 1 (names) · derived"
+          },
+          "ref": "Bill"
+        },
+        {
+          "id": "M5.L1.04",
+          "source": {
+            "doc": "M1",
+            "where": "Part 1 · Task 1 (names) · derived"
+          },
+          "ref": "Alice"
+        },
+        {
+          "id": "M5.L1.05",
+          "source": {
+            "doc": "M2",
+            "where": "Page 1 · Part A · Task 1 (names) · derived"
+          },
+          "ref": "Lucy"
+        }
+      ],
+      "image": {
+        "src": "/content/mock-tests/v1/m5/scene-1.svg",
+        "alt": "A room in a home with children."
+      },
+      "audio": {
+        "src": "/content/mock-tests/v1/m5/listen-1.mp3"
+      },
+      "names": [
+        "Kim",
+        "Tom",
+        "Dan",
+        "Alice",
+        "Lucy",
+        "Bill"
+      ],
+      "people": [
+        {
+          "id": "p1",
+          "label": "Girl reading a story",
+          "at": [
+            0.333,
+            0.953
+          ]
+        },
+        {
+          "id": "p2",
+          "label": "Boy next to the window",
+          "at": [
+            0.267,
+            0.68
+          ]
+        },
+        {
+          "id": "p3",
+          "label": "Boy sleeping",
+          "at": [
+            0.857,
+            0.877
+          ]
+        },
+        {
+          "id": "p4",
+          "label": "Girl next to the sofa",
+          "at": [
+            0.708,
+            0.683
+          ]
+        },
+        {
+          "id": "p5",
+          "label": "Girl listening to music",
+          "at": [
+            0.55,
+            0.957
+          ]
+        }
+      ],
+      "example": {
+        "name": "Nick",
+        "person": {
+          "id": "p6",
+          "label": "Boy sitting",
+          "at": [
+            0.117,
+            0.953
+          ]
+        }
+      },
+      "key": {
+        "Kim": "p1",
+        "Tom": "p2",
+        "Bill": "p3",
+        "Alice": "p4",
+        "Lucy": "p5"
+      }
+    },
+    {
+      "id": "M5.L2",
+      "type": "colour",
+      "subject": "english",
+      "section": "Listening",
+      "title": "Listen and colour. There is one example.",
+      "instruction": "Listen. Pick a colour. Then tap the right thing.",
+      "source": {
+        "doc": "M1",
+        "where": "Part 1 · Task 2 · Task 2 audio · format"
+      },
+      "items": [
+        {
+          "id": "M5.L2.01",
+          "source": {
+            "doc": "P",
+            "where": "1 · Colours (yellow) · derived"
+          },
+          "ref": "t1"
+        },
+        {
+          "id": "M5.L2.02",
+          "source": {
+            "doc": "P",
+            "where": "1 · Colours (red) · derived"
+          },
+          "ref": "t2"
+        },
+        {
+          "id": "M5.L2.03",
+          "source": {
+            "doc": "P",
+            "where": "1 · Colours (purple) · derived"
+          },
+          "ref": "t3"
+        },
+        {
+          "id": "M5.L2.04",
+          "source": {
+            "doc": "P",
+            "where": "1 · Colours (green) · derived"
+          },
+          "ref": "t4"
+        },
+        {
+          "id": "M5.L2.05",
+          "source": {
+            "doc": "P",
+            "where": "1 · Colours (blue) · derived"
+          },
+          "ref": "t5"
+        }
+      ],
+      "image": {
+        "src": "/content/mock-tests/v1/m5/scene-2.svg",
+        "alt": "Things in a home."
+      },
+      "audio": {
+        "src": "/content/mock-tests/v1/m5/listen-2.mp3"
+      },
+      "colours": [
+        "red",
+        "blue",
+        "yellow",
+        "green",
+        "orange",
+        "purple"
+      ],
+      "targets": [
+        {
+          "id": "t1",
+          "label": "Lamp",
+          "at": [
+            0.129,
+            0.438
+          ]
+        },
+        {
+          "id": "t2",
+          "label": "Chair",
+          "at": [
+            0.767,
+            0.488
+          ]
+        },
+        {
+          "id": "t3",
+          "label": "Box",
+          "at": [
+            0.825,
+            0.844
+          ]
+        },
+        {
+          "id": "t4",
+          "label": "Rug",
+          "at": [
+            0.425,
+            0.85
+          ]
+        },
+        {
+          "id": "t5",
+          "label": "Clock",
+          "at": [
+            0.496,
+            0.156
+          ]
+        }
+      ],
+      "example": {
+        "target": {
+          "id": "t6",
+          "label": "Sofa",
+          "at": [
+            0.425,
+            0.5
+          ]
+        },
+        "colour": "orange"
+      },
+      "key": {
+        "t1": "yellow",
+        "t2": "red",
+        "t3": "purple",
+        "t4": "green",
+        "t5": "blue"
+      }
+    },
+    {
+      "id": "M5.R1",
+      "type": "choice",
+      "subject": "english",
+      "section": "Reading & Writing",
+      "title": "Look and circle the correct word.",
+      "instruction": "Tap the correct word.",
+      "source": {
+        "doc": "M1",
+        "where": "Part 2 · Task 1 · format"
+      },
+      "items": [
+        {
+          "id": "M5.R1.01",
+          "source": {
+            "doc": "E",
+            "where": "Page 1 · Vocabulary · derived"
+          },
+          "image": "/content/practice/ev1-07.png",
+          "options": [
+            "foot",
+            "hit"
+          ],
+          "key": "foot"
+        },
+        {
+          "id": "M5.R1.02",
+          "source": {
+            "doc": "E",
+            "where": "Page 1 · Vocabulary · derived"
+          },
+          "image": "/content/practice/ev1-10.png",
+          "options": [
+            "toes",
+            "ear"
+          ],
+          "key": "ear"
+        },
+        {
+          "id": "M5.R1.03",
+          "source": {
+            "doc": "E",
+            "where": "Page 1 · Vocabulary · derived"
+          },
+          "image": "/content/practice/ev1-11.png",
+          "options": [
+            "roll",
+            "nose"
+          ],
+          "key": "nose"
+        },
+        {
+          "id": "M5.R1.04",
+          "source": {
+            "doc": "E",
+            "where": "Page 1 · Vocabulary · derived"
+          },
+          "image": "/content/practice/ev1-17.png",
+          "options": [
+            "a train",
+            "a dress"
+          ],
+          "key": "a dress"
+        },
+        {
+          "id": "M5.R1.05",
+          "source": {
+            "doc": "E",
+            "where": "Page 2 · Vocabulary · derived"
+          },
+          "image": "/content/practice/ev2-05.png",
+          "options": [
+            "a hat",
+            "a jacket"
+          ],
+          "key": "a hat"
+        },
+        {
+          "id": "M5.R1.06",
+          "source": {
+            "doc": "E",
+            "where": "Page 4 · Vocabulary · derived"
+          },
+          "image": "/content/practice/ev4-04.png",
+          "options": [
+            "a rectangle",
+            "a triangle"
+          ],
+          "key": "a rectangle"
+        },
+        {
+          "id": "M5.R1.07",
+          "source": {
+            "doc": "E",
+            "where": "Page 3 · Vocabulary · derived"
+          },
+          "image": "/content/practice/ev3-01.png",
+          "options": [
+            "flap",
+            "clap"
+          ],
+          "key": "clap"
+        },
+        {
+          "id": "M5.R1.08",
+          "source": {
+            "doc": "E",
+            "where": "Page 4 · Vocabulary · derived"
+          },
+          "image": "/content/practice/ev4-06.png",
+          "options": [
+            "a tent",
+            "a diamond"
+          ],
+          "key": "a tent"
+        }
+      ]
+    },
+    {
+      "id": "M5.R2",
+      "type": "spell",
+      "subject": "english",
+      "section": "Reading & Writing",
+      "title": "Look at the pictures. Look at the letters. Write the words.",
+      "instruction": "Tap the letters to spell the word.",
+      "source": {
+        "doc": "M1",
+        "where": "Part 2 · Task 2 · format"
+      },
+      "items": [
+        {
+          "id": "M5.R2.01",
+          "source": {
+            "doc": "E",
+            "where": "Page 1 · Vocabulary · derived"
+          },
+          "image": "/content/practice/ev1-19.png",
+          "tiles": [
+            {
+              "id": "t1",
+              "text": "r"
+            },
+            {
+              "id": "t2",
+              "text": "s"
+            },
+            {
+              "id": "t3",
+              "text": "u"
+            },
+            {
+              "id": "t4",
+              "text": "s"
+            },
+            {
+              "id": "t5",
+              "text": "o"
+            },
+            {
+              "id": "t6",
+              "text": "r"
+            },
+            {
+              "id": "t7",
+              "text": "e"
+            },
+            {
+              "id": "t8",
+              "text": "t"
+            }
+          ],
+          "key": "trousers"
+        },
+        {
+          "id": "M5.R2.02",
+          "source": {
+            "doc": "P",
+            "where": "2A · Toys and descriptions · derived"
+          },
+          "image": "/content/practice/pw06-04.jpg",
+          "tiles": [
+            {
+              "id": "t1",
+              "text": "t"
+            },
+            {
+              "id": "t2",
+              "text": "o"
+            },
+            {
+              "id": "t3",
+              "text": "b"
+            },
+            {
+              "id": "t4",
+              "text": "o"
+            },
+            {
+              "id": "t5",
+              "text": "r"
+            }
+          ],
+          "key": "robot"
+        },
+        {
+          "id": "M5.R2.03",
+          "source": {
+            "doc": "E",
+            "where": "Page 3 · Vocabulary · derived"
+          },
+          "image": "/content/practice/ev3-09.png",
+          "tiles": [
+            {
+              "id": "t1",
+              "text": "v"
+            },
+            {
+              "id": "t2",
+              "text": "g"
+            },
+            {
+              "id": "t3",
+              "text": "e"
+            },
+            {
+              "id": "t4",
+              "text": "s"
+            },
+            {
+              "id": "t5",
+              "text": "o"
+            },
+            {
+              "id": "t6",
+              "text": "l"
+            }
+          ],
+          "key": "gloves"
+        },
+        {
+          "id": "M5.R2.04",
+          "source": {
+            "doc": "P",
+            "where": "2A · Things at home · derived"
+          },
+          "image": "/content/practice/pw04-13.jpg",
+          "tiles": [
+            {
+              "id": "t1",
+              "text": "t"
+            },
+            {
+              "id": "t2",
+              "text": "m"
+            },
+            {
+              "id": "t3",
+              "text": "a"
+            }
+          ],
+          "key": "mat"
+        },
+        {
+          "id": "M5.R2.05",
+          "source": {
+            "doc": "P",
+            "where": "2A · Things at home · derived"
+          },
+          "image": "/content/practice/pw04-10.jpg",
+          "tiles": [
+            {
+              "id": "t1",
+              "text": "r"
+            },
+            {
+              "id": "t2",
+              "text": "o"
+            },
+            {
+              "id": "t3",
+              "text": "d"
+            },
+            {
+              "id": "t4",
+              "text": "o"
+            }
+          ],
+          "key": "door"
+        }
+      ],
+      "join": "letters",
+      "example": "i d r b → bird"
+    },
+    {
+      "id": "M5.R3",
+      "type": "choice",
+      "subject": "english",
+      "section": "Reading & Writing",
+      "title": "Read and put a tick (✓) or a cross (✗) in the box.",
+      "instruction": "Tap ✓ or ✗.",
+      "source": {
+        "doc": "M1",
+        "where": "Part 2 · Task 3 · format"
+      },
+      "items": [
+        {
+          "id": "M5.R3.01",
+          "source": {
+            "doc": "P",
+            "where": "5 · Where is it? (in a pencil case) + 2A · Toys (ball) + 2A · Things at home (box) · derived"
+          },
+          "prompt": "The ball is in the box.",
+          "image": "/content/mock-tests/v1/m5/r3-1.svg",
+          "key": "✓"
+        },
+        {
+          "id": "M5.R3.02",
+          "source": {
+            "doc": "P",
+            "where": "2A · Rooms and places (living room) · derived"
+          },
+          "prompt": "It is a kitchen.",
+          "image": "/content/mock-tests/v1/m5/r3-2.svg",
+          "key": "✗"
+        },
+        {
+          "id": "M5.R3.03",
+          "source": {
+            "doc": "P",
+            "where": "4 · Ask and answer, line 15 (Are there two windows?) · derived"
+          },
+          "prompt": "There are two windows.",
+          "image": "/content/mock-tests/v1/m5/r3-3.svg",
+          "key": "✓"
+        },
+        {
+          "id": "M5.R3.04",
+          "source": {
+            "doc": "P",
+            "where": "2A · Toys and descriptions (teddy bear, big, small) · derived"
+          },
+          "prompt": "The teddy bear is big.",
+          "image": "/content/mock-tests/v1/m5/r3-4.svg",
+          "key": "✓"
+        },
+        {
+          "id": "M5.R3.05",
+          "source": {
+            "doc": "P",
+            "where": "2B · Daily routines (go to sleep) · derived"
+          },
+          "prompt": "The girl is reading a book.",
+          "image": "/content/mock-tests/v1/m5/r3-5.svg",
+          "key": "✗"
+        }
+      ],
+      "options": [
+        "✓",
+        "✗"
+      ]
+    },
+    {
+      "id": "M5.R4",
+      "type": "write",
+      "subject": "english",
+      "section": "Reading & Writing",
+      "title": "Write the missing letters in the blanks.",
+      "instruction": "Type only the missing letters.",
+      "source": {
+        "doc": "M1",
+        "where": "Part 2 · Task 4 · format"
+      },
+      "items": [
+        {
+          "id": "M5.R4.01",
+          "source": {
+            "doc": "E",
+            "where": "Page 6 · Exercise 4 · derived"
+          },
+          "image": "/content/practice/e4-08.png",
+          "mask": "b_d",
+          "key": "bed"
+        },
+        {
+          "id": "M5.R4.02",
+          "source": {
+            "doc": "E",
+            "where": "Page 6 · Exercise 4 · derived"
+          },
+          "image": "/content/practice/e4-06.png",
+          "mask": "c_p",
+          "key": "cup"
+        },
+        {
+          "id": "M5.R4.03",
+          "source": {
+            "doc": "E",
+            "where": "Page 1 · Vocabulary · derived"
+          },
+          "image": "/content/practice/ev1-01.png",
+          "mask": "t_r_w",
+          "key": "throw"
+        },
+        {
+          "id": "M5.R4.04",
+          "source": {
+            "doc": "E",
+            "where": "Page 3 · Vocabulary · derived"
+          },
+          "image": "/content/practice/ev3-08.png",
+          "mask": "s_o_n",
+          "key": "spoon"
+        },
+        {
+          "id": "M5.R4.05",
+          "source": {
+            "doc": "E",
+            "where": "Page 4 · Vocabulary · derived"
+          },
+          "image": "/content/practice/ev4-10.png",
+          "mask": "b__ts",
+          "key": "boots"
+        }
+      ]
+    },
+    {
+      "id": "M5.R5",
+      "type": "spell",
+      "subject": "english",
+      "section": "Reading & Writing",
+      "title": "Put the words in order.",
+      "instruction": "Tap the words in the right order.",
+      "source": {
+        "doc": "M1",
+        "where": "Part 2 · Task 5 · format"
+      },
+      "items": [
+        {
+          "id": "M5.R5.01",
+          "source": {
+            "doc": "E",
+            "where": "Page 7 · Exercise 6 (Where are your shoes?) + P 2A · Animals (cat) · derived"
+          },
+          "tiles": [
+            {
+              "id": "t1",
+              "text": "are"
+            },
+            {
+              "id": "t2",
+              "text": "Where"
+            },
+            {
+              "id": "t3",
+              "text": "the cats"
+            },
+            {
+              "id": "t4",
+              "text": "?"
+            }
+          ],
+          "key": "Where are the cats?"
+        },
+        {
+          "id": "M5.R5.02",
+          "source": {
+            "doc": "E",
+            "where": "Page 7 · Exercise 7 (There is a red tractor next to a tree.) + P 2A · Things at home (clock, wall) · derived"
+          },
+          "tiles": [
+            {
+              "id": "t1",
+              "text": "the wall"
+            },
+            {
+              "id": "t2",
+              "text": "There"
+            },
+            {
+              "id": "t3",
+              "text": "."
+            },
+            {
+              "id": "t4",
+              "text": "is"
+            },
+            {
+              "id": "t5",
+              "text": "on"
+            },
+            {
+              "id": "t6",
+              "text": "a clock"
+            }
+          ],
+          "key": "There is a clock on the wall."
+        },
+        {
+          "id": "M5.R5.03",
+          "source": {
+            "doc": "E",
+            "where": "Page 7 · Exercise 6 (They’re in the bedroom.) + P 2A · Rooms and places (kitchen) · derived"
+          },
+          "tiles": [
+            {
+              "id": "t1",
+              "text": "the kitchen"
+            },
+            {
+              "id": "t2",
+              "text": "."
+            },
+            {
+              "id": "t3",
+              "text": "in"
+            },
+            {
+              "id": "t4",
+              "text": "They"
+            },
+            {
+              "id": "t5",
+              "text": "are"
+            }
+          ],
+          "key": "They are in the kitchen."
+        },
+        {
+          "id": "M5.R5.04",
+          "source": {
+            "doc": "P",
+            "where": "1 · About me (What can you do?) · derived"
+          },
+          "tiles": [
+            {
+              "id": "t1",
+              "text": "?"
+            },
+            {
+              "id": "t2",
+              "text": "do"
+            },
+            {
+              "id": "t3",
+              "text": "you"
+            },
+            {
+              "id": "t4",
+              "text": "What"
+            },
+            {
+              "id": "t5",
+              "text": "can"
+            }
+          ],
+          "key": "What can you do?"
+        },
+        {
+          "id": "M5.R5.05",
+          "source": {
+            "doc": "E",
+            "where": "Pages 7–8 · Exercise 7 · derived"
+          },
+          "tiles": [
+            {
+              "id": "t1",
+              "text": "you"
+            },
+            {
+              "id": "t2",
+              "text": "are"
+            },
+            {
+              "id": "t3",
+              "text": "?"
+            },
+            {
+              "id": "t4",
+              "text": "wearing"
+            },
+            {
+              "id": "t5",
+              "text": "What"
+            }
+          ],
+          "key": "What are you wearing?"
+        }
+      ],
+      "join": "words",
+      "example": ". / run / can / I → I can run."
+    },
+    {
+      "id": "M5.R6",
+      "type": "choice",
+      "subject": "english",
+      "section": "Reading & Writing",
+      "title": "Match the questions and answers. There is one example.",
+      "instruction": "Tap the right answer.",
+      "source": {
+        "doc": "M1",
+        "where": "Part 2 · Task 6 · format"
+      },
+      "items": [
+        {
+          "id": "M5.R6.01",
+          "source": {
+            "doc": "E",
+            "where": "Page 7 · Exercise 6 · derived"
+          },
+          "prompt": "Where are your shoes?",
+          "key": "A. They’re in the bedroom."
+        },
+        {
+          "id": "M5.R6.02",
+          "source": {
+            "doc": "P",
+            "where": "4 · Ask and answer · derived"
+          },
+          "prompt": "What can you see?",
+          "key": "F. There is a chair."
+        },
+        {
+          "id": "M5.R6.03",
+          "source": {
+            "doc": "E",
+            "where": "Page 7 · Exercise 6 · derived"
+          },
+          "prompt": "What is this?",
+          "key": "E. It’s a tractor."
+        },
+        {
+          "id": "M5.R6.04",
+          "source": {
+            "doc": "P",
+            "where": "4 · Ask and answer · derived"
+          },
+          "prompt": "Has it got four legs?",
+          "key": "D. Yes, it has."
+        },
+        {
+          "id": "M5.R6.05",
+          "source": {
+            "doc": "P",
+            "where": "4 · Ask and answer (What’s he doing? He’s drawing a picture.) + 2B · Hobbies (reading stories) · derived"
+          },
+          "prompt": "What’s she doing?",
+          "key": "C. She’s reading a story."
+        }
+      ],
+      "example": "Do you like mangoes? → B. Yes, I do.",
+      "options": [
+        "A. They’re in the bedroom.",
+        "C. She’s reading a story.",
+        "D. Yes, it has.",
+        "E. It’s a tractor.",
+        "F. There is a chair."
+      ],
+      "unique": true
+    },
+    {
+      "id": "M5.R7",
+      "type": "choice",
+      "subject": "english",
+      "section": "Reading & Writing",
+      "title": "Look and read. Write YES or NO in the blanks.",
+      "instruction": "Look at the picture. Tap YES or NO.",
+      "source": {
+        "doc": "M1",
+        "where": "Part 2 · Task 7 · format"
+      },
+      "items": [
+        {
+          "id": "M5.R7.01",
+          "source": {
+            "doc": "P",
+            "where": "5 · Where is it? (next to a book) + 2A · Things at home (lamp, sofa) · derived"
+          },
+          "prompt": "There is a lamp next to the sofa.",
+          "key": "YES"
+        },
+        {
+          "id": "M5.R7.02",
+          "source": {
+            "doc": "P",
+            "where": "4 · Ask and answer, line 14 (There are two chairs.) + 2A · Things at home (chair) · derived"
+          },
+          "prompt": "There are six chairs.",
+          "key": "NO"
+        },
+        {
+          "id": "M5.R7.03",
+          "source": {
+            "doc": "E",
+            "where": "Page 2 · Vocabulary (on) + P 2A · Things at home (table) + 2B · Hobbies (reading stories) · derived"
+          },
+          "prompt": "The book is under the table.",
+          "key": "NO"
+        },
+        {
+          "id": "M5.R7.04",
+          "source": {
+            "doc": "E",
+            "where": "Page 3 · Vocabulary (sit) + P 2A · Things at home (sofa) · derived"
+          },
+          "prompt": "The girl is sleeping on the sofa.",
+          "key": "NO"
+        },
+        {
+          "id": "M5.R7.05",
+          "source": {
+            "doc": "P",
+            "where": "1 · Colours (orange) + 2A · Things at home (box) · derived"
+          },
+          "prompt": "The box is orange.",
+          "key": "YES"
+        }
+      ],
+      "options": [
+        "YES",
+        "NO"
+      ],
+      "image": {
+        "src": "/content/mock-tests/v1/m5/scene-3.svg",
+        "alt": "A room in a home with a girl."
+      }
+    }
+  ]
+}
