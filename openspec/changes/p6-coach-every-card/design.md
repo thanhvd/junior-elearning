@@ -57,8 +57,18 @@ Không dữ liệu mới. Rollback = revert commit, hoặc `enabled: false` tron
 
 ## Quyết định khi áp
 
-(điền khi áp)
+- K1. Try It Out (chặng 7 → chỉ chặng 7): thẻ chặng 6 cũng là `kind: 'oral'` nhưng là việc làm tay với người lớn, không phải nói; giữ khung chấm tay ở PracticeCard và My review list (`quest.stage !== 7`). Lỗi cũ tìm thấy: trước change này, với Coach bật, chặng 6 dựng `StageCoach` mà `toCard(taskId)` trả null → màn trống ngoài hộp "Finish stage?"; nay đã hết.
+- K2. "Speak together" trong hộp chọn vòng của deck Speaking vẫn mở vòng Phase 3 (bản ghi practice, không phải khu Coach), nhưng thẻ nói của vòng đó mở bằng thẻ Coach như mọi vòng khác (D1); trong thẻ, "Speak together" / "I have spoken" và nút chuyển A4 cho đường tay. `e2e/coach.spec.ts` cập nhật theo.
+- K3. P1-01 trong deck và chặng 7: thẻ Coach ở chế độ Speak together (như chặng 7 trước nay), không bao giờ "Tap to speak". Riêng tư theo bank bắt M3.O1.
+- K4. Mock oral: `commit` của Coach trả `{ ok: true, revision: '' }` mà không ghi; PracticeCard không `act ai`; số micro được bật vẫn đúng một lần mỗi lần chạm. U18 (`e2e/mock-packs.spec.ts`) đổi: thẻ thi có thẻ Coach, chấm tay sau "I have spoken"; không khoá `speak:`.
+- K5. My review list: thẻ Coach một thẻ ("Card 1 of 1"), `onSkip`/`onExit` = về danh sách, không "Finish stage"; lần nói ghi `speak:` với `roundId` = lượt quest nguồn.
+- K6. Speaking report: `cardRows(rounds, drafts, records)` lọc `quest` + `practice` có `ai`; hàng practice tiêu đề = tên bài.
+- K7. Bundle: entry gzip 161.74 → 162.00 kB (+0.26 kB), CSS không đổi (15.96 kB); code Coach vẫn trong chunk lazy `Coach-*.js`. Mốc "+10 kB so với 6.0" đã vượt từ trước change này do Mock Tests 3–7 (177.70 kB trước, 177.96 kB sau, mốc 6.0 = 164.71 kB): ghi lại, không tách thêm.
+- K8. So ảnh (`p6-in-round-real`, `p6-in-round-check-real`, `p6-in-exam-real`, build scratch `VITE_COACH=1 VITE_COACH_FAKE=1` :4174): style giống prototype/chặng 7; chỉ khác bề rộng (main của màn play hẹp hơn 8 px), chữ tag, và `.option` cao ≥ 48 px (lệch có sẵn của `-real`).
 
 ## Lệch so với design (cần owner duyệt)
 
-(điền khi áp)
+- Đổi yêu cầu đã duyệt U18 / mock-oral-assessment "Không micro": phần Speaking Mock Test 3–7 nay có thẻ Coach nghe trong bộ nhớ (owner 2026-12-21).
+- K2: vòng "Speak together" của deck Speaking không còn "Phase 3 không đổi" khi Coach bật: thẻ nói mở bằng thẻ Coach.
+- D3: vòng trộn thẻ đóng: thẻ Coach đếm "Card n of m" trên thẻ nói, khác số "Card i/n" của khung Phase 3.
+- Thẻ English/Science/Mock trong danh sách "Your cards" dùng emoji 🏅 (mặc định `gameOfItem`), không có trò riêng.
