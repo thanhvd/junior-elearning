@@ -4,15 +4,15 @@ Nhánh `mt37`: `git fetch origin && git merge origin/main` trước khi làm; kh
 
 ## 1. Bộ 4 và 5 (1,5–2 ngày)
 
-- [ ] 1.1 Bộ 4 "A Day on the Farm" qua 5 checkpoint (design D1): fact theo plan §4.1–§4.5 (L1 nông trại: cạnh tractor, feed hens, cạnh goat, đi boots, cạnh horse; L2 hat–yellow, boots–brown, tractor–red, shirt–blue, box–green; R1/R2/R4 §4.2; R3/R5/R6/R7 §4.3; Science §4.4; O1–O9 §4.5), cảnh `public/content/mock-tests/v1/m4/`, kịch bản + `listen-1.mp3`/`listen-2.mp3` (`node tools/mock-audio/make.mjs m4`), `npm run mock-tests -- --pack m4`, `review-m4.md`. Xác nhận: `content.test.ts` ma trận + `keyAnswers` 48/48, 30/30; tracks.json đủ trường; WER kiểm ngược ghi trong review; novelty ghi trong `novelty.md`
-- [ ] 1.2 Bộ 5 "At Home" như 1.1 (L1 nhà: đọc truyện, cạnh window, đang ngủ, cạnh sofa, nghe nhạc; L2 lamp–yellow, chair–red, box–purple, rug–green, clock–blue; R4 gồm b_d, c_p…). Xác nhận như 1.1
+- [x] 1.1 Bộ 4 "A Day on the Farm" qua 5 checkpoint (design D1): fact theo plan §4.1–§4.5 (L1 nông trại: cạnh tractor, feed hens, cạnh goat, đi boots, cạnh horse; L2 hat–yellow, boots–brown, tractor–red, shirt–blue, box–green; R1/R2/R4 §4.2; R3/R5/R6/R7 §4.3; Science §4.4; O1–O9 §4.5), cảnh `public/content/mock-tests/v1/m4/`, kịch bản + `listen-1.mp3`/`listen-2.mp3` (`node tools/mock-audio/make.mjs m4`), `npm run mock-tests -- --pack m4`, `review-m4.md`. Xác nhận: `content.test.ts` ma trận + `keyAnswers` 48/48, 30/30; tracks.json đủ trường; WER kiểm ngược ghi trong review; novelty ghi trong `novelty.md`
+- [x] 1.2 Bộ 5 "At Home" như 1.1 (L1 nhà: đọc truyện, cạnh window, đang ngủ, cạnh sofa, nghe nhạc; L2 lamp–yellow, chair–red, box–purple, rug–green, clock–blue; R4 gồm b_d, c_p…). Xác nhận như 1.1
 
 ## 2. Bộ 6 và 7, phát hành trong danh mục (1,5–2 ngày)
 
-- [ ] 2.1 Bộ 6 "Play and Sports" như 1.1 (L1 công viên: chạy, nhảy, kick, catch, throw a ball — năm hành động bóng phải phân biệt rõ trong tranh; L2 cap–brown, ball–orange, shorts–blue, shoes–green, T-shirt–purple). Xác nhận như 1.1 + soát zoom 2× cảnh L1 (catch vs throw)
-- [ ] 2.2 Bộ 7 "Little Explorers" như 1.1 (L1 craft/picnic: cut paper, make a puppet, draw a picture, clap, cạnh tent; L2 hình: paper square–red, triangle–green, star–yellow, rectangle–blue, diamond–pink; O3 P5B first sounds). Xác nhận như 1.1
-- [ ] 2.3 Báo cáo cả 5 bộ: `npm run mock-tests` ghi `novelty.md`, `coverage.md` gộp; quét trùng giữa các bộ và với M1/M2/Mini Test, mọi trùng có reuseReason; 15 PC đúng một lần; 10 tranh nghe + 10 track khác nhau (so sha256 và fingerprint cảnh). Xác nhận: test trong `compile.test.ts` trên dữ liệu thật: tổng 390 + 45, không trùng fingerprint trong phần, 10 MP3 duy nhất
-- [ ] 2.4 `packs.json`: thêm bộ 4–7 với `released: false` (verify `mt37-pack3`: `released` chỉ bật ở cổng owner `mt37-release`, `compile.test.ts` chặn bộ released còn draft; `shownPacks` hiện bộ draft trên dev server và build `VITE_MOCK_DRAFTS=1`); khu "New mock tests" đủ 5 thẻ trên dev server. Xác nhận: `e2e/tests.spec.ts` sửa có chủ đích đếm 3 + 5 thẻ, assertion đề gốc giữ nguyên; `mock-packs.spec.ts` chạy E02/E03 data-driven bằng `keyAnswers` cho cả M3–M7 (48/48, 30/30, nộp rỗng) và một luồng thao tác thật mỗi loại tương tác (match, colour, choice, spell letters, spell words, write, label) trên Chromium và WebKit; compare `mt37-tests-all`
+- [x] 2.1 Bộ 6 "Play and Sports" như 1.1 (L1 công viên: chạy, nhảy, kick, catch, throw a ball — năm hành động bóng phải phân biệt rõ trong tranh; L2 cap–brown, ball–orange, shorts–blue, shoes–green, T-shirt–purple). Xác nhận như 1.1 + soát zoom 2× cảnh L1 (catch vs throw)
+- [x] 2.2 Bộ 7 "Little Explorers" như 1.1 (L1 craft/picnic: cut paper, make a puppet, draw a picture, clap, cạnh tent; L2 hình: paper square–red, triangle–green, star–yellow, rectangle–blue, diamond–pink; O3 P5B first sounds). Xác nhận như 1.1
+- [x] 2.3 Báo cáo cả 5 bộ: `npm run mock-tests` ghi `novelty.md`, `coverage.md` gộp; quét trùng giữa các bộ và với M1/M2/Mini Test, mọi trùng có reuseReason; 15 PC đúng một lần; 10 tranh nghe + 10 track khác nhau (so sha256 và fingerprint cảnh). Xác nhận: test trong `compile.test.ts` trên dữ liệu thật: tổng 390 + 45, không trùng fingerprint trong phần, 10 MP3 duy nhất
+- [x] 2.4 `packs.json`: thêm bộ 4–7 với `released: false` (verify `mt37-pack3`: `released` chỉ bật ở cổng owner `mt37-release`, `compile.test.ts` chặn bộ released còn draft; `shownPacks` hiện bộ draft trên dev server và build `VITE_MOCK_DRAFTS=1`); khu "New mock tests" đủ 5 thẻ trên dev server. Xác nhận: `e2e/tests.spec.ts` sửa có chủ đích đếm 3 + 5 thẻ, assertion đề gốc giữ nguyên; `mock-packs.spec.ts` chạy E02/E03 data-driven bằng `keyAnswers` cho cả M3–M7 (48/48, 30/30, nộp rỗng) và một luồng thao tác thật mỗi loại tương tác (match, colour, choice, spell letters, spell words, write, label) trên Chromium và WebKit; compare `mt37-tests-all`
 
 ## 3. Device check 14 track (3–4 giờ)
 
@@ -37,3 +37,8 @@ Nhánh `mt37`: `git fetch origin && git merge origin/main` trước khi làm; kh
 ## Workflow follow-up
 
 - Verify độc lập (compare, offline, backup, Device check, alt leak), archive (sync spec), `npm run release-check` cục bộ, `git push origin mt37`.
+
+## Ghi chú agent A (mục 1–2)
+
+- 2.4: Playwright đã chạy Chromium (`mock-packs.spec.ts` + `tests.spec.ts`, 50 qua, dev server :4174); WebKit chưa chạy (để verify). Compare `mt37-tests-all` (mục mới trong `scripts/compare-screens.mjs`, 1280 + mobile): 5 thẻ cùng kiểu thẻ prototype.
+- Kích thước tài nguyên mới: m4 3,5 MiB, m5 3,5 MiB, m6 3,5 MiB, m7 3,6 MiB (≈ 14 MiB; cùng m3 ≈ 18 MiB). Đo `dist/content` ở 5.1.

@@ -15,9 +15,10 @@ const links = load('links')
 const cap = (s: string) => s[0].toUpperCase() + s.slice(1)
 const MIN = 60_000
 
-const packCard = (page: Page) => page.getByRole('button', { name: /Mock Test 3 · School Day/ })
-const panel = (page: Page) => page.getByRole('dialog', { name: 'Mock Test 3 · School Day' })
-const row = (page: Page, part: string) => panel(page).locator('.pack-part').filter({ hasText: new RegExp(`^${part} · `) })
+const M3 = 'Mock Test 3 · School Day'
+const packCard = (page: Page, name = M3) => page.getByRole('button', { name: new RegExp(name) })
+const panel = (page: Page, name = M3) => page.getByRole('dialog', { name })
+const row = (page: Page, part: string, name = M3) => panel(page, name).locator('.pack-part').filter({ hasText: new RegExp(`^${part} · `) })
 const ready = (page: Page) => page.getByRole('dialog', { name: 'Get ready' })
 const check = (page: Page) => page.getByRole('dialog', { name: 'Check your work' })
 const draftOf = (page: Page, testId: string) =>
@@ -39,13 +40,13 @@ async function start(page: Page, name = 'Mây') {
   await newPlayer(page, name)
   await openTests(page)
 }
-async function openPanel(page: Page) {
-  await packCard(page).click()
-  await expect(panel(page)).toBeVisible()
+async function openPanel(page: Page, name = M3) {
+  await packCard(page, name).click()
+  await expect(panel(page, name)).toBeVisible()
 }
 /** From the panel: Get ready, the timer choice, the sound check when the part has listening, Start test. */
-async function startPart(page: Page, part: 'English' | 'Science', mode: 'No timer' | '40 min' = 'No timer') {
-  await row(page, part).getByRole('button', { name: /^Get ready/ }).click()
+async function startPart(page: Page, part: 'English' | 'Science', mode: 'No timer' | '40 min' = 'No timer', name = M3) {
+  await row(page, part, name).getByRole('button', { name: /^Get ready/ }).click()
   await expect(ready(page)).toBeVisible()
   if (mode === '40 min') await ready(page).getByRole('button', { name: '40 min' }).click()
   const sound = ready(page).getByRole('button', { name: 'Test my sound' })
@@ -109,7 +110,7 @@ async function walk(page: Page, c: any) {
   await expect(check(page)).toContainText('All done! Ready to finish?')
 }
 /** Puts these answers in the saved draft of a part and opens it again from the panel. */
-async function seedAnswers(page: Page, testId: string, answers: unknown) {
+async function seedAnswers(page: Page, testId: string, answers: unknown, name = M3, part: 'English' | 'Science' = 'English') {
   await page.evaluate(
     ([id, a]) => {
       const k = Object.keys(localStorage).find((x) => x.endsWith(`:draft:${id}`))!
@@ -121,9 +122,53 @@ async function seedAnswers(page: Page, testId: string, answers: unknown) {
   await page.reload()
   await page.getByRole('button', { name: 'Mây' }).click()
   await openTests(page)
-  await openPanel(page)
-  await row(page, 'English').getByRole('button', { name: /^Continue/ }).click()
+  await openPanel(page, name)
+  await row(page, part, name).getByRole('button', { name: /^Continue/ }).click()
 }
+
+// mt37-packs-4-7 2.4: every pack in packs.json, from its own content files. A real tap on the first question of every task
+// (match, colour, choice, spell letters, spell words, write, label), then the key through the saved draft, then a blank round.
+const packList: { n: number; title: string }[] = load('packs')
+test.describe('every pack, data-driven (E02/E03 for M3–M7)', () => {
+  test.setTimeout(180_000)
+  for (const p of packList)
+    for (const part of ['English', 'Science'] as const) {
+      const name = `Mock Test ${p.n} · ${p.title}`
+      const c: Content = load(`mock-test-${p.n}-${part.toLowerCase()}`)
+      const total = c.groups.reduce((n, g) => n + g.items.length, 0)
+      const sections = [...new Set(c.groups.map((g) => g.section))].map((s) => `${s} ${c.groups.filter((g) => g.section === s).reduce((n, g) => n + g.items.length, 0)}`)
+      test(`${name} · ${part}: a tap per task, the key ${total}/${total}, then ${total} blank`, async ({ page }) => {
+        expect(total).toBe(part === 'English' ? 48 : 30)
+        await start(page)
+        await openPanel(page, name)
+        await startPart(page, part, 'No timer', name)
+        for (const g of c.groups) {
+          await expect(page.getByRole('heading', { name: g.title })).toBeVisible()
+          await answer(page, g, 0)
+          for (let i = 0; i < (g.type === 'label' ? 1 : g.items.length); i++) await page.getByRole('button', { name: /^(Next|Next task|Check my work)$/ }).click()
+        }
+        await check(page).getByRole('button', { name: 'Finish test' }).click()
+        await check(page).getByRole('button', { name: 'Finish', exact: true }).click()
+        await expect(page.locator('.score')).toHaveText(`${c.groups.length}/${total}`) // every tap gave its key
+
+        await page.getByRole('button', { name: new RegExp(`^Back to Mock Test ${p.n}`) }).click()
+        await startPart(page, part, 'No timer', name)
+        await seedAnswers(page, c.testId, keyAnswers(c), name, part)
+        await finishTest(page)
+        await expect(page.locator('.score')).toHaveText(`${total}/${total}`)
+        await expect(page.locator('.section-rows li')).toHaveCount(sections.length)
+        for (const x of sections) await expect(page.locator('.section-rows')).toContainText(`${x}/${x.split(' ').pop()}`)
+
+        await page.getByRole('button', { name: new RegExp(`^Back to Mock Test ${p.n}`) }).click()
+        await startPart(page, part, 'No timer', name)
+        await finishTest(page)
+        await expect(page.getByText(`0 to practise · ${total} skipped`)).toBeVisible()
+        const list = await records(page)
+        expect(list.map((r: { testId: string; contentVersion: string }) => [r.testId, r.contentVersion])).toEqual(Array(3).fill([c.testId, c.contentVersion]))
+        expect(list.map((r: { score: { correct: number; blank: number } }) => [r.score.correct, r.score.blank])).toEqual([[c.groups.length, total - c.groups.length], [total, 0], [0, total]])
+      })
+    }
+})
 
 test.describe('the part panel (5.2, U4–U11)', () => {
   test('Not started ×3 → 5 timed English answers → In progress, Continue → Finished, Results, 1 of 3; Esc puts focus back', async ({ page }) => {

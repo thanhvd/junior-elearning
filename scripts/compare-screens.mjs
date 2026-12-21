@@ -971,6 +971,8 @@ Object.assign(SCREENS, {
     probe: [['card', '.card', '.card'], ['h2', 'h2', 'h2'], ['action', '.bottom .action', '.results-foot .action', KEYS], ['ghost', '.ghost', '.pack-part .ghost', KEYS], ['flat', '.flat', '.pack-part .flat', KEYS]],
   },
 })
+// mt37-packs-4-7: the shelf with every pack card (five on the dev server), scrolled to the last one.
+SCREENS['mt37-tests-all'] = { ...SCREENS['mt37-tests'], app: { ...SCREENS['mt37-tests'].app, scroll: '.pack-shelf .testbook:last-child' } }
 
 const args = process.argv.slice(2)
 const names = args.filter((a) => !a.startsWith('--'))
