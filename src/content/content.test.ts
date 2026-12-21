@@ -1,7 +1,7 @@
 import { existsSync, readdirSync } from 'node:fs'
 import { describe, expect, it, vi } from 'vitest'
 import { allTests, discoveryGarden, loadPacks, mockTest1, mockTest2, oralExams, packContent, packOf, packs, packsLoaded, packTests, partTitle, scienceMiniTest, tests, versionOf } from './index.ts'
-import { checkContent, checkQuest, checkSpeakingRubrics, contentFiles, keyAnswers, spoil } from './check.ts'
+import { checkContent, checkQuest, checkSpeakingRubrics, contentFiles, keyAnswers, keyWords, spoil } from './check.ts'
 import { allRounds, covers, coverOf, lessons } from './practice.ts'
 import type { ChoiceGroup, Content, Group, QuestBlueprint, SpellGroup, WriteGroup } from './types.ts'
 import m3English from './mock-tests/mock-test-3-english.json'
@@ -308,6 +308,29 @@ describe('pack registry (mt37-pack3 task 4.1, design D3)', () => {
     await once
     expect(m.allTests.map((t) => t.testId)).toEqual(allTests.map((t) => t.testId))
     expect(m.packContent('mock-test-4-english')?.contentVersion).toBe('m4-en-v1')
+  })
+})
+
+describe('no key in a picture text of Mock Test 3–7 (mt37-packs-4-7 4.5, E14)', () => {
+  /** Every alt and hotspot label of a group or card: what a screen reader says about its pictures. */
+  const texts = (o: unknown, out: string[] = []): string[] => {
+    if (Array.isArray(o)) o.forEach((x) => texts(x, out))
+    else if (o && typeof o === 'object') for (const [k, v] of Object.entries(o)) typeof v === 'string' ? (k === 'alt' || k === 'label') && out.push(v) : texts(v, out)
+    return out
+  }
+  it('no alt or label in a group says the answer of any of its items', () => {
+    expect(packTests.flatMap((c) => c.groups.flatMap(keyWords)).length).toBeGreaterThan(300) // 340 of 390: not the L1 spot ids, ✓/✗ or one letter
+    const hits: string[] = []
+    for (const c of packTests) {
+      for (const g of c.groups) {
+        const words = keyWords(g)
+        for (const t of texts(g)) for (const w of words) if (new RegExp(`(^|[^a-z])${w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}([^a-z]|$)`, 'i').test(t)) hits.push(`${g.id}: "${t}" says "${w}"`)
+      }
+    }
+    expect(hits).toEqual([])
+  })
+  it('a Speaking card picture has no alt of its own (the card says "Picture for card N"), so nothing to leak', () => {
+    for (const o of oralExams) expect(texts(o.cards)).toEqual([])
   })
 })
 

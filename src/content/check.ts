@@ -430,3 +430,11 @@ export function checkSpeakingRubrics(
     }
   return errors
 }
+
+/** The key of every item of a group as words (a label's word, a colour, a choice, a spelling), never a hotspot id: what must never show in a picture's text. */
+export const keyWords = (g: Group): string[] =>
+  g.items.flatMap((it) => {
+    const k = (it as { key?: string }).key ?? (g as { key?: Record<string, string> }).key?.[(it as { ref?: string }).ref ?? '']
+    const word = (g as { labels?: { id: string; word: string }[] }).labels?.find((l) => l.id === k)?.word ?? k
+    return word && word.length > 1 && !/^[pts]\d+$/.test(word) ? [word.toLowerCase().trim()] : []
+  })

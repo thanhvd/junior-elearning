@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { expect, test, type Page } from '@playwright/test'
-import { keyAnswers, spoil } from '../src/content/check.ts'
+import { keyAnswers, keyWords, spoil } from '../src/content/check.ts'
 import type { Content } from '../src/content/types.ts'
 import { goHome, newPlayer, openLearn, openTests } from './helpers.ts'
 import { openCoach, stubCoach } from './coach-helpers.ts'
@@ -75,6 +75,22 @@ function tileOrder(it: any, join: string): string[] {
   }
   return out
 }
+/**
+ * 4.5 (E14): no key of the group in an alt, a title, a data-* value, or an aria-label that says more than its button shows,
+ * anywhere in the screen. Hotspot ids (p1, t1, s1) are every spot's, never only the answer's.
+ */
+async function noKeyIn(page: Page, g: Content['groups'][number]) {
+  const words = keyWords(g)
+  const values = await page.evaluate(() =>
+    [...document.querySelectorAll('main *')].flatMap((el) =>
+      [...el.attributes]
+        .filter((a) => a.name === 'alt' || a.name === 'title' || a.name.startsWith('data-') || (a.name === 'aria-label' && a.value.trim() !== el.textContent!.replace(/\s+/g, ' ').trim()))
+        .map((a) => `${a.name}=${a.value}`),
+    ),
+  )
+  const hit = (v: string) => words.find((w) => new RegExp(`(^|[^a-z])${w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}([^a-z]|$)`, 'i').test(v.slice(v.indexOf('=') + 1)))
+  expect(values.filter(hit).map((v) => `${g.id}: ${v} (${hit(v)})`)).toEqual([])
+}
 const optionName = (o: string) => (o === '✓' ? 'Tick' : o === '✗' ? 'Cross' : o)
 /** Answers item i of group g with its key, by taps and typing only. */
 async function answer(page: Page, g: any, i: number) {
@@ -144,8 +160,14 @@ test.describe('every pack, data-driven (E02/E03 for M3–M7)', () => {
         await startPart(page, part, 'No timer', name)
         for (const g of c.groups) {
           await expect(page.getByRole('heading', { name: g.title })).toBeVisible()
+          const n = g.type === 'label' ? 1 : g.items.length
+          await noKeyIn(page, g) // every screen before it is answered (4.5)
           await answer(page, g, 0)
-          for (let i = 0; i < (g.type === 'label' ? 1 : g.items.length); i++) await page.getByRole('button', { name: /^(Next|Next task|Check my work)$/ }).click()
+          for (let i = 0; i < n; i++) {
+            await page.getByRole('button', { name: /^(Next|Next task|Check my work)$/ }).click()
+            // A picture task shows the child's own taps on later screens: it was checked before the first one.
+            if (i + 1 < n && !['match', 'colour', 'label'].includes(g.type)) await noKeyIn(page, g)
+          }
         }
         await check(page).getByRole('button', { name: 'Finish test' }).click()
         await check(page).getByRole('button', { name: 'Finish', exact: true }).click()
