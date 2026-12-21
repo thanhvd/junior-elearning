@@ -1,0 +1,129 @@
+{
+  "asset": "m4-scene-3",
+  "file": "m4/scene-3.svg",
+  "size": [
+    1200,
+    800
+  ],
+  "alt": "A farm with two children and animals.",
+  "backdrop": "farm",
+  "items": [
+    {
+      "kind": "prop",
+      "thing": "sun",
+      "x": 40,
+      "y": 30,
+      "w": 100
+    },
+    {
+      "kind": "prop",
+      "thing": "tree",
+      "id": "tree",
+      "x": 820,
+      "y": 170,
+      "w": 300,
+      "h": 420,
+      "colour": "#5dba5b"
+    },
+    {
+      "kind": "fact",
+      "entity": "m4-r7:goat",
+      "thing": "goat",
+      "rel": "tree",
+      "x": 870,
+      "y": 440,
+      "w": 200,
+      "h": 150
+    },
+    {
+      "kind": "prop",
+      "thing": "tractor",
+      "id": "tractor",
+      "x": 30,
+      "y": 300,
+      "w": 380,
+      "h": 270,
+      "colour": "#368ee8"
+    },
+    {
+      "kind": "fact",
+      "entity": "m4-r7:cat",
+      "thing": "cat",
+      "rel": "tractor",
+      "x": 210,
+      "y": 215,
+      "w": 120,
+      "h": 100,
+      "colour": "#f9a826"
+    },
+    {
+      "kind": "fact",
+      "entity": "m4-r7:cows",
+      "thing": "cow",
+      "at": [
+        [
+          430,
+          300
+        ],
+        [
+          570,
+          330
+        ],
+        [
+          700,
+          300
+        ]
+      ],
+      "x": 430,
+      "y": 300,
+      "w": 150,
+      "h": 115,
+      "colour": "#333333"
+    },
+    {
+      "kind": "person",
+      "entity": "m4-r7:girl",
+      "x": 470,
+      "y": 770,
+      "s": 1.1,
+      "look": {
+        "skin": "#f5cba7",
+        "hair": "#5a3a22",
+        "hairStyle": "long",
+        "top": "dress",
+        "topColour": "#f9d238"
+      }
+    },
+    {
+      "kind": "person",
+      "entity": "m4-r7:boy",
+      "x": 680,
+      "y": 770,
+      "s": 1.1,
+      "look": {
+        "skin": "#e9b48f",
+        "hair": "#3b2a20",
+        "hairStyle": "short",
+        "bottom": "shorts",
+        "topColour": "#5dba5b",
+        "bottomColour": "#4b6584"
+      }
+    },
+    {
+      "kind": "prop",
+      "thing": "sheep",
+      "x": 770,
+      "y": 640,
+      "w": 150,
+      "h": 110
+    },
+    {
+      "kind": "prop",
+      "thing": "sheep",
+      "x": 860,
+      "y": 680,
+      "w": 150,
+      "h": 110
+    }
+  ]
+}

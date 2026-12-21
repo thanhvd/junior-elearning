@@ -46,7 +46,7 @@ Thẻ "My garden" SHALL ghi số hạt, hoa và sticker bằng số và chữ ("
 - **THEN** thẻ ghi "1" ở Seeds, tiêu đề phụ "Keep growing!", và nút mở My garden hiện cùng số hạt
 
 ### Requirement: Màn Practice tests
-Màn chọn đề SHALL có lời chào "Pick a test, {tên}!", nút "My results" và ba thẻ Mock Test 1, Mock Test 2, Science Mini Test, mỗi thẻ có tranh bìa, môn, tên đề và số câu cùng thời lượng ("40 min or no timer" hoặc "No timer") với "Get ready", hoặc "x/N answered" cùng "Continue" khi có bài dở. Chạm thẻ không có bài dở MUST mở hộp "Get ready"; có bài dở MUST mở đúng chỗ đã dừng.
+Màn chọn đề SHALL có lời chào "Pick a test, {tên}!", nút "My results" và ba thẻ Mock Test 1, Mock Test 2, Science Mini Test, mỗi thẻ có tranh bìa, môn, tên đề và số câu cùng thời lượng ("40 min or no timer" hoặc "No timer") với "Get ready", hoặc "x/N answered" cùng "Continue" khi có bài dở. Dưới đó SHALL có khu "New mock tests" với thẻ các bộ đề mới. Chạm thẻ đề gốc không có bài dở MUST mở hộp "Get ready"; có bài dở MUST mở đúng chỗ đã dừng.
 
 #### Scenario: Lần đầu
 - **WHEN** hồ sơ mới mở Practice Tests
@@ -59,6 +59,10 @@ Màn chọn đề SHALL có lời chào "Pick a test, {tên}!", nút "My results
 #### Scenario: Mở đề lần đầu
 - **WHEN** Mây chạm Mock Test 1 khi chưa có bài dở rồi bấm "Start test" ở hộp Get ready
 - **THEN** một bản nháp mới của `mock-test-1` được lưu và task 1 câu 1 mở ra
+
+#### Scenario: Khu đề mới
+- **WHEN** hồ sơ mới mở Practice Tests
+- **THEN** dưới ba thẻ gốc có tiêu đề "New mock tests" và các thẻ bộ đề mới
 
 ### Requirement: Nút về trong bài
 Nút "Home" trên màn làm bài SHALL lưu và về màn khu vực đã mở bài: chặng Discovery Garden về màn Discovery Garden, chặng đề thi thử về màn chọn đề, thẻ luyện tập về Practice Garden; chặng Garden Quest về bản đồ bằng nút "Map". Bài mở từ Today MUST về màn khu vực của bài đó. Kết quả mở từ Parent Hub giữ đường về Parent Hub.

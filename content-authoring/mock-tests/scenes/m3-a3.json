@@ -1,0 +1,35 @@
+{
+  "asset": "m3-plant-1",
+  "file": "m3/plant-1.svg",
+  "size": [
+    900,
+    800
+  ],
+  "alt": "A plant with four boxes.",
+  "backdrop": "soil",
+  "items": [
+    {
+      "kind": "plant",
+      "x": 450,
+      "y": 496,
+      "boxes": {
+        "m3-a3:s1": [
+          760,
+          330
+        ],
+        "m3-a3:s2": [
+          150,
+          110
+        ],
+        "m3-a3:s3": [
+          760,
+          640
+        ],
+        "m3-a3:s4": [
+          150,
+          420
+        ]
+      }
+    }
+  ]
+}

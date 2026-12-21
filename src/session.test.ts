@@ -3,6 +3,7 @@ import { discoveryGarden as c, mockTest1, mockTest2, scienceMiniTest } from './c
 import type { Content, PracticeRound } from './content/types.ts'
 import { practiceRound } from './content/practice.ts'
 import { applyAction, createDraft, expired, firstOpenQuestion, outcome, progress, shownAnswered, totalProgress, upgradeDraft, type Action, type Draft } from './session.ts'
+import { oralExams } from './content/packContent.ts'
 
 const run = (actions: Action[], d: Draft = createDraft('p1', c, 0)) => actions.reduce((x, a) => applyAction(x, a, c, 1), d)
 const g = (id: string) => c.groups.find((x) => x.id === id)!
@@ -292,5 +293,16 @@ describe('practice round', () => {
     expect(applyAction(done, { type: 'go', stageId: 'g:E8-02', question: 0 }, E8, 2)).toBe(done)
     expect(applyAction(done, { type: 'card', index: 3 }, E8, 2).practice!.card).toBe(3)
     expect(applyAction(done, { type: 'card', index: 5 }, E8, 2)).toBe(done)
+  })
+})
+
+describe('mock test Speaking part (mt37-pack3 4.1, D4)', () => {
+  it('starts on card 1 with the Parent as rater; a rating keeps the Parent and no example opens before it', () => {
+    const o = oralExams.find((x) => x.testId === 'mock-test-3-oral')!
+    const d = createDraft('p1', o, 0)
+    expect(d).toMatchObject({ testId: 'mock-test-3-oral', contentVersion: 'm3-or-v1', stageId: '', practice: { card: 0, rater: 'parent', log: {} } })
+    const rated = applyAction(d, { type: 'rate', cardId: o.cards[0].id, level: 'help' }, o, 1)
+    expect(rated.practice!.log[o.cards[0].id]).toEqual({ level: 'help', rater: 'parent' })
+    expect(outcome(o.cards[0], rated.practice!.log[o.cards[0].id])).toBe('help')
   })
 })

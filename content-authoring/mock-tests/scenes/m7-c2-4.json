@@ -1,0 +1,21 @@
+{
+  "asset": "m7-c2-4",
+  "file": "m7/c2-4.svg",
+  "size": [
+    600,
+    450
+  ],
+  "alt": "Picture for a question.",
+  "backdrop": "plain",
+  "items": [
+    {
+      "kind": "prop",
+      "thing": "plasticbag",
+      "x": 160,
+      "y": 70,
+      "w": 280,
+      "h": 320,
+      "colour": "#ffffff"
+    }
+  ]
+}

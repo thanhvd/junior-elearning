@@ -1,0 +1,166 @@
+{
+  "testId": "mock-test-6-oral",
+  "title": "Mock Test 6 · Speaking",
+  "contentVersion": "m6-or-v1",
+  "pack": "m6",
+  "groups": [],
+  "cards": [
+    {
+      "id": "M6.O1",
+      "source": {
+        "doc": "P",
+        "where": "1 · Talk about yourself"
+      },
+      "kind": "oral",
+      "bank": [
+        "P1-06"
+      ],
+      "prompt": "What can you do?",
+      "example": "I can run.",
+      "criterion": "Answers in a sentence like the example, with their own answer. Any true answer is right."
+    },
+    {
+      "id": "M6.O2",
+      "source": {
+        "doc": "P",
+        "where": "1 · Colours"
+      },
+      "kind": "oral",
+      "bank": [
+        "P2C-05",
+        "P2N-15"
+      ],
+      "prompt": "What colour is it? What number is it?",
+      "example": "It’s orange. · Fifteen.",
+      "criterion": "Says the colour. · Says the number.",
+      "big": "15",
+      "swatch": "#ff8a1a"
+    },
+    {
+      "id": "M6.O3",
+      "source": {
+        "doc": "P",
+        "where": "2B · Sports and actions",
+        "question": "4"
+      },
+      "kind": "oral",
+      "bank": [
+        "PW10-04"
+      ],
+      "prompt": "Look and say the word.",
+      "image": "/content/practice/pw10-04.jpg",
+      "example": "football",
+      "criterion": "Says the word for the picture."
+    },
+    {
+      "id": "M6.O4",
+      "source": {
+        "doc": "P",
+        "where": "5 · Where is it?"
+      },
+      "kind": "oral",
+      "bank": [
+        "P5W-07"
+      ],
+      "prompt": "Where’s the rubber?",
+      "tip": "Put a rubber between two books.",
+      "example": "It’s between two books.",
+      "criterion": "Puts the rubber there and says where it is."
+    },
+    {
+      "id": "M6.O5",
+      "source": {
+        "doc": "P",
+        "where": "2 · Mini speaking activities"
+      },
+      "kind": "oral",
+      "bank": [
+        "P4R-02"
+      ],
+      "prompt": "Mime a hobby: Your friend guesses your action.",
+      "example": "You’re swimming!",
+      "criterion": "Answers in a sentence like the example."
+    },
+    {
+      "id": "M6.O6",
+      "source": {
+        "doc": "P",
+        "where": "6 · Look, think and speak",
+        "question": "D"
+      },
+      "kind": "oral",
+      "bank": [
+        "P6-04",
+        "P6-starters"
+      ],
+      "prompt": "Look and describe.",
+      "image": "/content/practice/p6-04.png",
+      "example": "The child is swimming. The water is blue.",
+      "starters": [
+        "It’s … / They’re …",
+        "There is … / There are …",
+        "He’s … / She’s …"
+      ],
+      "criterion": "Says one sentence that fits the picture."
+    },
+    {
+      "id": "M6.O7",
+      "source": {
+        "doc": "S",
+        "where": "Parent Check/p20"
+      },
+      "kind": "oral",
+      "bank": [
+        "PC1-04",
+        "U1D"
+      ],
+      "prompt": "What do plants need to grow well?",
+      "example": "Plants need light and water to grow well.",
+      "criterion": "Answers with what the question asks for."
+    },
+    {
+      "id": "M6.O8",
+      "source": {
+        "doc": "S",
+        "where": "Parent Check/p20"
+      },
+      "kind": "oral",
+      "bank": [
+        "PC2-04",
+        "U2D"
+      ],
+      "prompt": "What happens to sound as you move far away?",
+      "example": "The same sound is usually louder near its source and quieter far away.",
+      "criterion": "Answers with what the question asks for."
+    },
+    {
+      "id": "M6.O9",
+      "source": {
+        "doc": "S",
+        "where": "Parent Check/p20"
+      },
+      "kind": "oral",
+      "bank": [
+        "PC3-04",
+        "U3F-bend",
+        "U3F-twist",
+        "U3F-stretch",
+        "U3F-compress"
+      ],
+      "prompt": "Show bend, twist, stretch and compress.",
+      "example": "bend — Make a curve. · twist — Turn the ends in different ways. · stretch — Pull to make longer. · compress — Push to make smaller.",
+      "criterion": "Answers with what the question asks for."
+    }
+  ],
+  "headings": [
+    "About me",
+    "Colours and numbers",
+    "Name it",
+    "Where is it?",
+    "Role play",
+    "Describe a picture",
+    "Living things",
+    "Sound",
+    "Materials"
+  ]
+}

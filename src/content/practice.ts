@@ -5,6 +5,7 @@ import en from './practice/english.json'
 import sc from './practice/science.json'
 import sp from './practice/speaking.json'
 import cv from './practice/covers.json'
+import packLinks from './mock-tests/links.json'
 import { spellOrder } from './check.ts'
 import type { ChoiceGroup, ChoiceItem, ClosedCard, Lesson, OralCard, PracticeCard, PracticeRound, Source, SpellGroup, WriteGroup } from './types.ts'
 
@@ -379,6 +380,8 @@ export const testLinks: Record<string, string[]> = {
   'S.A1': ['S1B', 'PC1'], 'S.A2': ['S1C', 'PC1'],
   'S.B1': ['S2B', 'PC2'], 'S.B2': ['S2D', 'PC2'],
   'S.C1': ['S3B', 'PC3'], 'S.C2': ['S3C', 'PC3'], 'S.C3': ['S3F', 'PC3'],
+  // Mock Test 3–7 tasks and Speaking cards (M3.R4, M3.O9…): written by the compiler (mt37-pack3 4.2).
+  ...(packLinks as Record<string, string[]>),
 }
 
 /** Every bank entry id: each must be used by at least one card. */

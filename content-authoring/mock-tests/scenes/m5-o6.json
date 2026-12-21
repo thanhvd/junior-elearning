@@ -1,0 +1,64 @@
+{
+  "asset": "m5-o6",
+  "file": "m5/o6.svg",
+  "size": [
+    900,
+    600
+  ],
+  "alt": "A room in a home.",
+  "backdrop": "room",
+  "items": [
+    {
+      "kind": "prop",
+      "thing": "window",
+      "x": 80,
+      "y": 60,
+      "w": 180,
+      "h": 190
+    },
+    {
+      "kind": "prop",
+      "thing": "tv",
+      "x": 600,
+      "y": 150,
+      "w": 220,
+      "h": 170
+    },
+    {
+      "kind": "prop",
+      "thing": "sofa",
+      "x": 120,
+      "y": 260,
+      "w": 380,
+      "h": 210,
+      "colour": "#368ee8"
+    },
+    {
+      "kind": "prop",
+      "thing": "cat",
+      "x": 230,
+      "y": 200,
+      "w": 150,
+      "h": 110,
+      "colour": "#f9a826"
+    },
+    {
+      "kind": "prop",
+      "thing": "teddy",
+      "x": 640,
+      "y": 380,
+      "w": 120,
+      "h": 150,
+      "colour": "#c98e68"
+    },
+    {
+      "kind": "prop",
+      "thing": "ball",
+      "x": 540,
+      "y": 480,
+      "w": 70,
+      "h": 70,
+      "colour": "#ed4c3d"
+    }
+  ]
+}

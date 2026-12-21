@@ -1,0 +1,21 @@
+{
+  "asset": "m7-c2-2",
+  "file": "m7/c2-2.svg",
+  "size": [
+    600,
+    450
+  ],
+  "alt": "Picture for a question.",
+  "backdrop": "plain",
+  "items": [
+    {
+      "kind": "prop",
+      "thing": "cup",
+      "x": 180,
+      "y": 80,
+      "w": 240,
+      "h": 320,
+      "colour": ""
+    }
+  ]
+}

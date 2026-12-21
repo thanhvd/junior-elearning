@@ -1,0 +1,375 @@
+{
+  "track": "m6-listen-2",
+  "file": "m6/listen-2.mp3",
+  "group": "M6.L2",
+  "scene": "m6-scene-2",
+  "scriptVersion": 1,
+  "_note": "Lines are templates over facts: every factId’s value is in its line (checked). Instruction lines copy the M1 task wording. Pauses are fixed.",
+  "lines": [
+    {
+      "voice": "bf_emma",
+      "text": "Listen and colour. There is one example.",
+      "pauseAfterSec": 1.5
+    },
+    {
+      "voice": "bm_george",
+      "text": "Look at the picture. Can you see the socks?",
+      "factIds": [
+        "m6-l2-t6-thing"
+      ],
+      "pauseAfterSec": 0.7
+    },
+    {
+      "voice": "bf_emma",
+      "text": "Yes, I can.",
+      "pauseAfterSec": 0.7
+    },
+    {
+      "voice": "bm_george",
+      "text": "Colour the socks red.",
+      "factIds": [
+        "m6-l2-t6-thing",
+        "m6-l2-t6"
+      ],
+      "pauseAfterSec": 0.7
+    },
+    {
+      "voice": "bf_emma",
+      "text": "OK. The socks are red.",
+      "factIds": [
+        "m6-l2-t6-thing",
+        "m6-l2-t6"
+      ],
+      "pauseAfterSec": 1
+    },
+    {
+      "voice": "bf_emma",
+      "text": "Can you see the red socks? This is an example. Now you listen and colour.",
+      "factIds": [
+        "m6-l2-t6-thing",
+        "m6-l2-t6"
+      ],
+      "pauseAfterSec": 3
+    },
+    {
+      "voice": "bm_george",
+      "text": "Can you see the cap?",
+      "factIds": [
+        "m6-l2-t1-thing"
+      ],
+      "pauseAfterSec": 0.7
+    },
+    {
+      "voice": "bf_emma",
+      "text": "Yes, I can.",
+      "pauseAfterSec": 0.7
+    },
+    {
+      "voice": "bm_george",
+      "text": "Colour the cap brown.",
+      "factIds": [
+        "m6-l2-t1-thing",
+        "m6-l2-t1"
+      ],
+      "pauseAfterSec": 0.7
+    },
+    {
+      "voice": "bf_emma",
+      "text": "OK. The cap is brown.",
+      "factIds": [
+        "m6-l2-t1-thing",
+        "m6-l2-t1"
+      ],
+      "pauseAfterSec": 8
+    },
+    {
+      "voice": "bm_george",
+      "text": "Can you see the ball?",
+      "factIds": [
+        "m6-l2-t2-thing"
+      ],
+      "pauseAfterSec": 0.7
+    },
+    {
+      "voice": "bf_emma",
+      "text": "Yes, I can.",
+      "pauseAfterSec": 0.7
+    },
+    {
+      "voice": "bm_george",
+      "text": "Colour the ball orange.",
+      "factIds": [
+        "m6-l2-t2-thing",
+        "m6-l2-t2"
+      ],
+      "pauseAfterSec": 0.7
+    },
+    {
+      "voice": "bf_emma",
+      "text": "OK. The ball is orange.",
+      "factIds": [
+        "m6-l2-t2-thing",
+        "m6-l2-t2"
+      ],
+      "pauseAfterSec": 8
+    },
+    {
+      "voice": "bm_george",
+      "text": "Can you see the shorts?",
+      "factIds": [
+        "m6-l2-t3-thing"
+      ],
+      "pauseAfterSec": 0.7
+    },
+    {
+      "voice": "bf_emma",
+      "text": "Yes, I can.",
+      "pauseAfterSec": 0.7
+    },
+    {
+      "voice": "bm_george",
+      "text": "Colour the shorts blue.",
+      "factIds": [
+        "m6-l2-t3-thing",
+        "m6-l2-t3"
+      ],
+      "pauseAfterSec": 0.7
+    },
+    {
+      "voice": "bf_emma",
+      "text": "OK. The shorts are blue.",
+      "factIds": [
+        "m6-l2-t3-thing",
+        "m6-l2-t3"
+      ],
+      "pauseAfterSec": 8
+    },
+    {
+      "voice": "bm_george",
+      "text": "Can you see the shoes?",
+      "factIds": [
+        "m6-l2-t4-thing"
+      ],
+      "pauseAfterSec": 0.7
+    },
+    {
+      "voice": "bf_emma",
+      "text": "Yes, I can.",
+      "pauseAfterSec": 0.7
+    },
+    {
+      "voice": "bm_george",
+      "text": "Colour the shoes green.",
+      "factIds": [
+        "m6-l2-t4-thing",
+        "m6-l2-t4"
+      ],
+      "pauseAfterSec": 0.7
+    },
+    {
+      "voice": "bf_emma",
+      "text": "OK. The shoes are green.",
+      "factIds": [
+        "m6-l2-t4-thing",
+        "m6-l2-t4"
+      ],
+      "pauseAfterSec": 8
+    },
+    {
+      "voice": "bm_george",
+      "text": "Can you see the T-shirt?",
+      "factIds": [
+        "m6-l2-t5-thing"
+      ],
+      "pauseAfterSec": 0.7
+    },
+    {
+      "voice": "bf_emma",
+      "text": "Yes, I can.",
+      "pauseAfterSec": 0.7
+    },
+    {
+      "voice": "bm_george",
+      "text": "Colour the T-shirt purple.",
+      "factIds": [
+        "m6-l2-t5-thing",
+        "m6-l2-t5"
+      ],
+      "pauseAfterSec": 0.7
+    },
+    {
+      "voice": "bf_emma",
+      "text": "OK. The T-shirt is purple.",
+      "factIds": [
+        "m6-l2-t5-thing",
+        "m6-l2-t5"
+      ],
+      "pauseAfterSec": 8
+    },
+    {
+      "voice": "bf_emma",
+      "text": "Now listen again.",
+      "pauseAfterSec": 2
+    },
+    {
+      "voice": "bm_george",
+      "text": "Can you see the cap?",
+      "factIds": [
+        "m6-l2-t1-thing"
+      ],
+      "pauseAfterSec": 0.7
+    },
+    {
+      "voice": "bf_emma",
+      "text": "Yes, I can.",
+      "pauseAfterSec": 0.7
+    },
+    {
+      "voice": "bm_george",
+      "text": "Colour the cap brown.",
+      "factIds": [
+        "m6-l2-t1-thing",
+        "m6-l2-t1"
+      ],
+      "pauseAfterSec": 0.7
+    },
+    {
+      "voice": "bf_emma",
+      "text": "OK. The cap is brown.",
+      "factIds": [
+        "m6-l2-t1-thing",
+        "m6-l2-t1"
+      ],
+      "pauseAfterSec": 8
+    },
+    {
+      "voice": "bm_george",
+      "text": "Can you see the ball?",
+      "factIds": [
+        "m6-l2-t2-thing"
+      ],
+      "pauseAfterSec": 0.7
+    },
+    {
+      "voice": "bf_emma",
+      "text": "Yes, I can.",
+      "pauseAfterSec": 0.7
+    },
+    {
+      "voice": "bm_george",
+      "text": "Colour the ball orange.",
+      "factIds": [
+        "m6-l2-t2-thing",
+        "m6-l2-t2"
+      ],
+      "pauseAfterSec": 0.7
+    },
+    {
+      "voice": "bf_emma",
+      "text": "OK. The ball is orange.",
+      "factIds": [
+        "m6-l2-t2-thing",
+        "m6-l2-t2"
+      ],
+      "pauseAfterSec": 8
+    },
+    {
+      "voice": "bm_george",
+      "text": "Can you see the shorts?",
+      "factIds": [
+        "m6-l2-t3-thing"
+      ],
+      "pauseAfterSec": 0.7
+    },
+    {
+      "voice": "bf_emma",
+      "text": "Yes, I can.",
+      "pauseAfterSec": 0.7
+    },
+    {
+      "voice": "bm_george",
+      "text": "Colour the shorts blue.",
+      "factIds": [
+        "m6-l2-t3-thing",
+        "m6-l2-t3"
+      ],
+      "pauseAfterSec": 0.7
+    },
+    {
+      "voice": "bf_emma",
+      "text": "OK. The shorts are blue.",
+      "factIds": [
+        "m6-l2-t3-thing",
+        "m6-l2-t3"
+      ],
+      "pauseAfterSec": 8
+    },
+    {
+      "voice": "bm_george",
+      "text": "Can you see the shoes?",
+      "factIds": [
+        "m6-l2-t4-thing"
+      ],
+      "pauseAfterSec": 0.7
+    },
+    {
+      "voice": "bf_emma",
+      "text": "Yes, I can.",
+      "pauseAfterSec": 0.7
+    },
+    {
+      "voice": "bm_george",
+      "text": "Colour the shoes green.",
+      "factIds": [
+        "m6-l2-t4-thing",
+        "m6-l2-t4"
+      ],
+      "pauseAfterSec": 0.7
+    },
+    {
+      "voice": "bf_emma",
+      "text": "OK. The shoes are green.",
+      "factIds": [
+        "m6-l2-t4-thing",
+        "m6-l2-t4"
+      ],
+      "pauseAfterSec": 8
+    },
+    {
+      "voice": "bm_george",
+      "text": "Can you see the T-shirt?",
+      "factIds": [
+        "m6-l2-t5-thing"
+      ],
+      "pauseAfterSec": 0.7
+    },
+    {
+      "voice": "bf_emma",
+      "text": "Yes, I can.",
+      "pauseAfterSec": 0.7
+    },
+    {
+      "voice": "bm_george",
+      "text": "Colour the T-shirt purple.",
+      "factIds": [
+        "m6-l2-t5-thing",
+        "m6-l2-t5"
+      ],
+      "pauseAfterSec": 0.7
+    },
+    {
+      "voice": "bf_emma",
+      "text": "OK. The T-shirt is purple.",
+      "factIds": [
+        "m6-l2-t5-thing",
+        "m6-l2-t5"
+      ],
+      "pauseAfterSec": 8
+    },
+    {
+      "voice": "bf_emma",
+      "text": "That is the end of the second part.",
+      "pauseAfterSec": 1
+    }
+  ]
+}

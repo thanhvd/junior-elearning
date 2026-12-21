@@ -1,0 +1,21 @@
+{
+  "asset": "m6-a2-2",
+  "file": "m6/a2-2.svg",
+  "size": [
+    600,
+    450
+  ],
+  "alt": "Picture for a question.",
+  "backdrop": "plain",
+  "items": [
+    {
+      "kind": "prop",
+      "thing": "lion",
+      "x": 110,
+      "y": 90,
+      "w": 380,
+      "h": 280,
+      "colour": "#e3a23c"
+    }
+  ]
+}

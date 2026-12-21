@@ -1,0 +1,172 @@
+{
+  "testId": "mock-test-7-oral",
+  "title": "Mock Test 7 · Speaking",
+  "contentVersion": "m7-or-v1",
+  "pack": "m7",
+  "groups": [],
+  "cards": [
+    {
+      "id": "M7.O1",
+      "source": {
+        "doc": "P",
+        "where": "1 · Talk about yourself"
+      },
+      "kind": "oral",
+      "bank": [
+        "P1-04"
+      ],
+      "prompt": "What food do you like?",
+      "example": "I like bananas.",
+      "criterion": "Answers in a sentence like the example, with their own answer. Any true answer is right."
+    },
+    {
+      "id": "M7.O2",
+      "source": {
+        "doc": "P",
+        "where": "1 · Colours"
+      },
+      "kind": "oral",
+      "bank": [
+        "P2C-06",
+        "P2N-20"
+      ],
+      "prompt": "What colour is it? What number is it?",
+      "example": "It’s purple. · Twenty.",
+      "criterion": "Says the colour. · Says the number.",
+      "big": "20",
+      "swatch": "#8837ce"
+    },
+    {
+      "id": "M7.O3",
+      "source": {
+        "doc": "P",
+        "where": "5 · Say the words clearly",
+        "question": "B"
+      },
+      "kind": "oral",
+      "bank": [
+        "P5B-01",
+        "PW01-02",
+        "PW07-02",
+        "PW08-01"
+      ],
+      "prompt": "Say each word, then say another word from the same group.",
+      "big": "B",
+      "image": [
+        "/content/practice/pw01-02.jpg",
+        "/content/practice/pw07-02.jpg",
+        "/content/practice/pw08-01.jpg"
+      ],
+      "example": "bird, banana, bread",
+      "criterion": "Says each word with the right first sound, then one more word."
+    },
+    {
+      "id": "M7.O4",
+      "source": {
+        "doc": "P",
+        "where": "5 · One or many?"
+      },
+      "kind": "oral",
+      "bank": [
+        "P5M-07"
+      ],
+      "prompt": "Two or more?",
+      "big": "a child",
+      "example": "children",
+      "criterion": "Says the word for two or more."
+    },
+    {
+      "id": "M7.O5",
+      "source": {
+        "doc": "P",
+        "where": "2 · Mini speaking activities"
+      },
+      "kind": "oral",
+      "bank": [
+        "P4R-01"
+      ],
+      "prompt": "Food shop: Offer a friend a banana or a pear. Take turns saying Yes, please. or No, thank you.",
+      "example": "Yes, please. / No, thank you.",
+      "criterion": "Answers in a sentence like the example."
+    },
+    {
+      "id": "M7.O6",
+      "source": {
+        "doc": "P",
+        "where": "6 · Look, think and speak",
+        "question": "B"
+      },
+      "kind": "oral",
+      "bank": [
+        "P6-02",
+        "P6-starters"
+      ],
+      "prompt": "Look and describe.",
+      "image": "/content/practice/p6-02.png",
+      "example": "It’s a robot. It’s got two arms.",
+      "starters": [
+        "It’s … / They’re …",
+        "There is … / There are …",
+        "He’s … / She’s …"
+      ],
+      "criterion": "Says one sentence that fits the picture."
+    },
+    {
+      "id": "M7.O7",
+      "source": {
+        "doc": "S",
+        "where": "Parent Check/p20"
+      },
+      "kind": "oral",
+      "bank": [
+        "PC1-05",
+        "U1C-roots"
+      ],
+      "prompt": "Which part takes in water?",
+      "example": "roots — Take in water from the soil.",
+      "criterion": "Answers with what the question asks for."
+    },
+    {
+      "id": "M7.O8",
+      "source": {
+        "doc": "S",
+        "where": "Parent Check/p20"
+      },
+      "kind": "oral",
+      "bank": [
+        "PC2-05",
+        "U2C",
+        "S2E-04"
+      ],
+      "prompt": "How can we protect our ears?",
+      "example": "Very loud sounds can hurt our ears. · To be safe: turn it down",
+      "criterion": "Answers with what the question asks for."
+    },
+    {
+      "id": "M7.O9",
+      "source": {
+        "doc": "S",
+        "where": "Parent Check/p20"
+      },
+      "kind": "oral",
+      "bank": [
+        "PC3-05",
+        "U3G-reuse"
+      ],
+      "prompt": "What does reuse mean?",
+      "example": "reuse — Use something again.",
+      "criterion": "Answers with what the question asks for."
+    }
+  ],
+  "headings": [
+    "About me",
+    "Colours and numbers",
+    "First sound",
+    "One or many",
+    "Role play",
+    "Describe a picture",
+    "Living things",
+    "Sound",
+    "Materials"
+  ]
+}

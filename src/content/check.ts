@@ -1,4 +1,4 @@
-import type { Content, Group, GroupAnswer, Item, MapAnswer, SpellAnswer, Lesson, OralCard, PracticeRound, QuestBanks, QuestBlueprint, SpellGroup, SpellItem, Spot } from './types.ts'
+import type { Content, Group, GroupAnswer, Item, MapAnswer, SpellAnswer, Lesson, OralCard, OralExam, PracticeRound, QuestBanks, QuestBlueprint, SpellGroup, SpellItem, Spot } from './types.ts'
 import { blanks, joinTiles, pickMany } from '../scoring.ts'
 import type { Concept, RubricCriteria } from '../speaking/contracts.ts'
 import type { BuiltRubric, Overlay } from '../speaking/assessment/rubrics.ts'
@@ -221,7 +221,8 @@ export function checkLinks(
   words: { term: string; from: string; entry?: string; lesson?: string }[], bankIds: string[],
 ): string[] {
   const errors: string[] = []
-  const tasks = new Set(tests.flatMap((t) => t.groups.map((g) => g.id)))
+  // A mock test Speaking part (OralExam) links each card, like a task.
+  const tasks = new Set(tests.flatMap((t) => [...t.groups.map((g) => g.id), ...('pack' in t ? (t as OralExam).cards.map((c) => c.id) : [])]))
   const lesson = (id: string) => lessons.find((l) => l.id === id)
   const known = new Set(bankIds)
   for (const t of tasks) if (!links[t]?.length) errors.push(`${t}: no practice lesson`)
@@ -429,3 +430,11 @@ export function checkSpeakingRubrics(
     }
   return errors
 }
+
+/** The key of every item of a group as words (a label's word, a colour, a choice, a spelling), never a hotspot id: what must never show in a picture's text. */
+export const keyWords = (g: Group): string[] =>
+  g.items.flatMap((it) => {
+    const k = (it as { key?: string }).key ?? (g as { key?: Record<string, string> }).key?.[(it as { ref?: string }).ref ?? '']
+    const word = (g as { labels?: { id: string; word: string }[] }).labels?.find((l) => l.id === k)?.word ?? k
+    return word && word.length > 1 && !/^[pts]\d+$/.test(word) ? [word.toLowerCase().trim()] : []
+  })

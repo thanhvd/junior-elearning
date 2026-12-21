@@ -1,0 +1,969 @@
+{
+  "testId": "mock-test-4-english",
+  "title": "Mock Test 4 · English",
+  "contentVersion": "m4-en-v1",
+  "timeLimitMin": 40,
+  "soundCheck": "/content/sound-check.mp3",
+  "groups": [
+    {
+      "id": "M4.L1",
+      "type": "match",
+      "subject": "english",
+      "section": "Listening",
+      "title": "Listen and draw lines. There is one example.",
+      "instruction": "Listen. Tap a name. Then tap the right person.",
+      "source": {
+        "doc": "M1",
+        "where": "Part 1 · Task 1 · Task 1 audio · format"
+      },
+      "items": [
+        {
+          "id": "M4.L1.01",
+          "source": {
+            "doc": "M1",
+            "where": "Part 1 · Task 1 (names) · derived"
+          },
+          "ref": "Nick"
+        },
+        {
+          "id": "M4.L1.02",
+          "source": {
+            "doc": "M2",
+            "where": "Page 1 · Part A · Task 1 (names) · derived"
+          },
+          "ref": "Anna"
+        },
+        {
+          "id": "M4.L1.03",
+          "source": {
+            "doc": "M1",
+            "where": "Part 1 · Task 1 (names) · derived"
+          },
+          "ref": "Bill"
+        },
+        {
+          "id": "M4.L1.04",
+          "source": {
+            "doc": "M2",
+            "where": "Page 1 · Part A · Task 1 (names) · derived"
+          },
+          "ref": "Kim"
+        },
+        {
+          "id": "M4.L1.05",
+          "source": {
+            "doc": "M1",
+            "where": "Part 1 · Task 1 (names) · derived"
+          },
+          "ref": "Matt"
+        }
+      ],
+      "image": {
+        "src": "/content/mock-tests/v1/m4/scene-1.svg",
+        "alt": "A farm with children and animals."
+      },
+      "audio": {
+        "src": "/content/mock-tests/v1/m4/listen-1.mp3"
+      },
+      "names": [
+        "Matt",
+        "Bill",
+        "Tom",
+        "Kim",
+        "Nick",
+        "Anna"
+      ],
+      "people": [
+        {
+          "id": "p1",
+          "label": "Boy next to the tractor",
+          "at": [
+            0.267,
+            0.628
+          ]
+        },
+        {
+          "id": "p2",
+          "label": "Girl feeding the hens",
+          "at": [
+            0.142,
+            0.946
+          ]
+        },
+        {
+          "id": "p3",
+          "label": "Boy next to the goat",
+          "at": [
+            0.55,
+            0.631
+          ]
+        },
+        {
+          "id": "p4",
+          "label": "Girl wearing boots",
+          "at": [
+            0.717,
+            0.946
+          ]
+        },
+        {
+          "id": "p5",
+          "label": "Boy next to the horse",
+          "at": [
+            0.925,
+            0.631
+          ]
+        }
+      ],
+      "example": {
+        "name": "Jill",
+        "person": {
+          "id": "p6",
+          "label": "Girl clapping",
+          "at": [
+            0.45,
+            0.953
+          ]
+        }
+      },
+      "key": {
+        "Nick": "p1",
+        "Anna": "p2",
+        "Bill": "p3",
+        "Kim": "p4",
+        "Matt": "p5"
+      }
+    },
+    {
+      "id": "M4.L2",
+      "type": "colour",
+      "subject": "english",
+      "section": "Listening",
+      "title": "Listen and colour. There is one example.",
+      "instruction": "Listen. Pick a colour. Then tap the right thing.",
+      "source": {
+        "doc": "M1",
+        "where": "Part 1 · Task 2 · Task 2 audio · format"
+      },
+      "items": [
+        {
+          "id": "M4.L2.01",
+          "source": {
+            "doc": "P",
+            "where": "1 · Colours (yellow) · derived"
+          },
+          "ref": "t1"
+        },
+        {
+          "id": "M4.L2.02",
+          "source": {
+            "doc": "P",
+            "where": "1 · Colours (brown) · derived"
+          },
+          "ref": "t2"
+        },
+        {
+          "id": "M4.L2.03",
+          "source": {
+            "doc": "P",
+            "where": "1 · Colours (red) · derived"
+          },
+          "ref": "t3"
+        },
+        {
+          "id": "M4.L2.04",
+          "source": {
+            "doc": "P",
+            "where": "1 · Colours (blue) · derived"
+          },
+          "ref": "t4"
+        },
+        {
+          "id": "M4.L2.05",
+          "source": {
+            "doc": "P",
+            "where": "1 · Colours (green) · derived"
+          },
+          "ref": "t5"
+        }
+      ],
+      "image": {
+        "src": "/content/mock-tests/v1/m4/scene-2.svg",
+        "alt": "Things on a farm."
+      },
+      "audio": {
+        "src": "/content/mock-tests/v1/m4/listen-2.mp3"
+      },
+      "colours": [
+        "red",
+        "blue",
+        "yellow",
+        "green",
+        "purple",
+        "brown"
+      ],
+      "targets": [
+        {
+          "id": "t1",
+          "label": "Hat",
+          "at": [
+            0.171,
+            0.344
+          ]
+        },
+        {
+          "id": "t2",
+          "label": "Boots",
+          "at": [
+            0.713,
+            0.856
+          ]
+        },
+        {
+          "id": "t3",
+          "label": "Tractor",
+          "at": [
+            0.775,
+            0.563
+          ]
+        },
+        {
+          "id": "t4",
+          "label": "Shirt",
+          "at": [
+            0.163,
+            0.731
+          ]
+        },
+        {
+          "id": "t5",
+          "label": "Box",
+          "at": [
+            0.475,
+            0.7
+          ]
+        }
+      ],
+      "example": {
+        "target": {
+          "id": "t6",
+          "label": "Bag",
+          "at": [
+            0.413,
+            0.3
+          ]
+        },
+        "colour": "purple"
+      },
+      "key": {
+        "t1": "yellow",
+        "t2": "brown",
+        "t3": "red",
+        "t4": "blue",
+        "t5": "green"
+      }
+    },
+    {
+      "id": "M4.R1",
+      "type": "choice",
+      "subject": "english",
+      "section": "Reading & Writing",
+      "title": "Look and circle the correct word.",
+      "instruction": "Tap the correct word.",
+      "source": {
+        "doc": "M1",
+        "where": "Part 2 · Task 1 · format"
+      },
+      "items": [
+        {
+          "id": "M4.R1.01",
+          "source": {
+            "doc": "E",
+            "where": "Page 2 · Vocabulary · derived"
+          },
+          "image": "/content/practice/ev2-12.png",
+          "options": [
+            "superhero",
+            "tractor"
+          ],
+          "key": "tractor"
+        },
+        {
+          "id": "M4.R1.02",
+          "source": {
+            "doc": "E",
+            "where": "Page 2 · Vocabulary · derived"
+          },
+          "image": "/content/practice/ev2-13.png",
+          "options": [
+            "cow",
+            "glasses"
+          ],
+          "key": "cow"
+        },
+        {
+          "id": "M4.R1.03",
+          "source": {
+            "doc": "E",
+            "where": "Page 2 · Vocabulary · derived"
+          },
+          "image": "/content/practice/ev2-14.png",
+          "options": [
+            "king",
+            "sheep"
+          ],
+          "key": "sheep"
+        },
+        {
+          "id": "M4.R1.04",
+          "source": {
+            "doc": "E",
+            "where": "Page 2 · Vocabulary · derived"
+          },
+          "image": "/content/practice/ev2-16.png",
+          "options": [
+            "horse",
+            "stuck"
+          ],
+          "key": "horse"
+        },
+        {
+          "id": "M4.R1.05",
+          "source": {
+            "doc": "E",
+            "where": "Page 2 · Vocabulary · derived"
+          },
+          "image": "/content/practice/ev2-17.png",
+          "options": [
+            "goat",
+            "king"
+          ],
+          "key": "goat"
+        },
+        {
+          "id": "M4.R1.06",
+          "source": {
+            "doc": "E",
+            "where": "Page 4 · Vocabulary · derived"
+          },
+          "image": "/content/practice/ev4-10.png",
+          "options": [
+            "shoemaker",
+            "boots"
+          ],
+          "key": "boots"
+        },
+        {
+          "id": "M4.R1.07",
+          "source": {
+            "doc": "E",
+            "where": "Page 2 · Vocabulary · derived"
+          },
+          "image": "/content/practice/ev2-22.png",
+          "options": [
+            "king",
+            "mud"
+          ],
+          "key": "mud"
+        },
+        {
+          "id": "M4.R1.08",
+          "source": {
+            "doc": "E",
+            "where": "Page 3 · Vocabulary · derived"
+          },
+          "image": "/content/practice/ev3-16.png",
+          "options": [
+            "a crown",
+            "a puppet"
+          ],
+          "key": "a crown"
+        }
+      ]
+    },
+    {
+      "id": "M4.R2",
+      "type": "spell",
+      "subject": "english",
+      "section": "Reading & Writing",
+      "title": "Look at the pictures. Look at the letters. Write the words.",
+      "instruction": "Tap the letters to spell the word.",
+      "source": {
+        "doc": "M1",
+        "where": "Part 2 · Task 2 · format"
+      },
+      "items": [
+        {
+          "id": "M4.R2.01",
+          "source": {
+            "doc": "E",
+            "where": "Page 2 · Vocabulary · derived"
+          },
+          "image": "/content/practice/ev2-15.png",
+          "tiles": [
+            {
+              "id": "t1",
+              "text": "e"
+            },
+            {
+              "id": "t2",
+              "text": "n"
+            },
+            {
+              "id": "t3",
+              "text": "h"
+            }
+          ],
+          "key": "hen"
+        },
+        {
+          "id": "M4.R2.02",
+          "source": {
+            "doc": "E",
+            "where": "Page 2 · Vocabulary · derived"
+          },
+          "image": "/content/practice/ev2-10.png",
+          "tiles": [
+            {
+              "id": "t1",
+              "text": "i"
+            },
+            {
+              "id": "t2",
+              "text": "t"
+            },
+            {
+              "id": "t3",
+              "text": "l"
+            },
+            {
+              "id": "t4",
+              "text": "o"
+            },
+            {
+              "id": "t5",
+              "text": "p"
+            }
+          ],
+          "key": "pilot"
+        },
+        {
+          "id": "M4.R2.03",
+          "source": {
+            "doc": "E",
+            "where": "Page 2 · Vocabulary · derived"
+          },
+          "image": "/content/practice/ev2-02.png",
+          "tiles": [
+            {
+              "id": "t1",
+              "text": "s"
+            },
+            {
+              "id": "t2",
+              "text": "i"
+            },
+            {
+              "id": "t3",
+              "text": "k"
+            },
+            {
+              "id": "t4",
+              "text": "r"
+            },
+            {
+              "id": "t5",
+              "text": "t"
+            }
+          ],
+          "key": "skirt"
+        },
+        {
+          "id": "M4.R2.04",
+          "source": {
+            "doc": "E",
+            "where": "Page 4 · Vocabulary · derived"
+          },
+          "image": "/content/practice/ev4-15.png",
+          "tiles": [
+            {
+              "id": "t1",
+              "text": "a"
+            },
+            {
+              "id": "t2",
+              "text": "m"
+            },
+            {
+              "id": "t3",
+              "text": "b"
+            },
+            {
+              "id": "t4",
+              "text": "l"
+            }
+          ],
+          "key": "lamb"
+        },
+        {
+          "id": "M4.R2.05",
+          "source": {
+            "doc": "P",
+            "where": "2A · Animals · derived"
+          },
+          "image": "/content/practice/pw01-08.jpg",
+          "tiles": [
+            {
+              "id": "t1",
+              "text": "c"
+            },
+            {
+              "id": "t2",
+              "text": "u"
+            },
+            {
+              "id": "t3",
+              "text": "k"
+            },
+            {
+              "id": "t4",
+              "text": "d"
+            }
+          ],
+          "key": "duck"
+        }
+      ],
+      "join": "letters",
+      "example": "o g d → dog"
+    },
+    {
+      "id": "M4.R3",
+      "type": "choice",
+      "subject": "english",
+      "section": "Reading & Writing",
+      "title": "Read and put a tick (✓) or a cross (✗) in the box.",
+      "instruction": "Tap ✓ or ✗.",
+      "source": {
+        "doc": "M1",
+        "where": "Part 2 · Task 3 · format"
+      },
+      "items": [
+        {
+          "id": "M4.R3.01",
+          "source": {
+            "doc": "P",
+            "where": "4 · Ask and answer, line 1 (What’s this? It’s a goat.) + 2A · Animals (dog) · derived"
+          },
+          "prompt": "It is a cat.",
+          "image": "/content/mock-tests/v1/m4/r3-1.svg",
+          "key": "✗"
+        },
+        {
+          "id": "M4.R3.02",
+          "source": {
+            "doc": "P",
+            "where": "5 · Where is it? (next to a book) + 2A · Animals (cat) + 2A · Things at home (box) · derived"
+          },
+          "prompt": "The cat is next to the box.",
+          "image": "/content/mock-tests/v1/m4/r3-2.svg",
+          "key": "✓"
+        },
+        {
+          "id": "M4.R3.03",
+          "source": {
+            "doc": "E",
+            "where": "Page 8 · Exercise 6 (On the farm: I am wearing trousers, a shirt and boots.) · derived"
+          },
+          "prompt": "The girl is wearing a hat.",
+          "image": "/content/mock-tests/v1/m4/r3-3.svg",
+          "key": "✗"
+        },
+        {
+          "id": "M4.R3.04",
+          "source": {
+            "doc": "E",
+            "where": "Page 8 · Exercise 6 (On the farm: Lucy feeds the hens.) + P 2A · Animals (chicken) · derived"
+          },
+          "prompt": "The boy is feeding the chickens.",
+          "image": "/content/mock-tests/v1/m4/r3-4.svg",
+          "key": "✓"
+        },
+        {
+          "id": "M4.R3.05",
+          "source": {
+            "doc": "E",
+            "where": "Page 8 · Exercise 6 (On the farm: There are cows, sheep, hens and goats on the farm.) + Page 7 · Exercise 7 (the tree) · derived"
+          },
+          "prompt": "There are eight trees.",
+          "image": "/content/mock-tests/v1/m4/r3-5.svg",
+          "key": "✗"
+        }
+      ],
+      "options": [
+        "✓",
+        "✗"
+      ]
+    },
+    {
+      "id": "M4.R4",
+      "type": "write",
+      "subject": "english",
+      "section": "Reading & Writing",
+      "title": "Write the missing letters in the blanks.",
+      "instruction": "Type only the missing letters.",
+      "source": {
+        "doc": "M1",
+        "where": "Part 2 · Task 4 · format"
+      },
+      "items": [
+        {
+          "id": "M4.R4.01",
+          "source": {
+            "doc": "E",
+            "where": "Page 1 · Vocabulary · derived"
+          },
+          "image": "/content/practice/ev1-13.png",
+          "mask": "s_o_m",
+          "key": "storm"
+        },
+        {
+          "id": "M4.R4.02",
+          "source": {
+            "doc": "E",
+            "where": "Page 1 · Vocabulary · derived"
+          },
+          "image": "/content/practice/ev1-14.png",
+          "mask": "t_a_n",
+          "key": "train"
+        },
+        {
+          "id": "M4.R4.03",
+          "source": {
+            "doc": "E",
+            "where": "Page 1 · Vocabulary · derived"
+          },
+          "image": "/content/practice/ev1-17.png",
+          "mask": "d_e_s",
+          "key": "dress"
+        },
+        {
+          "id": "M4.R4.04",
+          "source": {
+            "doc": "P",
+            "where": "2B · Food and meals · derived"
+          },
+          "image": "/content/practice/pw08-04.jpg",
+          "mask": "e_g",
+          "key": "egg"
+        },
+        {
+          "id": "M4.R4.05",
+          "source": {
+            "doc": "E",
+            "where": "Page 3 · Vocabulary · derived"
+          },
+          "image": "/content/practice/ev3-04.png",
+          "mask": "r_n",
+          "key": "run"
+        }
+      ]
+    },
+    {
+      "id": "M4.R5",
+      "type": "spell",
+      "subject": "english",
+      "section": "Reading & Writing",
+      "title": "Put the words in order.",
+      "instruction": "Tap the words in the right order.",
+      "source": {
+        "doc": "M1",
+        "where": "Part 2 · Task 5 · format"
+      },
+      "items": [
+        {
+          "id": "M4.R5.01",
+          "source": {
+            "doc": "E",
+            "where": "Pages 7–8 · Exercise 7 · derived"
+          },
+          "tiles": [
+            {
+              "id": "t1",
+              "text": "?"
+            },
+            {
+              "id": "t2",
+              "text": "doing"
+            },
+            {
+              "id": "t3",
+              "text": "are"
+            },
+            {
+              "id": "t4",
+              "text": "What"
+            },
+            {
+              "id": "t5",
+              "text": "they"
+            }
+          ],
+          "key": "What are they doing?"
+        },
+        {
+          "id": "M4.R5.02",
+          "source": {
+            "doc": "E",
+            "where": "Pages 7–8 · Exercise 7 · derived"
+          },
+          "tiles": [
+            {
+              "id": "t1",
+              "text": "is"
+            },
+            {
+              "id": "t2",
+              "text": "next to"
+            },
+            {
+              "id": "t3",
+              "text": "the tree"
+            },
+            {
+              "id": "t4",
+              "text": "."
+            },
+            {
+              "id": "t5",
+              "text": "The tractor"
+            }
+          ],
+          "key": "The tractor is next to the tree."
+        },
+        {
+          "id": "M4.R5.03",
+          "source": {
+            "doc": "E",
+            "where": "Pages 7–8 · Exercise 7 · derived"
+          },
+          "tiles": [
+            {
+              "id": "t1",
+              "text": "is"
+            },
+            {
+              "id": "t2",
+              "text": "He"
+            },
+            {
+              "id": "t3",
+              "text": "blue trousers"
+            },
+            {
+              "id": "t4",
+              "text": "."
+            },
+            {
+              "id": "t5",
+              "text": "wearing"
+            }
+          ],
+          "key": "He is wearing blue trousers."
+        },
+        {
+          "id": "M4.R5.04",
+          "source": {
+            "doc": "E",
+            "where": "Page 4 · Structures (Let’s + verb.) + Page 8 · Exercise 6 (On the farm: I feed the lambs.) · derived"
+          },
+          "tiles": [
+            {
+              "id": "t1",
+              "text": "."
+            },
+            {
+              "id": "t2",
+              "text": "feed"
+            },
+            {
+              "id": "t3",
+              "text": "the goats"
+            },
+            {
+              "id": "t4",
+              "text": "Let’s"
+            }
+          ],
+          "key": "Let’s feed the goats."
+        },
+        {
+          "id": "M4.R5.05",
+          "source": {
+            "doc": "P",
+            "where": "4 · Ask and answer, line 9 (Can you swim?) + 2B · Sports and actions (ride) + 6 · Describe a picture (She’s riding a horse.) · derived"
+          },
+          "tiles": [
+            {
+              "id": "t1",
+              "text": "ride"
+            },
+            {
+              "id": "t2",
+              "text": "you"
+            },
+            {
+              "id": "t3",
+              "text": "Can"
+            },
+            {
+              "id": "t4",
+              "text": "?"
+            },
+            {
+              "id": "t5",
+              "text": "a horse"
+            }
+          ],
+          "key": "Can you ride a horse?"
+        }
+      ],
+      "join": "words",
+      "example": "I / a farm / am / . / on → I am on a farm."
+    },
+    {
+      "id": "M4.R6",
+      "type": "choice",
+      "subject": "english",
+      "section": "Reading & Writing",
+      "title": "Match the questions and answers. There is one example.",
+      "instruction": "Tap the right answer.",
+      "source": {
+        "doc": "M1",
+        "where": "Part 2 · Task 6 · format"
+      },
+      "items": [
+        {
+          "id": "M4.R6.01",
+          "source": {
+            "doc": "P",
+            "where": "4 · Ask and answer · derived"
+          },
+          "prompt": "What’s this?",
+          "key": "A. It’s a goat."
+        },
+        {
+          "id": "M4.R6.02",
+          "source": {
+            "doc": "P",
+            "where": "4 · Ask and answer · derived"
+          },
+          "prompt": "What are these?",
+          "key": "D. They’re frogs."
+        },
+        {
+          "id": "M4.R6.03",
+          "source": {
+            "doc": "E",
+            "where": "Page 7 · Exercise 6 (Where is the duck? It’s under the chair.) + Page 2 · Vocabulary (next to, tractor) · derived"
+          },
+          "prompt": "Where is the dog?",
+          "key": "F. It’s next to the tractor."
+        },
+        {
+          "id": "M4.R6.04",
+          "source": {
+            "doc": "P",
+            "where": "4 · Ask and answer · derived"
+          },
+          "prompt": "What’s he doing?",
+          "key": "B. He’s drawing a picture."
+        },
+        {
+          "id": "M4.R6.05",
+          "source": {
+            "doc": "E",
+            "where": "Page 7 · Exercise 6 · derived"
+          },
+          "prompt": "Is it a goat?",
+          "key": "C. No, it isn’t."
+        }
+      ],
+      "example": "What is he wearing? → E. He is wearing a blue shirt.",
+      "options": [
+        "A. It’s a goat.",
+        "B. He’s drawing a picture.",
+        "C. No, it isn’t.",
+        "D. They’re frogs.",
+        "F. It’s next to the tractor."
+      ],
+      "unique": true
+    },
+    {
+      "id": "M4.R7",
+      "type": "choice",
+      "subject": "english",
+      "section": "Reading & Writing",
+      "title": "Look and read. Write YES or NO in the blanks.",
+      "instruction": "Look at the picture. Tap YES or NO.",
+      "source": {
+        "doc": "M1",
+        "where": "Part 2 · Task 7 · format"
+      },
+      "items": [
+        {
+          "id": "M4.R7.01",
+          "source": {
+            "doc": "E",
+            "where": "Page 8 · Exercise 6 (On the farm: There are cows, sheep, hens and goats on the farm.) · derived"
+          },
+          "prompt": "There are eight cows.",
+          "key": "NO"
+        },
+        {
+          "id": "M4.R7.02",
+          "source": {
+            "doc": "E",
+            "where": "Page 2 · Vocabulary (on, tractor) + P 2A · Animals (cat) · derived"
+          },
+          "prompt": "The cat is on the tractor.",
+          "key": "YES"
+        },
+        {
+          "id": "M4.R7.03",
+          "source": {
+            "doc": "E",
+            "where": "Page 8 · Exercise 6 (On the farm: Lucy is wearing a pretty dress and a hat.) + P 1 · Colours · derived"
+          },
+          "prompt": "The girl is wearing a red hat.",
+          "key": "YES"
+        },
+        {
+          "id": "M4.R7.04",
+          "source": {
+            "doc": "E",
+            "where": "Page 2 · Vocabulary (under, goat) + Page 7 · Exercise 7 (the tree) · derived"
+          },
+          "prompt": "The goat is under the tree.",
+          "key": "YES"
+        },
+        {
+          "id": "M4.R7.05",
+          "source": {
+            "doc": "E",
+            "where": "Page 8 · Exercise 6 (On the farm: I feed the lambs.) + Page 2 · Vocabulary (sheep) · derived"
+          },
+          "prompt": "The boy is clapping.",
+          "key": "NO"
+        }
+      ],
+      "options": [
+        "YES",
+        "NO"
+      ],
+      "image": {
+        "src": "/content/mock-tests/v1/m4/scene-3.svg",
+        "alt": "A farm with two children and animals."
+      }
+    }
+  ]
+}

@@ -2,9 +2,11 @@ import { existsSync } from 'node:fs'
 import { describe, expect, it, vi } from 'vitest'
 import { allRounds, bankIds, english, lessonRounds, lessons, pictureWords, practiceRound, roundsOf, science, speaking, testLinks, type TestWord } from './practice.ts'
 import { checkLinks, checkPractice, checkContent, keyAnswers } from './check.ts'
-import { tests } from './index.ts'
+import { allTests, loadPacks, oralExams, tests } from './index.ts'
 import type { ChoiceGroup, ChoiceItem, ClosedCard, Lesson, OralCard, PracticeCard, SpellGroup, WriteGroup } from './types.ts'
 import { itemStatus, score } from '../scoring.ts'
+
+await loadPacks() // the pack parts' own chunk (mt37-packs-4-7 decision 1)
 
 const onDisk = (src: string) => existsSync(`public${src}`)
 const lesson = (id: string) => lessons.find((l) => l.id === id)!
@@ -336,12 +338,21 @@ describe('practice checks and source coverage (4.3)', () => {
 })
 
 describe('test → practice links (p3-progress-links 4.1, 5.1)', () => {
-  const links = (l = testLinks, w: TestWord[] = english.testWords) => checkLinks(tests, lessons, l, w, bankIds()).join('\n')
+  const links = (l = testLinks, w: TestWord[] = english.testWords) => checkLinks([...allTests, ...oralExams], lessons, l, w, bankIds()).join('\n')
 
   it('links every task of the four tests to real lessons, and every test-only word to a real entry, lesson and task', () => {
     expect(links()).toBe('')
     expect(testLinks['M2.L2'][0]).toBe('P5W')
     expect(testLinks['S.A3'][0]).toBe('S1D')
+  })
+  it('links every task and Speaking card of Mock Test 3 (mt37-pack3 4.2); a missing one is named', () => {
+    expect(testLinks['M3.R4']).toEqual(['E3', 'E4'])
+    expect(testLinks['M3.O9']).toEqual(['PC3'])
+    const { 'M3.R4': _, ...noR4 } = testLinks
+    expect(links(noR4)).toMatch('M3.R4: no practice lesson')
+    const { 'M3.O9': __, ...noO9 } = testLinks
+    expect(links(noO9)).toMatch('M3.O9: no practice lesson')
+    expect(checkLinks(tests, lessons, testLinks, [], bankIds())).toContain('M3.R4: not a test task') // the four tests alone don't know them
   })
   it('names a task with no link', () => {
     const { 'S.B2': _, ...rest } = testLinks

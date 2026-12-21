@@ -1,0 +1,375 @@
+{
+  "track": "m4-listen-2",
+  "file": "m4/listen-2.mp3",
+  "group": "M4.L2",
+  "scene": "m4-scene-2",
+  "scriptVersion": 1,
+  "_note": "Lines are templates over facts: every factId’s value is in its line (checked). Instruction lines copy the M1 task wording. Pauses are fixed.",
+  "lines": [
+    {
+      "voice": "bf_emma",
+      "text": "Listen and colour. There is one example.",
+      "pauseAfterSec": 1.5
+    },
+    {
+      "voice": "bm_george",
+      "text": "Look at the picture. Can you see the bag?",
+      "factIds": [
+        "m4-l2-t6-thing"
+      ],
+      "pauseAfterSec": 0.7
+    },
+    {
+      "voice": "bf_emma",
+      "text": "Yes, I can.",
+      "pauseAfterSec": 0.7
+    },
+    {
+      "voice": "bm_george",
+      "text": "Colour the bag purple.",
+      "factIds": [
+        "m4-l2-t6-thing",
+        "m4-l2-t6"
+      ],
+      "pauseAfterSec": 0.7
+    },
+    {
+      "voice": "bf_emma",
+      "text": "OK. The bag is purple.",
+      "factIds": [
+        "m4-l2-t6-thing",
+        "m4-l2-t6"
+      ],
+      "pauseAfterSec": 1
+    },
+    {
+      "voice": "bf_emma",
+      "text": "Can you see the purple bag? This is an example. Now you listen and colour.",
+      "factIds": [
+        "m4-l2-t6-thing",
+        "m4-l2-t6"
+      ],
+      "pauseAfterSec": 3
+    },
+    {
+      "voice": "bm_george",
+      "text": "Can you see the hat?",
+      "factIds": [
+        "m4-l2-t1-thing"
+      ],
+      "pauseAfterSec": 0.7
+    },
+    {
+      "voice": "bf_emma",
+      "text": "Yes, I can.",
+      "pauseAfterSec": 0.7
+    },
+    {
+      "voice": "bm_george",
+      "text": "Colour the hat yellow.",
+      "factIds": [
+        "m4-l2-t1-thing",
+        "m4-l2-t1"
+      ],
+      "pauseAfterSec": 0.7
+    },
+    {
+      "voice": "bf_emma",
+      "text": "OK. The hat is yellow.",
+      "factIds": [
+        "m4-l2-t1-thing",
+        "m4-l2-t1"
+      ],
+      "pauseAfterSec": 8
+    },
+    {
+      "voice": "bm_george",
+      "text": "Can you see the boots?",
+      "factIds": [
+        "m4-l2-t2-thing"
+      ],
+      "pauseAfterSec": 0.7
+    },
+    {
+      "voice": "bf_emma",
+      "text": "Yes, I can.",
+      "pauseAfterSec": 0.7
+    },
+    {
+      "voice": "bm_george",
+      "text": "Colour the boots brown.",
+      "factIds": [
+        "m4-l2-t2-thing",
+        "m4-l2-t2"
+      ],
+      "pauseAfterSec": 0.7
+    },
+    {
+      "voice": "bf_emma",
+      "text": "OK. The boots are brown.",
+      "factIds": [
+        "m4-l2-t2-thing",
+        "m4-l2-t2"
+      ],
+      "pauseAfterSec": 8
+    },
+    {
+      "voice": "bm_george",
+      "text": "Can you see the tractor?",
+      "factIds": [
+        "m4-l2-t3-thing"
+      ],
+      "pauseAfterSec": 0.7
+    },
+    {
+      "voice": "bf_emma",
+      "text": "Yes, I can.",
+      "pauseAfterSec": 0.7
+    },
+    {
+      "voice": "bm_george",
+      "text": "Colour the tractor red.",
+      "factIds": [
+        "m4-l2-t3-thing",
+        "m4-l2-t3"
+      ],
+      "pauseAfterSec": 0.7
+    },
+    {
+      "voice": "bf_emma",
+      "text": "OK. The tractor is red.",
+      "factIds": [
+        "m4-l2-t3-thing",
+        "m4-l2-t3"
+      ],
+      "pauseAfterSec": 8
+    },
+    {
+      "voice": "bm_george",
+      "text": "Can you see the shirt?",
+      "factIds": [
+        "m4-l2-t4-thing"
+      ],
+      "pauseAfterSec": 0.7
+    },
+    {
+      "voice": "bf_emma",
+      "text": "Yes, I can.",
+      "pauseAfterSec": 0.7
+    },
+    {
+      "voice": "bm_george",
+      "text": "Colour the shirt blue.",
+      "factIds": [
+        "m4-l2-t4-thing",
+        "m4-l2-t4"
+      ],
+      "pauseAfterSec": 0.7
+    },
+    {
+      "voice": "bf_emma",
+      "text": "OK. The shirt is blue.",
+      "factIds": [
+        "m4-l2-t4-thing",
+        "m4-l2-t4"
+      ],
+      "pauseAfterSec": 8
+    },
+    {
+      "voice": "bm_george",
+      "text": "Can you see the box?",
+      "factIds": [
+        "m4-l2-t5-thing"
+      ],
+      "pauseAfterSec": 0.7
+    },
+    {
+      "voice": "bf_emma",
+      "text": "Yes, I can.",
+      "pauseAfterSec": 0.7
+    },
+    {
+      "voice": "bm_george",
+      "text": "Colour the box green.",
+      "factIds": [
+        "m4-l2-t5-thing",
+        "m4-l2-t5"
+      ],
+      "pauseAfterSec": 0.7
+    },
+    {
+      "voice": "bf_emma",
+      "text": "OK. The box is green.",
+      "factIds": [
+        "m4-l2-t5-thing",
+        "m4-l2-t5"
+      ],
+      "pauseAfterSec": 8
+    },
+    {
+      "voice": "bf_emma",
+      "text": "Now listen again.",
+      "pauseAfterSec": 2
+    },
+    {
+      "voice": "bm_george",
+      "text": "Can you see the hat?",
+      "factIds": [
+        "m4-l2-t1-thing"
+      ],
+      "pauseAfterSec": 0.7
+    },
+    {
+      "voice": "bf_emma",
+      "text": "Yes, I can.",
+      "pauseAfterSec": 0.7
+    },
+    {
+      "voice": "bm_george",
+      "text": "Colour the hat yellow.",
+      "factIds": [
+        "m4-l2-t1-thing",
+        "m4-l2-t1"
+      ],
+      "pauseAfterSec": 0.7
+    },
+    {
+      "voice": "bf_emma",
+      "text": "OK. The hat is yellow.",
+      "factIds": [
+        "m4-l2-t1-thing",
+        "m4-l2-t1"
+      ],
+      "pauseAfterSec": 8
+    },
+    {
+      "voice": "bm_george",
+      "text": "Can you see the boots?",
+      "factIds": [
+        "m4-l2-t2-thing"
+      ],
+      "pauseAfterSec": 0.7
+    },
+    {
+      "voice": "bf_emma",
+      "text": "Yes, I can.",
+      "pauseAfterSec": 0.7
+    },
+    {
+      "voice": "bm_george",
+      "text": "Colour the boots brown.",
+      "factIds": [
+        "m4-l2-t2-thing",
+        "m4-l2-t2"
+      ],
+      "pauseAfterSec": 0.7
+    },
+    {
+      "voice": "bf_emma",
+      "text": "OK. The boots are brown.",
+      "factIds": [
+        "m4-l2-t2-thing",
+        "m4-l2-t2"
+      ],
+      "pauseAfterSec": 8
+    },
+    {
+      "voice": "bm_george",
+      "text": "Can you see the tractor?",
+      "factIds": [
+        "m4-l2-t3-thing"
+      ],
+      "pauseAfterSec": 0.7
+    },
+    {
+      "voice": "bf_emma",
+      "text": "Yes, I can.",
+      "pauseAfterSec": 0.7
+    },
+    {
+      "voice": "bm_george",
+      "text": "Colour the tractor red.",
+      "factIds": [
+        "m4-l2-t3-thing",
+        "m4-l2-t3"
+      ],
+      "pauseAfterSec": 0.7
+    },
+    {
+      "voice": "bf_emma",
+      "text": "OK. The tractor is red.",
+      "factIds": [
+        "m4-l2-t3-thing",
+        "m4-l2-t3"
+      ],
+      "pauseAfterSec": 8
+    },
+    {
+      "voice": "bm_george",
+      "text": "Can you see the shirt?",
+      "factIds": [
+        "m4-l2-t4-thing"
+      ],
+      "pauseAfterSec": 0.7
+    },
+    {
+      "voice": "bf_emma",
+      "text": "Yes, I can.",
+      "pauseAfterSec": 0.7
+    },
+    {
+      "voice": "bm_george",
+      "text": "Colour the shirt blue.",
+      "factIds": [
+        "m4-l2-t4-thing",
+        "m4-l2-t4"
+      ],
+      "pauseAfterSec": 0.7
+    },
+    {
+      "voice": "bf_emma",
+      "text": "OK. The shirt is blue.",
+      "factIds": [
+        "m4-l2-t4-thing",
+        "m4-l2-t4"
+      ],
+      "pauseAfterSec": 8
+    },
+    {
+      "voice": "bm_george",
+      "text": "Can you see the box?",
+      "factIds": [
+        "m4-l2-t5-thing"
+      ],
+      "pauseAfterSec": 0.7
+    },
+    {
+      "voice": "bf_emma",
+      "text": "Yes, I can.",
+      "pauseAfterSec": 0.7
+    },
+    {
+      "voice": "bm_george",
+      "text": "Colour the box green.",
+      "factIds": [
+        "m4-l2-t5-thing",
+        "m4-l2-t5"
+      ],
+      "pauseAfterSec": 0.7
+    },
+    {
+      "voice": "bf_emma",
+      "text": "OK. The box is green.",
+      "factIds": [
+        "m4-l2-t5-thing",
+        "m4-l2-t5"
+      ],
+      "pauseAfterSec": 8
+    },
+    {
+      "voice": "bf_emma",
+      "text": "That is the end of the second part.",
+      "pauseAfterSec": 1
+    }
+  ]
+}

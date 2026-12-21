@@ -1,0 +1,61 @@
+{
+  "asset": "m7-scene-2",
+  "file": "m7/scene-2.svg",
+  "size": [
+    1200,
+    800
+  ],
+  "alt": "Paper shapes and a crayon.",
+  "backdrop": "plain",
+  "items": [
+    {
+      "kind": "thing",
+      "entity": "m7-l2:t1",
+      "x": 110,
+      "y": 90,
+      "w": 220,
+      "h": 220
+    },
+    {
+      "kind": "thing",
+      "entity": "m7-l2:t2",
+      "x": 470,
+      "y": 80,
+      "w": 260,
+      "h": 230
+    },
+    {
+      "kind": "thing",
+      "entity": "m7-l2:t3",
+      "x": 860,
+      "y": 70,
+      "w": 250,
+      "h": 250
+    },
+    {
+      "kind": "thing",
+      "entity": "m7-l2:t4",
+      "x": 90,
+      "y": 440,
+      "w": 330,
+      "h": 220
+    },
+    {
+      "kind": "thing",
+      "entity": "m7-l2:t5",
+      "x": 520,
+      "y": 400,
+      "w": 200,
+      "h": 300
+    },
+    {
+      "kind": "thing",
+      "entity": "m7-l2:t6",
+      "example": true,
+      "x": 820,
+      "y": 520,
+      "w": 300,
+      "h": 70
+    }
+  ]
+}

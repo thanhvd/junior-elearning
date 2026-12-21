@@ -7,7 +7,7 @@
 // 3. Puts the build id into dist/sw.js and dist/index.html (in place of __BUILD__), so a new build means a new service worker,
 //    and the Coach worker's CSP of deploy/nginx.conf into dist/sw.js (__WORKER_CSP__): a saved worker gets the same header.
 import { createHash } from 'node:crypto'
-import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs'
 import { join, relative } from 'node:path'
 
 const DIST = process.argv[2] ?? 'dist' // e2e builds its VITE_COACH=1 copy into dist-e2e
@@ -20,9 +20,18 @@ if (!readFileSync(join(DIST, 'sw.js'), 'utf8').includes('__BUILD__')) {
   process.exit(1)
 }
 
-// 1. Every /content/… path the app's source or content JSON names (tests and fixtures excluded).
+// 0. Mock Test 3–7 packs this build left out (mt37-release 1.4: a deploy build carries only released packs, vite.config.ts
+// `mockPacks`): a pack whose English testId is in no built script. Its pictures and MP3s leave dist/ and its JSON names nothing.
+const scripts = walk(join(DIST, 'assets')).filter((f) => f.endsWith('.js')).map((f) => readFileSync(f, 'utf8')).join('\n')
+const out = JSON.parse(readFileSync('src/content/mock-tests/packs.json', 'utf8')).filter((p) => !scripts.includes(p.english))
+for (const p of out) rmSync(join(DIST, 'content/mock-tests/v1', p.pack), { recursive: true, force: true })
+if (existsSync(join(DIST, 'content/mock-tests/v1')) && !walk(join(DIST, 'content/mock-tests')).length) rmSync(join(DIST, 'content/mock-tests'), { recursive: true })
+const skipped = new Set(out.flatMap((p) => [p.english, p.science, p.oral].map((id) => join('src/content/mock-tests', `${id}.json`))))
+if (out.length) console.log(`build-offline: packs not in this build: ${out.map((p) => p.pack).join(', ')}`)
+
+// 1. Every /content/… path the app's source or content JSON names (tests, fixtures and packs left out excluded).
 const used = new Set()
-for (const f of walk('src').filter((f) => /\.(json|tsx?)$/.test(f) && !/\.test\.ts$|fixtures/.test(f)))
+for (const f of walk('src').filter((f) => /\.(json|tsx?)$/.test(f) && !/\.test\.ts$|fixtures/.test(f) && !skipped.has(f)))
   for (const [m] of readFileSync(f, 'utf8').matchAll(/\/content\/[\w./-]+\.(?:jpe?g|png|webp|svg|gif|mp3)/g)) used.add(m)
 const missing = [...used].filter((u) => !existsSync(join(DIST, u))).sort()
 if (missing.length) {

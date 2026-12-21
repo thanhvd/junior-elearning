@@ -274,6 +274,8 @@ summary b { margin-left: auto; color: var(--green); white-space: nowrap; }
 dialog { border: 0; padding: 30px; border-radius: 28px; color: var(--ink); width: min(560px, 94%); box-shadow: 0 22px 90px #0a20364d; max-height: 90svh; }
 dialog::backdrop { background: #0f385c66; backdrop-filter: blur(5px); }
 dialog h2 { font-size: 27px; }
+/* A long title wraps beside Close, which stays top right as in the prototypes ("Mock Test 3 · School Day" at 360 px, mt37-pack3 verify). */
+dialog > .stack > .between:first-child { flex-wrap: nowrap; }
 dialog p { font-size: 16px; }
 /* Long task lists (Mock Test 1 has 9): Finish test stays on screen. Sticky offsets count from inside the dialog padding, so -30px puts it on the edge. */
 .dialog-foot { position: sticky; bottom: -30px; display: grid; gap: 12px; background: #fff; padding: 12px 0 30px; margin-bottom: -30px; }
@@ -864,12 +866,12 @@ dialog .checklist .person b { margin-left: auto; }
 .summary-art { width: 64px; height: 64px; flex: none; }
 .section-rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: 16px; font-weight: 750; }
 .section-rows li { display: flex; justify-content: space-between; gap: 12px; }
-.results-card details { margin: 0; border-radius: 18px; padding: 4px 18px; transition: background-color .15s, border-color .15s; }
-.results-card details:hover { border-color: #c9dbe6; background: #fbfdff; }
-.results-card summary { list-style: none; font-size: 17px; min-height: 58px; }
-.results-card summary::-webkit-details-marker { display: none; }
-.results-card summary::before { content: '▶'; font-size: 11px; transition: rotate .15s; }
-.results-card details[open] > summary::before { rotate: 90deg; }
+.results-card details, .device-section details { margin: 0; border-radius: 18px; padding: 4px 18px; transition: background-color .15s, border-color .15s; }
+.results-card details:hover, .device-section details:hover { border-color: #c9dbe6; background: #fbfdff; }
+.results-card summary, .device-section summary { list-style: none; font-size: 17px; min-height: 58px; }
+.results-card summary::-webkit-details-marker, .device-section summary::-webkit-details-marker { display: none; }
+.results-card summary::before, .device-section summary::before { content: '▶'; font-size: 11px; transition: rotate .15s; }
+.results-card details[open] > summary::before, .device-section details[open] > summary::before { rotate: 90deg; }
 .results-card .task { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 8px 12px; }
 .results-card .task > details { grid-column: 1; }
 .results-card .task > details + button { margin: 0; min-height: 52px; white-space: nowrap; }
@@ -881,7 +883,7 @@ dialog .checklist .person b { margin-left: auto; }
   .results-card .summary { flex-wrap: wrap; }
   .results-card .task { grid-template-columns: minmax(0, 1fr); }
 }
-@media (prefers-reduced-motion: reduce) { .results-card summary::before { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .results-card summary::before, .device-section summary::before { transition: none; } }
 .history-card .person.round:not(:hover) { background: #fff; }
 dialog .checklist .round > .go { flex: none; }
 dialog .checklist .round { min-height: 58px; }
@@ -1065,6 +1067,9 @@ dialog .checklist .round { min-height: 58px; }
 .device-actions { margin-top: 14px; gap: 14px; }
 .device-section { margin-top: 25px; }
 .device-section > h3 { margin-bottom: 10px; }
+/* mt37-packs-4-7 D2: the Mock Test 3–7 groups, closed like the task rows of a result (.results-card details) */
+.device-section details + details { margin-top: 10px; }
+.device-section details > .grid { margin: 4px 0 14px; }
 .recording { padding: 14px; background: #f3f8fd; border-radius: 18px; min-width: 0; display: grid; gap: 10px; align-content: start; }
 .recording img { width: 100%; height: 150px; object-fit: contain; mix-blend-mode: multiply; border-radius: 12px; }
 .recording .row button { flex: 1 1 auto; min-width: 0; padding-inline: 6px; white-space: nowrap; }
@@ -1251,3 +1256,17 @@ header .coach-nav .nav { margin: 0; flex-wrap: nowrap; }
 /* Learn → Speaking with the Coach on (p6-coach-ui-games 7.1, A1): how to speak, above the rounds. The pressed one is marked. */
 .speak-mode { margin-bottom: 4px; }
 .p6.speak-mode button[aria-pressed="true"] { box-shadow: inset 0 0 0 2px #4ca98d; }
+
+/* Mock Test 3–7 packs (mt37-pack3 U1–U22): the Practice Tests shelf and test cards, Device check rows and state chips in the
+   Get ready dialog, the Results card. Existing classes and values only. */
+.testgrid + .pack-shelf { margin-top: 30px; }
+.pack-shelf > .kicker { margin-bottom: 4px; }
+.pack-parts { gap: 11px; }
+.pack-part { flex-wrap: wrap; margin: 0; }
+.pack-part > .row { flex: 1 1 100%; }
+.state.todo { background: #f5f9fc; color: var(--muted); }
+@media (max-width: 480px) {
+  .pack-part > div:first-child { flex-basis: 100%; }
+  .device-row.pack-part .state { margin-left: 0; }
+  .pack-part > .row > button { flex: 1 1 100%; }
+}

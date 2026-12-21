@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import type { AttemptRecord } from './attempts.ts'
 import { lessonRounds, lessons } from './content/practice.ts'
 import type { ReviewRecord } from './evidence.ts'
-import { q1, stage } from './quest-fixtures.ts'
+import { oralRecord, q1, stage } from './quest-fixtures.ts'
 import type { Draft } from './session.ts'
 import { todayOf, type Step, type TodayInput } from './today.ts'
 
@@ -144,5 +144,22 @@ describe('todayOf: Speaking Coach steps (p6-coach-ui-games 7.2, A3)', () => {
       expect(t).toEqual(before)
       expect([...t.open, ...t.plan].some((s) => s.kind === 'speak' || s.kind === 'speak-review')).toBe(false)
     }
+  })
+})
+
+describe('mock test packs (mt37-pack3 5.6, 6.3)', () => {
+  it('an M3 English part in progress is a Continue step with its title; the plan never offers a pack part', () => {
+    const titles: Record<string, string> = { 'mock-test-3-english': 'Mock Test 3 · English' }
+    const t = run({ drafts: [draft('mock-test-3-english', T0 - 60_000)], describe: (d) => ({ title: titles[d.testId], progress: '5/48 answered' }) })
+    expect(t.primary).toMatchObject({ kind: 'continue', testId: 'mock-test-3-english', label: 'Mock Test 3 · English', reason: '5/48 answered' })
+    expect(t.open).toHaveLength(1)
+    expect(t.plan.every((s) => s.kind === 'round' || s.kind === 'review')).toBe(true)
+    expect(t.plan.some((s) => s.testId?.startsWith('mock-test'))).toBe(false)
+  })
+  it('a submitted Speaking part with three Needs practice leaves the plan as it was (no cards to practise from it)', () => {
+    const old = practice('practice-E8-r1', T0 - 30 * HOUR, 'help')
+    const r = oralRecord(T0 - 26 * HOUR)
+    const plan = (records: AttemptRecord[], together: boolean) => run({ records, together }).plan.map(keyOf)
+    for (const together of [false, true]) expect(plan([old, r], together)).toEqual(plan([old], together))
   })
 })

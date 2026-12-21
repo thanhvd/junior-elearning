@@ -7,6 +7,7 @@ const load = (f: string) => JSON.parse(readFileSync(`src/content/${f}.json`, 'ut
 const m1 = load('mock-test-1')
 const m2 = load('mock-test-2')
 const sci = load('science-mini-test')
+const packs: { n: number; title: string }[] = load('mock-tests/packs')
 const group = (c: any, id: string) => c.groups.find((g: any) => g.id === id)
 const cap = (s: string) => s[0].toUpperCase() + s.slice(1)
 
@@ -130,6 +131,27 @@ test.describe('Practice tests on the garden', () => {
     const keys = await page.evaluate(() => Object.keys(localStorage).filter((k) => k.includes(':draft:')))
     const id = await page.evaluate(() => JSON.parse(localStorage.getItem('hk1:v1:profiles')!).data[0].profileId)
     expect(keys).toEqual([`hk1:v1:${id}:draft:mock-test-1`])
+  })
+
+  test('E01 (mt37-pack3 5.1): the three original cards, then New mock tests with one card per pack, never its parts', async ({ page }) => {
+    await newPlayer(page)
+    const shelf = page.getByRole('region', { name: 'New mock tests' })
+    await expect(page.locator('.testgrid').first().locator('.testbook')).toHaveCount(3)
+    await expect(page.locator('.testgrid').first().locator('.testbook .body b')).toHaveText(['Mock Test 1', 'Mock Test 2', 'Science Mini Test'])
+    await expect(shelf.locator('.kicker').first()).toHaveText('Term 1 · More practice')
+    await expect(shelf.getByRole('heading', { name: 'New mock tests' })).toBeVisible()
+    await expect(shelf.locator('.testbook')).toHaveCount(packs.length) // dev server: draft packs show (mt37-packs-4-7 2.4)
+    await expect(shelf.locator('.testbook .body b')).toHaveText(packs.map((p) => `Mock Test ${p.n} · ${p.title}`))
+    const pack = shelf.getByRole('button', { name: /Mock Test 3 · School Day/ })
+    await expect(pack).toContainText('English · Science · Speaking')
+    await expect(pack).toContainText('0 of 3 parts finished')
+    await expect(pack).toContainText('Choose a part')
+    await expect(pack.locator('.cover svg')).toHaveAttribute('aria-hidden', 'true')
+    await expect(page.locator('.testbook')).toHaveCount(3 + packs.length) // no card per part
+    await expect(page.getByRole('button', { name: /Mock Test 3 · (English|Science|Speaking)/ })).toHaveCount(0)
+    await pack.click()
+    await expect(page.getByRole('dialog', { name: 'Mock Test 3 · School Day' })).toBeVisible()
+    await expect(page.getByRole('dialog', { name: 'Get ready' })).toHaveCount(0)
   })
 
   test('§2 steps 3–5 and T20: three tests open at once, per player, then Mock Test 1 scores 3/48', async ({ page }) => {

@@ -1,15 +1,22 @@
 import { existsSync, readdirSync } from 'node:fs'
-import { describe, expect, it } from 'vitest'
-import { discoveryGarden, mockTest1, mockTest2, scienceMiniTest, tests } from './index.ts'
-import { checkContent, checkQuest, checkSpeakingRubrics, contentFiles, keyAnswers, spoil } from './check.ts'
+import { describe, expect, it, vi } from 'vitest'
+import { allTests, discoveryGarden, loadPacks, mockTest1, mockTest2, oralExams, packContent, packOf, packs, packsLoaded, packTests, partTitle, scienceMiniTest, tests, versionOf } from './index.ts'
+import { checkContent, checkQuest, checkSpeakingRubrics, contentFiles, keyAnswers, keyWords, spoil } from './check.ts'
 import { allRounds, covers, coverOf, lessons } from './practice.ts'
 import type { ChoiceGroup, Content, Group, QuestBlueprint, SpellGroup, WriteGroup } from './types.ts'
+import m3English from './mock-tests/mock-test-3-english.json'
+import m3Science from './mock-tests/mock-test-3-science.json'
+import m3Oral from './mock-tests/mock-test-3-oral.json'
+import { matchings, shortFits, type Fact } from './mock-tests/compile.ts'
+import authoredFacts from '../../content-authoring/mock-tests/facts.json'
 import { questBanks, questBlueprint } from '../quest.ts'
 import { score } from '../scoring.ts'
 import rubricOverlay from './speaking-rubrics.json'
 import type { RubricCriteria } from '../speaking/contracts.ts'
 import { speakingInventory } from '../speaking/inventory.ts'
 import { buildRubrics, LEARNER_SPECIFIC, PRIVATE_PROMPTS, type BuiltRubric, type Overlay } from '../speaking/assessment/rubrics.ts'
+
+await loadPacks() // the pack parts' own chunk (mt37-packs-4-7 decision 1)
 
 const onDisk = (src: string) => existsSync(`public${src}`)
 const broken = (edit: (c: Content) => void, base: Content = discoveryGarden) => {
@@ -208,6 +215,145 @@ describe('mock-test-2 content', () => {
   })
 })
 
+// Every pack Mock Test 3–7 (mt37-pack3 task 2.1, mt37-packs-4-7 tasks 1.1–2.2): the same matrix from its compiled JSON.
+describe.each(packs.map((p) => [p.pack, p] as const))('Mock Test pack %s content', (pack, p) => {
+  const realFacts = authoredFacts.facts as unknown as Fact[]
+  const M = pack.toUpperCase()
+  const en = allTests.find((t) => t.testId === p.english)!
+  const sc = allTests.find((t) => t.testId === p.science)!
+  const oral = oralExams.find((t) => t.testId === p.oral)!
+  it('passes every check', () => {
+    expect(checkContent(en, onDisk)).toEqual([])
+    expect(checkContent(sc, onDisk)).toEqual([])
+  })
+
+  it('English: 9 tasks [5,5,8,5,5,5,5,5,5], Listening 10 + Reading & Writing 38, 40 minutes with the sound check, own bundles', () => {
+    expect(en).toMatchObject({ testId: `mock-test-${p.n}-english`, contentVersion: `${pack}-en-v1`, timeLimitMin: 40, soundCheck: '/content/sound-check.mp3' })
+    expect(sizes(en)).toEqual([5, 5, 8, 5, 5, 5, 5, 5, 5])
+    expect(perSection(en)).toEqual({ Listening: 10, 'Reading & Writing': 38 })
+    expect(en.groups.map((g) => g.type)).toEqual(['match', 'colour', 'choice', 'spell', 'choice', 'write', 'spell', 'choice', 'choice'])
+    expect([byId(en, `${M}.L1`).audio!.src, byId(en, `${M}.L1`).image!.src]).toEqual([`/content/mock-tests/v1/${pack}/listen-1.mp3`, `/content/mock-tests/v1/${pack}/scene-1.svg`])
+    expect([byId(en, `${M}.L2`).audio!.src, byId(en, `${M}.L2`).image!.src]).toEqual([`/content/mock-tests/v1/${pack}/listen-2.mp3`, `/content/mock-tests/v1/${pack}/scene-2.svg`])
+    expect(en.groups.flatMap((g) => g.items).some((it) => it.clip)).toBe(false)
+  })
+
+  it('Science: [3,2,4,7,4,4,4,2] = Living things 9, Sound 11, Materials 10, no timer and no audio', () => {
+    expect(sc).toMatchObject({ testId: `mock-test-${p.n}-science`, contentVersion: `${pack}-sc-v1` })
+    expect([sc.timeLimitMin, sc.soundCheck, sc.notAssessed]).toEqual([undefined, undefined, undefined])
+    expect(sizes(sc)).toEqual([3, 2, 4, 7, 4, 4, 4, 2])
+    expect(perSection(sc)).toEqual({ 'Living things': 9, Sound: 11, Materials: 10 })
+    expect(sc.groups.some((g) => g.audio)).toBe(false)
+  })
+
+  it('Speaking: 9 cards, 6 English + 3 Science, no items to score', () => {
+    expect(oral).toMatchObject({ testId: `mock-test-${p.n}-oral`, contentVersion: `${pack}-or-v1`, pack, groups: [] })
+    expect(oral.cards).toHaveLength(9)
+    expect(oral.cards.filter((c) => c.source.doc === 'S')).toHaveLength(3)
+    expect(oral.headings).toHaveLength(9)
+  })
+
+  it('scores 48/48 and 30/30 from the key and 48 and 30 blanks when empty', () => {
+    expect(score(en, keyAnswers(en))).toMatchObject({ correct: 48, wrong: 0, blank: 0, total: 48 })
+    expect(score(sc, keyAnswers(sc))).toMatchObject({ correct: 30, wrong: 0, blank: 0, total: 30 })
+    expect(score(en, {})).toMatchObject({ correct: 0, wrong: 0, blank: 48 })
+    expect(score(sc, {})).toMatchObject({ correct: 0, wrong: 0, blank: 30 })
+  })
+
+  it('R1 keys are 4 first and 4 second option; R6 has exactly one way to match', () => {
+    const r1 = byId<ChoiceGroup>(en, `${M}.R1`)
+    expect(r1.items.filter((it) => (it.options ?? r1.options)![0] === it.key)).toHaveLength(4)
+    const r6 = byId<ChoiceGroup>(en, `${M}.R6`)
+    const pairs = (realFacts.find((f) => f.id === `${pack}-r6-matrix`)!.value as string[][])
+    const answer = (o: string) => o.slice(3)
+    const ok = r6.items.map((it) => r6.options!.map((o) => pairs.some(([q, a]) => q === it.prompt && a === answer(o)) || shortFits(it.prompt!, answer(o))))
+    expect(matchings(ok)).toBe(1)
+    expect(new Set(keys(en, `${M}.R6`)).size).toBe(5)
+  })
+})
+
+describe('pack registry (mt37-pack3 task 4.1, design D3)', () => {
+  it('keeps the four original Content first and unchanged, then adds the English and Science parts of each pack', () => {
+    expect(tests.map((t) => t.testId)).toEqual(['discovery-garden', 'mock-test-1', 'mock-test-2', 'science-mini-test'])
+    expect(allTests.slice(0, 4)).toEqual(tests)
+    expect(allTests.map((t) => t.testId)).toEqual([...tests.map((t) => t.testId), ...packs.flatMap((p) => [p.english, p.science])])
+    expect(packTests.slice(0, 2)).toEqual([m3English, m3Science])
+    expect(oralExams.map((o) => o.testId)).toEqual(packs.map((p) => p.oral))
+    expect(oralExams[0]).toEqual(m3Oral)
+  })
+  it('names three real parts per pack, each part in one pack only, with titles "Mock Test N · English / Science / Speaking"', () => {
+    expect(packs.map((p) => [p.pack, p.n, p.title, p.released])).toEqual([['m3', 3, 'School Day', false], ['m4', 4, 'A Day on the Farm', false], ['m5', 5, 'At Home', false], ['m6', 6, 'Play and Sports', false], ['m7', 7, 'Little Explorers', false]])
+    expect(packs[0]).toEqual({ pack: 'm3', n: 3, title: 'School Day', english: 'mock-test-3-english', science: 'mock-test-3-science', oral: 'mock-test-3-oral', art: 2, released: false })
+    for (const p of packs) {
+      expect(allTests.find((t) => t.testId === p.english)?.title).toBe(`Mock Test ${p.n} · English`)
+      expect(allTests.find((t) => t.testId === p.science)?.title).toBe(`Mock Test ${p.n} · Science`)
+      expect(oralExams.find((t) => t.testId === p.oral)?.title).toBe(`Mock Test ${p.n} · Speaking`)
+      expect(oralExams.find((t) => t.testId === p.oral)?.pack).toBe(p.pack)
+      expect([packOf(p.english), packOf(p.science), packOf(p.oral)]).toEqual([p, p, p])
+    }
+    expect(tests.map((t) => packOf(t.testId))).toEqual([undefined, undefined, undefined, undefined])
+    const ids = [...allTests, ...oralExams].map((t) => t.testId)
+    expect(new Set(ids).size).toBe(ids.length)
+    for (const p of packs) expect([p.english, p.science, p.oral].map(partTitle)).toEqual([p.english, p.science, p.oral].map((id) => [...allTests, ...oralExams].find((c) => c.testId === id)!.title))
+  })
+  it('loads the pack parts in their own chunk, once; the entry holds the originals and the registry only (decision 1)', async () => {
+    expect(packsLoaded()).toBe(true)
+    vi.resetModules()
+    const m = await import('./index.ts')
+    expect(m.packsLoaded()).toBe(false)
+    expect(m.allTests.map((t) => t.testId)).toEqual(tests.map((t) => t.testId))
+    expect([m.packTests, m.oralExams, m.packContent('mock-test-4-english')]).toEqual([[], [], undefined])
+    expect(m.partTitle('mock-test-6-science')).toBe('Mock Test 6 · Science') // Hub, My results and Today titles need no content
+    const once = m.loadPacks()
+    expect(m.loadPacks()).toBe(once)
+    await once
+    expect(m.allTests.map((t) => t.testId)).toEqual(allTests.map((t) => t.testId))
+    expect(m.packContent('mock-test-4-english')?.contentVersion).toBe('m4-en-v1')
+  })
+})
+
+describe('no key in a picture text of Mock Test 3–7 (mt37-packs-4-7 4.5, E14)', () => {
+  /** Every alt and hotspot label of a group or card: what a screen reader says about its pictures. */
+  const texts = (o: unknown, out: string[] = []): string[] => {
+    if (Array.isArray(o)) o.forEach((x) => texts(x, out))
+    else if (o && typeof o === 'object') for (const [k, v] of Object.entries(o)) typeof v === 'string' ? (k === 'alt' || k === 'label') && out.push(v) : texts(v, out)
+    return out
+  }
+  it('no alt or label in a group says the answer of any of its items', () => {
+    expect(packTests.flatMap((c) => c.groups.flatMap(keyWords)).length).toBeGreaterThan(300) // 340 of 390: not the L1 spot ids, ✓/✗ or one letter
+    const hits: string[] = []
+    for (const c of packTests) {
+      for (const g of c.groups) {
+        // A Listen and draw lines key pairs a name with a person: a name in a person's label or the alt gives the pair (verify).
+        const words = [...keyWords(g), ...(g.type === 'match' ? g.items.map((it) => it.ref!.toLowerCase()) : [])]
+        for (const t of texts(g)) for (const w of words) if (new RegExp(`(^|[^a-z])${w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}([^a-z]|$)`, 'i').test(t)) hits.push(`${g.id}: "${t}" says "${w}"`)
+      }
+    }
+    expect(hits).toEqual([])
+  })
+  it('a Speaking card picture has no alt of its own (the card says "Picture for card N"), so nothing to leak', () => {
+    for (const o of oralExams) expect(texts(o.cards)).toEqual([])
+  })
+})
+
+describe('content versions (design D3)', () => {
+  const v1 = packContent('mock-test-4-english')!
+  const v2 = { ...v1, contentVersion: 'm4-en-v2', groups: [...v1.groups].reverse() }
+  const list = [v1, v2, oralExams[0]]
+  it('a draft opens on its own version, a new round on the newest, a missing version on nothing', () => {
+    expect(versionOf(list, 'mock-test-4-english', 'm4-en-v1')).toBe(v1)
+    expect(versionOf(list, 'mock-test-4-english')).toBe(v2)
+    expect(versionOf(list, 'mock-test-4-english', 'm4-en-v9')).toBeUndefined()
+    expect(versionOf(list, 'mock-test-12-english')).toBeUndefined()
+  })
+  it('every pack part has exactly one served version today, the one in its JSON', () => {
+    for (const c of [...packTests, ...oralExams]) {
+      expect(packContent(c.testId)).toBe(c)
+      expect(packContent(c.testId, c.contentVersion)).toBe(c)
+      expect(c.contentVersion).toMatch(/^m[3-7]-(en|sc|or)-v1$/)
+    }
+  })
+})
+
 describe('science-mini-test content', () => {
   const c = scienceMiniTest
   it('passes every check', () => expect(checkContent(c, onDisk)).toEqual([]))
@@ -254,7 +400,7 @@ describe('content files', () => {
   })
 
   it('ships only files some content or practice round uses', () => {
-    const used = new Set([...[...tests, ...allRounds()].flatMap(contentFiles), ...Object.values(covers)])
+    const used = new Set([...[...allTests, ...oralExams, ...allRounds()].flatMap(contentFiles), ...Object.values(covers)]) // oral cards: the Mock Test 5 O6 picture (mt37-packs-4-7)
     const all = readdirSync('public/content', { recursive: true, withFileTypes: true })
       .filter((f) => f.isFile())
       .map((f) => `${f.parentPath.slice('public'.length)}/${f.name}`)

@@ -1,0 +1,75 @@
+{
+  "asset": "m3-scene-2",
+  "file": "m3/scene-2.svg",
+  "size": [
+    1200,
+    800
+  ],
+  "alt": "A table with school things, a bag and a chair.",
+  "backdrop": "classroom",
+  "items": [
+    {
+      "kind": "window",
+      "x": 960,
+      "y": 40,
+      "w": 180,
+      "h": 170
+    },
+    {
+      "kind": "thing",
+      "entity": "m3-l2:t6",
+      "example": true,
+      "x": 70,
+      "y": 500,
+      "w": 168,
+      "h": 260
+    },
+    {
+      "kind": "table",
+      "x": 250,
+      "y": 760,
+      "w": 850,
+      "h": 260
+    },
+    {
+      "kind": "thing",
+      "entity": "m3-l2:t5",
+      "x": 290,
+      "y": 262,
+      "w": 170,
+      "h": 208
+    },
+    {
+      "kind": "thing",
+      "entity": "m3-l2:t3",
+      "x": 500,
+      "y": 170,
+      "w": 60,
+      "h": 300
+    },
+    {
+      "kind": "thing",
+      "entity": "m3-l2:t2",
+      "x": 600,
+      "y": 390,
+      "w": 170,
+      "h": 80
+    },
+    {
+      "kind": "thing",
+      "entity": "m3-l2:t1",
+      "x": 800,
+      "y": 420,
+      "w": 270,
+      "h": 50
+    },
+    {
+      "kind": "thing",
+      "entity": "m3-l2:t4",
+      "x": 590,
+      "y": 535,
+      "w": 150,
+      "h": 225
+    }
+  ]
+}

@@ -26,7 +26,7 @@ export class QuestError extends Error {
 }
 
 /** mulberry32: a 32-bit PRNG, enough to order a few dozen candidates. */
-const rng = (seed: number) => () => {
+export const rng = (seed: number) => () => {
   seed = (seed + 0x6d2b79f5) | 0
   let t = Math.imul(seed ^ (seed >>> 15), 1 | seed)
   t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t
@@ -138,7 +138,7 @@ export function questPool(blueprint: QuestBlueprint = questBlueprint, banks: Que
 }
 
 /** Joins the Speaking cards of one quest card: ids by '+', prompts by a space, examples and criteria by ' · ' (D7). */
-function joinOral(cards: OralCard[]): OralCard {
+export function joinOral(cards: OralCard[]): OralCard {
   if (cards.length === 1) return cards[0]
   const image = cards.flatMap((c) => [c.image ?? []].flat())
   const single = Object.fromEntries(SINGLE_FIELDS.flatMap((f) => cards.filter((c) => c[f] !== undefined).map((c) => [f, c[f]])))

@@ -15,7 +15,8 @@
     "extract-assets:p3": "node scripts/extract-phase3-assets.mjs",
     "compare": "node scripts/compare-screens.mjs",
     "extract-art": "node scripts/extract-art.mjs",
-    "release-check": "bash scripts/release-check.sh"
+    "release-check": "bash scripts/release-check.sh",
+    "mock-tests": "node scripts/generate-mock-tests.ts"
   },
   "dependencies": {
     "@huggingface/transformers": "4.3.2",

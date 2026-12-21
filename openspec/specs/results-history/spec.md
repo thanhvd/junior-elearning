@@ -176,3 +176,10 @@ Kết quả chặng 1–5 SHALL dùng màn kết quả của đề với dòng �
 #### Scenario: Kết quả Speaking
 - **WHEN** Speaking có 4 On my own, 2 With help, 1 Needs practice, 1 Not assessed, 1 Skipped
 - **THEN** màn ghi "On my own 4/7 rated" và số từng trạng thái 4, 2, 1, 1, 1, không có điểm /10
+
+### Requirement: Dòng của bộ đề mới trong My results
+Mỗi lượt của một phần bộ đề mới SHALL hiện trong My results như một dòng riêng "Mock Test N · English", "Mock Test N · Science" hoặc "Mock Test N · Speaking" với ngày giờ và điểm theo phần (Speaking: số thẻ theo mức, không điểm). Bộ lọc SHALL lọc được theo một bộ đề. Xem lại dùng đúng contentVersion lúc nộp.
+
+#### Scenario: Lọc theo bộ
+- **WHEN** Mây có lượt Mock Test 1 và hai phần của Mock Test 3 rồi chọn bộ lọc Mock Test 3
+- **THEN** chỉ hai dòng của Mock Test 3 hiện, mỗi dòng một phần

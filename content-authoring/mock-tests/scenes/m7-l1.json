@@ -1,0 +1,128 @@
+{
+  "asset": "m7-scene-1",
+  "file": "m7/scene-1.svg",
+  "size": [
+    1200,
+    740
+  ],
+  "alt": "Children making things outside.",
+  "backdrop": "park",
+  "items": [
+    {
+      "kind": "prop",
+      "thing": "sun",
+      "x": 40,
+      "y": 24,
+      "w": 90
+    },
+    {
+      "kind": "prop",
+      "thing": "tent",
+      "id": "tent",
+      "x": 900,
+      "y": 230,
+      "w": 270,
+      "h": 230,
+      "colour": "#fa902a"
+    },
+    {
+      "kind": "easel",
+      "x": 345,
+      "y": 470,
+      "w": 95,
+      "h": 180
+    },
+    {
+      "kind": "person",
+      "entity": "m7-l1:p3",
+      "x": 300,
+      "y": 470,
+      "s": 0.75,
+      "look": {
+        "skin": "#e9b48f",
+        "hair": "#2b1d14",
+        "hairStyle": "long",
+        "top": "dress",
+        "topColour": "#9a59da"
+      },
+      "reach": [
+        352,
+        380
+      ]
+    },
+    {
+      "kind": "person",
+      "entity": "m7-l1:p4",
+      "x": 600,
+      "y": 470,
+      "s": 0.75,
+      "look": {
+        "skin": "#c98e68",
+        "hair": "#3b2a20",
+        "hairStyle": "short",
+        "bottom": "shorts",
+        "topColour": "#5dba5b",
+        "bottomColour": "#4b6584"
+      }
+    },
+    {
+      "kind": "person",
+      "entity": "m7-l1:p5",
+      "x": 840,
+      "y": 472,
+      "s": 0.75,
+      "look": {
+        "skin": "#f5cba7",
+        "hair": "#5a3a22",
+        "hairStyle": "bunches",
+        "top": "dress",
+        "topColour": "#f9d238"
+      },
+      "next": "tent"
+    },
+    {
+      "kind": "person",
+      "entity": "m7-l1:p6",
+      "x": 140,
+      "y": 715,
+      "s": 0.9,
+      "look": {
+        "skin": "#c98e68",
+        "hair": "#3b2a20",
+        "hairStyle": "bunches",
+        "top": "dress",
+        "topColour": "#7fc4e8"
+      },
+      "seat": "cushion"
+    },
+    {
+      "kind": "person",
+      "entity": "m7-l1:p1",
+      "x": 470,
+      "y": 715,
+      "s": 0.9,
+      "look": {
+        "skin": "#f5cba7",
+        "hair": "#a0522d",
+        "hairStyle": "long",
+        "top": "dress",
+        "topColour": "#f474ad"
+      }
+    },
+    {
+      "kind": "person",
+      "entity": "m7-l1:p2",
+      "x": 820,
+      "y": 715,
+      "s": 0.9,
+      "look": {
+        "skin": "#e9b48f",
+        "hair": "#3b2a20",
+        "hairStyle": "short",
+        "bottom": "shorts",
+        "topColour": "#ed4c3d",
+        "bottomColour": "#3d5a80"
+      }
+    }
+  ]
+}

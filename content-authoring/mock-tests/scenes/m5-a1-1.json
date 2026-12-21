@@ -1,0 +1,21 @@
+{
+  "asset": "m5-a1-1",
+  "file": "m5/a1-1.svg",
+  "size": [
+    600,
+    450
+  ],
+  "alt": "Picture for a question.",
+  "backdrop": "plain",
+  "items": [
+    {
+      "kind": "prop",
+      "thing": "fish",
+      "x": 130,
+      "y": 120,
+      "w": 340,
+      "h": 210,
+      "colour": "#fa902a"
+    }
+  ]
+}

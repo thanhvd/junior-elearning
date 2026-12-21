@@ -1,9 +1,12 @@
 import { describe, expect, it } from 'vitest'
 import { buildRecord, type AttemptRecord, type CardRow } from './attempts.ts'
-import { mockTest1, mockTest2, scienceMiniTest } from './content/index.ts'
-import type { Content } from './content/types.ts'
+import { allTests, loadPacks, mockTest1, mockTest2, packTests, scienceMiniTest } from './content/index.ts'
+import type { ChoiceGroup, Content } from './content/types.ts'
 import { aiChecked, itemEvents, schedule, seenIndex, type ItemEvent, type ReviewRecord, type Result } from './evidence.ts'
 import { applyAction, createDraft, type Outcome } from './session.ts'
+import { oralRecord } from './quest-fixtures.ts'
+
+await loadPacks() // the pack parts' own chunk (mt37-packs-4-7 decision 1)
 
 const tests = [mockTest1, mockTest2, scienceMiniTest]
 const DAY = 86_400_000
@@ -132,5 +135,22 @@ describe('"Answer checked by AI" (p6-history-parent-hub D4, item-evidence)', () 
   it('is never a review or a result: item evidence and the schedule stay as they were', () => {
     expect(itemEvents([], tests, [])).toEqual([])
     expect(seenIndex(itemEvents([], tests, [])).size).toBe(0)
+  })
+})
+
+describe('mock test packs (mt37-pack3 4.1)', () => {
+  it('an M3 English record gives one event per item, by its own ids; the Speaking part gives none', () => {
+    const en = packTests.find((t) => t.testId === 'mock-test-3-english')!
+    const r1 = en.groups.find((g) => g.id === 'M3.R1') as ChoiceGroup
+    const wrong = (r1.items[0].options ?? r1.options)!.find((o) => o !== r1.items[0].key)!
+    const r = testRecord(en, { 'M3.R1.01': wrong }, DAY)
+    const events = itemEvents([r], allTests)
+    expect(events).toHaveLength(48)
+    expect(events.map((e) => e.itemId)).toEqual(en.groups.flatMap((g) => g.items.map((it) => it.id)))
+    expect(events.find((e) => e.itemId === 'M3.R1.01')?.result).toBe('help')
+    expect(events.filter((e) => e.result === 'none')).toHaveLength(47)
+    expect(itemEvents([oralRecord(DAY)], allTests)).toEqual([])
+    expect(itemEvents([{ ...oralRecord(DAY), testId: 'mock-test-7-oral' }], allTests)).toEqual([]) // every later pack's Speaking part too (verify)
+    expect(itemEvents([{ ...r, testId: 'mock-test-12-english' }], allTests)).toHaveLength(48) // the pattern never catches an English part
   })
 })

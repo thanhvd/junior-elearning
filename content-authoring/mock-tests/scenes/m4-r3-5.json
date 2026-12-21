@@ -1,0 +1,40 @@
+{
+  "asset": "m4-r3-5",
+  "file": "m4/r3-5.svg",
+  "size": [
+    600,
+    450
+  ],
+  "alt": "Picture for a question.",
+  "backdrop": "farm",
+  "items": [
+    {
+      "kind": "fact",
+      "entity": "m4-r3-5:trees",
+      "thing": "tree",
+      "at": [
+        [
+          20,
+          120
+        ],
+        [
+          160,
+          140
+        ],
+        [
+          300,
+          120
+        ],
+        [
+          440,
+          140
+        ]
+      ],
+      "x": 20,
+      "y": 120,
+      "w": 140,
+      "h": 260,
+      "colour": "#5dba5b"
+    }
+  ]
+}

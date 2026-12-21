@@ -1,0 +1,134 @@
+{
+  "asset": "m7-scene-3",
+  "file": "m7/scene-3.svg",
+  "size": [
+    1200,
+    800
+  ],
+  "alt": "Two children making things in a room.",
+  "backdrop": "room",
+  "items": [
+    {
+      "kind": "prop",
+      "thing": "window",
+      "x": 520,
+      "y": 60,
+      "w": 200,
+      "h": 210
+    },
+    {
+      "kind": "prop",
+      "thing": "clock",
+      "x": 860,
+      "y": 70,
+      "w": 100
+    },
+    {
+      "kind": "prop",
+      "thing": "table",
+      "id": "table",
+      "x": 360,
+      "y": 420,
+      "w": 460,
+      "h": 170
+    },
+    {
+      "kind": "fact",
+      "entity": "m7-r7:crayons",
+      "thing": "crayon",
+      "at": [
+        [
+          400,
+          444
+        ],
+        [
+          510,
+          444
+        ],
+        [
+          620,
+          444
+        ],
+        [
+          700,
+          410
+        ]
+      ],
+      "x": 400,
+      "y": 444,
+      "w": 96,
+      "h": 24,
+      "colour": "#ed4c3d"
+    },
+    {
+      "kind": "person",
+      "entity": "m7-r7:girl",
+      "x": 240,
+      "y": 740,
+      "s": 1.05,
+      "look": {
+        "skin": "#f5cba7",
+        "hair": "#5a3a22",
+        "hairStyle": "bunches",
+        "top": "dress",
+        "topColour": "#f9d238"
+      }
+    },
+    {
+      "kind": "easel",
+      "x": 1060,
+      "y": 740,
+      "w": 130,
+      "h": 250
+    },
+    {
+      "kind": "person",
+      "entity": "m7-r7:boy",
+      "x": 990,
+      "y": 740,
+      "s": 1.05,
+      "look": {
+        "skin": "#c98e68",
+        "hair": "#3b2a20",
+        "hairStyle": "short",
+        "bottom": "shorts",
+        "topColour": "#368ee8",
+        "bottomColour": "#4b6584"
+      },
+      "reach": [
+        1072,
+        580
+      ]
+    },
+    {
+      "kind": "fact",
+      "entity": "m7-r7:bag",
+      "thing": "bag",
+      "x": 40,
+      "y": 600,
+      "w": 120,
+      "h": 150
+    },
+    {
+      "kind": "prop",
+      "thing": "box",
+      "id": "box",
+      "x": 480,
+      "y": 620,
+      "w": 170,
+      "h": 140,
+      "colour": "#e7b985"
+    },
+    {
+      "kind": "fact",
+      "entity": "m7-r7:book",
+      "thing": "book",
+      "rel": "box",
+      "x": 680,
+      "y": 690,
+      "w": 120,
+      "h": 60,
+      "colour": "#5dba5b"
+    }
+  ]
+}

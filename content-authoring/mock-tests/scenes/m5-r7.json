@@ -1,0 +1,120 @@
+{
+  "asset": "m5-scene-3",
+  "file": "m5/scene-3.svg",
+  "size": [
+    1200,
+    800
+  ],
+  "alt": "A room in a home with a girl.",
+  "backdrop": "room",
+  "items": [
+    {
+      "kind": "prop",
+      "thing": "window",
+      "x": 480,
+      "y": 70,
+      "w": 200,
+      "h": 210
+    },
+    {
+      "kind": "prop",
+      "thing": "clock",
+      "x": 860,
+      "y": 70,
+      "w": 100
+    },
+    {
+      "kind": "prop",
+      "thing": "sofa",
+      "id": "sofa",
+      "x": 150,
+      "y": 330,
+      "w": 420,
+      "h": 240,
+      "colour": "#5dba5b"
+    },
+    {
+      "kind": "fact",
+      "entity": "m5-r7:lamp",
+      "thing": "lamp",
+      "rel": "sofa",
+      "x": 20,
+      "y": 250,
+      "w": 120,
+      "h": 320,
+      "colour": "#f9d238"
+    },
+    {
+      "kind": "person",
+      "entity": "m5-r7:girl",
+      "x": 360,
+      "y": 508,
+      "s": 0.95,
+      "look": {
+        "skin": "#f5cba7",
+        "hair": "#5a3a22",
+        "hairStyle": "bunches",
+        "top": "dress",
+        "topColour": "#f474ad"
+      },
+      "seat": "sofa"
+    },
+    {
+      "kind": "fact",
+      "entity": "m5-r7:chairs",
+      "thing": "chair",
+      "at": [
+        [
+          640,
+          420
+        ],
+        [
+          740,
+          420
+        ],
+        [
+          960,
+          420
+        ],
+        [
+          1060,
+          420
+        ]
+      ],
+      "x": 640,
+      "y": 420,
+      "w": 100,
+      "h": 180,
+      "colour": "#368ee8"
+    },
+    {
+      "kind": "prop",
+      "thing": "table",
+      "id": "table",
+      "x": 720,
+      "y": 470,
+      "w": 380,
+      "h": 170
+    },
+    {
+      "kind": "fact",
+      "entity": "m5-r7:book",
+      "thing": "book",
+      "rel": "table",
+      "x": 860,
+      "y": 430,
+      "w": 100,
+      "h": 44,
+      "colour": "#ed4c3d"
+    },
+    {
+      "kind": "fact",
+      "entity": "m5-r7:box",
+      "thing": "box",
+      "x": 160,
+      "y": 620,
+      "w": 170,
+      "h": 140
+    }
+  ]
+}

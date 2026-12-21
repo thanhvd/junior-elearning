@@ -6,6 +6,7 @@ import type { ReviewRecord } from './evidence.ts'
 import { newQuest, questBanks, questStage, type QuestDraft } from './quest.ts'
 import { buildReview, reviewCard, reviewQueue, speakingReview, type QueueRow } from './review.ts'
 import { applyAction, createDraft, type Draft, type OralLog } from './session.ts'
+import { oralRecord } from './quest-fixtures.ts'
 
 const HOUR = 3_600_000
 const T0 = new Date(2026, 11, 19, 18, 0).getTime()
@@ -200,5 +201,14 @@ describe('Speaking Coach cards (p6-history-parent-hub D4, review-queue)', () => 
     expect(speakingReview([t('PC1-03', 'verified', 0, true)], [], T0 + HOUR).practise.map((r) => r.itemId)).toEqual(['PC1-03']) // with the example: practise again
     expect(speakingReview([t('P6-01', 'uncertain', 0)], [m('P6-01', 'help', 1)], T0 + 2 * HOUR)).toEqual({ practise: [{ itemId: 'P6-01' }], check: [], round: ['P6-01'] })
     expect(speakingReview([t('P6-01', 'uncertain', 0)], [m('P6-01', 'independent', 1)], T0 + 2 * HOUR)).toEqual({ practise: [], check: [], round: [] })
+  })
+})
+
+describe('a mock test Speaking part (mt37-pack3 6.3)', () => {
+  it('never joins My review list: three Needs practice change nothing', () => {
+    const r = oralRecord(T0)
+    expect(reviewQueue([r], [], T0 + HOUR)).toEqual(reviewQueue([], [], T0 + HOUR))
+    const sp = speaking(T0)
+    expect(reviewQueue([sp, r], [], T0 + HOUR)).toEqual(reviewQueue([sp], [], T0 + HOUR))
   })
 })

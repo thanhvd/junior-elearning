@@ -1,0 +1,128 @@
+{
+  "asset": "m5-scene-1",
+  "file": "m5/scene-1.svg",
+  "size": [
+    1200,
+    740
+  ],
+  "alt": "A room in a home with children.",
+  "backdrop": "room",
+  "items": [
+    {
+      "kind": "prop",
+      "thing": "window",
+      "id": "window",
+      "x": 60,
+      "y": 90,
+      "w": 190,
+      "h": 210
+    },
+    {
+      "kind": "person",
+      "entity": "m5-l1:p2",
+      "x": 320,
+      "y": 520,
+      "s": 0.75,
+      "look": {
+        "skin": "#e9b48f",
+        "hair": "#3b2a20",
+        "hairStyle": "short",
+        "bottom": "shorts",
+        "topColour": "#5dba5b",
+        "bottomColour": "#4b6584"
+      },
+      "next": "window"
+    },
+    {
+      "kind": "prop",
+      "thing": "clock",
+      "x": 470,
+      "y": 60,
+      "w": 90
+    },
+    {
+      "kind": "prop",
+      "thing": "sofa",
+      "id": "sofa",
+      "x": 440,
+      "y": 330,
+      "w": 330,
+      "h": 190,
+      "colour": "#9a59da"
+    },
+    {
+      "kind": "person",
+      "entity": "m5-l1:p4",
+      "x": 850,
+      "y": 522,
+      "s": 0.75,
+      "look": {
+        "skin": "#c98e68",
+        "hair": "#2b1d14",
+        "hairStyle": "bunches",
+        "top": "dress",
+        "topColour": "#f9d238"
+      },
+      "next": "sofa"
+    },
+    {
+      "kind": "person",
+      "entity": "m5-l1:p6",
+      "x": 140,
+      "y": 725,
+      "s": 0.9,
+      "look": {
+        "skin": "#f5cba7",
+        "hair": "#a0522d",
+        "hairStyle": "short",
+        "bottom": "shorts",
+        "topColour": "#ed4c3d",
+        "bottomColour": "#3d5a80"
+      }
+    },
+    {
+      "kind": "person",
+      "entity": "m5-l1:p1",
+      "x": 400,
+      "y": 725,
+      "s": 0.9,
+      "look": {
+        "skin": "#f5cba7",
+        "hair": "#5a3a22",
+        "hairStyle": "long",
+        "top": "dress",
+        "topColour": "#368ee8"
+      },
+      "seat": "cushion"
+    },
+    {
+      "kind": "person",
+      "entity": "m5-l1:p5",
+      "x": 660,
+      "y": 728,
+      "s": 0.9,
+      "look": {
+        "skin": "#e9b48f",
+        "hair": "#3b2a20",
+        "hairStyle": "bunches",
+        "top": "dress",
+        "topColour": "#f474ad"
+      }
+    },
+    {
+      "kind": "person",
+      "entity": "m5-l1:p3",
+      "x": 990,
+      "y": 725,
+      "s": 0.95,
+      "look": {
+        "skin": "#c98e68",
+        "hair": "#3b2a20",
+        "hairStyle": "short",
+        "bottom": "shorts",
+        "topColour": "#fa902a",
+        "bottomColour": "#4b6584"
+      }
+    }
+  ]
+}

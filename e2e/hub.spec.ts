@@ -193,6 +193,52 @@ test('3.2: Overview — empty first; then Mock Test 2 finished + E8 in progress;
   await expect(page.locator('main')).toContainText('Next · Continue · Is or are?')
 })
 
+test('4.3 (mt37-packs-4-7): Mock Test parts in Overview and Results by name, with progress and date; no answer of the part in progress, no total across parts', async ({ page }) => {
+  await newPlayer(page)
+  const now = await page.evaluate(() => Date.now())
+  await page.evaluate(async (now) => {
+    const pid = JSON.parse(localStorage.getItem('hk1:v1:profiles')!).data[0].profileId
+    const session = await import('/src/session.ts' as string)
+    const attempts = await import('/src/attempts.ts' as string)
+    const check = await import('/src/content/check.ts' as string)
+    const packs = await import('/src/content/packContent.ts' as string)
+    const find = (id: string) => [...packs.packTests, ...packs.oralExams].find((c: { testId: string }) => c.testId === id)
+    const put = (k: string, data: unknown) => localStorage.setItem(`hk1:v1:${pid}:${k}`, JSON.stringify({ v: 1, rev: 1, data }))
+    const en = find('mock-test-3-english')
+    const e = attempts.buildRecord({ ...session.createDraft(pid, en, now - 7_200_000), answers: check.keyAnswers(en) }, en, now - 3_600_000)
+    put(`attempt:${e.attemptId}`, e)
+    const oral = find('mock-test-3-oral')
+    const od = session.createDraft(pid, oral, now - 3_000_000)
+    const o = attempts.buildRecord({ ...od, practice: { ...od.practice, log: { [oral.cards[0].id]: { level: 'own', rater: 'parent' } } } }, oral, now - 2_400_000)
+    put(`attempt:${o.attemptId}`, o)
+    // Mock Test 6 Science in progress: two answers, one a written word that must show nowhere.
+    const sc = find('mock-test-6-science')
+    const key = check.keyAnswers(sc)
+    put('draft:mock-test-6-science', { ...session.createDraft(pid, sc, now - 600_000), answers: { 'M6.S.A3': key['M6.S.A3'], 'M6.S.C1': { 'M6.S.C1.01': 'Xylophonezz' } } })
+  }, now)
+  await reenter(page)
+  await openHub(page)
+  await button(page, 'Overview').click()
+  const main = page.locator('main')
+  await expect(main).toContainText('Mock Test 6 · Science · 5/30 answered')
+  const en = page.locator('main .round').filter({ hasText: 'Mock Test 3 · English' })
+  await expect(en).toContainText(/\d{1,2} \w{3} \d{4}, \d{2}:\d{2}/)
+  await expect(en).toContainText('Listening 10/10 · Reading & Writing 38/38')
+  const oral = page.locator('main .round').filter({ hasText: 'Mock Test 3 · Speaking' })
+  await expect(oral).toContainText(/\d{2}:\d{2} · 1 on my own · 8 skipped/)
+  await expect(main).not.toContainText('48/48')
+  await expect(main).not.toContainText(/\b\d+\/(78|87|57)\b/) // never English + Science (+ Speaking) added up
+  for (const name of ['Overview', 'Results', 'Review plan']) {
+    await button(page, name).click()
+    await expect(main).not.toContainText('Xylophonezz')
+    await expect(main).not.toContainText('roots') // the label key of the part in progress
+  }
+  await button(page, 'Results').click()
+  await expect(page.locator('main .round').filter({ hasText: 'Mock Test 3 · English' })).toHaveCount(1)
+  await expect(page.locator('main .round').filter({ hasText: 'Mock Test 3 · Speaking' })).toHaveCount(1)
+  await expect(page.locator('main .round').filter({ hasText: 'Mock Test 6' })).toHaveCount(0) // a part in progress is no result
+})
+
 test('3.2: Review plan — a Science item right yesterday is Due today; Not assessed and Skipped are named apart', async ({ page }) => {
   await newPlayer(page)
   await openQuest(page)
