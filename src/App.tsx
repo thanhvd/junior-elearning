@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useReducer, useRef, useState } from 'react'
-import { allTests, discoveryGarden, loadPacks, oralExams, packContent, packOf, packs, packsLoaded, partTitle, tests } from './content/index.ts'
+import { allTests, discoveryGarden, loadPacks, oralExams, packContent, packOf, packs, packsLoaded, packTests, partTitle, tests } from './content/index.ts'
 import { allRounds, lessonRounds, lessons } from './content/practice.ts'
 import type { Content, Lesson, OralExam, PracticeRound, QuestRound } from './content/types.ts'
 import { editProfile, type Profile } from './profiles.ts'
@@ -215,13 +215,11 @@ export function App() {
     return true
   }
 
-  function enter(p: Profile, packsFailed = false) {
-    // A part of a pack in progress: its content chunk first, so Today, Continue and the clock see it (decision 1).
-    const packDraft = packs.some((k) => [k.english, k.science, k.oral].some((id) => store.read(draftKey(p.profileId, id))))
-    if (packDraft && !packsLoaded() && !packsFailed) return void loadPacks().then(() => enter(p), () => enter(p, true))
+  /** The rounds in progress of these tests (and Speaking parts) for this player, and the pack parts whose version is gone. */
+  function testDrafts(p: Profile, list: (Content | OralExam)[]) {
     const found: Record<string, Draft> = {}
     const gone: string[] = []
-    for (const latest of [...allTests, ...oralExams]) {
+    for (const latest of list) {
       const saved = store.read<Draft>(draftKey(p.profileId, latest.testId))
       if (saved?.status !== 'in-progress' || !saved.answers || isSubmitted(store, saved)) continue
       // A pack part reopens on the version it started with (design D3); a version that is gone stays on the device, untouched.
@@ -234,6 +232,31 @@ export function App() {
       const fits = !('cards' in c) || (saved.practice && saved.practice.card < (c as OralExam).cards.length)
       if (fits) found[c.testId] = upgradeDraft(saved, c as Content)
     }
+    return { found, gone }
+  }
+  // The pack chunk failed when the player came in (verify): once a panel has loaded it, pick up the parts in progress it missed,
+  // so the panel shows them and never starts a new round over one.
+  useEffect(() => {
+    if (!pack || !player) return
+    let live = true
+    void loadPacks().then(
+      () => {
+        if (!live) return
+        const { found, gone } = testDrafts(player, [...packTests, ...oralExams].filter((c) => !draftsRef.current[c.testId]))
+        if (Object.keys(found).length) setDrafts({ ...draftsRef.current, ...found })
+        if (gone.some((id) => !outdated.includes(id))) setOutdated([...new Set([...outdated, ...gone])])
+        expireDue()
+      },
+      () => {},
+    )
+    return () => void (live = false)
+  }, [pack, player])
+
+  function enter(p: Profile, packsFailed = false) {
+    // A part of a pack in progress: its content chunk first, so Today, Continue and the clock see it (decision 1).
+    const packDraft = packs.some((k) => [k.english, k.science, k.oral].some((id) => store.read(draftKey(p.profileId, id))))
+    if (packDraft && !packsLoaded() && !packsFailed) return void loadPacks().then(() => enter(p), () => enter(p, true))
+    const { found, gone } = testDrafts(p, [...allTests, ...oralExams])
     setOutdated(gone)
     // Practice rounds: one draft per round. A draft whose cards are no longer in its round stays on the device, unopened (design D6).
     for (const k of store.keys(`${p.profileId}:draft:practice-`)) {

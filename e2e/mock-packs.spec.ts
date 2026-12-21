@@ -669,3 +669,28 @@ test.describe('content versions (4.4, D3)', () => {
     expect(await draftOf(page, 'mock-test-4-science')).toMatchObject({ contentVersion: 'm4-sc-v1' })
   })
 })
+
+// mt37-packs-4-7 verify: the pack parts' chunk failed to load when the player came in (offline before "Save for offline use").
+// Opening the pack later, once it loads, shows the part in progress and continues it: never a new round over the kept draft.
+test.describe('the pack chunk loads late (verify)', () => {
+  test('a draft missed by a failed load is picked up when the panel opens; Continue keeps its round', async ({ page }) => {
+    await start(page)
+    await openPanel(page)
+    await startPart(page, 'English')
+    await answer(page, en.groups[0], 0)
+    await page.getByRole('button', { name: 'Home', exact: true }).click()
+    const d = await draftOf(page, 'mock-test-3-english')
+    await page.route(/packContent/, (r) => r.abort())
+    await page.reload()
+    await page.getByRole('button', { name: 'Mây' }).click()
+    await expect(page.getByRole('heading', { name: 'Hello, Mây!' })).toBeVisible()
+    await page.unroute(/packContent/)
+    await openTests(page)
+    await openPanel(page)
+    await expect(row(page, 'English')).toContainText('1/48 answered')
+    await row(page, 'English').getByRole('button', { name: /^Continue/ }).click()
+    await expect(page.getByRole('button', { name: 'All tasks' })).toBeVisible()
+    expect((await draftOf(page, 'mock-test-3-english')).attemptId).toBe(d.attemptId)
+    expect(Object.keys((await draftOf(page, 'mock-test-3-english')).answers)).toEqual(Object.keys(d.answers))
+  })
+})

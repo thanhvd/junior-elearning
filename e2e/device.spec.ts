@@ -187,3 +187,20 @@ test('another tab writing the log never makes this page out of date', async ({ p
   await expect(page.getByText('This page is out of date.')).toHaveCount(0)
   await expect(page.getByRole('heading', { name: 'Hello, Mây!' })).toBeVisible()
 })
+
+// mt37-packs-4-7 verify: the pack parts' chunk failed to load (offline before "Save for offline use"): the group says so, and
+// closing and opening it tries again.
+test('a pack group whose recordings fail to load says so; opening it again tries again', async ({ page }) => {
+  await page.goto('/')
+  await newPlayer(page)
+  await page.route(/packContent/, (r) => r.abort())
+  await openDeviceCheck(page)
+  const summary = page.getByText('Mock Test 5 · At Home', { exact: true })
+  await summary.click()
+  await expect(page.getByText('These recordings didn’t load. Close and open again to try again.')).toBeVisible()
+  await page.unroute(/packContent/)
+  await summary.click()
+  await summary.click()
+  await expect(page.getByText('These recordings didn’t load.', { exact: false })).toHaveCount(0)
+  await expect(block(page, 'Mock Test 5 · Task 1').locator('img')).toHaveAttribute('src', '/content/mock-tests/v1/m5/scene-1.svg')
+})

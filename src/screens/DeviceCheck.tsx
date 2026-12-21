@@ -64,6 +64,8 @@ export function DeviceCheck(props: { settings: Settings; coachModels?: { on: str
   const [lengths, setLengths] = useState<Record<string, number | 'error'>>({})
   /** Pack → its recordings, once its group was opened (D2: nothing of Mock Test 3–7 loads before that). */
   const [packRecordings, setPackRecordings] = useState<Record<string, Recording[]>>({})
+  /** Packs whose parts' chunk failed to load (offline before "Save for offline use"). */
+  const [packFailed, setPackFailed] = useState<string[]>([])
   const [, redraw] = useReducer((n: number) => n + 1, 0)
   useSyncExternalStore(subscribeAudio, () => `${audioState()}:${audioSrc()}`)
   const log = readLog() // read on every draw: an error logged while this is open shows at once
@@ -108,12 +110,16 @@ export function DeviceCheck(props: { settings: Settings; coachModels?: { on: str
   /** Opening or closing a pack's group stops any sound; opening it loads its recordings the first time. */
   function toggle(pack: string, english: string, n: number, open: boolean) {
     stopAudio()
-    if (!open || packRecordings[pack]) return
-    void loadPacks().then(() => {
-      const list = recordingsOf(packContent(english) as Content, n)
-      setPackRecordings((all) => ({ ...all, [pack]: list }))
-      measure(list)
-    })
+    if (!open) return setPackFailed((all) => all.filter((x) => x !== pack)) // opening it again tries again
+    if (packRecordings[pack]) return
+    void loadPacks().then(
+      () => {
+        const list = recordingsOf(packContent(english) as Content, n)
+        setPackRecordings((all) => ({ ...all, [pack]: list }))
+        measure(list)
+      },
+      () => setPackFailed((all) => [...all, pack]),
+    )
   }
 
   /** From a tap (iOS plays only inside one). The length is loaded when Device check opens, so Middle and End can start at once. */
@@ -237,6 +243,11 @@ export function DeviceCheck(props: { settings: Settings; coachModels?: { on: str
                 Mock Test {p.n} · {p.title}
               </summary>
               {packRecordings[p.pack] && <div className="grid cols">{packRecordings[p.pack].map(block)}</div>}
+              {packFailed.includes(p.pack) && (
+                <p className="warning" role="alert">
+                  These recordings didn’t load. Close and open again to try again.
+                </p>
+              )}
             </details>
           ))}
         </section>
