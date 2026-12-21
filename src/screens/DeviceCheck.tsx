@@ -2,7 +2,8 @@
 // nothing is sent anywhere. Automatic checks say what they can; listening and looking stay with a grown-up.
 import { useEffect, useReducer, useState, useSyncExternalStore } from 'react'
 import { audioSrc, audioState, playClip, playTrack, speak, stopAudio, subscribeAudio, trackLength } from '../audio.ts'
-import { mockTest1, mockTest2 } from '../content/index.ts'
+import { loadPacks, mockTest1, mockTest2, packContent, shownPacks } from '../content/index.ts'
+import type { Content } from '../content/types.ts'
 import { clearLog, logLine, logText, readLog } from '../log.ts'
 import { offlineStatus, runningBuild, saveForOffline, supported, type Readiness } from '../offline.ts'
 import type { Settings } from '../settings.ts'
@@ -30,10 +31,14 @@ function Row(props: { icon: string; name: string; text: string; state: State }) 
   )
 }
 
-/** One block per listening track of the two mock tests, in test order, built from the content (Mock Test N · Task k). */
-const RECORDINGS = [mockTest1, mockTest2].flatMap((t, n) =>
-  t.groups.filter((g) => g.audio).map((g, k) => ({ label: `Mock Test ${n + 1} · Task ${k + 1}`, src: g.audio!.src, title: g.title, image: g.image })),
-)
+/** One block per listening track of a test, in test order, built from the content (Mock Test N · Task k). */
+const recordingsOf = (t: Content, n: number) =>
+  t.groups.filter((g) => g.audio).map((g, k) => ({ label: `Mock Test ${n} · Task ${k + 1}`, src: g.audio!.src, title: g.title, image: g.image }))
+type Recording = ReturnType<typeof recordingsOf>[number]
+const RECORDINGS = [mockTest1, mockTest2].flatMap((t, i) => recordingsOf(t, i + 1))
+/** Every recording: the four originals and two per shown pack (mt37-packs-4-7 D2), "four" in words as in PHASE-5. */
+const ALL = RECORDINGS.length + 2 * shownPacks.length
+const allText = ALL === 4 ? 'four' : String(ALL)
 const SOUND = mockTest1.soundCheck!
 const SAMPLE = 'Hello! Can you find the red car?' // fixed sample of this check, not exam content
 
@@ -57,6 +62,8 @@ export function DeviceCheck(props: { settings: Settings; coachModels?: { on: str
   const [copied, setCopied] = useState<string | null>(null)
   /** src → length in seconds, or 'error' when the file did not load. */
   const [lengths, setLengths] = useState<Record<string, number | 'error'>>({})
+  /** Pack → its recordings, once its group was opened (D2: nothing of Mock Test 3–7 loads before that). */
+  const [packRecordings, setPackRecordings] = useState<Record<string, Recording[]>>({})
   const [, redraw] = useReducer((n: number) => n + 1, 0)
   useSyncExternalStore(subscribeAudio, () => `${audioState()}:${audioSrc()}`)
   const log = readLog() // read on every draw: an error logged while this is open shows at once
@@ -72,11 +79,7 @@ export function DeviceCheck(props: { settings: Settings; coachModels?: { on: str
     void offlineStatus(props.coachModels?.on).then(setOffline)
     const shown = props.coachModels?.shown
     if (shown) void import('../speaking/asr/modelCache.ts').then((m) => m.complete(shown)).then(setModel, () => setModel(false))
-    for (const r of RECORDINGS)
-      trackLength(r.src).then(
-        (n) => setLengths((l) => ({ ...l, [r.src]: n })),
-        (e: Error) => e.message === 'error' && setLengths((l) => ({ ...l, [r.src]: 'error' })),
-      )
+    measure(RECORDINGS)
     const resize = () => setSize([innerWidth, innerHeight])
     const net = () => setOnline(navigator.onLine)
     const voice = () => setVoices(englishVoices())
@@ -92,6 +95,26 @@ export function DeviceCheck(props: { settings: Settings; coachModels?: { on: str
       globalThis.speechSynthesis?.removeEventListener?.('voiceschanged', voice)
     }
   }, [])
+
+  /** Loads each length (metadata only), so Middle and End can start at once. */
+  function measure(list: Recording[]) {
+    for (const r of list)
+      trackLength(r.src).then(
+        (n) => setLengths((l) => ({ ...l, [r.src]: n })),
+        (e: Error) => e.message === 'error' && setLengths((l) => ({ ...l, [r.src]: 'error' })),
+      )
+  }
+
+  /** Opening or closing a pack's group stops any sound; opening it loads its recordings the first time. */
+  function toggle(pack: string, english: string, n: number, open: boolean) {
+    stopAudio()
+    if (!open || packRecordings[pack]) return
+    void loadPacks().then(() => {
+      const list = recordingsOf(packContent(english) as Content, n)
+      setPackRecordings((all) => ({ ...all, [pack]: list }))
+      measure(list)
+    })
+  }
 
   /** From a tap (iOS plays only inside one). The length is loaded when Device check opens, so Middle and End can start at once. */
   function play(src: string, which: 'Start' | 'Middle' | 'End') {
@@ -125,6 +148,28 @@ export function DeviceCheck(props: { settings: Settings; coachModels?: { on: str
     : offline.ready ? ['Ready offline', 'pass']
     : [`Not ready offline. ${offline.reason}`, 'manual']
 
+  const block = (r: Recording) => (
+    <div key={r.src} className="recording" aria-label={r.label} role="group">
+      <small>{r.label}</small>
+      <h3>{r.title}</h3>
+      {r.image && <img src={r.image.src} alt={r.image.alt} loading="lazy" />}
+      <div className="row wrap">
+        {(['Start', 'Middle', 'End'] as const).map((p) => (
+          <button key={p} type="button" className="outline" onClick={() => play(r.src, p)}>
+            {p}
+          </button>
+        ))}
+      </div>
+      {failed(r.src) ? (
+        <p className="warning" role="alert">
+          This recording didn’t load.
+        </p>
+      ) : (
+        playing(r.src) && <p className="hub-note">Playing…</p>
+      )}
+    </div>
+  )
+
   return (
     <>
       <Head title="Is this device ready?" note="Automatic checks help. Listening and touch still need a real person." />
@@ -146,7 +191,7 @@ export function DeviceCheck(props: { settings: Settings; coachModels?: { on: str
           text={voices ? `${voices} English voice${voices === 1 ? '' : 's'} on this device. Listen to check.` : 'No English voice. A grown-up can read the prompts.'}
           state={voices ? 'pass' : 'manual'}
         />
-        <Row icon="🎧" name="Learning recordings" text="Play the start, middle and end of all four recordings below." state="manual" />
+        <Row icon="🎧" name="Learning recordings" text={`Play the start, middle and end of all ${allText} recordings below.`} state="manual" />
         <Row icon="🌐" name="Connection" text={online ? 'The browser reports an internet connection.' : 'This device is offline.'} state="manual" />
         <Row icon="📦" name="Offline" text={offlineRow[0]} state={offlineRow[1]} />
         {props.coachModels && (
@@ -180,33 +225,26 @@ export function DeviceCheck(props: { settings: Settings; coachModels?: { on: str
       <section className="device-section" aria-label="Original recordings">
         <h3>Original recordings</h3>
         <div className="grid cols">
-          {RECORDINGS.map((r) => (
-            <div key={r.src} className="recording" aria-label={r.label} role="group">
-              <small>{r.label}</small>
-              <h3>{r.title}</h3>
-              {r.image && <img src={r.image.src} alt={r.image.alt} loading="lazy" />}
-              <div className="row wrap">
-                {(['Start', 'Middle', 'End'] as const).map((p) => (
-                  <button key={p} type="button" className="outline" onClick={() => play(r.src, p)}>
-                    {p}
-                  </button>
-                ))}
-              </div>
-              {failed(r.src) ? (
-                <p className="warning" role="alert">
-                  This recording didn’t load.
-                </p>
-              ) : (
-                playing(r.src) && <p className="hub-note">Playing…</p>
-              )}
-            </div>
-          ))}
+          {RECORDINGS.map(block)}
         </div>
       </section>
+      {shownPacks.length > 0 && (
+        <section className="device-section" aria-label="New mock test recordings">
+          <h3>New mock test recordings</h3>
+          {shownPacks.map((p) => (
+            <details key={p.pack} onToggle={(e) => toggle(p.pack, p.english, p.n, e.currentTarget.open)}>
+              <summary>
+                Mock Test {p.n} · {p.title}
+              </summary>
+              {packRecordings[p.pack] && <div className="grid cols">{packRecordings[p.pack].map(block)}</div>}
+            </details>
+          ))}
+        </section>
+      )}
       <section className="device-section" aria-label="Manual checks">
         <h3>Manual checks</h3>
         <div className="checks">
-          {['Listen to all four recordings', 'Try portrait and landscape', 'Tap close picture areas', 'Export and restore a test profile'].map((t) => (
+          {[`Listen to all ${allText} recordings`, 'Try portrait and landscape', 'Tap close picture areas', 'Export and restore a test profile'].map((t) => (
             <span key={t} className="tag">
               {t}
             </span>

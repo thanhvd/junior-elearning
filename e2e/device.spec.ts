@@ -70,12 +70,22 @@ test('U06: no English voice is Check manually, with the grown-up line', async ({
   await expect(row(page, 'English voice')).toContainText('Check manually')
 })
 
-test('four recordings from the tests, each with its picture; Middle plays the middle; leaving the section stops it', async ({ page, browserName }) => {
+test('fourteen recordings on seven tests, each with its picture; Middle plays the middle; leaving the section stops it (D2, E13)', async ({ page, browserName }) => {
+  const mp3: string[] = []
+  page.on('request', (r) => r.url().endsWith('.mp3') && mp3.push(new URL(r.url()).pathname))
   await page.goto('/')
   await newPlayer(page)
+  expect(mp3).toEqual([]) // Home loads no recording
   await openDeviceCheck(page)
+  await expect(row(page, 'Learning recordings')).toContainText('Play the start, middle and end of all 14 recordings below.')
+  await expect(page.getByText('Listen to all 14 recordings', { exact: true })).toBeVisible()
   const names = ['Mock Test 1 · Task 1', 'Mock Test 1 · Task 2', 'Mock Test 2 · Task 1', 'Mock Test 2 · Task 2']
+  // Mock Test 1 and 2 open as before; Mock Test 3–7 closed, nothing of theirs loaded (no block, no file asked for).
   await expect(page.locator('.recording > small')).toHaveText(names)
+  const groups = page.locator('.device-section details')
+  await expect(groups.locator('summary')).toHaveText(['Mock Test 3 · School Day', 'Mock Test 4 · A Day on the Farm', 'Mock Test 5 · At Home', 'Mock Test 6 · Play and Sports', 'Mock Test 7 · Little Explorers'])
+  for (const d of await groups.all()) await expect(d).not.toHaveAttribute('open')
+  expect(mp3.filter((u) => u.includes('/mock-tests/'))).toEqual([])
   for (const n of names) {
     await expect(block(page, n).locator('img')).toHaveCount(1)
     for (const p of ['Start', 'Middle', 'End']) await expect(block(page, n).getByRole('button', { name: p, exact: true })).toBeVisible()
@@ -90,8 +100,49 @@ test('four recordings from the tests, each with its picture; Middle plays the mi
     const [a] = (await audio(page)).filter((x) => !x.paused)
     expect(Math.abs(a.time - a.duration / 2)).toBeLessThan(8)
   }
+  // Opening a group stops the sound and loads only that pack's two tracks (metadata).
+  await page.getByText('Mock Test 6 · Play and Sports', { exact: true }).click()
+  await expect.poll(async () => (await audio(page)).every((x) => x.paused)).toBe(true) // the toggle event comes just after the tap
+  await expect(block(page, 'Mock Test 6 · Task 1').locator('img')).toHaveAttribute('src', '/content/mock-tests/v1/m6/scene-1.svg')
+  await expect(block(page, 'Mock Test 6 · Task 2').locator('img')).toHaveAttribute('src', '/content/mock-tests/v1/m6/scene-2.svg')
+  await expect.poll(() => [...new Set(mp3.filter((u) => u.includes('/mock-tests/')))].sort()).toEqual(['/content/mock-tests/v1/m6/listen-1.mp3', '/content/mock-tests/v1/m6/listen-2.mp3'])
+  await block(page, 'Mock Test 6 · Task 1').getByRole('button', { name: 'Middle', exact: true }).click()
+  if (browserName === 'chromium') {
+    await expect(block(page, 'Mock Test 6 · Task 1').getByText('Playing…')).toBeVisible()
+    await expect.poll(async () => (await audio(page)).find((a) => !a.paused)?.time ?? 0, { timeout: 15_000 }).toBeGreaterThan(0)
+    const [a] = (await audio(page)).filter((x) => !x.paused)
+    expect(Math.abs(a.time - a.duration / 2)).toBeLessThan(8)
+    expect(await page.evaluate(() => (window as any).__audio?.src ?? document.querySelector('audio')?.src)).toContain('/m6/listen-1.mp3')
+    // Another block: the first stops, never two sounds at once.
+    await block(page, 'Mock Test 6 · Task 2').getByRole('button', { name: 'Start', exact: true }).click()
+    await expect(block(page, 'Mock Test 6 · Task 2').getByText('Playing…')).toBeVisible()
+    await expect(block(page, 'Mock Test 6 · Task 1').getByText('Playing…')).toHaveCount(0)
+    expect((await audio(page)).filter((x) => !x.paused).length).toBeLessThanOrEqual(1)
+  }
+  // Every group open: 14 blocks on 7 tests, each with its own picture and Start/Middle/End.
+  for (const d of await groups.all()) if ((await d.getAttribute('open')) === null) await d.locator('summary').click()
+  const all = [...names, ...[3, 4, 5, 6, 7].flatMap((n) => [`Mock Test ${n} · Task 1`, `Mock Test ${n} · Task 2`])]
+  await expect(page.locator('.recording > small')).toHaveText(all)
+  for (const n of all.slice(4)) {
+    const k = n.match(/Mock Test (\d) · Task (\d)/)!
+    await expect(block(page, n).locator('img')).toHaveAttribute('src', `/content/mock-tests/v1/m${k[1]}/scene-${k[2]}.svg`)
+    for (const p of ['Start', 'Middle', 'End']) await expect(block(page, n).getByRole('button', { name: p, exact: true })).toBeVisible()
+  }
   await nav(page).getByRole('button', { name: 'Settings' }).click()
   expect((await audio(page)).every((x) => x.paused)).toBe(true)
+})
+
+test('closing a pack group while its recording plays stops it (D2)', async ({ page, browserName }) => {
+  await page.goto('/')
+  await newPlayer(page)
+  await openDeviceCheck(page)
+  const summary = page.getByText('Mock Test 4 · A Day on the Farm', { exact: true })
+  await summary.click()
+  await block(page, 'Mock Test 4 · Task 2').getByRole('button', { name: 'Start', exact: true }).click()
+  if (browserName === 'chromium') await expect.poll(async () => (await audio(page)).some((x) => !x.paused), { timeout: 15_000 }).toBe(true)
+  await summary.click()
+  await expect(block(page, 'Mock Test 4 · Task 2')).toBeHidden()
+  await expect.poll(async () => (await audio(page)).every((x) => x.paused)).toBe(true)
 })
 
 test('a recording that does not load says so and is logged; Clear log empties only the log', async ({ page }) => {
