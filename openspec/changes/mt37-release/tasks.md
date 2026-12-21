@@ -1,0 +1,35 @@
+# Tasks
+
+Nhánh `mt37`; không push `main` trước task 4.2. Change này **không archive** cho tới khi owner duyệt và merge xong.
+
+## 1. Kiểm chứng tự động (3–4 giờ)
+
+- [ ] 1.1 `git fetch origin && git merge origin/main` vào `mt37`; `npm run release-check` cục bộ exit 0 (giữ `caffeinate -i`); `openspec validate --all --strict`; `npm run mock-tests -- --check`. Xác nhận: ghi số test vitest, Playwright theo project, số `expect(` (không giảm so với baseline `inventory.md`) vào `acceptance.md`
+- [ ] 1.2 Compare toàn bộ `mt37-*` (cả hai cỡ, `--probe` 1280) + `tests-ready`, `test-m1-listening`, `result-mini`, `hub-device` để chắc đề gốc không đổi; ảnh vào `evidence/`. Xác nhận: bảng screen → kết quả trong `acceptance.md`
+- [ ] 1.3 Kiểm riêng tư bản build: `dist/content` chỉ có tệp nội dung dùng; không tệp nào từ `docs/`, `content-authoring/`, `tools/`; không transcript/kịch bản; `grep` khoá L2 trong tên tệp/alt = 0. Xác nhận: lệnh + kết quả trong `acceptance.md`
+
+## 2. Phiếu nghiệm thu (2–3 giờ)
+
+- [ ] 2.1 Viết `openspec/changes/mt37-release/acceptance.md` theo design D1: C01–C11, E01–E15 với bằng chứng từng mã (spec + tên test); mục "Release bắt buộc" của plan §9.3 thành checklist; bảng tệp mới vào bản build (đường dẫn, kích thước, nguồn, giấy phép) cho cổng quyền. Xác nhận: không mã nào thiếu bằng chứng hoặc lý do "thủ công"
+- [ ] 2.2 `deploy/README.md` mục Release: thêm bước merge `mt37` (design D3) và nhắc rollback. Xác nhận: diff chỉ mục đó
+
+## 3. Cổng thủ công (owner, không chặn apply nhưng chặn merge)
+
+- [ ] 3.1 **Thủ công:** review từng task của mỗi bộ không nhìn khoá trước (trả lời như bé, rồi so khoá); đánh dấu cách trả lời khác có lý, tranh thiếu thông tin, lỗi giọng/tên riêng, phương án đánh đố (`review-m{3..7}.md`)
+- [ ] 3.2 **Thủ công:** nghe trọn 10 track từ đầu đến cuối; tick example + 5 cặp/màu đúng đối tượng, khoá không xung đột, đủ thời gian làm; quyết định giữ giọng Kokoro hay tự thu âm
+- [ ] 3.3 **Thủ công:** đối chiếu toàn bộ tranh (zoom, crop, màu), 5 sơ đồ cây, 10 tranh bend/twist, fact vật liệu/tính chất; không tranh luyện có đáp án in sẵn
+- [ ] 3.4 **Thủ công:** pilot bộ 3 và một bộ khác với một hoặc vài học sinh lớp 1 trong gia đình có người lớn đồng ý: thời lượng, hiểu hướng dẫn, khó thao tác, chất lượng nghe; phiếu chỉ ghi tổng, lỗi giao diện, nhận xét không định danh; không quay màn hình/thu âm bé. Chỉnh pacing/độ khó trước freeze
+- [ ] 3.5 **Thủ công:** phụ huynh xem lịch sử, mẫu số, "Not assessed", nhận xét oral (không điểm phát âm giả)
+- [ ] 3.6 **Thủ công:** thiết bị thật iPad, iPhone, Android/desktop: nghe mọi track, chạm vùng L1/L2, offline
+- [ ] 3.7 **Thủ công (owner):** đặt `reviewer` + `status: approved` cho fact đã duyệt (design D2); chạy `npm run mock-tests -- --check --strict`; bộ chưa đủ giữ `released: false`
+- [ ] 3.8 **Thủ công (owner):** ký cổng quyền dữ liệu công khai trong `acceptance.md` (tranh tự dựng, 10 MP3 Kokoro-82M Apache-2.0 kèm lưu ý dữ liệu huấn luyện, JSON có khoá, không gì từ `docs/`; noindex không phải kiểm soát truy cập)
+
+## 4. Merge vào main (chỉ sau khi owner duyệt)
+
+- [ ] 4.1 Sửa lỗi tìm thấy ở 1.x–3.x với test cho từng lỗi, commit "Fix … found in mt37-release verify" trên `mt37`, chạy lại spec hỏng (`--last-failed`) rồi `release-check` một lần
+- [ ] 4.2 **Thủ công: owner duyệt merge.** Chạy công thức design D3 (merge `--no-ff mt37` vào `main`, `release-check`, `git push origin main`, `scripts/deploy.sh --check https://junior-elearning.thanhvu.work`). Xác nhận: live `index-*.js` và build id khớp `dist/`; ghi vào `acceptance.md`
+- [ ] 4.3 CLAUDE.md Status: 5 bộ Mock Test 3–7 đã phát hành (bộ nào hold thì ghi rõ). Xác nhận: diff chỉ dòng Status
+
+## Workflow follow-up
+
+- Sau 4.2: archive `mt37-release` (sync spec `mock-pack-release-gate`), `openspec validate --all --strict`, commit "Archive mt37-release and add its main specs" trên `main`, push, live check.
