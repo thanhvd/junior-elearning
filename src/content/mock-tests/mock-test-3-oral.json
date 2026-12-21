@@ -1,0 +1,172 @@
+{
+  "testId": "mock-test-3-oral",
+  "title": "Mock Test 3 · Speaking",
+  "contentVersion": "m3-or-v1",
+  "pack": "m3",
+  "groups": [],
+  "cards": [
+    {
+      "id": "M3.O1",
+      "source": {
+        "doc": "P",
+        "where": "1 · Talk about yourself"
+      },
+      "kind": "oral",
+      "bank": [
+        "P1-01"
+      ],
+      "prompt": "What’s your name?",
+      "example": "My name’s Ben.",
+      "criterion": "Answers in a sentence like the example, with their own answer. Any true answer is right."
+    },
+    {
+      "id": "M3.O2",
+      "source": {
+        "doc": "P",
+        "where": "1 · Colours"
+      },
+      "kind": "oral",
+      "bank": [
+        "P2C-02",
+        "P2N-05"
+      ],
+      "prompt": "What colour is it? What number is it?",
+      "example": "It’s blue. · Five.",
+      "criterion": "Says the colour. · Says the number.",
+      "big": "5",
+      "swatch": "#2486f4"
+    },
+    {
+      "id": "M3.O3",
+      "source": {
+        "doc": "P",
+        "where": "2B · School",
+        "question": "4"
+      },
+      "kind": "oral",
+      "bank": [
+        "PW09-04"
+      ],
+      "prompt": "Look and say the word.",
+      "image": "/content/practice/pw09-04.jpg",
+      "example": "crayon",
+      "criterion": "Says the word for the picture."
+    },
+    {
+      "id": "M3.O4",
+      "source": {
+        "doc": "P",
+        "where": "5 · Where is it?"
+      },
+      "kind": "oral",
+      "bank": [
+        "P5W-03"
+      ],
+      "prompt": "Where’s the rubber?",
+      "tip": "Put a rubber under a chair.",
+      "example": "It’s under a chair.",
+      "criterion": "Puts the rubber there and says where it is."
+    },
+    {
+      "id": "M3.O5",
+      "source": {
+        "doc": "P",
+        "where": "4 · Ask and answer",
+        "question": "9"
+      },
+      "kind": "oral",
+      "bank": [
+        "P4-10"
+      ],
+      "prompt": "Can you swim?",
+      "example": "Yes, I can. / No, I can’t.",
+      "criterion": "Answers in a sentence like the example."
+    },
+    {
+      "id": "M3.O6",
+      "source": {
+        "doc": "P",
+        "where": "6 · Look, think and speak",
+        "question": "C"
+      },
+      "kind": "oral",
+      "bank": [
+        "P6-03",
+        "P6-starters"
+      ],
+      "prompt": "Look and describe.",
+      "image": "/content/practice/p6-03.png",
+      "example": "He’s listening to music. He’s wearing a red shirt.",
+      "starters": [
+        "It’s … / They’re …",
+        "There is … / There are …",
+        "He’s … / She’s …"
+      ],
+      "criterion": "Says one sentence that fits the picture."
+    },
+    {
+      "id": "M3.O7",
+      "source": {
+        "doc": "S",
+        "where": "Parent Check/p20"
+      },
+      "kind": "oral",
+      "bank": [
+        "PC1-01",
+        "U1A-living",
+        "U1A-non-living"
+      ],
+      "prompt": "Name one living thing and one non-living thing.",
+      "example": "living / alive — Something that is alive. · non-living — Something that is not alive.",
+      "criterion": "Answers with what the question asks for."
+    },
+    {
+      "id": "M3.O8",
+      "source": {
+        "doc": "S",
+        "where": "Parent Check/p20"
+      },
+      "kind": "oral",
+      "bank": [
+        "PC2-01",
+        "U2A-sound-source"
+      ],
+      "prompt": "Name two sound sources.",
+      "example": "sound source — Something that makes a sound.",
+      "criterion": "Answers with what the question asks for."
+    },
+    {
+      "id": "M3.O9",
+      "source": {
+        "doc": "S",
+        "where": "Parent Check/p20"
+      },
+      "kind": "oral",
+      "bank": [
+        "PC3-01",
+        "U3A-wood",
+        "U3A-plastic",
+        "U3A-metal",
+        "U3A-paper",
+        "U3A-glass",
+        "U3A-fabric",
+        "U3A-rubber",
+        "U3A-stone"
+      ],
+      "prompt": "Name four materials.",
+      "example": "wood — A wooden block. · plastic — A plastic bottle. · metal — A metal spoon. · paper — A sheet of paper. · glass — A glass cup. · fabric — A cloth. · rubber — A rubber ball. · stone / rock — A rock.",
+      "criterion": "Answers with what the question asks for."
+    }
+  ],
+  "headings": [
+    "About me",
+    "Colours and numbers",
+    "Name it",
+    "One or many",
+    "Ask and answer",
+    "Describe a picture",
+    "Living things",
+    "Sound",
+    "Materials"
+  ]
+}

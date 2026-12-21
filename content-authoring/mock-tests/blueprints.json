@@ -10,58 +10,58 @@
     "english": {
       "L1": {
         "template": "listen-match-v1",
-        "image": null,
-        "audio": null,
-        "example": null,
-        "distractor": null,
+        "image": "m3-scene-1",
+        "audio": "m3-listen-1",
+        "example": "m3-l1-p6-name",
+        "distractor": "Lucy",
         "slots": [
           {
             "slot": "writing",
-            "fact": null
+            "fact": "m3-l1-p1-name"
           },
           {
             "slot": "reading a book",
-            "fact": null
+            "fact": "m3-l1-p2-name"
           },
           {
             "slot": "drawing",
-            "fact": null
+            "fact": "m3-l1-p3-name"
           },
           {
             "slot": "shirt, standing",
-            "fact": null
+            "fact": "m3-l1-p4-name"
           },
           {
             "slot": "sitting next to the desk",
-            "fact": null
+            "fact": "m3-l1-p5-name"
           }
         ]
       },
       "L2": {
         "template": "listen-colour-v1",
-        "image": null,
-        "audio": null,
-        "example": null,
+        "image": "m3-scene-2",
+        "audio": "m3-listen-2",
+        "example": "m3-l2-t6",
         "slots": [
           {
             "slot": "pencil – blue",
-            "fact": null
+            "fact": "m3-l2-t1"
           },
           {
             "slot": "rubber – pink",
-            "fact": null
+            "fact": "m3-l2-t2"
           },
           {
             "slot": "ruler – green",
-            "fact": null
+            "fact": "m3-l2-t3"
           },
           {
             "slot": "bag – orange",
-            "fact": null
+            "fact": "m3-l2-t4"
           },
           {
             "slot": "book – purple",
-            "fact": null
+            "fact": "m3-l2-t5"
           }
         ]
       },
@@ -94,23 +94,28 @@
         "slots": [
           {
             "slot": "shape",
-            "fact": null
+            "fact": "m3-r3-shape",
+            "false": "diamond"
           },
           {
             "slot": "clothing (she)",
-            "fact": null
+            "fact": "m3-r3-dress",
+            "false": "red"
           },
           {
             "slot": "action (he)",
-            "fact": null
+            "fact": "m3-r3-jump",
+            "false": "swimming"
           },
           {
             "slot": "ball under the chair",
-            "fact": null
+            "fact": "m3-r3-ball",
+            "false": "on"
           },
           {
             "slot": "plural objects",
-            "fact": null
+            "fact": "m3-r3-books",
+            "false": "five"
           }
         ]
       },
@@ -136,23 +141,23 @@
         "slots": [
           {
             "slot": "wearing",
-            "bank": "E7-02"
+            "fact": "m3-r5-shirt"
           },
           {
             "slot": "Where …?",
-            "fact": null
+            "fact": "m3-r5-where"
           },
           {
             "slot": "Can …?",
-            "bank": "E7-05"
+            "fact": "m3-r5-can"
           },
           {
             "slot": "He is …",
-            "fact": null
+            "fact": "m3-r5-he"
           },
           {
             "slot": "They are …",
-            "fact": null
+            "fact": "m3-r5-they"
           }
         ],
         "example": {
@@ -177,7 +182,7 @@
           },
           {
             "slot": "Can you",
-            "bank": "E6-05"
+            "fact": "m3-r6-jump"
           },
           {
             "slot": "What are these",
@@ -188,31 +193,36 @@
           "slot": "example",
           "bank": "E6-01"
         },
-        "matrix": null
+        "matrix": "m3-r6-matrix"
       },
       "R7": {
         "template": "shared-scene-yesno-v1",
-        "scene": null,
+        "scene": "m3-scene-3",
         "slots": [
           {
             "slot": "number of chairs",
-            "fact": null
+            "fact": "m3-r7-chairs",
+            "false": "four"
           },
           {
             "slot": "things on the desk",
-            "fact": null
+            "fact": "m3-r7-table",
+            "false": "bag"
           },
           {
             "slot": "child writing",
-            "fact": null
+            "fact": "m3-r7-girl",
+            "false": "reading"
           },
           {
             "slot": "shirt colour",
-            "fact": null
+            "fact": "m3-r7-boy",
+            "false": "yellow"
           },
           {
             "slot": "thing under the chair",
-            "fact": null
+            "fact": "m3-r7-bag",
+            "false": "ball"
           }
         ]
       }
@@ -235,23 +245,23 @@
       },
       "A3": {
         "template": "plant-label-v1",
-        "image": null,
+        "image": "m3-plant-1",
         "slots": [
           {
-            "slot": "Plant form A: flower",
-            "fact": null
-          },
-          {
             "slot": "Plant form A: leaf",
-            "fact": null
+            "fact": "m3-a3-s1"
           },
           {
-            "slot": "Plant form A: stem",
-            "fact": null
+            "slot": "Plant form A: flower",
+            "fact": "m3-a3-s2"
           },
           {
             "slot": "Plant form A: roots",
-            "fact": null
+            "fact": "m3-a3-s3"
+          },
+          {
+            "slot": "Plant form A: stem",
+            "fact": "m3-a3-s4"
           }
         ]
       },

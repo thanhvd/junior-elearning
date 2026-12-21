@@ -4,6 +4,16 @@ Scored items and speaking cards only: examples and distractors are not counted (
 
 | Pack | Item | Task | Source | Topic |
 |---|---|---|---|---|
+| m3 | M3.L1.01 | L1 | facts m3-l1-p1-name, m3-l1-p6-name | – |
+| m3 | M3.L1.02 | L1 | facts m3-l1-p2-name, m3-l1-p6-name | – |
+| m3 | M3.L1.03 | L1 | facts m3-l1-p3-name, m3-l1-p6-name | – |
+| m3 | M3.L1.04 | L1 | facts m3-l1-p4-name, m3-l1-p6-name | – |
+| m3 | M3.L1.05 | L1 | facts m3-l1-p5-name, m3-l1-p6-name | – |
+| m3 | M3.L2.01 | L2 | facts m3-l2-t1, m3-l2-t6 | – |
+| m3 | M3.L2.02 | L2 | facts m3-l2-t2, m3-l2-t6 | – |
+| m3 | M3.L2.03 | L2 | facts m3-l2-t3, m3-l2-t6 | – |
+| m3 | M3.L2.04 | L2 | facts m3-l2-t4, m3-l2-t6 | – |
+| m3 | M3.L2.05 | L2 | facts m3-l2-t5, m3-l2-t6 | – |
 | m3 | M3.R1.01 | R1 | EV1-01, EV1-03 | english · Picture words |
 | m3 | M3.R1.02 | R1 | EV1-09, EV1-07 | english · Picture words |
 | m3 | M3.R1.03 | R1 | EV1-18, EV1-17 | english · Picture words |
@@ -17,16 +27,40 @@ Scored items and speaking cards only: examples and distractors are not counted (
 | m3 | M3.R2.03 | R2 | EV3-07 | english · Picture words |
 | m3 | M3.R2.04 | R2 | EV4-05 | english · Picture words |
 | m3 | M3.R2.05 | R2 | PW09-10 | speaking · Look and Say |
+| m3 | M3.R3.01 | R3 | facts m3-r3-shape | – |
+| m3 | M3.R3.02 | R3 | facts m3-r3-dress | – |
+| m3 | M3.R3.03 | R3 | facts m3-r3-jump | – |
+| m3 | M3.R3.04 | R3 | facts m3-r3-ball | – |
+| m3 | M3.R3.05 | R3 | facts m3-r3-books | – |
 | m3 | M3.R4.01 | R4 | EV1-08 | english · Picture words |
 | m3 | M3.R4.02 | R4 | EV3-18 | english · Picture words |
 | m3 | M3.R4.03 | R4 | EV1-05 | english · Picture words |
 | m3 | M3.R4.04 | R4 | E4-06 | english · Workbook games |
 | m3 | M3.R4.05 | R4 | EV2-15 | english · Picture words |
+| m3 | M3.R5.01 | R5 | facts m3-r5-shirt | – |
+| m3 | M3.R5.02 | R5 | facts m3-r5-where | – |
+| m3 | M3.R5.03 | R5 | facts m3-r5-can | – |
+| m3 | M3.R5.04 | R5 | facts m3-r5-he | – |
+| m3 | M3.R5.05 | R5 | facts m3-r5-they | – |
+| m3 | M3.R6.01 | R6 | facts m3-r6-matrix | english · Workbook games |
+| m3 | M3.R6.02 | R6 | facts m3-r6-matrix | english · Workbook games |
+| m3 | M3.R6.03 | R6 | facts m3-r6-matrix | english · Workbook games |
+| m3 | M3.R6.04 | R6 | facts m3-r6-jump, m3-r6-matrix | – |
+| m3 | M3.R6.05 | R6 | facts m3-r6-matrix | english · Workbook games |
+| m3 | M3.R7.01 | R7 | facts m3-r7-chairs | – |
+| m3 | M3.R7.02 | R7 | facts m3-r7-table | – |
+| m3 | M3.R7.03 | R7 | facts m3-r7-girl | – |
+| m3 | M3.R7.04 | R7 | facts m3-r7-boy | – |
+| m3 | M3.R7.05 | R7 | facts m3-r7-bag | – |
 | m3 | M3.S.A1.01 | A1 | S1B-01 | science · Living things |
 | m3 | M3.S.A1.02 | A1 | S1B-02 | science · Living things |
 | m3 | M3.S.A1.03 | A1 | S1B-03 | science · Living things |
 | m3 | M3.S.A2.01 | A2 | S1C-03 | science · Living things |
 | m3 | M3.S.A2.02 | A2 | S1C-04 | science · Living things |
+| m3 | M3.S.A3.01 | A3 | facts m3-a3-s1 | – |
+| m3 | M3.S.A3.02 | A3 | facts m3-a3-s2 | – |
+| m3 | M3.S.A3.03 | A3 | facts m3-a3-s3 | – |
+| m3 | M3.S.A3.04 | A3 | facts m3-a3-s4 | – |
 | m3 | M3.S.B1.01 | B1 | S2B-01 | science · Sound |
 | m3 | M3.S.B1.02 | B1 | S2B-02 | science · Sound |
 | m3 | M3.S.B1.03 | B1 | S2B-03 | science · Sound |
@@ -265,7 +299,7 @@ Scored items and speaking cards only: examples and distractors are not counted (
 
 | Pack | English | Science | Speaking cards |
 |---|---:|---:|---:|
-| m3 | 18/48 | 26/30 | 9/9 |
+| m3 | 48/48 | 30/30 | 9/9 |
 | m4 | 18/48 | 24/30 | 9/9 |
 | m5 | 18/48 | 17/30 | 8/9 |
 | m6 | 18/48 | 22/30 | 9/9 |

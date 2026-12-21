@@ -1,0 +1,146 @@
+{
+  "asset": "m3-scene-1",
+  "file": "m3/scene-1.svg",
+  "size": [
+    1200,
+    740
+  ],
+  "alt": "A classroom with children.",
+  "backdrop": "classroom",
+  "items": [
+    {
+      "kind": "board",
+      "x": 50,
+      "y": 170,
+      "w": 330,
+      "h": 210
+    },
+    {
+      "kind": "window",
+      "x": 840,
+      "y": 20,
+      "w": 190,
+      "h": 190
+    },
+    {
+      "kind": "clock",
+      "x": 620,
+      "y": 50,
+      "w": 34
+    },
+    {
+      "kind": "person",
+      "entity": "m3-l1:p1",
+      "x": 300,
+      "y": 545,
+      "s": 0.9,
+      "look": {
+        "skin": "#f5cba7",
+        "hair": "#5a3a22",
+        "hairStyle": "bunches",
+        "top": "dress",
+        "topColour": "#7fc4e8"
+      },
+      "reach": [
+        245,
+        312
+      ]
+    },
+    {
+      "kind": "easel",
+      "x": 620,
+      "y": 545,
+      "w": 120,
+      "h": 230
+    },
+    {
+      "kind": "person",
+      "entity": "m3-l1:p3",
+      "x": 570,
+      "y": 545,
+      "s": 0.9,
+      "look": {
+        "skin": "#f5cba7",
+        "hair": "#a0522d",
+        "hairStyle": "long",
+        "top": "dress",
+        "topColour": "#f9a8c9"
+      },
+      "reach": [
+        632,
+        415
+      ]
+    },
+    {
+      "kind": "person",
+      "entity": "m3-l1:p4",
+      "x": 1125,
+      "y": 555,
+      "s": 0.95,
+      "look": {
+        "skin": "#e9b48f",
+        "hair": "#3b2a20",
+        "hairStyle": "short",
+        "bottom": "trousers",
+        "topColour": "#5dba5b",
+        "bottomColour": "#4b6584"
+      }
+    },
+    {
+      "kind": "person",
+      "entity": "m3-l1:p2",
+      "x": 170,
+      "y": 720,
+      "s": 1.05,
+      "seat": "cushion",
+      "look": {
+        "skin": "#e9b48f",
+        "hair": "#3b2a20",
+        "hairStyle": "short",
+        "bottom": "shorts",
+        "topColour": "#f9d238",
+        "bottomColour": "#4b6584",
+        "chair": "#ef8a80"
+      }
+    },
+    {
+      "kind": "person",
+      "entity": "m3-l1:p6",
+      "x": 430,
+      "y": 715,
+      "s": 1.05,
+      "look": {
+        "skin": "#f5cba7",
+        "hair": "#2b1d14",
+        "hairStyle": "long",
+        "top": "dress",
+        "topColour": "#b58ee0"
+      }
+    },
+    {
+      "kind": "table",
+      "id": "t1",
+      "x": 870,
+      "y": 715,
+      "w": 190,
+      "h": 150
+    },
+    {
+      "kind": "person",
+      "entity": "m3-l1:p5",
+      "x": 800,
+      "y": 715,
+      "s": 1.05,
+      "next": "t1",
+      "look": {
+        "skin": "#c98e68",
+        "hair": "#3b2a20",
+        "hairStyle": "short",
+        "bottom": "shorts",
+        "topColour": "#fa902a",
+        "bottomColour": "#3d5a80",
+        "chair": "#4aa3df"
+      }
+    }
+  ]
+}

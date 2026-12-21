@@ -13,5 +13,202 @@
     "status": "draft",
     "_note": "Not loaded. origin: self-made | reused (then reusedFrom). Neutral file names: never an answer in the name, alt or label."
   },
-  "assets": []
+  "assets": [
+    {
+      "id": "m3-plant-1",
+      "path": "/content/mock-tests/v1/m3/plant-1.svg",
+      "sha256": "bdddd1abca5e753c457e1b82bc3aa661a717a29810dd63da5384e832ac87da46",
+      "origin": "self-made",
+      "licence": "Own work for Little Explorer (drawn from facts by scripts/mock-art.ts)",
+      "tool": "scripts/mock-art.ts",
+      "alt": "A plant with four boxes.",
+      "facts": [
+        "m3-a3-s1",
+        "m3-a3-s2",
+        "m3-a3-s3",
+        "m3-a3-s4"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "m3-scene-1",
+      "path": "/content/mock-tests/v1/m3/scene-1.svg",
+      "sha256": "01a1558985380207da694c99bd8db040ee1361029751cd8ead9aff83573f2dbb",
+      "origin": "self-made",
+      "licence": "Own work for Little Explorer (drawn from facts by scripts/mock-art.ts)",
+      "tool": "scripts/mock-art.ts",
+      "alt": "A classroom with children.",
+      "facts": [
+        "m3-l1-p1-action",
+        "m3-l1-p1-name",
+        "m3-l1-p2-action",
+        "m3-l1-p2-name",
+        "m3-l1-p3-action",
+        "m3-l1-p3-name",
+        "m3-l1-p4-clothes",
+        "m3-l1-p4-name",
+        "m3-l1-p4-pose",
+        "m3-l1-p5-name",
+        "m3-l1-p5-pose",
+        "m3-l1-p5-position",
+        "m3-l1-p6-action",
+        "m3-l1-p6-name"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "m3-scene-2",
+      "path": "/content/mock-tests/v1/m3/scene-2.svg",
+      "sha256": "f55678bc365f6645e223b5bad31755bef086e225f1804098dd58ab284f8f879d",
+      "origin": "self-made",
+      "licence": "Own work for Little Explorer (drawn from facts by scripts/mock-art.ts)",
+      "tool": "scripts/mock-art.ts",
+      "alt": "A table with school things, a bag and a chair.",
+      "facts": [
+        "m3-l2-t1",
+        "m3-l2-t1-thing",
+        "m3-l2-t2",
+        "m3-l2-t2-thing",
+        "m3-l2-t3",
+        "m3-l2-t3-thing",
+        "m3-l2-t4",
+        "m3-l2-t4-thing",
+        "m3-l2-t5",
+        "m3-l2-t5-thing",
+        "m3-l2-t6",
+        "m3-l2-t6-thing"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "m3-r3-1",
+      "path": "/content/mock-tests/v1/m3/r3-1.svg",
+      "sha256": "3ade51de79749e15a52f4068dc2537b2971319c779fc2180f448ddb68c23fbb8",
+      "origin": "self-made",
+      "licence": "Own work for Little Explorer (drawn from facts by scripts/mock-art.ts)",
+      "tool": "scripts/mock-art.ts",
+      "alt": "Picture for a question.",
+      "facts": [
+        "m3-r3-shape"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "m3-r3-2",
+      "path": "/content/mock-tests/v1/m3/r3-2.svg",
+      "sha256": "938979c49242532dbfc6e97e72a19d12616bf3e3cdcbed3ca78c9a10170d2145",
+      "origin": "self-made",
+      "licence": "Own work for Little Explorer (drawn from facts by scripts/mock-art.ts)",
+      "tool": "scripts/mock-art.ts",
+      "alt": "Picture for a question.",
+      "facts": [
+        "m3-r3-dress"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "m3-r3-3",
+      "path": "/content/mock-tests/v1/m3/r3-3.svg",
+      "sha256": "60dd21bff2159c0bbf3b7d06ea27918a4ef1cb6b018f6e2f0ce1ca0ccb1affb1",
+      "origin": "self-made",
+      "licence": "Own work for Little Explorer (drawn from facts by scripts/mock-art.ts)",
+      "tool": "scripts/mock-art.ts",
+      "alt": "Picture for a question.",
+      "facts": [
+        "m3-r3-jump"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "m3-r3-4",
+      "path": "/content/mock-tests/v1/m3/r3-4.svg",
+      "sha256": "1b08199280314bc5de5b8bdac2156d0c2f6b0ea478ccf05cf887f263da07aa66",
+      "origin": "self-made",
+      "licence": "Own work for Little Explorer (drawn from facts by scripts/mock-art.ts)",
+      "tool": "scripts/mock-art.ts",
+      "alt": "Picture for a question.",
+      "facts": [
+        "m3-r3-ball"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "m3-r3-5",
+      "path": "/content/mock-tests/v1/m3/r3-5.svg",
+      "sha256": "3ce4683f40a0ee9bd90e9b0e57fe178ab58d15073c12e9ee36f0f26dec557c06",
+      "origin": "self-made",
+      "licence": "Own work for Little Explorer (drawn from facts by scripts/mock-art.ts)",
+      "tool": "scripts/mock-art.ts",
+      "alt": "Picture for a question.",
+      "facts": [
+        "m3-r3-books"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "m3-scene-3",
+      "path": "/content/mock-tests/v1/m3/scene-3.svg",
+      "sha256": "d5dfcfb8e83bc37b74652d884a2f1e4aca400d89470679397188b31b31d938bc",
+      "origin": "self-made",
+      "licence": "Own work for Little Explorer (drawn from facts by scripts/mock-art.ts)",
+      "tool": "scripts/mock-art.ts",
+      "alt": "A classroom with two children.",
+      "facts": [
+        "m3-r7-bag",
+        "m3-r7-boy",
+        "m3-r7-chairs",
+        "m3-r7-girl",
+        "m3-r7-table"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "m3-listen-1",
+      "path": "/content/mock-tests/v1/m3/listen-1.mp3",
+      "sha256": "8bb6c297617cb5d48be45ded489553699ddf5bc53c9b8aa47313b2b5425a3d52",
+      "origin": "self-made",
+      "licence": "Apache-2.0 (Kokoro-82M voices); script own work, see listening/LICENCES.md",
+      "tool": "kokoro-js@1.2.1 + onnx-community/Kokoro-82M-v1.0-ONNX@1939ad2a (q8), speed 0.9",
+      "facts": [
+        "m3-l1-p1-action",
+        "m3-l1-p1-name",
+        "m3-l1-p2-action",
+        "m3-l1-p2-name",
+        "m3-l1-p3-action",
+        "m3-l1-p3-name",
+        "m3-l1-p4-clothes",
+        "m3-l1-p4-name",
+        "m3-l1-p4-pose",
+        "m3-l1-p5-name",
+        "m3-l1-p5-pose",
+        "m3-l1-p5-position",
+        "m3-l1-p6-action",
+        "m3-l1-p6-name"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "m3-listen-2",
+      "path": "/content/mock-tests/v1/m3/listen-2.mp3",
+      "sha256": "c98529780b5e8beca0325421e8635ec513ef55b06c414a33b866940b31a64814",
+      "origin": "self-made",
+      "licence": "Apache-2.0 (Kokoro-82M voices); script own work, see listening/LICENCES.md",
+      "tool": "kokoro-js@1.2.1 + onnx-community/Kokoro-82M-v1.0-ONNX@1939ad2a (q8), speed 0.9",
+      "facts": [
+        "m3-l2-t1",
+        "m3-l2-t1-thing",
+        "m3-l2-t2",
+        "m3-l2-t2-thing",
+        "m3-l2-t3",
+        "m3-l2-t3-thing",
+        "m3-l2-t4",
+        "m3-l2-t4-thing",
+        "m3-l2-t5",
+        "m3-l2-t5-thing",
+        "m3-l2-t6",
+        "m3-l2-t6-thing"
+      ],
+      "status": "draft"
+    }
+  ]
 }

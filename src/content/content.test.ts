@@ -3,7 +3,12 @@ import { describe, expect, it } from 'vitest'
 import { discoveryGarden, mockTest1, mockTest2, scienceMiniTest, tests } from './index.ts'
 import { checkContent, checkQuest, checkSpeakingRubrics, contentFiles, keyAnswers, spoil } from './check.ts'
 import { allRounds, covers, coverOf, lessons } from './practice.ts'
-import type { ChoiceGroup, Content, Group, QuestBlueprint, SpellGroup, WriteGroup } from './types.ts'
+import type { ChoiceGroup, Content, Group, OralExam, QuestBlueprint, SpellGroup, WriteGroup } from './types.ts'
+import m3English from './mock-tests/mock-test-3-english.json'
+import m3Science from './mock-tests/mock-test-3-science.json'
+import m3Oral from './mock-tests/mock-test-3-oral.json'
+import { matchings, shortFits, type Fact } from './mock-tests/compile.ts'
+import authoredFacts from '../../content-authoring/mock-tests/facts.json'
 import { questBanks, questBlueprint } from '../quest.ts'
 import { score } from '../scoring.ts'
 import rubricOverlay from './speaking-rubrics.json'
@@ -208,6 +213,60 @@ describe('mock-test-2 content', () => {
   })
 })
 
+describe('Mock Test 3 content (mt37-pack3 task 2.1)', () => {
+  const realFacts = authoredFacts.facts as unknown as Fact[]
+  const en = m3English as unknown as Content
+  const sc = m3Science as unknown as Content
+  const oral = m3Oral as unknown as OralExam
+  it('passes every check', () => {
+    expect(checkContent(en, onDisk)).toEqual([])
+    expect(checkContent(sc, onDisk)).toEqual([])
+  })
+
+  it('English: 9 tasks [5,5,8,5,5,5,5,5,5], Listening 10 + Reading & Writing 38, 40 minutes with the sound check, own bundles', () => {
+    expect(en).toMatchObject({ testId: 'mock-test-3-english', contentVersion: 'm3-en-v1', timeLimitMin: 40, soundCheck: '/content/sound-check.mp3' })
+    expect(sizes(en)).toEqual([5, 5, 8, 5, 5, 5, 5, 5, 5])
+    expect(perSection(en)).toEqual({ Listening: 10, 'Reading & Writing': 38 })
+    expect(en.groups.map((g) => g.type)).toEqual(['match', 'colour', 'choice', 'spell', 'choice', 'write', 'spell', 'choice', 'choice'])
+    expect([byId(en, 'M3.L1').audio!.src, byId(en, 'M3.L1').image!.src]).toEqual(['/content/mock-tests/v1/m3/listen-1.mp3', '/content/mock-tests/v1/m3/scene-1.svg'])
+    expect([byId(en, 'M3.L2').audio!.src, byId(en, 'M3.L2').image!.src]).toEqual(['/content/mock-tests/v1/m3/listen-2.mp3', '/content/mock-tests/v1/m3/scene-2.svg'])
+    expect(en.groups.flatMap((g) => g.items).some((it) => it.clip)).toBe(false)
+  })
+
+  it('Science: [3,2,4,7,4,4,4,2] = Living things 9, Sound 11, Materials 10, no timer and no audio', () => {
+    expect(sc).toMatchObject({ testId: 'mock-test-3-science', contentVersion: 'm3-sc-v1' })
+    expect([sc.timeLimitMin, sc.soundCheck, sc.notAssessed]).toEqual([undefined, undefined, undefined])
+    expect(sizes(sc)).toEqual([3, 2, 4, 7, 4, 4, 4, 2])
+    expect(perSection(sc)).toEqual({ 'Living things': 9, Sound: 11, Materials: 10 })
+    expect(sc.groups.some((g) => g.audio)).toBe(false)
+  })
+
+  it('Speaking: 9 cards, 6 English + 3 Science, no items to score', () => {
+    expect(oral).toMatchObject({ testId: 'mock-test-3-oral', contentVersion: 'm3-or-v1', pack: 'm3', groups: [] })
+    expect(oral.cards).toHaveLength(9)
+    expect(oral.cards.filter((c) => c.source.doc === 'S')).toHaveLength(3)
+    expect(oral.headings).toHaveLength(9)
+  })
+
+  it('scores 48/48 and 30/30 from the key and 48 and 30 blanks when empty', () => {
+    expect(score(en, keyAnswers(en))).toMatchObject({ correct: 48, wrong: 0, blank: 0, total: 48 })
+    expect(score(sc, keyAnswers(sc))).toMatchObject({ correct: 30, wrong: 0, blank: 0, total: 30 })
+    expect(score(en, {})).toMatchObject({ correct: 0, wrong: 0, blank: 48 })
+    expect(score(sc, {})).toMatchObject({ correct: 0, wrong: 0, blank: 30 })
+  })
+
+  it('R1 keys are 4 first and 4 second option; R6 has exactly one way to match', () => {
+    const r1 = byId<ChoiceGroup>(en, 'M3.R1')
+    expect(r1.items.filter((it) => (it.options ?? r1.options)![0] === it.key)).toHaveLength(4)
+    const r6 = byId<ChoiceGroup>(en, 'M3.R6')
+    const pairs = (realFacts.find((f) => f.id === 'm3-r6-matrix')!.value as string[][])
+    const answer = (o: string) => o.slice(3)
+    const ok = r6.items.map((it) => r6.options!.map((o) => pairs.some(([q, a]) => q === it.prompt && a === answer(o)) || shortFits(it.prompt!, answer(o))))
+    expect(matchings(ok)).toBe(1)
+    expect(new Set(keys(en, 'M3.R6')).size).toBe(5)
+  })
+})
+
 describe('science-mini-test content', () => {
   const c = scienceMiniTest
   it('passes every check', () => expect(checkContent(c, onDisk)).toEqual([]))
@@ -254,7 +313,8 @@ describe('content files', () => {
   })
 
   it('ships only files some content or practice round uses', () => {
-    const used = new Set([...[...tests, ...allRounds()].flatMap(contentFiles), ...Object.values(covers)])
+    // Mock Test 3 until the pack registry (mt37-pack3 task 4.1) puts it in allTests.
+    const used = new Set([...[...tests, m3English as unknown as Content, m3Science as unknown as Content, ...allRounds()].flatMap(contentFiles), ...Object.values(covers)])
     const all = readdirSync('public/content', { recursive: true, withFileTypes: true })
       .filter((f) => f.isFile())
       .map((f) => `${f.parentPath.slice('public'.length)}/${f.name}`)

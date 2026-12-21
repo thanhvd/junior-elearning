@@ -90,3 +90,17 @@ Không có lệch so với design (không có design HTML; mọi phần tử dù
 ## Migration Plan
 
 Không đổi dữ liệu cũ; bộ 3 chỉ thêm testId mới. Chưa vào main (nhánh `mt37`).
+
+## Quyết định khi áp (agent A, tasks 1.1–3.3)
+
+1. **C3 dùng ảnh ngân hàng S3F-05/06** (`science-bank-v1`, như Mini Test dạng A) thay vì tự vẽ `bend-1.svg`/`twist-1.svg`: ảnh thật đã duyệt cho "bent/twisted" rõ hơn hình vẽ tay, và task 1.1 đã ghi "C3 S3F[5,6] dạng A".
+2. **R5 và R6.04 thay bằng fact riêng** (`m3-r5-*`, `m3-r6-jump`): bản blueprint gốc dùng E7-05/E6-05 "Can you kick a ball?" lộ khoá R4 *kick* và trùng nhau; E7-02 trùng gần nguyên văn R6 "She is wearing a pink dress." Câu mới lấy từ E/P (nguồn ghi trong fact).
+3. **"table" thay "desk"**: "desk" không có trong ngân hàng E/P; "table" có (PW04, P5 "on a table"). Alt `scene-2` = "A table with school things, a bag and a chair."
+4. **Thứ tự ô A3** [leaf, flower, roots, stem] (ô 1–4 theo vị trí trên tranh), khác thứ tự Mini Test để không thuộc lòng vị trí.
+5. **Id vùng chạm trung tính** (`p1…p6`, `t1…t6`, `s1…s4` = phần cuối `fact.entity`); nhãn mô tả ("Girl writing on the board", "Pencil", "Box 1") như đề gốc M1/M2; nhãn L1 không chứa tên, nhãn L2 không chứa màu.
+6. **`scripts/mock-art.ts`**: vẽ SVG thuần từ `scenes/*.json` + fact (người nhìn thẳng với tư thế/tay/đạo cụ, đồ vật hình học), ném lỗi khi một fact của cảnh không được vẽ, khi có thẻ/id cấm hoặc > 40 KB; ghi `spot.at` vào `facts.json` và mục `asset-registry.json` (sha256, facts, alt; đổi sha → `draft`). Thêm vào `tsconfig.json` `include` để `tsc -b` kiểm.
+7. **TTS**: `kokoro-js` không nhận revision → ghim bằng `env.remotePathTemplate = '{model}/resolve/<rev>/'`; voices `.bin` đi kèm kokoro-js được so sha với revision ONNX đã ghim, khác → dừng. Tốc độ 0,9 (rõ hơn cho trẻ 6 tuổi, vẫn trong 3–5 phút). Peak chuẩn hoá −3 dBFS. MP3 không metadata (`-map_metadata -1`, không ID3/Xing): tệp chỉ chứa âm thanh.
+8. **WER**: Whisper tiny.en (bản `public/models/` đã ghim) nhận từng đoạn nói tách theo khoảng lặng ≥ 0,6 s; chạy cả track theo cửa sổ 30 s làm Whisper bỏ trọn cửa sổ quanh pause 8 s (WER giả 0,7). Kết quả ghi vào `listening/tracks.json` và mục "Listening scripts" của `review-m3.md`.
+9. **Kiểm track/kịch bản trong compiler** (`checkTracks`, `checkScripts`, `runAll({ listening })`): mỗi MP3 dưới thư mục bộ đề có dòng `tracks.json` đủ trường và sha256 khớp (lỗi nêu đường dẫn MP3); mỗi kịch bản chỉ nhắc fact của tranh nhóm, nói đủ fact khoá + ví dụ, và mỗi dòng nói đúng giá trị fact của nó. CLI và test "committed JSON" truyền `listening`, nên `npm run build` (vitest) thất bại khi thiếu.
+10. **`make.mjs` tự ghi mục registry MP3** (`m3-listen-1/2`: sha256, facts = factIds của kịch bản, licence Apache-2.0 + kịch bản tự viết, `draft` khi sha đổi) và dùng `process.exitCode` (gọi `process.exit` làm onnxruntime-node crash lúc thoát trên macOS).
+11. **`content.test.ts`** thêm M3 vào tập "ships only files some content uses" bằng import JSON trực tiếp cho tới khi task 4.1 đưa bộ vào `allTests` (agent B đổi sang `allTests`).

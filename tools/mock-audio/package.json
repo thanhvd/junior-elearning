@@ -1,0 +1,12 @@
+{
+  "name": "little-explorer-mock-audio",
+  "private": true,
+  "type": "module",
+  "description": "Offline TTS for the mock-test listening tracks (openspec change mt37-pack3, design D2). Never a dependency of the app.",
+  "scripts": {
+    "make": "node make.mjs"
+  },
+  "dependencies": {
+    "kokoro-js": "1.2.1"
+  }
+}

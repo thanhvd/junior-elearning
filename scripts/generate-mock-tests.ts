@@ -24,8 +24,12 @@ const io = {
 }
 const generated = (f: string) => /^mock-test-\d+-(english|science|oral)\.json$/.test(f)
 const committed = readdirSync(m.OUT_DIR).filter(generated).map((f) => `m${f.split('-')[2]}`)
+const listening = {
+  tracks: existsSync(`${dir}/listening/tracks.json`) ? read('listening/tracks.json') : [],
+  scripts: readdirSync(`${dir}/listening`).filter((f) => /^m\d+-l[12]\.json$/.test(f)).map((f) => read(`listening/${f}`)),
+}
 const run = m.runAll(read('blueprints.json'), { facts: read('facts.json').facts, assets: read('asset-registry.json').assets }, io,
-  { strict: flag('--strict'), pack, committed: [...new Set(committed)] })
+  { strict: flag('--strict'), pack, committed: [...new Set(committed)], listening })
 
 if (flag('--dry-run')) {
   console.log(m.skeleton(run.packs))

@@ -4,21 +4,21 @@ Nhánh `mt37` (xem `mt37-compiler` design, quyết định 7): `git fetch origin
 
 ## 1. Fact và cảnh của bộ 3 (4–6 giờ)
 
-- [ ] 1.1 Viết fact M3 vào `content-authoring/mock-tests/facts.json` theo plan §4.1–§4.5 và `inventory.md`: scene L1 lớp học (6 người: ví dụ + đang viết, đọc sách, vẽ, áo sơ mi đứng, ngồi cạnh bàn; 7 tên M1/M2, cặp tên–người khác đề gốc), L2 bàn học (6 vùng: ví dụ + pencil–blue, rubber–pink, ruler–green, bag–orange, book–purple), R7 tranh trường (số ghế, đồ dùng trên bàn, bé đang viết, màu áo, vật dưới ghế), 5 fact R3, ma trận `qa` R6, câu R5, cây A3 dạng A, C3 S3F[5,6] dạng A; mọi fact có `source` và `reviewer: null`, `status: draft`. Xác nhận: `npm run mock-tests -- --pack m3 --dry-run` không còn ô thiếu fact
-- [ ] 1.2 **Spike tranh (design D1):** viết `scripts/mock-art.ts` + `content-authoring/mock-tests/scenes/m3-l1.json`, sinh `public/content/mock-tests/v1/m3/scene-1.svg`, xem ở 1280, 390 và zoom 2× (Playwright screenshot vào `openspec/changes/mt37-pack3/evidence/`, gitignored); sửa thư viện bộ phận tới khi 6 người phân biệt được chỉ bằng hành động/trang phục; ghi kết luận vào cuối tệp này. Xác nhận: SVG < 40 KB, không `<text|title|desc|script>`, vùng chạm `at` tính từ bbox entity
-- [ ] 1.3 Dựng phần còn lại của bộ 3 bằng `scripts/mock-art.ts`: `scene-2.svg` (L2, vùng chưa tô trung tính, ví dụ đã tô), `scene-3.svg` (R7), `r3-1..5.svg` (hoặc ảnh `public/content/practice/…` đã duyệt khi fact là chính từ của ảnh), `plant-1.svg` (A3), `bend-1.svg`/`twist-1.svg` (C3); ghi vào `asset-registry.json` (sha256, origin self-made/reused, licence, facts). Xác nhận: `checkMockPacks` qua phần tên tệp/SVG; contact sheet mọi tranh M3 trong `evidence/`
+- [x] 1.1 Viết fact M3 vào `content-authoring/mock-tests/facts.json` theo plan §4.1–§4.5 và `inventory.md`: scene L1 lớp học (6 người: ví dụ + đang viết, đọc sách, vẽ, áo sơ mi đứng, ngồi cạnh bàn; 7 tên M1/M2, cặp tên–người khác đề gốc), L2 bàn học (6 vùng: ví dụ + pencil–blue, rubber–pink, ruler–green, bag–orange, book–purple), R7 tranh trường (số ghế, đồ dùng trên bàn, bé đang viết, màu áo, vật dưới ghế), 5 fact R3, ma trận `qa` R6, câu R5, cây A3 dạng A, C3 S3F[5,6] dạng A; mọi fact có `source` và `reviewer: null`, `status: draft`. Xác nhận: `npm run mock-tests -- --pack m3 --dry-run` không còn ô thiếu fact
+- [x] 1.2 **Spike tranh (design D1):** viết `scripts/mock-art.ts` + `content-authoring/mock-tests/scenes/m3-l1.json`, sinh `public/content/mock-tests/v1/m3/scene-1.svg`, xem ở 1280, 390 và zoom 2× (Playwright screenshot vào `openspec/changes/mt37-pack3/evidence/`, gitignored); sửa thư viện bộ phận tới khi 6 người phân biệt được chỉ bằng hành động/trang phục; ghi kết luận vào cuối tệp này. Xác nhận: SVG < 40 KB, không `<text|title|desc|script>`, vùng chạm `at` tính từ bbox entity
+- [x] 1.3 Dựng phần còn lại của bộ 3 bằng `scripts/mock-art.ts`: `scene-2.svg` (L2, vùng chưa tô trung tính, ví dụ đã tô), `scene-3.svg` (R7), `r3-1..5.svg` (hoặc ảnh `public/content/practice/…` đã duyệt khi fact là chính từ của ảnh), `plant-1.svg` (A3), `bend-1.svg`/`twist-1.svg` (C3); ghi vào `asset-registry.json` (sha256, origin self-made/reused, licence, facts). Xác nhận: `checkMockPacks` qua phần tên tệp/SVG; contact sheet mọi tranh M3 trong `evidence/`
 
 ## 2. Nội dung bộ 3 (3–4 giờ)
 
-- [ ] 2.1 Chạy `npm run mock-tests -- --pack m3` → `src/content/mock-tests/mock-test-3-english.json`, `mock-test-3-science.json`, `mock-test-3-oral.json`, `links.json` (mọi nhóm M3.* và thẻ M3.O1–O9 → lesson thật theo plan §6.3: L1 → PW09/P4, L2 → P5W/P2C, R1 → EV1–EV4, R2 → E2, R3 → E8/EA, R4 → E3/E4, R5 → E7, R6 → E6/P4, R7 → E9/E5, S.* như Mini Test, O7–O9 → PC1–PC3). Xác nhận: `content.test.ts` thêm ma trận M3 [5,5,8,5,5,5,5,5,5] 10/38, 40 phút, `soundCheck`; Science [3,2,4,7,4,4,4,2] 9/11/10 không timer/audio; oral 9 thẻ (6 + 3); `keyAnswers` → 48/48 và 30/30; nộp rỗng → 48 và 30 blank; R1 khoá 4/4; R6 perfect matching duy nhất
-- [ ] 2.2 Review 100 % bộ 3 trong `content-authoring/mock-tests/out/review-m3.md` (input, prompt, khoá, tranh/audio thật, nguồn, phương án nhiễu); sửa fact/blueprint tới khi không còn mục "Needs fix" mà agent tự giải quyết được; novelty R1–R7 trong `novelty.md` (≥ 80 % hoặc ghi ngoại lệ). Xác nhận: `npm run mock-tests -- --check` qua; các mục cần mắt người đánh dấu cho cổng nội dung (`mt37-release`)
+- [x] 2.1 Chạy `npm run mock-tests -- --pack m3` → `src/content/mock-tests/mock-test-3-english.json`, `mock-test-3-science.json`, `mock-test-3-oral.json`, `links.json` (mọi nhóm M3.* và thẻ M3.O1–O9 → lesson thật theo plan §6.3: L1 → PW09/P4, L2 → P5W/P2C, R1 → EV1–EV4, R2 → E2, R3 → E8/EA, R4 → E3/E4, R5 → E7, R6 → E6/P4, R7 → E9/E5, S.* như Mini Test, O7–O9 → PC1–PC3). Xác nhận: `content.test.ts` thêm ma trận M3 [5,5,8,5,5,5,5,5,5] 10/38, 40 phút, `soundCheck`; Science [3,2,4,7,4,4,4,2] 9/11/10 không timer/audio; oral 9 thẻ (6 + 3); `keyAnswers` → 48/48 và 30/30; nộp rỗng → 48 và 30 blank; R1 khoá 4/4; R6 perfect matching duy nhất
+- [x] 2.2 Review 100 % bộ 3 trong `content-authoring/mock-tests/out/review-m3.md` (input, prompt, khoá, tranh/audio thật, nguồn, phương án nhiễu); sửa fact/blueprint tới khi không còn mục "Needs fix" mà agent tự giải quyết được; novelty R1–R7 trong `novelty.md` (≥ 80 % hoặc ghi ngoại lệ). Xác nhận: `npm run mock-tests -- --check` qua; các mục cần mắt người đánh dấu cho cổng nội dung (`mt37-release`)
 
 ## 3. Hai track nghe TTS (3–4 giờ)
 
-- [ ] 3.1 Tạo `tools/mock-audio/package.json` (`kokoro-js` 1.2.1 exact) + lockfile + `make.mjs` theo design D2; thêm `tools/mock-audio/node_modules/` vào `.gitignore`; ghi `content-authoring/mock-tests/listening/LICENCES.md` (Kokoro-82M Apache-2.0 rev `f3ff3571…`, ONNX rev `1939ad2a…`, kokoro-js/phonemizer Apache-2.0, espeak-ng GPL-3.0 chỉ là công cụ, lưu ý dữ liệu huấn luyện). Xác nhận: `npm --prefix tools/mock-audio ci` và `node tools/mock-audio/make.mjs --help` chạy; `npm ls` ở gốc không có kokoro-js
-- [ ] 3.2 Viết kịch bản `content-authoring/mock-tests/listening/m3-l1.json`, `m3-l2.json` (intro → example → 5 lượt → lặp → kết thúc, mỗi dòng có factIds, pause cố định), chạy `node tools/mock-audio/make.mjs m3` → `public/content/mock-tests/v1/m3/listen-1.mp3`, `listen-2.mp3` + `tracks.json`. Xác nhận: mono, 64 kbps, 3–5 phút mỗi track, max volume < −1 dB; kiểm ngược Whisper tiny.en ghi WER vào `review-m3.md`; validator: mọi factId của kịch bản trùng key nhóm L1/L2
-- [ ] 3.3 Kiểm build: thêm vào `checkMockPacks` (hoặc `content.test.ts`) điều kiện mỗi MP3 bộ mới có dòng `tracks.json` đủ trường và sha256 khớp tệp; `npm run build` qua (`build-offline` không báo thiếu/thừa). Xác nhận: xoá tạm `licence` một dòng → test thất bại nêu đường dẫn
-- [ ] 3.4 **Thủ công (owner/phụ huynh):** nghe trọn hai track M3, đối chiếu tranh, đánh dấu giọng/tốc độ/pause đạt hay cần đổi giọng hoặc tự thu âm; ghi kết quả cuối tệp này. Không chặn apply
+- [x] 3.1 Tạo `tools/mock-audio/package.json` (`kokoro-js` 1.2.1 exact) + lockfile + `make.mjs` theo design D2; thêm `tools/mock-audio/node_modules/` vào `.gitignore`; ghi `content-authoring/mock-tests/listening/LICENCES.md` (Kokoro-82M Apache-2.0 rev `f3ff3571…`, ONNX rev `1939ad2a…`, kokoro-js/phonemizer Apache-2.0, espeak-ng GPL-3.0 chỉ là công cụ, lưu ý dữ liệu huấn luyện). Xác nhận: `npm --prefix tools/mock-audio ci` và `node tools/mock-audio/make.mjs --help` chạy; `npm ls` ở gốc không có kokoro-js
+- [x] 3.2 Viết kịch bản `content-authoring/mock-tests/listening/m3-l1.json`, `m3-l2.json` (intro → example → 5 lượt → lặp → kết thúc, mỗi dòng có factIds, pause cố định), chạy `node tools/mock-audio/make.mjs m3` → `public/content/mock-tests/v1/m3/listen-1.mp3`, `listen-2.mp3` + `tracks.json`. Xác nhận: mono, 64 kbps, 3–5 phút mỗi track, max volume < −1 dB; kiểm ngược Whisper tiny.en ghi WER vào `review-m3.md`; validator: mọi factId của kịch bản trùng key nhóm L1/L2
+- [x] 3.3 Kiểm build: thêm vào `checkMockPacks` (hoặc `content.test.ts`) điều kiện mỗi MP3 bộ mới có dòng `tracks.json` đủ trường và sha256 khớp tệp; `npm run build` qua (`build-offline` không báo thiếu/thừa). Xác nhận: xoá tạm `licence` một dòng → test thất bại nêu đường dẫn
+- [ ] 3.4 **Thủ công (owner/phụ huynh):** nghe trọn hai track M3, đối chiếu tranh, đánh dấu giọng/tốc độ/pause đạt hay cần đổi giọng hoặc tự thu âm; ghi kết quả cuối tệp này. Không chặn apply. *(Chưa làm — việc của owner; agent apply để trống, xem “Track nghe M3” cuối tệp.)*
 
 ## 4. Registry và mở phần (2–3 giờ)
 
@@ -50,3 +50,34 @@ Nhánh `mt37` (xem `mt37-compiler` design, quyết định 7): `git fetch origin
 ## Workflow follow-up
 
 - Verify độc lập (compare lại cùng screen, probe hint leak, oral không lẫn thống kê), archive (sync spec), `npm run release-check` cục bộ, `git push origin mt37`.
+
+## Kết luận spike tranh (task 1.2, design D1)
+
+**Đạt.** `scripts/mock-art.ts` dựng `scene-1.svg` (30,5 KB, không `<text|title|desc|script>`, không tham chiếu ngoài) từ `scenes/m3-l1.json` + fact. Sáu người phân biệt được chỉ bằng hành động/đồ vật ở 760 px, 360 px và 360 px zoom 2× (`evidence/scene-1-760.png`, `scene-1-360.png`, `scene-1-360-zoom2.png`, `contact-sheet.png`; gitignored):
+- p1 đang viết: đứng trước bảng xanh có nét phấn trắng, tay cầm phấn giơ lên bảng;
+- p2 đọc sách: ngồi trên đệm, sách mở trên tay;
+- p3 vẽ: đứng cạnh giá vẽ có tranh mặt trời/hoa, tay cầm bút sáp đỏ;
+- p4 áo sơ mi, đứng: bạn trai duy nhất đứng, áo sơ mi dài tay có cổ và cúc;
+- p5 ngồi cạnh bàn: bạn trai ngồi ghế xanh ngay cạnh bàn;
+- p6 (ví dụ) vỗ tay: hai tay chụm trước ngực.
+Ở 360 px chấm 36 px che phần cẳng chân (điểm chạm đặt ở chân, không che đồ vật nhận diện); đồ vật vẫn thấy rõ. Điểm `at` tính từ hình người (chân − 22·s, người nhảy − 60·s), vật = tâm bbox, ô cây = tâm ô. Cả 9 tranh M3 qua cùng kiểm (< 40 KB, cấm thẻ/id gợi đáp án); `minBoardWidth` theo khoảng cách nhỏ nhất giữa các chấm.
+
+## Track nghe M3 (tasks 3.2–3.4)
+
+| Track | Thời lượng | Max / mean | WER Whisper tiny.en | Kích thước |
+|---|---|---|---|---|
+| `m3/listen-1.mp3` (L1) | 217,7 s | −3,5 / −25,8 dB | 0,007 (269 từ) | 1,74 MB |
+| `m3/listen-2.mp3` (L2) | 230,5 s | −3,4 / −26,2 dB | 0,018 (224 từ) | 1,84 MB |
+
+Mono, 64 kbps, 24 kHz, giọng `bf_emma` + `bm_george`, tốc độ 0,9, pause cố định (0,7 s trong lượt, 8 s sau mỗi lượt). Lỗi Whisper còn lại chỉ là "greens"/"what's a name"/"color of the" (từ ngắn), mọi tên và màu khoá đều nghe đúng. **3.4 chưa làm:** owner nghe trọn hai track với tranh mở, ghi đạt/cần đổi giọng/tự thu ở đây và điền `reviewer` trong `listening/tracks.json`.
+
+## Mục cần mắt người (cổng nội dung `mt37-release`)
+
+1. Toàn bộ fact và 11 tệp M3 còn `status: draft`, `reviewer: null` (cố ý; duyệt ở cổng).
+2. Nghe hai MP3 (3.4) và xem 9 SVG ở cỡ thật, nhất là `scene-1` ở 390 px.
+3. M3.R6.04 "Can you jump?" → "Yes, I can." bị review đánh ⚠ "prompt says the key" (chữ *can*): cùng dạng đề gốc M1 ("Can you kick a ball?"), giữ.
+4. M3.S.B2.03 "A loud alarm" → Loud (⚠ cùng lý do): câu nguyên văn ngân hàng Science (S U2C/p8), giữ.
+5. M3.S.C2.01 "Cotton" và .02 "Metal spoon" dùng chung ảnh `s3c-01.jpg` (ngân hàng Science sẵn có, không thuộc phạm vi bộ 3).
+6. M3.O4 heading "One or many" nhưng thẻ là P5W (vị trí "Where’s the rubber?"); plan §O4 cho phép "One or many / position", heading là hằng `HEADINGS` của compiler.
+7. R7.02 "There is a bag on the table." (NO) và R7.05 "There is a bag under a chair." (YES) cùng nhắc *bag*; cả hai kiểm được bằng tranh, không lộ đáp án qua chữ, nhưng nên nhìn lại.
+8. Training-data caveat của Kokoro-82M (`listening/LICENCES.md`).

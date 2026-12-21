@@ -1,0 +1,107 @@
+{
+  "asset": "m3-scene-3",
+  "file": "m3/scene-3.svg",
+  "size": [
+    1200,
+    800
+  ],
+  "alt": "A classroom with two children.",
+  "backdrop": "classroom",
+  "items": [
+    {
+      "kind": "window",
+      "x": 60,
+      "y": 70,
+      "w": 220,
+      "h": 200
+    },
+    {
+      "kind": "clock",
+      "x": 640,
+      "y": 100,
+      "w": 36
+    },
+    {
+      "kind": "chairs",
+      "entity": "m3-r7:chairs",
+      "at": [
+        [
+          420,
+          770
+        ],
+        [
+          925,
+          770
+        ],
+        [
+          1105,
+          770
+        ]
+      ],
+      "s": 1.35,
+      "colour": "#4aa3df"
+    },
+    {
+      "kind": "under-chair",
+      "entity": "m3-r7:under-chair",
+      "chair": 2,
+      "colour": "#4fb3a9"
+    },
+    {
+      "kind": "table",
+      "x": 470,
+      "y": 770,
+      "w": 340,
+      "h": 170
+    },
+    {
+      "kind": "on-table",
+      "entity": "m3-r7:table",
+      "x": 700,
+      "y": 440,
+      "w": 90,
+      "h": 130
+    },
+    {
+      "kind": "paper",
+      "x": 525,
+      "y": 574,
+      "w": 120,
+      "h": 24
+    },
+    {
+      "kind": "person",
+      "entity": "m3-r7:girl",
+      "x": 420,
+      "y": 770,
+      "s": 1.35,
+      "seat": "chair",
+      "look": {
+        "skin": "#f5cba7",
+        "hair": "#5a3a22",
+        "hairStyle": "long",
+        "top": "dress",
+        "topColour": "#5dba5b",
+        "chair": "#4aa3df"
+      },
+      "reach": [
+        556,
+        588
+      ]
+    },
+    {
+      "kind": "person",
+      "entity": "m3-r7:boy",
+      "x": 170,
+      "y": 770,
+      "s": 1.35,
+      "look": {
+        "skin": "#e9b48f",
+        "hair": "#3b2a20",
+        "hairStyle": "short",
+        "bottom": "trousers",
+        "bottomColour": "#3d5a80"
+      }
+    }
+  ]
+}

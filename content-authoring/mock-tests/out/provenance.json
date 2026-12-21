@@ -1,6 +1,226 @@
 {
   "m3": [
     {
+      "itemId": "M3.L1.01",
+      "templateId": "listen-match-v1",
+      "generatedFrom": [
+        {
+          "doc": "M1",
+          "where": "Part 1 · Task 1 (names)"
+        },
+        {
+          "doc": "M2",
+          "where": "Page 1 · Part A · Task 1 (names)"
+        }
+      ],
+      "sourceCardIds": [],
+      "factIds": [
+        "m3-l1-p1-name",
+        "m3-l1-p6-name"
+      ],
+      "contentVersion": "m3-en-v1",
+      "reviewer": null,
+      "fingerprint": "82db1bdf01e874a0e8717667490688bd1470ba1d43cb9bb423c74e3e2560d9ad"
+    },
+    {
+      "itemId": "M3.L1.02",
+      "templateId": "listen-match-v1",
+      "generatedFrom": [
+        {
+          "doc": "M1",
+          "where": "Part 1 · Task 1 (names)"
+        },
+        {
+          "doc": "M2",
+          "where": "Page 1 · Part A · Task 1 (names)"
+        }
+      ],
+      "sourceCardIds": [],
+      "factIds": [
+        "m3-l1-p2-name",
+        "m3-l1-p6-name"
+      ],
+      "contentVersion": "m3-en-v1",
+      "reviewer": null,
+      "fingerprint": "b77d99ec6fca278431af0a95913ecd91958a6279635d269612e87c0865da68d1"
+    },
+    {
+      "itemId": "M3.L1.03",
+      "templateId": "listen-match-v1",
+      "generatedFrom": [
+        {
+          "doc": "M1",
+          "where": "Part 1 · Task 1 (names)"
+        },
+        {
+          "doc": "M2",
+          "where": "Page 1 · Part A · Task 1 (names)"
+        }
+      ],
+      "sourceCardIds": [],
+      "factIds": [
+        "m3-l1-p3-name",
+        "m3-l1-p6-name"
+      ],
+      "contentVersion": "m3-en-v1",
+      "reviewer": null,
+      "fingerprint": "8153477690c0b10a0be6f3fe8be726caec2f5d2599c1de86d97b64be9dbce5c0"
+    },
+    {
+      "itemId": "M3.L1.04",
+      "templateId": "listen-match-v1",
+      "generatedFrom": [
+        {
+          "doc": "M1",
+          "where": "Part 1 · Task 1 (names)"
+        },
+        {
+          "doc": "M2",
+          "where": "Page 1 · Part A · Task 1 (names)"
+        }
+      ],
+      "sourceCardIds": [],
+      "factIds": [
+        "m3-l1-p4-name",
+        "m3-l1-p6-name"
+      ],
+      "contentVersion": "m3-en-v1",
+      "reviewer": null,
+      "fingerprint": "b279febfdcc337629fbf90de1f26c48fdf8d26d675c616cd565be6c969cd5339"
+    },
+    {
+      "itemId": "M3.L1.05",
+      "templateId": "listen-match-v1",
+      "generatedFrom": [
+        {
+          "doc": "M1",
+          "where": "Part 1 · Task 1 (names)"
+        },
+        {
+          "doc": "M2",
+          "where": "Page 1 · Part A · Task 1 (names)"
+        }
+      ],
+      "sourceCardIds": [],
+      "factIds": [
+        "m3-l1-p5-name",
+        "m3-l1-p6-name"
+      ],
+      "contentVersion": "m3-en-v1",
+      "reviewer": null,
+      "fingerprint": "44c6760792cf7b02d43bce7cbdde381ff43041068cef52f9ff6ae7fe89de9eef"
+    },
+    {
+      "itemId": "M3.L2.01",
+      "templateId": "listen-colour-v1",
+      "generatedFrom": [
+        {
+          "doc": "P",
+          "where": "1 · Colours (blue)"
+        },
+        {
+          "doc": "P",
+          "where": "1 · Colours (red)"
+        }
+      ],
+      "sourceCardIds": [],
+      "factIds": [
+        "m3-l2-t1",
+        "m3-l2-t6"
+      ],
+      "contentVersion": "m3-en-v1",
+      "reviewer": null,
+      "fingerprint": "fb17791683c0c886666ed11b8c7effef1c34c30fb1a32eedf629fe139de7d451"
+    },
+    {
+      "itemId": "M3.L2.02",
+      "templateId": "listen-colour-v1",
+      "generatedFrom": [
+        {
+          "doc": "P",
+          "where": "1 · Colours (pink)"
+        },
+        {
+          "doc": "P",
+          "where": "1 · Colours (red)"
+        }
+      ],
+      "sourceCardIds": [],
+      "factIds": [
+        "m3-l2-t2",
+        "m3-l2-t6"
+      ],
+      "contentVersion": "m3-en-v1",
+      "reviewer": null,
+      "fingerprint": "3b2667163bedfa8c5ad56f838abc015a2b5d9b8d9ea7cf1c928f69bf09dcabea"
+    },
+    {
+      "itemId": "M3.L2.03",
+      "templateId": "listen-colour-v1",
+      "generatedFrom": [
+        {
+          "doc": "P",
+          "where": "1 · Colours (green)"
+        },
+        {
+          "doc": "P",
+          "where": "1 · Colours (red)"
+        }
+      ],
+      "sourceCardIds": [],
+      "factIds": [
+        "m3-l2-t3",
+        "m3-l2-t6"
+      ],
+      "contentVersion": "m3-en-v1",
+      "reviewer": null,
+      "fingerprint": "e363796beb82926cf3e83cb4640b6e6d21894c4b5ee1befb62f3b81a3992a1c1"
+    },
+    {
+      "itemId": "M3.L2.04",
+      "templateId": "listen-colour-v1",
+      "generatedFrom": [
+        {
+          "doc": "P",
+          "where": "1 · Colours (orange)"
+        },
+        {
+          "doc": "P",
+          "where": "1 · Colours (red)"
+        }
+      ],
+      "sourceCardIds": [],
+      "factIds": [
+        "m3-l2-t4",
+        "m3-l2-t6"
+      ],
+      "contentVersion": "m3-en-v1",
+      "reviewer": null,
+      "fingerprint": "52cc62c067a24e04c6385abefe4d4a24c688217df4ba898d1f7b282f7893e57e"
+    },
+    {
+      "itemId": "M3.L2.05",
+      "templateId": "listen-colour-v1",
+      "generatedFrom": [
+        {
+          "doc": "P",
+          "where": "1 · Colours (purple)"
+        },
+        {
+          "doc": "P",
+          "where": "1 · Colours (red)"
+        }
+      ],
+      "sourceCardIds": [],
+      "factIds": [
+        "m3-l2-t5",
+        "m3-l2-t6"
+      ],
+      "contentVersion": "m3-en-v1",
+      "reviewer": null,
+      "fingerprint": "7dc5ec26e984e56e107eaf9c2ebbaa341971439e62232a8ae2b7ba71bd3fe66c"
+    },
+    {
       "itemId": "M3.R1.01",
       "templateId": "word-choice-v1",
       "generatedFrom": [
@@ -241,6 +461,91 @@
       "fingerprint": "a8bbb899c7467398de6427cd9cd9f82d593c9a272de270c3eb17b3ac191811a6"
     },
     {
+      "itemId": "M3.R3.01",
+      "templateId": "picture-statement-v1",
+      "generatedFrom": [
+        {
+          "doc": "E",
+          "where": "Page 4 · Structures (What shape is it? It’s a square.) + Page 4 · Vocabulary (a rectangle)"
+        }
+      ],
+      "sourceCardIds": [],
+      "factIds": [
+        "m3-r3-shape"
+      ],
+      "contentVersion": "m3-en-v1",
+      "reviewer": null,
+      "fingerprint": "a4bd1ba37375b8a4bfe6a21e15dd9471a4c5b4ff9c82ec97971d5ed917e199e7"
+    },
+    {
+      "itemId": "M3.R3.02",
+      "templateId": "picture-statement-v1",
+      "generatedFrom": [
+        {
+          "doc": "E",
+          "where": "Page 8 · Exercise 8 (She is wearing a pink dress.)"
+        }
+      ],
+      "sourceCardIds": [],
+      "factIds": [
+        "m3-r3-dress"
+      ],
+      "contentVersion": "m3-en-v1",
+      "reviewer": null,
+      "fingerprint": "4ca6d723101aa0b95a2241d77fdcdb4007a61c62bd2fb8dab8863134d5297281"
+    },
+    {
+      "itemId": "M3.R3.03",
+      "templateId": "picture-statement-v1",
+      "generatedFrom": [
+        {
+          "doc": "E",
+          "where": "Page 8 · Exercise 8 (The boy is kicking a ball.) + P 2B · Hobbies (jumping)"
+        }
+      ],
+      "sourceCardIds": [],
+      "factIds": [
+        "m3-r3-jump"
+      ],
+      "contentVersion": "m3-en-v1",
+      "reviewer": null,
+      "fingerprint": "275e568085c6c967597e697211c98791b787404ffad51e80c3e5a176681801ae"
+    },
+    {
+      "itemId": "M3.R3.04",
+      "templateId": "picture-statement-v1",
+      "generatedFrom": [
+        {
+          "doc": "E",
+          "where": "Pages 6–7 · Exercise 5 (The ball is under the chair.)"
+        }
+      ],
+      "sourceCardIds": [],
+      "factIds": [
+        "m3-r3-ball"
+      ],
+      "contentVersion": "m3-en-v1",
+      "reviewer": null,
+      "fingerprint": "0d9825c8ef51fa2af68cdc3d8331d75dfe89565da00cbbcf94bc38dd53d23879"
+    },
+    {
+      "itemId": "M3.R3.05",
+      "templateId": "picture-statement-v1",
+      "generatedFrom": [
+        {
+          "doc": "P",
+          "where": "4 · Ask and answer, line 14 (There are two chairs.) + 2B · School (book)"
+        }
+      ],
+      "sourceCardIds": [],
+      "factIds": [
+        "m3-r3-books"
+      ],
+      "contentVersion": "m3-en-v1",
+      "reviewer": null,
+      "fingerprint": "17371180e4134c482eafe3dc5bb4d96dd895097e3d3a9fc26d7000276b5e13e4"
+    },
+    {
       "itemId": "M3.R4.01",
       "templateId": "mask-v1",
       "generatedFrom": [
@@ -321,6 +626,286 @@
       "fingerprint": "613075e36eb993d10eb04142a9627f7dd0ffada94e3fbe98c14e46f4acd80472"
     },
     {
+      "itemId": "M3.R5.01",
+      "templateId": "word-order-v1",
+      "generatedFrom": [
+        {
+          "doc": "E",
+          "where": "Page 8 · Exercise 8 (He is wearing a blue shirt.)"
+        }
+      ],
+      "sourceCardIds": [],
+      "factIds": [
+        "m3-r5-shirt"
+      ],
+      "contentVersion": "m3-en-v1",
+      "reviewer": null,
+      "fingerprint": "664a5b477be570552e8c33b93acf43683402fe1b2f28a3f36489bf39c9bd3bfa"
+    },
+    {
+      "itemId": "M3.R5.02",
+      "templateId": "word-order-v1",
+      "generatedFrom": [
+        {
+          "doc": "E",
+          "where": "Page 7 · Exercise 6 (Where are your shoes?)"
+        }
+      ],
+      "sourceCardIds": [],
+      "factIds": [
+        "m3-r5-where"
+      ],
+      "contentVersion": "m3-en-v1",
+      "reviewer": null,
+      "fingerprint": "8627a5826313fdd14a220555afc842d4f946ce84f71d1dab0741f5201341f716"
+    },
+    {
+      "itemId": "M3.R5.03",
+      "templateId": "word-order-v1",
+      "generatedFrom": [
+        {
+          "doc": "E",
+          "where": "Page 4 · Structures (Can you bounce a ball?) + Page 1 · Vocabulary (roll)"
+        }
+      ],
+      "sourceCardIds": [],
+      "factIds": [
+        "m3-r5-can"
+      ],
+      "contentVersion": "m3-en-v1",
+      "reviewer": null,
+      "fingerprint": "bf3986058323c90b73b0f9d2794a17836f24ee42bfa706a38469821d4dfd2729"
+    },
+    {
+      "itemId": "M3.R5.04",
+      "templateId": "word-order-v1",
+      "generatedFrom": [
+        {
+          "doc": "E",
+          "where": "Page 8 · Exercise 8 (The boy is kicking a ball.) + Page 1 · Vocabulary (hit)"
+        }
+      ],
+      "sourceCardIds": [],
+      "factIds": [
+        "m3-r5-he"
+      ],
+      "contentVersion": "m3-en-v1",
+      "reviewer": null,
+      "fingerprint": "67de05f457b5a8b4e1d1cdb7112986ea5eb875acaa3ba59e105a508517437435"
+    },
+    {
+      "itemId": "M3.R5.05",
+      "templateId": "word-order-v1",
+      "generatedFrom": [
+        {
+          "doc": "E",
+          "where": "Page 8 · Exercise 8 (They are running.)"
+        }
+      ],
+      "sourceCardIds": [],
+      "factIds": [
+        "m3-r5-they"
+      ],
+      "contentVersion": "m3-en-v1",
+      "reviewer": null,
+      "fingerprint": "8f90642a2aeb83a65f720a48714d617aa699604711e00cd1bd045e8762b3ef43"
+    },
+    {
+      "itemId": "M3.R6.01",
+      "templateId": "qa-match-v1",
+      "generatedFrom": [
+        {
+          "bank": "E6-06"
+        },
+        {
+          "doc": "E",
+          "where": "Page 7 · Exercise 6 + P 4 · Ask and answer (every pair that fits, checked by hand)"
+        }
+      ],
+      "sourceCardIds": [
+        "E6-06"
+      ],
+      "factIds": [
+        "m3-r6-matrix"
+      ],
+      "contentVersion": "m3-en-v1",
+      "reviewer": null,
+      "fingerprint": "b99fc2cf116ad9c8568b0e7a975680b843fdde437be21add01a550cf2a7a57b7"
+    },
+    {
+      "itemId": "M3.R6.02",
+      "templateId": "qa-match-v1",
+      "generatedFrom": [
+        {
+          "bank": "E6-02"
+        },
+        {
+          "doc": "E",
+          "where": "Page 7 · Exercise 6 + P 4 · Ask and answer (every pair that fits, checked by hand)"
+        }
+      ],
+      "sourceCardIds": [
+        "E6-02"
+      ],
+      "factIds": [
+        "m3-r6-matrix"
+      ],
+      "contentVersion": "m3-en-v1",
+      "reviewer": null,
+      "fingerprint": "596796a414ab0c29cefdedfc98699ef3e6a4192afe6e82ed2c94d55dd9eabebb"
+    },
+    {
+      "itemId": "M3.R6.03",
+      "templateId": "qa-match-v1",
+      "generatedFrom": [
+        {
+          "bank": "E6-03"
+        },
+        {
+          "doc": "E",
+          "where": "Page 7 · Exercise 6 + P 4 · Ask and answer (every pair that fits, checked by hand)"
+        }
+      ],
+      "sourceCardIds": [
+        "E6-03"
+      ],
+      "factIds": [
+        "m3-r6-matrix"
+      ],
+      "contentVersion": "m3-en-v1",
+      "reviewer": null,
+      "fingerprint": "797ef028d93a8212392d54da434ccc141f9337f44824f4e3e406111398e4c74c"
+    },
+    {
+      "itemId": "M3.R6.04",
+      "templateId": "qa-match-v1",
+      "generatedFrom": [
+        {
+          "doc": "P",
+          "where": "4 · Ask and answer, line 9 (Can you swim? Yes, I can.) + 2B · Hobbies (jumping)"
+        },
+        {
+          "doc": "E",
+          "where": "Page 7 · Exercise 6 + P 4 · Ask and answer (every pair that fits, checked by hand)"
+        }
+      ],
+      "sourceCardIds": [],
+      "factIds": [
+        "m3-r6-jump",
+        "m3-r6-matrix"
+      ],
+      "contentVersion": "m3-en-v1",
+      "reviewer": null,
+      "fingerprint": "d551e74bdf728f284aa77d1f1ba286914bca64db8e394288029e4ae6cb9c5823"
+    },
+    {
+      "itemId": "M3.R6.05",
+      "templateId": "qa-match-v1",
+      "generatedFrom": [
+        {
+          "bank": "E6-08"
+        },
+        {
+          "doc": "E",
+          "where": "Page 7 · Exercise 6 + P 4 · Ask and answer (every pair that fits, checked by hand)"
+        }
+      ],
+      "sourceCardIds": [
+        "E6-08"
+      ],
+      "factIds": [
+        "m3-r6-matrix"
+      ],
+      "contentVersion": "m3-en-v1",
+      "reviewer": null,
+      "fingerprint": "d80eac812f756dd35189880efe022576381e651004435e2851518db6b4187757"
+    },
+    {
+      "itemId": "M3.R7.01",
+      "templateId": "shared-scene-yesno-v1",
+      "generatedFrom": [
+        {
+          "doc": "P",
+          "where": "4 · Ask and answer, line 14 (There are two chairs.)"
+        }
+      ],
+      "sourceCardIds": [],
+      "factIds": [
+        "m3-r7-chairs"
+      ],
+      "contentVersion": "m3-en-v1",
+      "reviewer": null,
+      "fingerprint": "9832498023b8d208d22ba94d40d86086f37e675769519a87c3237c3b97332bf0"
+    },
+    {
+      "itemId": "M3.R7.02",
+      "templateId": "shared-scene-yesno-v1",
+      "generatedFrom": [
+        {
+          "doc": "P",
+          "where": "4 · Ask and answer, line 14 (There is a chair.) + 5 · Where is it? (on a table)"
+        }
+      ],
+      "sourceCardIds": [],
+      "factIds": [
+        "m3-r7-table"
+      ],
+      "contentVersion": "m3-en-v1",
+      "reviewer": null,
+      "fingerprint": "275681dc44cc051d2d2b9d288d3a0d7faf1dddecb3072f2c26575a1fce470366"
+    },
+    {
+      "itemId": "M3.R7.03",
+      "templateId": "shared-scene-yesno-v1",
+      "generatedFrom": [
+        {
+          "doc": "P",
+          "where": "2B · Sports and actions (write) + E Page 8 · Exercise 8 (The girl is cutting paper.)"
+        }
+      ],
+      "sourceCardIds": [],
+      "factIds": [
+        "m3-r7-girl"
+      ],
+      "contentVersion": "m3-en-v1",
+      "reviewer": null,
+      "fingerprint": "cc9f7b626098c03969ab4ef37ce07f5a2c13da07789097d07fbb36a7b3d516d0"
+    },
+    {
+      "itemId": "M3.R7.04",
+      "templateId": "shared-scene-yesno-v1",
+      "generatedFrom": [
+        {
+          "doc": "E",
+          "where": "Page 8 · Exercise 8 (He is wearing a blue shirt.)"
+        }
+      ],
+      "sourceCardIds": [],
+      "factIds": [
+        "m3-r7-boy"
+      ],
+      "contentVersion": "m3-en-v1",
+      "reviewer": null,
+      "fingerprint": "c22c95546656cfbbd73c0c7a436868eebe5dc651d33c9f44b992329f54874ac4"
+    },
+    {
+      "itemId": "M3.R7.05",
+      "templateId": "shared-scene-yesno-v1",
+      "generatedFrom": [
+        {
+          "doc": "P",
+          "where": "5 · Where is it? (under a chair) + 2A · Clothes and body parts (bag)"
+        }
+      ],
+      "sourceCardIds": [],
+      "factIds": [
+        "m3-r7-bag"
+      ],
+      "contentVersion": "m3-en-v1",
+      "reviewer": null,
+      "fingerprint": "6c81ca0ef495c0f2ec660ca0d10ad9cedca1a5c86ae3c9527a057c8ecffbf091"
+    },
+    {
       "itemId": "M3.S.A1.01",
       "templateId": "science-bank-v1",
       "generatedFrom": [
@@ -399,6 +984,74 @@
       "contentVersion": "m3-sc-v1",
       "reviewer": null,
       "fingerprint": "13d96e94c76ef3fcb595c0533e6289d93c78f36010f748bda7be3bd32f28ce0b"
+    },
+    {
+      "itemId": "M3.S.A3.01",
+      "templateId": "plant-label-v1",
+      "generatedFrom": [
+        {
+          "doc": "S",
+          "where": "U1C/p4 (parts of a plant)"
+        }
+      ],
+      "sourceCardIds": [],
+      "factIds": [
+        "m3-a3-s1"
+      ],
+      "contentVersion": "m3-sc-v1",
+      "reviewer": null,
+      "fingerprint": "b976cf3fbb264c0a2aa56716a9521c2845dcdcc7d31e3651ee294e5966d93676"
+    },
+    {
+      "itemId": "M3.S.A3.02",
+      "templateId": "plant-label-v1",
+      "generatedFrom": [
+        {
+          "doc": "S",
+          "where": "U1C/p4 (parts of a plant)"
+        }
+      ],
+      "sourceCardIds": [],
+      "factIds": [
+        "m3-a3-s2"
+      ],
+      "contentVersion": "m3-sc-v1",
+      "reviewer": null,
+      "fingerprint": "d85052c5bf3f94091eb667a60689f60e6cf155df604e32dcaeba8b99d507d89a"
+    },
+    {
+      "itemId": "M3.S.A3.03",
+      "templateId": "plant-label-v1",
+      "generatedFrom": [
+        {
+          "doc": "S",
+          "where": "U1C/p4 (parts of a plant)"
+        }
+      ],
+      "sourceCardIds": [],
+      "factIds": [
+        "m3-a3-s3"
+      ],
+      "contentVersion": "m3-sc-v1",
+      "reviewer": null,
+      "fingerprint": "5e11bea171181871e537541375f04291b5cfc768e8316362fef81f2f1c38187e"
+    },
+    {
+      "itemId": "M3.S.A3.04",
+      "templateId": "plant-label-v1",
+      "generatedFrom": [
+        {
+          "doc": "S",
+          "where": "U1C/p4 (parts of a plant)"
+        }
+      ],
+      "sourceCardIds": [],
+      "factIds": [
+        "m3-a3-s4"
+      ],
+      "contentVersion": "m3-sc-v1",
+      "reviewer": null,
+      "fingerprint": "43272a917123fc1278b0a0e8d0e588cdd7fe4516641b1c1ac5dd2c287c2a1a54"
     },
     {
       "itemId": "M3.S.B1.01",

@@ -17,3 +17,4 @@ public/models/
 # Pronunciation research (p6-pronunciation-research): voice recordings, downloads, model weights and runs never go into git
 research/pronunciation/data/
 research/pronunciation/work/
+tools/mock-audio/node_modules/

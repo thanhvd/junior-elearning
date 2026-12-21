@@ -4,8 +4,8 @@ import { checkContent, keyAnswers } from '../check.ts'
 import { score } from '../../scoring.ts'
 import type { ChoiceGroup, ChoiceItem, Content, SpellGroup } from '../types.ts'
 import {
-  agreement, checkBlueprint, checkMockPacks, checkPacks, checkRegistry, compilePack, coverageReport, matchings, noveltyReport, OUT_DIR, realBanks, runAll, sha256, shortFits,
-  type AssetEntry, type Blueprint, type Compiled, type Fact, type Io, type Registry,
+  agreement, checkBlueprint, checkMockPacks, checkPacks, checkRegistry, checkScripts, checkTracks, compilePack, coverageReport, matchings, noveltyReport, OUT_DIR, realBanks, runAll, sha256, shortFits,
+  reviewSheet, type AssetEntry, type Blueprint, type Compiled, type Fact, type Io, type Listening, type Registry,
 } from './compile.ts'
 
 const dir = 'content-authoring/mock-tests'
@@ -14,6 +14,7 @@ const io: Io = { exists: (src) => existsSync(`public${src}`), read: (src) => (ex
 const b = realBanks()
 const blueprints = (): Blueprint[] => read('blueprints.json')
 const realRegistry = (): Registry => ({ facts: read('facts.json').facts, assets: read('asset-registry.json').assets })
+const listening = (): Listening => ({ tracks: read('listening/tracks.json'), scripts: readdirSync(`${dir}/listening`).filter((f) => /^m\d+-l[12]\.json$/.test(f)).map((f) => read(`listening/${f}`)) })
 const grp = <G = ChoiceGroup>(c: Content | null, task: string) => c!.groups.find((g) => g.id.endsWith(`.${task}`)) as G
 
 // ---------- A fixture: Mock 3's blueprint with every missing fact written (test data, never shipped) ----------
@@ -25,6 +26,10 @@ const spot = (label: string, x: number) => ({ label, at: [x, 0.5] as [number, nu
 
 function fixture(): { bp: Blueprint; reg: Registry } {
   const bp = structuredClone(blueprints().find((x) => x.pack === 'm3')!)
+  // Mock 3's slots as they were before its real facts (mt37-pack3): R5 1 and 3 and R6 4 from the banks, no false values.
+  bp.english.R5!.slots = [{ slot: 'wearing', bank: 'E7-02', fact: null }, { slot: 'Where …?', fact: null }, { slot: 'Can …?', bank: 'E7-05', fact: null }, { slot: 'He is …', fact: null }, { slot: 'They are …', fact: null }]
+  bp.english.R6!.slots![3] = { slot: 'Can you', bank: 'E6-05', fact: null }
+  for (const s of [...bp.english.R3!.slots!, ...bp.english.R7!.slots!]) delete s.false
   const facts: Fact[] = []
   const assets: AssetEntry[] = []
   const add = (f: Fact) => (facts.push(f), f.id)
@@ -370,7 +375,7 @@ describe('the five real blueprints', () => {
   })
 
   it('the committed JSON in src/content/mock-tests is exactly what the compiler writes (C07)', () => {
-    const run = runAll(bps, realRegistry(), io, { committed: readdirSync(OUT_DIR).filter((f) => /^mock-test-\d+-/.test(f)).map((f) => `m${f.split('-')[2]}`) }, b)
+    const run = runAll(bps, realRegistry(), io, { committed: readdirSync(OUT_DIR).filter((f) => /^mock-test-\d+-/.test(f)).map((f) => `m${f.split('-')[2]}`), listening: listening() }, b)
     expect(run.errors).toEqual([])
     const ours = Object.keys(run.files).filter((f) => f.startsWith(OUT_DIR)).sort()
     expect(readdirSync(OUT_DIR).filter((f) => f.endsWith('.json')).map((f) => `${OUT_DIR}/${f}`).sort()).toEqual(ours)
@@ -393,5 +398,44 @@ describe('reports (task 4.2)', () => {
     const reused = structuredClone(p)
     reused.provenance[0].reuseReason = 'narrow pool'
     expect(noveltyReport([reused], b.originals)).toMatch(/narrow pool/)
+  })
+})
+
+describe('listening tracks and scripts (mt37-pack3 tasks 3.2–3.3)', () => {
+  const reg = realRegistry()
+  const p = compilePack(blueprints().find((x) => x.pack === 'm3')!, reg, io, b)
+  const L1 = '/content/mock-tests/v1/m3/listen-1.mp3'
+  const tracks = (edit: (rows: Listening['tracks']) => void) => { const l = listening(); edit(l.tracks); return checkTracks(l.tracks, [p], io).join('\n') }
+  const scripts = (edit: (s: Listening['scripts']) => void) => { const l = listening(); edit(l.scripts); return checkScripts(l.scripts, [p], reg).join('\n') }
+
+  it('both M3 tracks have a full row whose sha256 is the file, and both scripts say only their picture', () => {
+    expect(p.errors).toEqual([])
+    expect(tracks(() => {})).toBe('')
+    expect(scripts(() => {})).toBe('')
+  })
+  it('each track is mono 64 kbps, 3–5 min, max under −1 dB, Kokoro voices, a Whisper WER, no reviewer yet', () => {
+    for (const t of listening().tracks.filter((x) => x.path.includes('/m3/'))) {
+      expect(t).toMatchObject({ channels: 1, bitRate: 64000, licence: 'Apache-2.0', reviewer: null, voices: ['bf_emma', 'bm_george'] })
+      expect(t.durationSec).toBeGreaterThanOrEqual(180)
+      expect(t.durationSec).toBeLessThanOrEqual(300)
+      expect(t.maxVolumeDb).toBeLessThan(-1)
+      expect(t.wer!.value).toBeLessThan(0.1)
+    }
+  })
+  it('a row without a licence, a missing row and a changed file each fail with the MP3 path', () => {
+    expect(tracks((r) => { delete (r[0] as Partial<Listening['tracks'][0]>).licence })).toBe(`${L1}: tracks.json row has no licence`)
+    expect(tracks((r) => r.splice(0, 1))).toBe(`${L1}: no row in tracks.json`)
+    expect(tracks((r) => { r[0].sha256 = '0'.repeat(64) })).toBe(`${L1}: sha256 does not match tracks.json`)
+  })
+  it('a script that names a fact of another picture, skips a key fact or does not say a value fails', () => {
+    expect(scripts((s) => { s.find((x) => x.group === 'M3.L1')!.lines[1].factIds!.push('m3-l2-t1') })).toMatch(/M3\.L1 script: fact m3-l2-t1 is not in the picture/)
+    expect(scripts((s) => { for (const l of s.find((x) => x.group === 'M3.L1')!.lines) l.factIds = l.factIds?.filter((f) => f !== 'm3-l1-p2-name') })).toMatch(/M3\.L1 script: never says fact m3-l1-p2-name/)
+    expect(scripts((s) => { s.find((x) => x.group === 'M3.L2')!.lines[8].text = 'Colour the pencil.' })).toMatch(/does not say "blue" \(fact m3-l2-t1\)/)
+  })
+  it('the review sheet lists every line of both scripts with the track measures', () => {
+    const text = reviewSheet(p, listening())
+    expect(text).toMatch(/## Mock Test 3 · Listening scripts/)
+    expect(text).toMatch(/WER 0\.\d+/)
+    expect(text).toContain('| 25 | bm_george | Colour the book purple. |')
   })
 })

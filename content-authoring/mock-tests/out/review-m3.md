@@ -4,6 +4,34 @@ Answer each item first without looking at the key, then compare. Mark "Needs fix
 
 ## Mock Test 3 · English
 
+### M3.L1 · Listen and draw lines. There is one example.
+
+Instruction: Listen. Tap a name. Then tap the right person. · Picture: /content/mock-tests/v1/m3/scene-1.svg · Audio: /content/mock-tests/v1/m3/listen-1.mp3 · Example: {"name":"Sue","person":{"id":"p6","label":"Girl clapping","at":[0.358,0.935]}}
+
+Hotspots: p1 "Girl writing on the board" at 0.25, 0.71 · p2 "Boy reading a book" at 0.142, 0.942 · p3 "Girl drawing a picture" at 0.475, 0.71 · p4 "Boy in a shirt, standing" at 0.938, 0.722 · p5 "Boy sitting next to the table" at 0.667, 0.935 · p6 "Girl clapping" at 0.358, 0.935
+
+| Item | Prompt / picture | Options or tiles | Key | Source | Template |
+|---|---|---|---|---|---|
+| M3.L1.01 | – | – | Alice → p1 | M1 · Part 1 · Task 1 (names) · derived | listen-match-v1 |
+| M3.L1.02 | – | – | Dan → p2 | M1 · Part 1 · Task 1 (names) · derived | listen-match-v1 |
+| M3.L1.03 | – | – | Jill → p3 | M1 · Part 1 · Task 1 (names) · derived | listen-match-v1 |
+| M3.L1.04 | – | – | Tom → p4 | M1 · Part 1 · Task 1 (names) · derived | listen-match-v1 |
+| M3.L1.05 | – | – | Matt → p5 | M1 · Part 1 · Task 1 (names) · derived | listen-match-v1 |
+
+### M3.L2 · Listen and colour. There is one example.
+
+Instruction: Listen. Pick a colour. Then tap the right thing. · Picture: /content/mock-tests/v1/m3/scene-2.svg · Audio: /content/mock-tests/v1/m3/listen-2.mp3 · Example: {"target":{"id":"t6","label":"Chair","at":[0.128,0.788]},"colour":"red"}
+
+Hotspots: t1 "Pencil" at 0.779, 0.556 · t2 "Rubber" at 0.571, 0.538 · t3 "Ruler" at 0.442, 0.4 · t4 "Bag" at 0.554, 0.809 · t5 "Book" at 0.313, 0.458 · t6 "Chair" at 0.128, 0.788
+
+| Item | Prompt / picture | Options or tiles | Key | Source | Template |
+|---|---|---|---|---|---|
+| M3.L2.01 | – | – | t1 → blue | P · 1 · Colours (blue) · derived | listen-colour-v1 |
+| M3.L2.02 | – | – | t2 → pink | P · 1 · Colours (pink) · derived | listen-colour-v1 |
+| M3.L2.03 | – | – | t3 → green | P · 1 · Colours (green) · derived | listen-colour-v1 |
+| M3.L2.04 | – | – | t4 → orange | P · 1 · Colours (orange) · derived | listen-colour-v1 |
+| M3.L2.05 | – | – | t5 → purple | P · 1 · Colours (purple) · derived | listen-colour-v1 |
+
 ### M3.R1 · Look and circle the correct word.
 
 Instruction: Tap the correct word.
@@ -31,6 +59,18 @@ Instruction: Tap the letters to spell the word. · Example: a c t → cat
 | M3.R2.04 | /content/practice/ev4-05.png | r / s / t / a | star | E · Page 4 · Vocabulary · derived | spell-letters-v1 |
 | M3.R2.05 | /content/practice/pw09-10.jpg | p / n / e | pen | P · 2B · School · derived | spell-letters-v1 |
 
+### M3.R3 · Read and put a tick (✓) or a cross (✗) in the box.
+
+Instruction: Tap ✓ or ✗.
+
+| Item | Prompt / picture | Options or tiles | Key | Source | Template |
+|---|---|---|---|---|---|
+| M3.R3.01 | It is a diamond. · /content/mock-tests/v1/m3/r3-1.svg | ✓ / ✗ | ✗ | E · Page 4 · Structures (What shape is it? It’s a square.) + Page 4 · Vocabulary (a rectangle) · derived | picture-statement-v1 |
+| M3.R3.02 | The girl is wearing a yellow dress. · /content/mock-tests/v1/m3/r3-2.svg | ✓ / ✗ | ✓ | E · Page 8 · Exercise 8 (She is wearing a pink dress.) · derived | picture-statement-v1 |
+| M3.R3.03 | The boy is swimming. · /content/mock-tests/v1/m3/r3-3.svg | ✓ / ✗ | ✗ | E · Page 8 · Exercise 8 (The boy is kicking a ball.) + P 2B · Hobbies (jumping) · derived | picture-statement-v1 |
+| M3.R3.04 | The ball is under the chair. · /content/mock-tests/v1/m3/r3-4.svg | ✓ / ✗ | ✓ | E · Pages 6–7 · Exercise 5 (The ball is under the chair.) · derived | picture-statement-v1 |
+| M3.R3.05 | There are three books. · /content/mock-tests/v1/m3/r3-5.svg | ✓ / ✗ | ✓ | P · 4 · Ask and answer, line 14 (There are two chairs.) + 2B · School (book) · derived | picture-statement-v1 |
+
 ### M3.R4 · Write the missing letters in the blanks.
 
 Instruction: Type only the missing letters.
@@ -42,6 +82,42 @@ Instruction: Type only the missing letters.
 | M3.R4.03 | k_c_ · /content/practice/ev1-05.png | – | kick | E · Page 1 · Vocabulary · derived | mask-v1 |
 | M3.R4.04 | c_p · /content/practice/e4-06.png | – | cup | E · Page 6 · Exercise 4 · derived | mask-v1 |
 | M3.R4.05 | h_n · /content/practice/ev2-15.png | – | hen | E · Page 2 · Vocabulary · derived | mask-v1 |
+
+### M3.R5 · Put the words in order.
+
+Instruction: Tap the words in the right order. · Example: a hat / am / . / I / wearing → I am wearing a hat.
+
+| Item | Prompt / picture | Options or tiles | Key | Source | Template |
+|---|---|---|---|---|---|
+| M3.R5.01 | – | wearing / a blue shirt / He / . / is | He is wearing a blue shirt. | E · Page 8 · Exercise 8 (He is wearing a blue shirt.) · derived | word-order-v1 |
+| M3.R5.02 | – | are / ? / Where / your shoes | Where are your shoes? | E · Page 7 · Exercise 6 (Where are your shoes?) · derived | word-order-v1 |
+| M3.R5.03 | – | ? / Can / roll / a ball / you | Can you roll a ball? | E · Page 4 · Structures (Can you bounce a ball?) + Page 1 · Vocabulary (roll) · derived | word-order-v1 |
+| M3.R5.04 | – | . / hitting / He / a ball / is | He is hitting a ball. | E · Page 8 · Exercise 8 (The boy is kicking a ball.) + Page 1 · Vocabulary (hit) · derived | word-order-v1 |
+| M3.R5.05 | – | They / running / are / . | They are running. | E · Page 8 · Exercise 8 (They are running.) · derived | word-order-v1 |
+
+### M3.R6 · Match the questions and answers. There is one example.
+
+Instruction: Tap the right answer. · Example: What are you wearing? → D. I’m wearing shorts.
+
+| Item | Prompt / picture | Options or tiles | Key | Source | Template |
+|---|---|---|---|---|---|
+| M3.R6.01 | What shape is it? | A. Yes, I can. / B. It’s a triangle. / C. She is wearing a pink dress. / E. It’s under the chair. / F. They are cows. | B. It’s a triangle. | E · Page 7 · Exercise 6 · derived | qa-match-v1 |
+| M3.R6.02 | What is she wearing? | A. Yes, I can. / B. It’s a triangle. / C. She is wearing a pink dress. / E. It’s under the chair. / F. They are cows. | C. She is wearing a pink dress. | E · Page 7 · Exercise 6 · derived | qa-match-v1 |
+| M3.R6.03 | Where is the duck? | A. Yes, I can. / B. It’s a triangle. / C. She is wearing a pink dress. / E. It’s under the chair. / F. They are cows. | E. It’s under the chair. | E · Page 7 · Exercise 6 · derived | qa-match-v1 |
+| M3.R6.04 | Can you jump? | A. Yes, I can. / B. It’s a triangle. / C. She is wearing a pink dress. / E. It’s under the chair. / F. They are cows. | A. Yes, I can. ⚠ the prompt says the key (source wording?) | P · 4 · Ask and answer, line 9 (Can you swim? Yes, I can.) + 2B · Hobbies (jumping) · derived | qa-match-v1 |
+| M3.R6.05 | What are these? | A. Yes, I can. / B. It’s a triangle. / C. She is wearing a pink dress. / E. It’s under the chair. / F. They are cows. | F. They are cows. | E · Page 7 · Exercise 6 · derived | qa-match-v1 |
+
+### M3.R7 · Look and read. Write YES or NO in the blanks.
+
+Instruction: Look at the picture. Tap YES or NO. · Picture: /content/mock-tests/v1/m3/scene-3.svg
+
+| Item | Prompt / picture | Options or tiles | Key | Source | Template |
+|---|---|---|---|---|---|
+| M3.R7.01 | There are three chairs. | YES / NO | YES | P · 4 · Ask and answer, line 14 (There are two chairs.) · derived | shared-scene-yesno-v1 |
+| M3.R7.02 | There is a bag on the table. | YES / NO | NO | P · 4 · Ask and answer, line 14 (There is a chair.) + 5 · Where is it? (on a table) · derived | shared-scene-yesno-v1 |
+| M3.R7.03 | The girl is reading. | YES / NO | NO | P · 2B · Sports and actions (write) + E Page 8 · Exercise 8 (The girl is cutting paper.) · derived | shared-scene-yesno-v1 |
+| M3.R7.04 | The boy is wearing a yellow shirt. | YES / NO | NO | E · Page 8 · Exercise 8 (He is wearing a blue shirt.) · derived | shared-scene-yesno-v1 |
+| M3.R7.05 | There is a bag under a chair. | YES / NO | YES | P · 5 · Where is it? (under a chair) + 2A · Clothes and body parts (bag) · derived | shared-scene-yesno-v1 |
 
 ## Mock Test 3 · Science
 
@@ -63,6 +139,19 @@ Instruction: Tap A or P.
 |---|---|---|---|---|---|
 | M3.S.A2.01 | /content/practice/s1c-03.jpg | A · Animal / P · Plant | A · Animal | S · U1B/p3 | science-bank-v1 |
 | M3.S.A2.02 | /content/practice/s1c-04.jpg | A · Animal / P · Plant | P · Plant | S · U1B/p3 | science-bank-v1 |
+
+### M3.S.A3 · Label the plant.
+
+Instruction: Pick a word. Then tap the right box. · Picture: /content/mock-tests/v1/m3/plant-1.svg
+
+Hotspots: s1 "Box 1" at 0.844, 0.413 · s2 "Box 2" at 0.167, 0.138 · s3 "Box 3" at 0.844, 0.8 · s4 "Box 4" at 0.167, 0.525
+
+| Item | Prompt / picture | Options or tiles | Key | Source | Template |
+|---|---|---|---|---|---|
+| M3.S.A3.01 | – | – | s1 → leaf | S · U1C/p4 (parts of a plant) · derived | plant-label-v1 |
+| M3.S.A3.02 | – | – | s2 → flower | S · U1C/p4 (parts of a plant) · derived | plant-label-v1 |
+| M3.S.A3.03 | – | – | s3 → roots | S · U1C/p4 (parts of a plant) · derived | plant-label-v1 |
+| M3.S.A3.04 | – | – | s4 → stem | S · U1C/p4 (parts of a plant) · derived | plant-label-v1 |
 
 ### M3.S.B1 · Can it usually make a sound? Tick Yes or No.
 
@@ -134,41 +223,105 @@ Instruction: Type bent or twisted.
 | M3.O8 | Sound | Name two sound sources. | – | sound source — Something that makes a sound. | Answers with what the question asks for. | PC2-01 |
 | M3.O9 | Materials | Name four materials. | – | wood — A wooden block. · plastic — A plastic bottle. · metal — A metal spoon. · paper — A sheet of paper. · glass — A glass cup. · fabric — A cloth. · rubber — A rubber ball. · stone / rock — A rock. | Answers with what the question asks for. | PC3-01 |
 
-## Not compiled yet
+## Mock Test 3 · Listening scripts
 
-- English L1: M3.L1: missing picture
-- English L1: M3.L1: missing recording
-- English L1: M3.L1 example: missing example fact
-- English L1: M3.L1.01 (writing): missing fact
-- English L1: M3.L1.02 (reading a book): missing fact
-- English L1: M3.L1.03 (drawing): missing fact
-- English L1: M3.L1.04 (shirt, standing): missing fact
-- English L1: M3.L1.05 (sitting next to the desk): missing fact
-- English L2: M3.L2: missing picture
-- English L2: M3.L2: missing recording
-- English L2: M3.L2 example: missing example fact
-- English L2: M3.L2.01 (pencil – blue): missing fact
-- English L2: M3.L2.02 (rubber – pink): missing fact
-- English L2: M3.L2.03 (ruler – green): missing fact
-- English L2: M3.L2.04 (bag – orange): missing fact
-- English L2: M3.L2.05 (book – purple): missing fact
-- English R3: M3.R3.01 (shape): missing fact
-- English R3: M3.R3.02 (clothing (she)): missing fact
-- English R3: M3.R3.03 (action (he)): missing fact
-- English R3: M3.R3.04 (ball under the chair): missing fact
-- English R3: M3.R3.05 (plural objects): missing fact
-- English R5: M3.R5.02 (Where …?): missing fact
-- English R5: M3.R5.04 (He is …): missing fact
-- English R5: M3.R5.05 (They are …): missing fact
-- English R6: M3.R6: missing compatibility matrix fact
-- English R7: M3.R7: missing scene picture
-- English R7: M3.R7.01 (number of chairs): missing fact
-- English R7: M3.R7.02 (things on the desk): missing fact
-- English R7: M3.R7.03 (child writing): missing fact
-- English R7: M3.R7.04 (shirt colour): missing fact
-- English R7: M3.R7.05 (thing under the chair): missing fact
-- Science A3: M3.S.A3: missing plant picture
-- Science A3: M3.S.A3.01 (Plant form A: flower): missing fact
-- Science A3: M3.S.A3.02 (Plant form A: leaf): missing fact
-- Science A3: M3.S.A3.03 (Plant form A: stem): missing fact
-- Science A3: M3.S.A3.04 (Plant form A: roots): missing fact
+Listen to the whole MP3 with the picture open: every line, the example and both rounds. The WER is a Whisper tiny.en round trip (machine check only).
+
+### M3.L1 · /content/mock-tests/v1/m3/listen-1.mp3
+
+217.7 s · voices bf_emma, bm_george · max -3.5 dB · mean -25.8 dB · WER 0.007 (269 words) · kokoro-js@1.2.1 + onnx-community/Kokoro-82M-v1.0-ONNX@1939ad2a (q8), speed 0.9 · Apache-2.0 · m3-scene-1@01a155898538 · m3-listen-1-v1@4a5336d0de4d · reviewer: –
+
+| # | Voice | Line | Facts | Pause (s) |
+|---|---|---|---|---|
+| 1 | bf_emma | Listen and draw lines. There is one example. | – | 1.5 |
+| 2 | bm_george | Look at the picture. Can you see the girl? She is clapping. | m3-l1-p6-action | 0.7 |
+| 3 | bf_emma | Yes, I can. What’s her name? | – | 0.7 |
+| 4 | bm_george | Her name is Sue. | m3-l1-p6-name | 1 |
+| 5 | bf_emma | Can you see the line? This is an example. Now you listen and draw lines. | – | 3 |
+| 6 | bm_george | Can you see the girl? She is writing. | m3-l1-p1-action | 0.7 |
+| 7 | bf_emma | Yes, I can. What’s her name? | – | 0.7 |
+| 8 | bm_george | Her name is Alice. | m3-l1-p1-name | 8 |
+| 9 | bm_george | Can you see the boy? He is reading a book. | m3-l1-p2-action | 0.7 |
+| 10 | bf_emma | Yes, I can. What’s his name? | – | 0.7 |
+| 11 | bm_george | His name is Dan. | m3-l1-p2-name | 8 |
+| 12 | bm_george | Can you see the girl? She is drawing. | m3-l1-p3-action | 0.7 |
+| 13 | bf_emma | Yes, I can. What’s her name? | – | 0.7 |
+| 14 | bm_george | Her name is Jill. | m3-l1-p3-name | 8 |
+| 15 | bm_george | Can you see the boy? He is wearing a shirt. He is standing. | m3-l1-p4-clothes, m3-l1-p4-pose | 0.7 |
+| 16 | bf_emma | Yes, I can. What’s his name? | – | 0.7 |
+| 17 | bm_george | His name is Tom. | m3-l1-p4-name | 8 |
+| 18 | bm_george | Can you see the boy? He is sitting next to the table. | m3-l1-p5-pose, m3-l1-p5-position | 0.7 |
+| 19 | bf_emma | Yes, I can. What’s his name? | – | 0.7 |
+| 20 | bm_george | His name is Matt. | m3-l1-p5-name | 8 |
+| 21 | bf_emma | Now listen again. | – | 2 |
+| 22 | bm_george | Can you see the girl? She is writing. | m3-l1-p1-action | 0.7 |
+| 23 | bf_emma | Yes, I can. What’s her name? | – | 0.7 |
+| 24 | bm_george | Her name is Alice. | m3-l1-p1-name | 8 |
+| 25 | bm_george | Can you see the boy? He is reading a book. | m3-l1-p2-action | 0.7 |
+| 26 | bf_emma | Yes, I can. What’s his name? | – | 0.7 |
+| 27 | bm_george | His name is Dan. | m3-l1-p2-name | 8 |
+| 28 | bm_george | Can you see the girl? She is drawing. | m3-l1-p3-action | 0.7 |
+| 29 | bf_emma | Yes, I can. What’s her name? | – | 0.7 |
+| 30 | bm_george | Her name is Jill. | m3-l1-p3-name | 8 |
+| 31 | bm_george | Can you see the boy? He is wearing a shirt. He is standing. | m3-l1-p4-clothes, m3-l1-p4-pose | 0.7 |
+| 32 | bf_emma | Yes, I can. What’s his name? | – | 0.7 |
+| 33 | bm_george | His name is Tom. | m3-l1-p4-name | 8 |
+| 34 | bm_george | Can you see the boy? He is sitting next to the table. | m3-l1-p5-pose, m3-l1-p5-position | 0.7 |
+| 35 | bf_emma | Yes, I can. What’s his name? | – | 0.7 |
+| 36 | bm_george | His name is Matt. | m3-l1-p5-name | 8 |
+| 37 | bf_emma | That is the end of the first part. | – | 1 |
+
+### M3.L2 · /content/mock-tests/v1/m3/listen-2.mp3
+
+230.5 s · voices bf_emma, bm_george · max -3.4 dB · mean -26.2 dB · WER 0.018 (224 words) · kokoro-js@1.2.1 + onnx-community/Kokoro-82M-v1.0-ONNX@1939ad2a (q8), speed 0.9 · Apache-2.0 · m3-scene-2@f55678bc365f · m3-listen-2-v1@3f42361df071 · reviewer: –
+
+| # | Voice | Line | Facts | Pause (s) |
+|---|---|---|---|---|
+| 1 | bf_emma | Listen and colour. There is one example. | – | 1.5 |
+| 2 | bm_george | Look at the picture. Can you see the chair? | m3-l2-t6-thing | 0.7 |
+| 3 | bf_emma | Yes, I can. | – | 0.7 |
+| 4 | bm_george | Colour the chair red. | m3-l2-t6-thing, m3-l2-t6 | 0.7 |
+| 5 | bf_emma | OK. The chair is red. | m3-l2-t6-thing, m3-l2-t6 | 1 |
+| 6 | bf_emma | Can you see the red chair? This is an example. Now you listen and colour. | m3-l2-t6-thing, m3-l2-t6 | 3 |
+| 7 | bm_george | Can you see the pencil? | m3-l2-t1-thing | 0.7 |
+| 8 | bf_emma | Yes, I can. | – | 0.7 |
+| 9 | bm_george | Colour the pencil blue. | m3-l2-t1-thing, m3-l2-t1 | 0.7 |
+| 10 | bf_emma | OK. The pencil is blue. | m3-l2-t1-thing, m3-l2-t1 | 8 |
+| 11 | bm_george | Can you see the rubber? | m3-l2-t2-thing | 0.7 |
+| 12 | bf_emma | Yes, I can. | – | 0.7 |
+| 13 | bm_george | Colour the rubber pink. | m3-l2-t2-thing, m3-l2-t2 | 0.7 |
+| 14 | bf_emma | OK. The rubber is pink. | m3-l2-t2-thing, m3-l2-t2 | 8 |
+| 15 | bm_george | Can you see the ruler? | m3-l2-t3-thing | 0.7 |
+| 16 | bf_emma | Yes, I can. | – | 0.7 |
+| 17 | bm_george | Colour the ruler green. | m3-l2-t3-thing, m3-l2-t3 | 0.7 |
+| 18 | bf_emma | OK. The ruler is green. | m3-l2-t3-thing, m3-l2-t3 | 8 |
+| 19 | bm_george | Can you see the bag? | m3-l2-t4-thing | 0.7 |
+| 20 | bf_emma | Yes, I can. | – | 0.7 |
+| 21 | bm_george | Colour the bag orange. | m3-l2-t4-thing, m3-l2-t4 | 0.7 |
+| 22 | bf_emma | OK. The bag is orange. | m3-l2-t4-thing, m3-l2-t4 | 8 |
+| 23 | bm_george | Can you see the book? | m3-l2-t5-thing | 0.7 |
+| 24 | bf_emma | Yes, I can. | – | 0.7 |
+| 25 | bm_george | Colour the book purple. | m3-l2-t5-thing, m3-l2-t5 | 0.7 |
+| 26 | bf_emma | OK. The book is purple. | m3-l2-t5-thing, m3-l2-t5 | 8 |
+| 27 | bf_emma | Now listen again. | – | 2 |
+| 28 | bm_george | Can you see the pencil? | m3-l2-t1-thing | 0.7 |
+| 29 | bf_emma | Yes, I can. | – | 0.7 |
+| 30 | bm_george | Colour the pencil blue. | m3-l2-t1-thing, m3-l2-t1 | 0.7 |
+| 31 | bf_emma | OK. The pencil is blue. | m3-l2-t1-thing, m3-l2-t1 | 8 |
+| 32 | bm_george | Can you see the rubber? | m3-l2-t2-thing | 0.7 |
+| 33 | bf_emma | Yes, I can. | – | 0.7 |
+| 34 | bm_george | Colour the rubber pink. | m3-l2-t2-thing, m3-l2-t2 | 0.7 |
+| 35 | bf_emma | OK. The rubber is pink. | m3-l2-t2-thing, m3-l2-t2 | 8 |
+| 36 | bm_george | Can you see the ruler? | m3-l2-t3-thing | 0.7 |
+| 37 | bf_emma | Yes, I can. | – | 0.7 |
+| 38 | bm_george | Colour the ruler green. | m3-l2-t3-thing, m3-l2-t3 | 0.7 |
+| 39 | bf_emma | OK. The ruler is green. | m3-l2-t3-thing, m3-l2-t3 | 8 |
+| 40 | bm_george | Can you see the bag? | m3-l2-t4-thing | 0.7 |
+| 41 | bf_emma | Yes, I can. | – | 0.7 |
+| 42 | bm_george | Colour the bag orange. | m3-l2-t4-thing, m3-l2-t4 | 0.7 |
+| 43 | bf_emma | OK. The bag is orange. | m3-l2-t4-thing, m3-l2-t4 | 8 |
+| 44 | bm_george | Can you see the book? | m3-l2-t5-thing | 0.7 |
+| 45 | bf_emma | Yes, I can. | – | 0.7 |
+| 46 | bm_george | Colour the book purple. | m3-l2-t5-thing, m3-l2-t5 | 0.7 |
+| 47 | bf_emma | OK. The book is purple. | m3-l2-t5-thing, m3-l2-t5 | 8 |
+| 48 | bf_emma | That is the end of the second part. | – | 1 |

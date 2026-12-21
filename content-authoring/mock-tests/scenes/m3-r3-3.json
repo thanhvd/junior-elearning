@@ -1,0 +1,27 @@
+{
+  "asset": "m3-r3-3",
+  "file": "m3/r3-3.svg",
+  "size": [
+    600,
+    450
+  ],
+  "alt": "Picture for a question.",
+  "backdrop": "plain",
+  "items": [
+    {
+      "kind": "person",
+      "entity": "m3-r3-3:boy",
+      "x": 300,
+      "y": 420,
+      "s": 1.1,
+      "look": {
+        "skin": "#e9b48f",
+        "hair": "#3b2a20",
+        "hairStyle": "short",
+        "bottom": "shorts",
+        "topColour": "#368ee8",
+        "bottomColour": "#4b6584"
+      }
+    }
+  ]
+}
