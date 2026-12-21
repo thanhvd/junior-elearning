@@ -8,7 +8,7 @@ import { flowerIcon, seedIcon } from '../ui/art.ts'
 import { subjectName } from './Garden.tsx'
 import { rangeText, tallyText } from './Practice.tsx'
 import { lessons, testLinks } from '../content/practice.ts'
-import { packOf, packs } from '../content/index.ts'
+import { allTests, oralExams, packOf, packs, shownPacks } from '../content/index.ts'
 
 type Listed = { record: AttemptRecord; round: number }
 const lessonTitle = (id: string) => lessons.find((l) => l.id === id)?.title ?? id
@@ -246,12 +246,17 @@ export function Results(props: {
 
 /** Screen 10: this player's rounds of every test, newest first. */
 const FILTERS = ['All', 'Tests', 'Speaking', 'English', 'Science', 'Quest'] as const
-/** One filter per released Mock Test 3–7 pack (mt37-pack3 U20): "Mock Test 3" shows its three parts. */
-const PACK_FILTERS = packs.filter((p) => p.released).map((p) => `Mock Test ${p.n}`)
+/** One filter per shown Mock Test 3–7 pack (mt37-pack3 U20): "Mock Test 3" shows its three parts. */
+const PACK_FILTERS = shownPacks.map((p) => `Mock Test ${p.n}`)
+/** "Other tries" on the pack results (design D5): one part's rounds ("Mock Test 3 · English"); its chip shows only then. */
+const PART_FILTERS = new Map(
+  packs.flatMap((p) => [p.english, p.science, p.oral]).map((id) => [[...allTests, ...oralExams].find((c) => c.testId === id)!.title, id]),
+)
 type Filter = (typeof FILTERS)[number] | string
 const area = (r: AttemptRecord) => lessons.find((l) => l.id === r.lessonId)?.area
 const showsKind = (f: Filter, r: AttemptRecord) => {
   const pack = packOf(r.testId)
+  if (PART_FILTERS.has(f)) return r.testId === PART_FILTERS.get(f)
   if (PACK_FILTERS.includes(f)) return !!pack && `Mock Test ${pack.n}` === f
   return f === 'All' ? true : f === 'Quest' ? !!r.quest : f === 'Tests' ? (!r.cards && !r.quest) || !!pack : !!r.cards && area(r) === f.toLowerCase()
 }
@@ -284,7 +289,7 @@ export function History(props: { list: Listed[]; onOpen: (i: number) => void; on
       {props.list.length === 0 && <p>No scores yet. Finish a round to see your score here.</p>}
       {props.list.length > 0 && (
         <div className="filters" role="group" aria-label="Show">
-          {[...FILTERS, ...PACK_FILTERS].map((f) => (
+          {[...FILTERS, ...PACK_FILTERS, ...(props.initial && PART_FILTERS.has(props.initial) ? [props.initial] : [])].map((f) => (
             <button key={f} type="button" className="chip" aria-pressed={filter === f} onClick={() => setFilter(f)}>
               {f}
             </button>

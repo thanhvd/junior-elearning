@@ -13,6 +13,17 @@ Practice Tests SHALL có khu "New mock tests" dưới ba thẻ gốc, mỗi bộ
 - **WHEN** hồ sơ mới mở Practice Tests
 - **THEN** thấy ba thẻ gốc và khu "New mock tests" với thẻ "Mock Test 3 · School Day" ghi "0 of 3 parts finished"
 
+### Requirement: Phát hành bộ đề
+Một bộ đề SHALL chỉ hiện trong build deploy khi `released: true` trong `packs.json`, cờ chỉ bật sau khi owner duyệt ở cổng `mt37-release`. Kiểm thử MUST thất bại khi một bộ `released` còn fact hoặc tranh `draft` hay track chưa có reviewer. Bộ chưa phát hành chỉ hiện trên dev server hoặc build `VITE_MOCK_DRAFTS=1`; khi không có bộ nào hiện, khu "New mock tests" MUST NOT hiện.
+
+#### Scenario: Bộ 3 còn draft
+- **WHEN** build deploy được dựng khi fact của Mock Test 3 còn `draft`
+- **THEN** Practice Tests chỉ có ba thẻ gốc, không có "New mock tests"; trên dev server thẻ Mock Test 3 vẫn hiện để thử
+
+#### Scenario: Phát hành khi còn draft
+- **WHEN** ai đó đặt `released: true` cho một bộ còn fact draft
+- **THEN** `npm test` thất bại và nêu từng fact/tranh/track còn draft
+
 ### Requirement: Panel chọn phần
 Chạm thẻ bộ SHALL mở hộp thoại có ba dòng: "English · 48 questions · 40 min or no timer", "Science · 30 questions · No timer", "Speaking · 9 cards · With a grown-up". Mỗi dòng có trạng thái "Not started", "In progress" hoặc "Finished" và nút "Get ready"/"Start", "Continue" khi dở, "Results" khi đã nộp. Mở panel MUST NOT bắt đầu đồng hồ.
 
@@ -37,6 +48,10 @@ Panel SHALL có "See pack results" khi có ít nhất một phần đã nộp. T
 #### Scenario: Hai phần ở hai ngày
 - **WHEN** English nộp hôm thứ Hai, Science nộp hôm thứ Tư
 - **THEN** tổng quan ghi hai ngày riêng, dòng "Each part is a separate try. Scores are not added up." và không có tổng chung
+
+#### Scenario: Other tries
+- **WHEN** ở tổng quan Mây bấm "Other tries" của English
+- **THEN** My results mở với chip "Mock Test 3 · English" đã chọn, chỉ các lượt English của bộ 3; chip "Mock Test 3" vẫn chọn được
 
 ### Requirement: Bố cục và truy cập
 Khu bộ đề và panel SHALL dùng đúng thẻ, hộp thoại, nút và trạng thái hover/pressed/focus của Practice Tests và Get ready sẵn có; đích chạm ≥ 48 px; dùng được bằng bàn phím (Esc đóng panel, focus trở về thẻ); ở 390 px các dòng phần xếp dọc không tràn.

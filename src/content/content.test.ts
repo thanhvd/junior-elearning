@@ -276,7 +276,7 @@ describe('pack registry (mt37-pack3 task 4.1, design D3)', () => {
     expect(oralExams.map((o) => o.testId)).toEqual(['mock-test-3-oral'])
   })
   it('names three real parts per pack, each part in one pack only, with titles "Mock Test N · English / Science / Speaking"', () => {
-    expect(packs).toEqual([{ pack: 'm3', n: 3, title: 'School Day', english: 'mock-test-3-english', science: 'mock-test-3-science', oral: 'mock-test-3-oral', art: 2, released: true }])
+    expect(packs).toEqual([{ pack: 'm3', n: 3, title: 'School Day', english: 'mock-test-3-english', science: 'mock-test-3-science', oral: 'mock-test-3-oral', art: 2, released: false }])
     for (const p of packs) {
       expect(allTests.find((t) => t.testId === p.english)?.title).toBe(`Mock Test ${p.n} · English`)
       expect(allTests.find((t) => t.testId === p.science)?.title).toBe(`Mock Test ${p.n} · Science`)

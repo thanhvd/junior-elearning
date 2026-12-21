@@ -86,7 +86,7 @@ const partScore = (r: AttemptRecord) =>
   r.cards ? tallyText(r.cards) : Object.entries(r.score.sections ?? {}).map(([name, t]) => `${name} ${t.correct}/${t.total}`).join(' · ')
 
 /** U19: the latest round of each part with its date; each part is its own try. */
-export function PackResults(props: { pack: Pack; list: Listed[]; onOpen: (attemptId: string) => void; onOther: () => void; onBack: () => void }) {
+export function PackResults(props: { pack: Pack; list: Listed[]; onOpen: (attemptId: string) => void; onOther: (testId: string) => void; onBack: () => void }) {
   const p = props.pack
   return (
     <section className="card stack results-card">
@@ -108,7 +108,7 @@ export function PackResults(props: { pack: Pack; list: Listed[]; onOpen: (attemp
                   <button type="button" className="ghost" aria-label={`Open: ${name}`} onClick={() => props.onOpen(last.attemptId)}>
                     Open <Icon name="arr" />
                   </button>
-                  <button type="button" className="flat" aria-label={`Other tries: ${name}`} onClick={props.onOther}>
+                  <button type="button" className="flat" aria-label={`Other tries: ${name}`} onClick={() => props.onOther(p[part])}>
                     <Icon name="clock" /> Other tries
                   </button>
                 </div>

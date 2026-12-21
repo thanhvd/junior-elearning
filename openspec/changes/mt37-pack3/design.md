@@ -124,4 +124,38 @@ Không đổi dữ liệu cũ; bộ 3 chỉ thêm testId mới. Chưa vào main 
 
 - **D4 nút về của thẻ oral**: D4 ghi "Back", app dùng "Home" (như U14 của Stage): chân thẻ đã có nút "Back" (thẻ trước); hai nút "Back" cùng tên trên một thẻ gây nhầm cho bàn phím và trình đọc màn hình (hard rule: dùng được bằng bàn phím, một chỉ dẫn mỗi màn).
 - **D5 hàng tổng quan**: D5 ghi "`.person`-style"; app dùng `.device-row` vì mỗi hàng có hai nút (`.person` là một nút, không chứa nút khác được).
-- **D5 "Other tries" lọc theo testId**: app lọc theo bộ (U20); phần được ghi trên từng dòng.
+- ~~**D5 "Other tries" lọc theo testId**: app lọc theo bộ (U20)~~ — **đảo lại ở verify**: không hard rule nào buộc; "Other tries" mở My results với chip riêng của phần ("Mock Test 3 · English", chỉ hiện khi mở từ đây), chip "Mock Test 3" vẫn có.
+
+## Verify (agent verify, 2026-12-21)
+
+Compare trên bản build có `VITE_MOCK_DRAFTS=1` (preview :4174), `--probe` ở 1280 + ảnh 390; so với màn gần nhất (D6) và so với baseline của chính màn gốc đó (cùng prototype ↔ app gốc):
+
+| Screen | Dòng lệch | Baseline màn gốc | Kết luận |
+|---|---|---|---|
+| `mt37-tests` | 14 | `tests` 7 | 7 dòng chung (h2/kicker width, brand, logo, header, main, card); 7 dòng mới = chiều cao `.testbook`/grid/kicker/b vì "English · Science · Speaking" và "Mock Test 3 · School Day" xuống 2 dòng ở thẻ 1/3 cột — nội dung, không lệch style (màu, viền, bóng, hover/pressed/focus trùng) |
+| `mt37-pack` | 6 | `tests-ready` 5 | `dialog .action` của proto là "Start test" bị khoá (opacity .48, chờ Test my sound), của panel là "Get ready" — khác phần tử, không lỗi; dialog/close/backdrop trùng |
+| `mt37-english-ready` | 6 | `tests-ready` 5 | trùng baseline (padding `.listen`, chiều cao dialog có sẵn); "Start test" khoá tới khi Test my sound xong, như M1/M2 |
+| `mt37-science-ready` | 2 | `tests-ready-mini` 0 | chỉ chiều rộng/chiều cao h2 (tiêu đề dài hơn) |
+| `mt37-stage-l1` | 10 | `test-m1-listening` 11 | trùng baseline (`.spot` 48 px trong suốt thay chấm 36 px của proto — sẵn có) |
+| `mt37-stage-r7` | 7 | `test-m1-reading` 4 | thêm width h2/kicker/bar/answer do chữ YES/NO và tiêu đề — nội dung |
+| `mt37-oral` | 2 | `quest-speaking` 2 | trùng baseline (card padding/kicker) |
+| `mt37-oral-rated` | 9 | — | proto chặng 7 không chấm được ("fill: stopped at rate", lỗi bước proto sẵn có): so sánh vô nghĩa, kiểm bằng ảnh + e2e |
+| `mt37-results` | 7 | `result-mini` 7 | trùng baseline |
+| `mt37-oral-results` | 8 | `practice-result` 8 | trùng baseline (+ chiều cao vì "Review the cards" mở sẵn) |
+| `mt37-pack-results` | 10 | `result-mini` 7 | chỉ width/height (bố cục mới ba dòng); `.action`/`.ghost`/`.flat` cùng style ở mọi trạng thái |
+
+Kiểm tay (script Playwright, Chromium + WebKit, 1280/820/390/360, chữ normal + Extra large, reduced motion): không tràn ngang, mọi nút panel ≥ 48 px, Esc đóng panel và focus về thẻ bộ, `.testbook` transition 0s khi reduce. Lưới bộ đề 3/3/1/1 cột ở 1280/820/390/360 — đúng bằng `.testgrid` gốc (U22 ghi 3/2/1 là ước lượng; giữ lưới sẵn có).
+
+**Lỗi tìm thấy và sửa** (commit "Fix … found in mt37-pack3 verify"):
+1. **Learn hiện phần Speaking của bộ đề như vòng luyện dở**: `latestPractice` trong `App.tsx` lấy mọi draft có `practice`, nên banner "Continue" của Practice Garden hiện "Mock Test 3 · Speaking · 1 of 9 cards done" — oral lẫn vào luyện tập. Sửa: bỏ draft thuộc bộ (`packOf`). Test: E08 kiểm Learn không có, Today vẫn có "Continue" (U21).
+2. **Nút Close của hộp thoại rơi xuống dòng dưới tiêu đề dài** ở 390/360 ("Mock Test 3 · School Day"), khác prototype (Close luôn ở góc phải). Sửa gốc trong CSS dùng chung: hàng tiêu đề của `Dialog` không xuống dòng. Test: "the part panel on a phone" (Chromium + WebKit).
+3. **Lệch D5 "Other tries" bị đảo** (xem mục lệch): lọc theo phần. Test E07 cập nhật + My results mở cách khác không có chip phần.
+4. **Bộ đề draft lộ ra build deploy**: `released: true` trong khi mọi fact/tranh/track còn `draft`, `reviewer: null` → nếu merge main, bộ 3 chưa duyệt hiện trên site. Quyết định: `released` = owner duyệt ở cổng `mt37-release`; bộ 3 về `released: false`; `shownPacks` (index.ts) hiện bộ chưa phát hành chỉ trên dev server hoặc build `VITE_MOCK_DRAFTS=1` (nhánh mt37 vẫn thử được); khu "New mock tests" ẩn khi không có bộ nào. Test: `compile.test.ts` thất bại khi một bộ `released` còn fact/tranh draft hoặc track chưa có reviewer; `offline-prod.spec` kiểm build deploy chỉ hiện các bộ released. Ở `mt37-release`: duyệt nội dung → đổi `status/reviewer` → `released: true`.
+5. Thiếu e2e cho "Practise speaking": thêm "the Speaking part with the Coach on" (thẻ thi không có "Tap to speak", không gọi micro, nút mở Coach, không ghi `speak:`).
+6. Test evidence thêm `mock-test-7-oral` (bị loại) và `mock-test-12-english` (không bị loại).
+
+**Lệch giữ lại:** D4 "Home" (Back trùng tên với nút thẻ trước; "Home" = quy ước nút về khu của vòng trong CLAUDE.md và U14); D5 `.device-row` (một hàng có hai nút, `.person` là nút nên không chứa nút khác).
+
+**Bundle:** entry +4,33 kB gzip là 3 JSON bộ 3 + `links.json` import tĩnh qua `allTests`/`oralExams` (đề gốc M1/M2/Mini cũng tĩnh). `contentOf`, `describe` (Today), `enter` (nạp draft), evidence, tiêu đề My results đều đồng bộ, nên nạp lười cần đổi các hàm đó sang async — không phải "thay đổi nhỏ"; giữ. Bộ 4–7 (≈ +17 kB) nên cân nhắc tách JSON bộ thành chunk nạp trước khi vào người chơi.
+
+**Nội dung:** trong app (Chromium) trả lời đúng khoá 5 ý mỗi nhóm (nhóm < 5 ý: tất cả) → English 45/48 (3 blank), Science 28/30 (2 blank), khớp số ý đã trả lời; DOM của L1/L2/R7: `data-spot` p1…/t1…, nhãn "Person A…"/"Thing 1…" xáo trộn, alt trung tính, không thuộc tính nào chứa đáp án. MP3: 217,7 s / 230,5 s, mono 24 kHz 64 kbps; đầu/giữa/cuối mean −24…−27 dB, max −3,4…−4,6 dB; câu đầu là ví dụ "Sue … clapping" = vùng ví dụ p6, câu cuối "Matt" = p5 (khoá). Không chạy lại Whisper (WER của apply: 0,007 / 0,018).

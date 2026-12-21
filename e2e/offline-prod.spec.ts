@@ -59,6 +59,10 @@ test('deploy build: Save for offline use → offline reload → a practice card 
     await expect(page.getByRole('button', { name: /^Speak with/ })).toHaveCount(0) // consent Off: no AI way in on a child screen
 
     await openTests(page)
+    // Only packs the owner released show in the deploy build; a draft pack never does (mt37-pack3 verify).
+    const released = (JSON.parse(readFileSync('src/content/mock-tests/packs.json', 'utf8')) as { pack: string; released: boolean }[]).filter((p) => p.released)
+    await expect(page.getByRole('heading', { name: 'New mock tests' })).toHaveCount(released.length ? 1 : 0)
+    await expect(page.locator('[data-pack]')).toHaveCount(released.length)
     await page.getByRole('button', { name: /Mock Test 1/ }).click()
     await ready(page).getByRole('button', { name: 'Test my sound' }).click()
     await ready(page).getByRole('button', { name: 'Start test' }).click({ timeout: 20_000 })

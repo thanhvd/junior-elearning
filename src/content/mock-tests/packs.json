@@ -7,6 +7,6 @@
     "science": "mock-test-3-science",
     "oral": "mock-test-3-oral",
     "art": 2,
-    "released": true
+    "released": false
   }
 ]

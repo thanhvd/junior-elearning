@@ -27,6 +27,12 @@ export interface Pack {
   released: boolean
 }
 export const packs = packList as Pack[]
+/**
+ * The packs the catalogue and My results show (mt37-pack3 verify): `released` is set only at the owner's `mt37-release`
+ * sign-off, and compile.test.ts fails while a released pack has a draft fact, picture or track. A draft pack shows on the
+ * dev server and in a `VITE_MOCK_DRAFTS=1` build only, never in the deploy build.
+ */
+export const shownPacks = packs.filter((p) => p.released || import.meta.env.DEV || import.meta.env.VITE_MOCK_DRAFTS === '1')
 /** The English and Science parts of every pack: scored like the original tests. */
 export const packTests: Content[] = [m3e as Content, m3s as Content]
 /** The Speaking parts: rated by a grown-up, never scored. */

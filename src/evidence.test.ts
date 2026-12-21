@@ -148,5 +148,7 @@ describe('mock test packs (mt37-pack3 4.1)', () => {
     expect(events.find((e) => e.itemId === 'M3.R1.01')?.result).toBe('help')
     expect(events.filter((e) => e.result === 'none')).toHaveLength(47)
     expect(itemEvents([oralRecord(DAY)], allTests)).toEqual([])
+    expect(itemEvents([{ ...oralRecord(DAY), testId: 'mock-test-7-oral' }], allTests)).toEqual([]) // every later pack's Speaking part too (verify)
+    expect(itemEvents([{ ...r, testId: 'mock-test-12-english' }], allTests)).toHaveLength(48) // the pattern never catches an English part
   })
 })

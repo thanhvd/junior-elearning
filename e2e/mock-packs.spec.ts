@@ -2,7 +2,8 @@ import { readFileSync } from 'node:fs'
 import { expect, test, type Page } from '@playwright/test'
 import { keyAnswers, spoil } from '../src/content/check.ts'
 import type { Content } from '../src/content/types.ts'
-import { newPlayer, openTests } from './helpers.ts'
+import { goHome, newPlayer, openLearn, openTests } from './helpers.ts'
+import { openCoach, stubCoach } from './coach-helpers.ts'
 
 // Mock Test 3 "School Day" (openspec change mt37-pack3): the pack card, its part panel, the three parts through the
 // existing flows, the pack results, the parent-rated Speaking part and My results. Keys come from the content files.
@@ -173,6 +174,24 @@ test.describe('the part panel (5.2, U4–U11)', () => {
     await expect(panel(page)).toBeVisible()
     await row(page, 'English').getByRole('button', { name: /^Results/ }).click()
     await expect(page.getByRole('heading', { name: 'Let’s check your answers!' })).toBeVisible()
+  })
+})
+
+test.describe('the part panel on a phone (U22)', () => {
+  test.use({ viewport: { width: 360, height: 740 } })
+  test('Close stays beside the long title, the rows stack and every button is at least 48 px', async ({ page }) => {
+    await start(page)
+    await openPanel(page)
+    const title = await panel(page).getByRole('heading', { name: 'Mock Test 3 · School Day' }).boundingBox()
+    const close = await panel(page).getByRole('button', { name: 'Close' }).boundingBox()
+    expect(close!.x).toBeGreaterThan(title!.x + title!.width - 1) // to the right of the title, as in the prototypes
+    expect(close!.y).toBeLessThan(title!.y + title!.height)
+    const first = await row(page, 'English').boundingBox()
+    expect(close!.y + close!.height).toBeLessThanOrEqual(first!.y)
+    for (const b of await panel(page).getByRole('button').all()) expect((await b.boundingBox())!.height).toBeGreaterThanOrEqual(48)
+    const go = await row(page, 'English').getByRole('button', { name: /^Get ready/ }).boundingBox()
+    const state = await row(page, 'English').locator('.state').boundingBox()
+    expect(go!.y).toBeGreaterThan(state!.y) // stacked: text, state, button
   })
 })
 
@@ -368,8 +387,19 @@ test.describe('pack results (5.4, U19, E07)', () => {
     await panel(page).getByRole('button', { name: 'See pack results' }).click()
     await page.getByRole('button', { name: 'Other tries: English' }).click()
     await expect(page.getByRole('heading', { name: 'My results' })).toBeVisible()
+    // Design D5: only that part's tries, under its own chip; the pack chip shows all three parts.
+    await expect(page.getByRole('button', { name: 'Mock Test 3 · English', exact: true })).toHaveAttribute('aria-pressed', 'true')
+    await expect(page.getByRole('button', { name: 'Mock Test 3', exact: true })).toHaveAttribute('aria-pressed', 'false')
+    await expect(page.locator('.person.round')).toHaveText([/^Mock Test 3 · English · Round 2/, /^Mock Test 3 · English · Round 1/])
+    await page.getByRole('button', { name: 'Mock Test 3', exact: true }).click()
     await expect(page.getByRole('button', { name: 'Mock Test 3', exact: true })).toHaveAttribute('aria-pressed', 'true')
     await expect(page.locator('.person.round')).toHaveText([/^Mock Test 3 · Science · Round 1/, /^Mock Test 3 · English · Round 2/, /^Mock Test 3 · English · Round 1/])
+    // My results opened another way has no part chip.
+    await page.getByRole('button', { name: 'Little Explorer home' }).click()
+    await openTests(page)
+    await page.getByRole('button', { name: 'My results' }).click()
+    await expect(page.getByRole('button', { name: 'All', exact: true })).toHaveAttribute('aria-pressed', 'true')
+    await expect(page.getByRole('button', { name: 'Mock Test 3 · English', exact: true })).toHaveCount(0)
   })
 })
 
@@ -413,6 +443,12 @@ test.describe('the Speaking part (6.1–6.2, U16, U18, E08)', () => {
     await expect(row(page, 'Speaking').locator('.state')).toHaveText('In progress')
     await expect(row(page, 'Speaking')).toContainText('4/9 done')
     await page.keyboard.press('Escape')
+    // Learn's Continue banner is for practice rounds: the exam part never shows there (Today keeps its Continue, U21).
+    await openLearn(page)
+    await expect(page.getByRole('heading', { name: 'Hello, Mây!' })).toBeVisible()
+    await expect(page.locator('main')).not.toContainText('Mock Test 3 · Speaking')
+    await goHome(page)
+    await expect(page.locator('main')).toContainText('Mock Test 3 · Speaking')
     await page.reload()
     await page.getByRole('button', { name: 'Mây' }).click()
     await openTests(page)
@@ -448,6 +484,31 @@ test.describe('the Speaking part (6.1–6.2, U16, U18, E08)', () => {
     await page.getByRole('button', { name: 'Practise this: card 9' }).click()
     await expect(page.locator('main .kicker').first()).toHaveText('Materials · Card 1/5')
     expect(await page.evaluate(() => (window as unknown as { __gum: number }).__gum)).toBe(0)
+  })
+})
+
+test.describe('the Speaking part with the Coach on (U18)', () => {
+  test.setTimeout(120_000)
+  test('the exam card never listens; "Practise speaking" on its result opens the Coach for practice only', async ({ page }) => {
+    await stubCoach(page)
+    await openCoach(page)
+    await openTests(page)
+    await openPanel(page)
+    await row(page, 'Speaking').getByRole('button', { name: /^Start/ }).click()
+    await expect(page.locator('main .kicker').first()).toHaveText('Mock Test 3 · Speaking · Card 1/9')
+    await expect(page.getByRole('button', { name: 'Tap to speak' })).toHaveCount(0) // a grown-up rates the exam
+    await expect(page.getByText('Rated by Parent')).toBeVisible()
+    for (let k = 0; k < 9; k++) await page.getByRole('button', { name: k % 2 ? 'With help' : 'On my own', exact: true }).click()
+    await page.getByRole('button', { name: /^Finish speaking/ }).click()
+    await expect(page.getByRole('heading', { name: 'You finished Speaking!' })).toBeVisible()
+    await expect(page.locator('.tally li')).toHaveText(['5 On my own', '4 With help', '0 Needs practice', '0 Not assessed', '0 Skipped'])
+    expect(await page.evaluate(() => (window as unknown as { __mic: number }).__mic)).toBe(0)
+    const before = await page.evaluate(() => Object.keys(localStorage).filter((k) => /:speak(-text)?:/.test(k)))
+    await page.getByRole('button', { name: 'Practise speaking' }).click()
+    await expect(page.getByRole('heading', { name: 'Let’s talk, Mây!' })).toBeVisible()
+    expect(await page.evaluate(() => Object.keys(localStorage).filter((k) => /:speak(-text)?:/.test(k)))).toEqual(before) // no rating of the part
+    const [rec] = await records(page)
+    expect(rec).toMatchObject({ testId: 'mock-test-3-oral', mode: 'untimed' })
   })
 })
 

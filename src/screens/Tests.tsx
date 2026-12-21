@@ -1,6 +1,6 @@
 // Practice Tests (spec app-shell "Màn Practice tests", PHASE-2 home): the three fixed tests, each with its cover, then the
-// "New mock tests" packs (mt37-pack3 U1–U3): one card per released pack, never its parts as separate cards.
-import { packs, tests } from '../content/index.ts'
+// "New mock tests" packs (mt37-pack3 U1–U3): one card per shown pack (released, or a draft on the dev server), never its parts as separate cards.
+import { shownPacks, tests } from '../content/index.ts'
 import type { Profile } from '../profiles.ts'
 import { totalItems, totalProgress, type Draft } from '../session.ts'
 import { Art, Avatar, Icon } from '../ui/index.tsx'
@@ -60,13 +60,12 @@ export function Tests(props: {
           )
         })}
       </div>
-      <section className="shelf pack-shelf" aria-labelledby="new-mock-tests">
-        <div className="kicker">Term 1 · More practice</div>
-        <h3 id="new-mock-tests">New mock tests</h3>
-        <div className="testgrid">
-          {packs
-            .filter((p) => p.released)
-            .map((p) => (
+      {shownPacks.length > 0 && (
+        <section className="shelf pack-shelf" aria-labelledby="new-mock-tests">
+          <div className="kicker">Term 1 · More practice</div>
+          <h3 id="new-mock-tests">New mock tests</h3>
+          <div className="testgrid">
+            {shownPacks.map((p) => (
               <button key={p.pack} type="button" className="testbook" data-pack={p.pack} onClick={() => props.onPack(p.pack)}>
                 <div className="cover">
                   <Art svg={gameArt[p.art]} />
@@ -83,8 +82,9 @@ export function Tests(props: {
                 </div>
               </button>
             ))}
-        </div>
-      </section>
+          </div>
+        </section>
+      )}
     </section>
   )
 }

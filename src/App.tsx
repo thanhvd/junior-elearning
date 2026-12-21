@@ -326,8 +326,9 @@ export function App() {
   /** "Home" in a part, or the main button of its result: Practice Tests with the pack's panel open again (U14, U17). */
   const backToPack = (testId: string) => (setPack(packOf(testId)!.pack), setScreen('tests'))
   const packLabel = (testId: string) => `Back to Mock Test ${packOf(testId)!.n}`
+  // Learn's "Continue" banner: practice rounds only, never a quest stage or a mock test Speaking part (mt37-pack3 verify).
   const latestPractice = Object.values(drafts)
-    .filter((d) => d.practice && !d.quest)
+    .filter((d) => d.practice && !d.quest && !packOf(d.testId))
     .sort((a, b) => b.updatedAt - a.updatedAt)[0]
   const continuePractice = latestPractice ? () => openRound(latestPractice.testId) : null
   const submitted = () => new Set(listAttempts(store, player!.profileId).map((x) => x.record.testId))
@@ -655,7 +656,7 @@ export function App() {
               pack={packs.find((p) => p.pack === pack)!}
               list={listAttempts(store, player.profileId)}
               onOpen={(id) => showRound(id, 'pack')}
-              onOther={() => (setHistoryFilter(`Mock Test ${packs.find((p) => p.pack === pack)!.n}`), setScreen('history'))}
+              onOther={(id) => (setHistoryFilter(contentOf(id).title), setScreen('history'))}
               onBack={() => setScreen('tests')}
             />
           </Suspense>

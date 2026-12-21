@@ -393,6 +393,27 @@ describe('the five real blueprints', () => {
     for (const f of ours) expect(readFileSync(f, 'utf8'), `${f} differs from the compiler: run npm run mock-tests`).toBe(run.files[f])
     expect(JSON.stringify(runAll(bps, realRegistry(), io, {}, b).files)).toBe(JSON.stringify(runAll(bps, realRegistry(), io, {}, b).files))
   })
+
+  it('a released pack has every fact, picture and listening track approved: draft packs never reach the deploy build (mt37-pack3 verify)', () => {
+    const reg = realRegistry()
+    const tracks = listening().tracks
+    const drafts = (pack: string) => {
+      const c = compilePack(bps.find((x) => x.pack === pack)!, reg, io, b)
+      return [
+        ...c.facts.filter((id) => reg.facts.find((f) => f.id === id)?.status !== 'approved').map((id) => `fact ${id}`),
+        ...c.assets.filter((id) => reg.assets.find((a) => a.id === id)?.status !== 'approved').map((id) => `asset ${id}`),
+        ...tracks.filter((t) => t.path.includes(`/${pack}/`) && !t.reviewer?.trim()).map((t) => `track ${t.path}`),
+      ]
+    }
+    const packs: { pack: string; released: boolean }[] = JSON.parse(readFileSync(`${OUT_DIR}/packs.json`, 'utf8'))
+    for (const p of packs.filter((x) => x.released)) expect(drafts(p.pack), `${p.pack} is released with draft content`).toEqual([])
+    // Mock Test 3 waits for the owner's content gate (mt37-release): released stays false while any of it is draft.
+    const m3 = drafts('m3')
+    expect(m3).toContain('track /content/mock-tests/v1/m3/listen-1.mp3')
+    expect(m3.some((d) => d.startsWith('fact m3-l1-'))).toBe(true)
+    expect(m3.some((d) => d.startsWith('asset m3-'))).toBe(true)
+    expect(packs.find((x) => x.pack === 'm3')!.released).toBe(false)
+  })
 })
 
 describe('reports (task 4.2)', () => {
