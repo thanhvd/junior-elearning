@@ -352,6 +352,16 @@ Scored items and speaking cards only: examples and distractors are not counted (
 | m6 | M6.O7 | O7 | PC1-04 | speaking · Speak Like a Scientist |
 | m6 | M6.O8 | O8 | PC2-04 | speaking · Speak Like a Scientist |
 | m6 | M6.O9 | O9 | PC3-04 | speaking · Speak Like a Scientist |
+| m7 | M7.L1.01 | L1 | facts m7-l1-p1-name, m7-l1-p6-name | – |
+| m7 | M7.L1.02 | L1 | facts m7-l1-p2-name, m7-l1-p6-name | – |
+| m7 | M7.L1.03 | L1 | facts m7-l1-p3-name, m7-l1-p6-name | – |
+| m7 | M7.L1.04 | L1 | facts m7-l1-p4-name, m7-l1-p6-name | – |
+| m7 | M7.L1.05 | L1 | facts m7-l1-p5-name, m7-l1-p6-name | – |
+| m7 | M7.L2.01 | L2 | facts m7-l2-t1, m7-l2-t6 | – |
+| m7 | M7.L2.02 | L2 | facts m7-l2-t2, m7-l2-t6 | – |
+| m7 | M7.L2.03 | L2 | facts m7-l2-t3, m7-l2-t6 | – |
+| m7 | M7.L2.04 | L2 | facts m7-l2-t4, m7-l2-t6 | – |
+| m7 | M7.L2.05 | L2 | facts m7-l2-t5, m7-l2-t6 | – |
 | m7 | M7.R1.01 | R1 | EV2-07, EV2-22 | english · Picture words |
 | m7 | M7.R1.02 | R1 | EV2-08, EV2-13 | english · Picture words |
 | m7 | M7.R1.03 | R1 | EV3-12, EV3-16 | english · Picture words |
@@ -365,16 +375,40 @@ Scored items and speaking cards only: examples and distractors are not counted (
 | m7 | M7.R2.03 | R2 | EV4-02 | english · Picture words |
 | m7 | M7.R2.04 | R2 | PW01-10 | speaking · Look and Say |
 | m7 | M7.R2.05 | R2 | PW01-03 | speaking · Look and Say |
+| m7 | M7.R3.01 | R3 | facts m7-r3-shape | – |
+| m7 | M7.R3.02 | R3 | facts m7-r3-cut | – |
+| m7 | M7.R3.03 | R3 | facts m7-r3-crayon | – |
+| m7 | M7.R3.04 | R3 | facts m7-r3-book | – |
+| m7 | M7.R3.05 | R3 | facts m7-r3-in | – |
 | m7 | M7.R4.01 | R4 | EV2-09 | english · Picture words |
 | m7 | M7.R4.02 | R4 | EV4-06 | english · Picture words |
 | m7 | M7.R4.03 | R4 | EV3-04 | english · Picture words |
 | m7 | M7.R4.04 | R4 | EV2-15 | english · Picture words |
 | m7 | M7.R4.05 | R4 | E4-08 | english · Workbook games |
+| m7 | M7.R5.01 | R5 | facts m7-r5-lets | – |
+| m7 | M7.R5.02 | R5 | facts m7-r5-shape | – |
+| m7 | M7.R5.03 | R5 | facts m7-r5-she | – |
+| m7 | M7.R5.04 | R5 | facts m7-r5-on | – |
+| m7 | M7.R5.05 | R5 | facts m7-r5-making | – |
+| m7 | M7.R6.01 | R6 | facts m7-r6-matrix | english · Say a sentence |
+| m7 | M7.R6.02 | R6 | facts m7-r6-shape, m7-r6-matrix | – |
+| m7 | M7.R6.03 | R6 | facts m7-r6-where, m7-r6-matrix | – |
+| m7 | M7.R6.04 | R6 | facts m7-r6-matrix | speaking · Ask and Answer |
+| m7 | M7.R6.05 | R6 | facts m7-r6-matrix | speaking · Ask and Answer |
+| m7 | M7.R7.01 | R7 | facts m7-r7-crayons | – |
+| m7 | M7.R7.02 | R7 | facts m7-r7-puppet | – |
+| m7 | M7.R7.03 | R7 | facts m7-r7-bag | – |
+| m7 | M7.R7.04 | R7 | facts m7-r7-book | – |
+| m7 | M7.R7.05 | R7 | facts m7-r7-draw | – |
 | m7 | M7.S.A1.01 | A1 | S1B-01 | science · Living things |
 | m7 | M7.S.A1.02 | A1 | S1B-04 | science · Living things |
 | m7 | M7.S.A1.03 | A1 | S1B-06 | science · Living things |
 | m7 | M7.S.A2.01 | A2 | S1C-01 | science · Living things |
 | m7 | M7.S.A2.02 | A2 | S1C-04 | science · Living things |
+| m7 | M7.S.A3.01 | A3 | facts m7-a3-s1 | – |
+| m7 | M7.S.A3.02 | A3 | facts m7-a3-s2 | – |
+| m7 | M7.S.A3.03 | A3 | facts m7-a3-s3 | – |
+| m7 | M7.S.A3.04 | A3 | facts m7-a3-s4 | – |
 | m7 | M7.S.B1.01 | B1 | S2B-03 | science · Sound |
 | m7 | M7.S.B1.02 | B1 | S2B-04 | science · Sound |
 | m7 | M7.S.B1.03 | B1 | S2B-06 | science · Sound |
@@ -386,6 +420,16 @@ Scored items and speaking cards only: examples and distractors are not counted (
 | m7 | M7.S.B2.02 | B2 | S2D-04 | science · Sound |
 | m7 | M7.S.B2.03 | B2 | S2D-05 | science · Sound |
 | m7 | M7.S.B2.04 | B2 | S2D-06 | science · Sound |
+| m7 | M7.S.C1.01 | C1 | S.C1.01 | – |
+| m7 | M7.S.C1.02 | C1 | S.C1.02 | – |
+| m7 | M7.S.C1.03 | C1 | S.C1.03 | – |
+| m7 | M7.S.C1.04 | C1 | S.C1.04 | – |
+| m7 | M7.S.C2.01 | C2 | S.C2.01 | – |
+| m7 | M7.S.C2.02 | C2 | S.C2.02 | – |
+| m7 | M7.S.C2.03 | C2 | S.C2.03 | – |
+| m7 | M7.S.C2.04 | C2 | S.C2.04 | – |
+| m7 | M7.S.C3.01 | C3 | facts m7-c3-s1 | – |
+| m7 | M7.S.C3.02 | C3 | facts m7-c3-s2 | – |
 | m7 | M7.O1 | O1 | P1-04 | speaking · Talk about yourself |
 | m7 | M7.O2 | O2 | P2C-06, P2N-20 | speaking · Colours & Numbers |
 | m7 | M7.O3 | O3 | P5B-01 | speaking · Phonics |
@@ -421,4 +465,4 @@ Scored items and speaking cards only: examples and distractors are not counted (
 | m4 | 48/48 | 30/30 | 9/9 |
 | m5 | 48/48 | 30/30 | 9/9 |
 | m6 | 48/48 | 30/30 | 9/9 |
-| m7 | 18/48 | 16/30 | 9/9 |
+| m7 | 48/48 | 30/30 | 9/9 |

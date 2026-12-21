@@ -656,7 +656,8 @@
           "S2D-02",
           "S2D-05",
           "S2D-06"
-        ]
+        ],
+        "reuseReason": "Loud or quiet: the booklet lists few sounds (S2C, S2D), so the packs share them (plan §4.4)."
       },
       "C1": {
         "template": "science-bank-v1",
@@ -674,7 +675,8 @@
           "S3C-03",
           "S3C-05",
           "S3C-06"
-        ]
+        ],
+        "reuseReason": "Properties: the booklet has few pictures with a property (S3C–S3E), so the packs share them (plan §4.4)."
       },
       "C3": {
         "template": "bend-twist-v1",
@@ -887,7 +889,8 @@
           "t_r_w",
           "s_o_n",
           "b__ts"
-        ]
+        ],
+        "reuseReason": "E has few short u/e words with a picture and each pack needs two or more (inventory R4), so a mask repeats from an earlier pack."
       },
       "R5": {
         "template": "word-order-v1",
@@ -1043,7 +1046,8 @@
           "S2D-04",
           "S2D-05",
           "S2D-06"
-        ]
+        ],
+        "reuseReason": "Loud or quiet: the booklet lists few sounds (S2C, S2D), so the packs share them (plan §4.4)."
       },
       "C1": {
         "template": "science-bank-v1",
@@ -1068,7 +1072,8 @@
           "S3C-04",
           "S3E-01",
           "S3E-02"
-        ]
+        ],
+        "reuseReason": "Properties: the booklet has few pictures with a property (S3C–S3E), so the packs share them (plan §4.4)."
       },
       "C3": {
         "template": "bend-twist-v1",
@@ -1237,7 +1242,8 @@
           "EV1-11",
           "EV3-16"
         ],
-        "example": "PW01-17"
+        "example": "PW01-17",
+        "reuseReason": "boots and nose were R1 word choices in Mock Tests 4 and 5 (pick the word); here the child spells them, another skill."
       },
       "R3": {
         "template": "picture-statement-v1",
@@ -1383,7 +1389,8 @@
           "S1B-02",
           "S1B-03",
           "S1B-05"
-        ]
+        ],
+        "reuseReason": "Living or non-living: the booklet has six pictures (S1B), so the packs share them (plan §4.4)."
       },
       "A2": {
         "template": "science-bank-v1",
@@ -1449,7 +1456,8 @@
           "S3B-03",
           "S3B-05",
           "S3B-07"
-        ]
+        ],
+        "reuseReason": "Materials: the booklet has few pictures with a named material (S3B), so the packs share them (plan §4.4)."
       },
       "C2": {
         "template": "science-bank-v1",
@@ -1458,7 +1466,8 @@
           "S3C-05",
           "S3C-06",
           "S3E-01"
-        ]
+        ],
+        "reuseReason": "Properties: the booklet has few pictures with a property (S3C–S3E), so the packs share them (plan §4.4)."
       },
       "C3": {
         "template": "bend-twist-v1",
@@ -1549,58 +1558,58 @@
     "english": {
       "L1": {
         "template": "listen-match-v1",
-        "image": null,
-        "audio": null,
-        "example": null,
-        "distractor": null,
+        "image": "m7-scene-1",
+        "audio": "m7-listen-1",
+        "example": "m7-l1-p6-name",
+        "distractor": "Nick",
         "slots": [
           {
             "slot": "cutting paper",
-            "fact": null
+            "fact": "m7-l1-p1-name"
           },
           {
             "slot": "making a puppet",
-            "fact": null
+            "fact": "m7-l1-p2-name"
           },
           {
             "slot": "drawing a picture",
-            "fact": null
+            "fact": "m7-l1-p3-name"
           },
           {
             "slot": "clapping",
-            "fact": null
+            "fact": "m7-l1-p4-name"
           },
           {
             "slot": "next to the tent",
-            "fact": null
+            "fact": "m7-l1-p5-name"
           }
         ]
       },
       "L2": {
         "template": "listen-colour-v1",
-        "image": null,
-        "audio": null,
-        "example": null,
+        "image": "m7-scene-2",
+        "audio": "m7-listen-2",
+        "example": "m7-l2-t6",
         "slots": [
           {
             "slot": "paper square – red",
-            "fact": null
+            "fact": "m7-l2-t1"
           },
           {
             "slot": "triangle – green",
-            "fact": null
+            "fact": "m7-l2-t2"
           },
           {
             "slot": "star – yellow",
-            "fact": null
+            "fact": "m7-l2-t3"
           },
           {
             "slot": "rectangle – blue",
-            "fact": null
+            "fact": "m7-l2-t4"
           },
           {
             "slot": "diamond – pink",
-            "fact": null
+            "fact": "m7-l2-t5"
           }
         ]
       },
@@ -1633,23 +1642,27 @@
         "slots": [
           {
             "slot": "shape",
-            "fact": null
+            "fact": "m7-r3-shape",
+            "false": "star"
           },
           {
             "slot": "making",
-            "fact": null
+            "fact": "m7-r3-cut",
+            "false": "clapping"
           },
           {
             "slot": "object",
-            "fact": null
+            "fact": "m7-r3-crayon",
+            "false": "book"
           },
           {
             "slot": "colours",
-            "fact": null
+            "fact": "m7-r3-book"
           },
           {
             "slot": "position",
-            "fact": null
+            "fact": "m7-r3-in",
+            "false": "on"
           }
         ]
       },
@@ -1668,35 +1681,36 @@
           "r_n",
           "h_n",
           "b_d"
-        ]
+        ],
+        "reuseReason": "E has few short u/e words with a picture and each pack needs two or more (inventory R4), so a mask repeats from an earlier pack."
       },
       "R5": {
         "template": "word-order-v1",
         "slots": [
           {
             "slot": "Let’s make …",
-            "fact": null
+            "fact": "m7-r5-lets"
           },
           {
             "slot": "What shape is …?",
-            "fact": null
+            "fact": "m7-r5-shape"
           },
           {
             "slot": "She is …",
-            "fact": null
+            "fact": "m7-r5-she"
           },
           {
             "slot": "The … is on …",
-            "fact": null
+            "fact": "m7-r5-on"
           },
           {
-            "slot": "What are you making?",
-            "fact": null
+            "slot": "What is she making? (R6 asks “What are you making?”)",
+            "fact": "m7-r5-making"
           }
         ],
         "example": {
           "slot": "example",
-          "fact": null
+          "fact": "m7-r5-ex"
         }
       },
       "R6": {
@@ -1707,12 +1721,12 @@
             "bank": "EA-06"
           },
           {
-            "slot": "What shape",
-            "bank": "EA-08"
+            "slot": "What shape (EA-08 answers with an R2 word)",
+            "fact": "m7-r6-shape"
           },
           {
             "slot": "Where is",
-            "fact": null
+            "fact": "m7-r6-where"
           },
           {
             "slot": "Would you like",
@@ -1730,31 +1744,34 @@
           "bank": "P4-04",
           "alt": 0
         },
-        "matrix": null
+        "matrix": "m7-r6-matrix"
       },
       "R7": {
         "template": "shared-scene-yesno-v1",
-        "scene": null,
+        "scene": "m7-scene-3",
         "slots": [
           {
-            "slot": "number of shapes",
-            "fact": null
+            "slot": "number of crayons (shape words are R1/R2 keys)",
+            "fact": "m7-r7-crayons"
           },
           {
             "slot": "puppet",
-            "fact": null
+            "fact": "m7-r7-puppet",
+            "false": "drawing a picture"
           },
           {
-            "slot": "triangle colour",
-            "fact": null
+            "slot": "bag colour (no shape: L2 colours the shapes)",
+            "fact": "m7-r7-bag"
           },
           {
             "slot": "thing next to the box",
-            "fact": null
+            "fact": "m7-r7-book",
+            "false": "on"
           },
           {
             "slot": "child making a craft",
-            "fact": null
+            "fact": "m7-r7-draw",
+            "false": "cutting paper"
           }
         ]
       }
@@ -1766,34 +1783,36 @@
           "S1B-01",
           "S1B-04",
           "S1B-06"
-        ]
+        ],
+        "reuseReason": "Living or non-living: the booklet has six pictures (S1B), so the packs share them (plan §4.4)."
       },
       "A2": {
         "template": "science-bank-v1",
         "from": [
           "S1C-01",
           "S1C-04"
-        ]
+        ],
+        "reuseReason": "Animal or plant: the booklet has few pictures (S1C), so the packs share them (plan §4.4)."
       },
       "A3": {
         "template": "plant-label-v1",
-        "image": null,
+        "image": "m7-plant-1",
         "slots": [
           {
             "slot": "Plant form E: flower",
-            "fact": null
+            "fact": "m7-a3-s1"
           },
           {
             "slot": "Plant form E: leaf",
-            "fact": null
+            "fact": "m7-a3-s2"
           },
           {
             "slot": "Plant form E: stem",
-            "fact": null
+            "fact": "m7-a3-s3"
           },
           {
             "slot": "Plant form E: roots",
-            "fact": null
+            "fact": "m7-a3-s4"
           }
         ]
       },
@@ -1817,7 +1836,8 @@
           "S2D-04",
           "S2D-05",
           "S2D-06"
-        ]
+        ],
+        "reuseReason": "Loud or quiet: the booklet lists few sounds (S2C, S2D), so the packs share them (plan §4.4)."
       },
       "C1": {
         "template": "science-bank-v1",
@@ -1828,10 +1848,10 @@
           "S.C1.04"
         ],
         "images": [
-          null,
-          null,
-          null,
-          null
+          "m7-c1-1",
+          "m7-c1-2",
+          "m7-c1-3",
+          "m7-c1-4"
         ],
         "reuseReason": "Same booklet fact; a new picture shows it (plan §4.4)."
       },
@@ -1844,10 +1864,10 @@
           "S.C2.04"
         ],
         "images": [
-          null,
-          null,
-          null,
-          null
+          "m7-c2-1",
+          "m7-c2-2",
+          "m7-c2-3",
+          "m7-c2-4"
         ],
         "reuseReason": "Same booklet fact; a new picture shows it (plan §4.4)."
       },
@@ -1855,12 +1875,12 @@
         "template": "bend-twist-v1",
         "slots": [
           {
-            "slot": "Form E: bent",
-            "fact": null
+            "slot": "Form E: twisted",
+            "fact": "m7-c3-s1"
           },
           {
-            "slot": "Form E: twisted",
-            "fact": null
+            "slot": "Form E: bent",
+            "fact": "m7-c3-s2"
           }
         ]
       }

@@ -1,0 +1,22 @@
+{
+  "asset": "m7-c3-2",
+  "file": "m7/c3-2.svg",
+  "size": [
+    600,
+    450
+  ],
+  "alt": "Picture for a question.",
+  "backdrop": "plain",
+  "items": [
+    {
+      "kind": "fact",
+      "entity": "m7-c3:s2",
+      "thing": "wire",
+      "x": 190,
+      "y": 80,
+      "w": 220,
+      "h": 280,
+      "colour": "#9aa5b1"
+    }
+  ]
+}

@@ -318,7 +318,8 @@ const T: Record<string, Draw> = {
   sun: (x, y, w) => circle(x + w / 2, y + w / 2, w * 0.3, '#f9d238', 4) + path(Array.from({ length: 8 }, (_, i) => { const a = (i * Math.PI) / 4; return `M${r1(x + w / 2 + Math.cos(a) * w * 0.38)} ${r1(y + w / 2 + Math.sin(a) * w * 0.38)} L${r1(x + w / 2 + Math.cos(a) * w * 0.5)} ${r1(y + w / 2 + Math.sin(a) * w * 0.5)}` }).join(' '), 'none', 4).replace(`stroke="${INK}"`, 'stroke="#f2a900"'),
   tent: (x, y, w, h, c) => poly([[x, y + h], [x + w / 2, y], [x + w, y + h]], c) + poly([[x + w * 0.36, y + h], [x + w / 2, y + h * 0.42], [x + w * 0.64, y + h]], '#4a4a58', 3) + line([x + w / 2, y], [x + w / 2, y - h * 0.08], 4),
   puppet: (x, y, w, h, c) => path(`M${r1(x + w * 0.2)} ${r1(y + h)} L${r1(x + w * 0.16)} ${r1(y + h * 0.3)} Q${r1(x + w / 2)} ${r1(y - h * 0.1)} ${r1(x + w * 0.84)} ${r1(y + h * 0.3)} L${r1(x + w * 0.8)} ${r1(y + h)} Z`, c) + circle(x + w * 0.38, y + h * 0.3, w * 0.09, '#ffffff', 3) + circle(x + w * 0.62, y + h * 0.3, w * 0.09, '#ffffff', 3) + eye(x + w * 0.38, y + h * 0.31, 3.5) + eye(x + w * 0.62, y + h * 0.31, 3.5) + path(`M${r1(x + w * 0.34)} ${r1(y + h * 0.5)} Q${r1(x + w / 2)} ${r1(y + h * 0.62)} ${r1(x + w * 0.66)} ${r1(y + h * 0.5)}`, '#ed4c3d', 3) + path(`M${r1(x + w / 2)} ${r1(y + h * 0.04)} l-10 -16 M${r1(x + w / 2)} ${r1(y + h * 0.04)} l10 -18`, 'none', 4),
-  crayon: (x, y, w, h, c) => pencilSvg(x, y, w, h, c),
+  // A wax crayon: blunt tip in the body colour, a paper wrapper with two bands, a flat end (no wood, no rubber: not a pencil).
+  crayon: (x, y, w, h, c) => poly([[x, y + h * 0.42], [x + w * 0.16, y + h * 0.08], [x + w * 0.2, y + h * 0.08], [x + w * 0.2, y + h * 0.92], [x + w * 0.16, y + h * 0.92], [x, y + h * 0.58]], c, 3) + rect(x + w * 0.2, y, w * 0.8, h, c, Math.round(h * 0.3), 3) + rect(x + w * 0.34, y, w * 0.52, h, '#ffffff', 2, 3) + rect(x + w * 0.42, y, w * 0.08, h, c, 0, 0) + rect(x + w * 0.7, y, w * 0.08, h, c, 0, 0),
   square: (x, y, w, h, c) => rect(x, y, Math.min(w, h), Math.min(w, h), c, 3, 5),
   rectangle: (x, y, w, h, c) => rect(x, y + h * 0.2, w, h * 0.6, c, 3, 5),
   triangle: (x, y, w, h, c) => poly([[x, y + h], [x + w / 2, y], [x + w, y + h]], c, 5),
@@ -361,6 +362,8 @@ const T: Record<string, Draw> = {
     for (let j = 0; j < n; j++) { const [fa, fb] = j % 2 ? [-1, 1] : [1, -1]; back += seg(strand(fb, j), j % 2 ? c : other); front += seg(strand(fa, j), j % 2 ? other : c) }
     return back + front
   },
+  'wire-bent': (x, y, w, h, c) => { const d = `M${r1(x)} ${r1(y)} L${r1(x)} ${r1(y + h * 0.62)} Q${r1(x)} ${r1(y + h)} ${r1(x + w * 0.3)} ${r1(y + h)} L${r1(x + w * 0.7)} ${r1(y + h)} Q${r1(x + w)} ${r1(y + h)} ${r1(x + w)} ${r1(y + h * 0.62)} L${r1(x + w)} ${r1(y)}`; return `<path d="${d}" fill="none" stroke="${INK}" stroke-width="22" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${c}" stroke-width="14" stroke-linecap="round"/>` },
+  'cloth-twisted': (x, y, w, h, c) => `<g transform="rotate(-24 ${r1(x + w / 2)} ${r1(y + h / 2)})">${T['towel-twisted'](x, y, w, h, c)}</g>`,
   'T-shirt': (x, y, w, h, c) => T.tshirt(x, y, w, h, c),
   'towel-twisted': (x, y, w, h, c) => { const n = 6; const sw = w / n; let s = ''; for (let i = 0; i < n; i++) { const x0 = x + i * sw; s += path(`M${r1(x0)} ${r1(y + h * 0.2)} Q${r1(x0 + sw * 0.5)} ${r1(y - h * 0.05)} ${r1(x0 + sw)} ${r1(y + h * 0.2)} L${r1(x0 + sw * 0.6)} ${r1(y + h * 0.8)} Q${r1(x0 + sw * 0.1)} ${r1(y + h * 1.05)} ${r1(x0 - sw * 0.4)} ${r1(y + h * 0.8)} Z`, c, 3.5) } return rect(x - w * 0.14, y + h * 0.05, w * 0.14, h * 0.9, c, 6) + s + rect(x + w * 0.94, y + h * 0.05, w * 0.14, h * 0.9, c, 6) },
 }

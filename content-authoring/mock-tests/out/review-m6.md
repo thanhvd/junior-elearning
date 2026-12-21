@@ -85,7 +85,7 @@ Instruction: Type only the missing letters.
 
 ### M6.R5 · Put the words in order.
 
-Instruction: Tap the words in the right order. · Example: We / in / . / are / the park → We are in the park.
+Instruction: Tap the words in the right order. · Example: . / are / the park / We / in → We are in the park.
 
 | Item | Prompt / picture | Options or tiles | Key | Source | Template |
 |---|---|---|---|---|---|
@@ -93,7 +93,7 @@ Instruction: Tap the words in the right order. · Example: We / in / . / are / t
 | M6.R5.02 | – | playing / . / He / is / football | He is playing football. | P · 4 · Ask and answer, line 12 (They’re playing tennis.) + 2B · Sports and actions (football) · derived | word-order-v1 |
 | M6.R5.03 | – | doing / is / What / ? / she | What is she doing? | E · Page 8 · Exercise 8 (What ___ she doing?) · derived | word-order-v1 |
 | M6.R5.04 | – | I / . / wearing / am / a T-shirt | I am wearing a T-shirt. | E · Pages 7–8 · Exercise 7 (I am wearing a hat.) + P 2A · Clothes and body parts (T-shirt) · derived | word-order-v1 |
-| M6.R5.05 | – | . / are / running / They | They are running. | P · 4 · Ask and answer, line 12 (What are they doing?) + 2B · Hobbies (running) · derived | word-order-v1 |
+| M6.R5.05 | – | . / a kite / are / flying / They | They are flying a kite. | P · 4 · Ask and answer, line 12 (What are they doing?) + 2B · Hobbies (flying a kite) · derived | word-order-v1 |
 
 ### M6.R6 · Match the questions and answers. There is one example.
 

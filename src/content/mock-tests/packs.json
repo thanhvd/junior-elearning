@@ -38,5 +38,15 @@
     "oral": "mock-test-6-oral",
     "art": 0,
     "released": false
+  },
+  {
+    "pack": "m7",
+    "n": 7,
+    "title": "Little Explorers",
+    "english": "mock-test-7-english",
+    "science": "mock-test-7-science",
+    "oral": "mock-test-7-oral",
+    "art": 2,
+    "released": false
   }
 ]

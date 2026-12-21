@@ -808,7 +808,7 @@
           "id": "M6.R5.05",
           "source": {
             "doc": "P",
-            "where": "4 · Ask and answer, line 12 (What are they doing?) + 2B · Hobbies (running) · derived"
+            "where": "4 · Ask and answer, line 12 (What are they doing?) + 2B · Hobbies (flying a kite) · derived"
           },
           "tiles": [
             {
@@ -817,22 +817,26 @@
             },
             {
               "id": "t2",
-              "text": "are"
+              "text": "a kite"
             },
             {
               "id": "t3",
-              "text": "running"
+              "text": "are"
             },
             {
               "id": "t4",
+              "text": "flying"
+            },
+            {
+              "id": "t5",
               "text": "They"
             }
           ],
-          "key": "They are running."
+          "key": "They are flying a kite."
         }
       ],
       "join": "words",
-      "example": "We / in / . / are / the park → We are in the park."
+      "example": ". / are / the park / We / in → We are in the park."
     },
     {
       "id": "M6.R6",

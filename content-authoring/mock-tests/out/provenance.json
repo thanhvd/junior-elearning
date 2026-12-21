@@ -5343,7 +5343,7 @@
       "generatedFrom": [
         {
           "doc": "P",
-          "where": "4 · Ask and answer, line 12 (What are they doing?) + 2B · Hobbies (running)"
+          "where": "4 · Ask and answer, line 12 (What are they doing?) + 2B · Hobbies (flying a kite)"
         }
       ],
       "sourceCardIds": [],
@@ -5352,7 +5352,7 @@
       ],
       "contentVersion": "m6-en-v1",
       "reviewer": null,
-      "fingerprint": "59ea449d8632b2ddb32682d24e99256c6a07352d8580c12d69c4e36079ac8e48"
+      "fingerprint": "65c893642607968d853340e13e9e5ccf312c1cbf212a07924cfacc67251a6804"
     },
     {
       "itemId": "M6.R6.01",
@@ -6199,6 +6199,226 @@
   ],
   "m7": [
     {
+      "itemId": "M7.L1.01",
+      "templateId": "listen-match-v1",
+      "generatedFrom": [
+        {
+          "doc": "M2",
+          "where": "Page 1 · Part A · Task 1 (names)"
+        },
+        {
+          "doc": "M2",
+          "where": "Page 1 · Part A · Task 1 (names)"
+        }
+      ],
+      "sourceCardIds": [],
+      "factIds": [
+        "m7-l1-p1-name",
+        "m7-l1-p6-name"
+      ],
+      "contentVersion": "m7-en-v1",
+      "reviewer": null,
+      "fingerprint": "843658bb2fa14e5f5946112f91b30a1eb77bdd035df0bc5c79e181418df4c86d"
+    },
+    {
+      "itemId": "M7.L1.02",
+      "templateId": "listen-match-v1",
+      "generatedFrom": [
+        {
+          "doc": "M1",
+          "where": "Part 1 · Task 1 (names)"
+        },
+        {
+          "doc": "M2",
+          "where": "Page 1 · Part A · Task 1 (names)"
+        }
+      ],
+      "sourceCardIds": [],
+      "factIds": [
+        "m7-l1-p2-name",
+        "m7-l1-p6-name"
+      ],
+      "contentVersion": "m7-en-v1",
+      "reviewer": null,
+      "fingerprint": "ff1c70370030069d88665607dd94f23bd753c52f64a54bd703d65c06c5ccbfc9"
+    },
+    {
+      "itemId": "M7.L1.03",
+      "templateId": "listen-match-v1",
+      "generatedFrom": [
+        {
+          "doc": "M1",
+          "where": "Part 1 · Task 1 (names)"
+        },
+        {
+          "doc": "M2",
+          "where": "Page 1 · Part A · Task 1 (names)"
+        }
+      ],
+      "sourceCardIds": [],
+      "factIds": [
+        "m7-l1-p3-name",
+        "m7-l1-p6-name"
+      ],
+      "contentVersion": "m7-en-v1",
+      "reviewer": null,
+      "fingerprint": "ea40f111ddeb28afc0b44f72cac654dc3f249bf0c85e42314a133347210c4d76"
+    },
+    {
+      "itemId": "M7.L1.04",
+      "templateId": "listen-match-v1",
+      "generatedFrom": [
+        {
+          "doc": "M1",
+          "where": "Part 1 · Task 1 (names)"
+        },
+        {
+          "doc": "M2",
+          "where": "Page 1 · Part A · Task 1 (names)"
+        }
+      ],
+      "sourceCardIds": [],
+      "factIds": [
+        "m7-l1-p4-name",
+        "m7-l1-p6-name"
+      ],
+      "contentVersion": "m7-en-v1",
+      "reviewer": null,
+      "fingerprint": "1eb48233b41d254814241d99197ffe7d4ac8a4b3045ae53d86f0692298b6d841"
+    },
+    {
+      "itemId": "M7.L1.05",
+      "templateId": "listen-match-v1",
+      "generatedFrom": [
+        {
+          "doc": "M2",
+          "where": "Page 1 · Part A · Task 1 (names)"
+        },
+        {
+          "doc": "M2",
+          "where": "Page 1 · Part A · Task 1 (names)"
+        }
+      ],
+      "sourceCardIds": [],
+      "factIds": [
+        "m7-l1-p5-name",
+        "m7-l1-p6-name"
+      ],
+      "contentVersion": "m7-en-v1",
+      "reviewer": null,
+      "fingerprint": "d5f2eabe1eda0e8d5bcb31cb79fd765f65bad427ca917853e19d7bfeb0ad7233"
+    },
+    {
+      "itemId": "M7.L2.01",
+      "templateId": "listen-colour-v1",
+      "generatedFrom": [
+        {
+          "doc": "P",
+          "where": "1 · Colours (red)"
+        },
+        {
+          "doc": "P",
+          "where": "1 · Colours (orange)"
+        }
+      ],
+      "sourceCardIds": [],
+      "factIds": [
+        "m7-l2-t1",
+        "m7-l2-t6"
+      ],
+      "contentVersion": "m7-en-v1",
+      "reviewer": null,
+      "fingerprint": "41b20415042bfdb8b557ec1ea310cd0b9fa2c0274fb4d9aa756aafcf047a83aa"
+    },
+    {
+      "itemId": "M7.L2.02",
+      "templateId": "listen-colour-v1",
+      "generatedFrom": [
+        {
+          "doc": "P",
+          "where": "1 · Colours (green)"
+        },
+        {
+          "doc": "P",
+          "where": "1 · Colours (orange)"
+        }
+      ],
+      "sourceCardIds": [],
+      "factIds": [
+        "m7-l2-t2",
+        "m7-l2-t6"
+      ],
+      "contentVersion": "m7-en-v1",
+      "reviewer": null,
+      "fingerprint": "edcf16d9116ddfd0cbcda23b70a31143ad1a1116fa2007dd7eedf47ec34c2874"
+    },
+    {
+      "itemId": "M7.L2.03",
+      "templateId": "listen-colour-v1",
+      "generatedFrom": [
+        {
+          "doc": "P",
+          "where": "1 · Colours (yellow)"
+        },
+        {
+          "doc": "P",
+          "where": "1 · Colours (orange)"
+        }
+      ],
+      "sourceCardIds": [],
+      "factIds": [
+        "m7-l2-t3",
+        "m7-l2-t6"
+      ],
+      "contentVersion": "m7-en-v1",
+      "reviewer": null,
+      "fingerprint": "56b55bb5b61a0acd3d532bbea484b2b3697601014984282b8d8da4ee47066d23"
+    },
+    {
+      "itemId": "M7.L2.04",
+      "templateId": "listen-colour-v1",
+      "generatedFrom": [
+        {
+          "doc": "P",
+          "where": "1 · Colours (blue)"
+        },
+        {
+          "doc": "P",
+          "where": "1 · Colours (orange)"
+        }
+      ],
+      "sourceCardIds": [],
+      "factIds": [
+        "m7-l2-t4",
+        "m7-l2-t6"
+      ],
+      "contentVersion": "m7-en-v1",
+      "reviewer": null,
+      "fingerprint": "3a31238d1be947e1bf7779ccb9f6a39b68be538fdff0bb5d0aa1af1308d971a0"
+    },
+    {
+      "itemId": "M7.L2.05",
+      "templateId": "listen-colour-v1",
+      "generatedFrom": [
+        {
+          "doc": "P",
+          "where": "1 · Colours (pink)"
+        },
+        {
+          "doc": "P",
+          "where": "1 · Colours (orange)"
+        }
+      ],
+      "sourceCardIds": [],
+      "factIds": [
+        "m7-l2-t5",
+        "m7-l2-t6"
+      ],
+      "contentVersion": "m7-en-v1",
+      "reviewer": null,
+      "fingerprint": "6d1631ef89851c926b8acf1287d7cb522821c56f1f21cabea1a8f781bce48cff"
+    },
+    {
       "itemId": "M7.R1.01",
       "templateId": "word-choice-v1",
       "generatedFrom": [
@@ -6439,6 +6659,91 @@
       "fingerprint": "52ab7dc70ac54a42a9059a1fa0cb2b866bd7a988a3596854e59903c306522f0e"
     },
     {
+      "itemId": "M7.R3.01",
+      "templateId": "picture-statement-v1",
+      "generatedFrom": [
+        {
+          "doc": "E",
+          "where": "Page 4 · Vocabulary (a rectangle)"
+        }
+      ],
+      "sourceCardIds": [],
+      "factIds": [
+        "m7-r3-shape"
+      ],
+      "contentVersion": "m7-en-v1",
+      "reviewer": null,
+      "fingerprint": "6e70ee821fd6d3f4408746816d922af90d9cf402b50ddb11688fdd49afd555b9"
+    },
+    {
+      "itemId": "M7.R3.02",
+      "templateId": "picture-statement-v1",
+      "generatedFrom": [
+        {
+          "doc": "E",
+          "where": "Page 8 · Exercise 8 (The girl ___ cutting paper.)"
+        }
+      ],
+      "sourceCardIds": [],
+      "factIds": [
+        "m7-r3-cut"
+      ],
+      "contentVersion": "m7-en-v1",
+      "reviewer": null,
+      "fingerprint": "84daa3b7ff7a005031aa3da7c9cc878b4b7be25fbf69be38b5cc9813d6cc734e"
+    },
+    {
+      "itemId": "M7.R3.03",
+      "templateId": "picture-statement-v1",
+      "generatedFrom": [
+        {
+          "doc": "P",
+          "where": "2A · School (crayon) + 4 · Ask and answer, line 1 (What’s this? It’s a goat.)"
+        }
+      ],
+      "sourceCardIds": [],
+      "factIds": [
+        "m7-r3-crayon"
+      ],
+      "contentVersion": "m7-en-v1",
+      "reviewer": null,
+      "fingerprint": "90f7eec9c563694711b31a2c4633f6b50c7796826f49ffcabb910f0ebb8f3f31"
+    },
+    {
+      "itemId": "M7.R3.04",
+      "templateId": "picture-statement-v1",
+      "generatedFrom": [
+        {
+          "doc": "P",
+          "where": "1 · Colours (blue) + 2A · School (book)"
+        }
+      ],
+      "sourceCardIds": [],
+      "factIds": [
+        "m7-r3-book"
+      ],
+      "contentVersion": "m7-en-v1",
+      "reviewer": null,
+      "fingerprint": "066ed09515778d6f0d2ee7d8f4d653df6524e2553347f9b6f414c9b949c519de"
+    },
+    {
+      "itemId": "M7.R3.05",
+      "templateId": "picture-statement-v1",
+      "generatedFrom": [
+        {
+          "doc": "P",
+          "where": "5 · Where is it? (in a pencil case) + E Page 3 · Vocabulary (a puppet) + P 2A · Things at home (box)"
+        }
+      ],
+      "sourceCardIds": [],
+      "factIds": [
+        "m7-r3-in"
+      ],
+      "contentVersion": "m7-en-v1",
+      "reviewer": null,
+      "fingerprint": "7d2a34ac28347e00400ebd3149be90f4353bf6c4c2c445c6082ced1d9a6780d4"
+    },
+    {
       "itemId": "M7.R4.01",
       "templateId": "mask-v1",
       "generatedFrom": [
@@ -6519,6 +6824,286 @@
       "fingerprint": "63f7cb87919d9c203df10432ed8d6359f481ea133d0daeb9fbb4ae5252680fdf"
     },
     {
+      "itemId": "M7.R5.01",
+      "templateId": "word-order-v1",
+      "generatedFrom": [
+        {
+          "doc": "E",
+          "where": "Page 7 · Exercise 6 (Let’s make a tent.) + Page 3 · Vocabulary (a puppet)"
+        }
+      ],
+      "sourceCardIds": [],
+      "factIds": [
+        "m7-r5-lets"
+      ],
+      "contentVersion": "m7-en-v1",
+      "reviewer": null,
+      "fingerprint": "64d17a3e01d9b52ed3f472d2ef98309a5d44ee6a12b5d2f83250b2a9078f8121"
+    },
+    {
+      "itemId": "M7.R5.02",
+      "templateId": "word-order-v1",
+      "generatedFrom": [
+        {
+          "doc": "E",
+          "where": "Page 7 · Exercise 6 (What shape is it?) + P 2A · Things at home (box)"
+        }
+      ],
+      "sourceCardIds": [],
+      "factIds": [
+        "m7-r5-shape"
+      ],
+      "contentVersion": "m7-en-v1",
+      "reviewer": null,
+      "fingerprint": "7a23b45b62d780179ad088ea8e66bfb4bd76c9e6346b2b40f3b428631f9e7e96"
+    },
+    {
+      "itemId": "M7.R5.03",
+      "templateId": "word-order-v1",
+      "generatedFrom": [
+        {
+          "doc": "E",
+          "where": "Page 7 · Exercise 6 (I’m making a clown puppet.) + Page 3 · Vocabulary (a crown)"
+        }
+      ],
+      "sourceCardIds": [],
+      "factIds": [
+        "m7-r5-she"
+      ],
+      "contentVersion": "m7-en-v1",
+      "reviewer": null,
+      "fingerprint": "f946ac3ab888b0e14a402fed8ab63ff06f001e8c1fa98f4d456596b754e8a0e1"
+    },
+    {
+      "itemId": "M7.R5.04",
+      "templateId": "word-order-v1",
+      "generatedFrom": [
+        {
+          "doc": "E",
+          "where": "Pages 6–7 · Exercise 5 (The ball is on the box.) + P 2A · School (book) + 2A · Things at home (table)"
+        }
+      ],
+      "sourceCardIds": [],
+      "factIds": [
+        "m7-r5-on"
+      ],
+      "contentVersion": "m7-en-v1",
+      "reviewer": null,
+      "fingerprint": "65427a3d19e4f86126f4290c4eb60ac51d940ef8fa9d65b3a61eded9d9b73c02"
+    },
+    {
+      "itemId": "M7.R5.05",
+      "templateId": "word-order-v1",
+      "generatedFrom": [
+        {
+          "doc": "E",
+          "where": "Page 7 · Exercise 6 (What are you making?) + Page 8 · Exercise 8 (What ___ she doing?)"
+        }
+      ],
+      "sourceCardIds": [],
+      "factIds": [
+        "m7-r5-making"
+      ],
+      "contentVersion": "m7-en-v1",
+      "reviewer": null,
+      "fingerprint": "37cc2e8beb5bafbcc7f8f3ab9b8a15ac9e7a665db1ac91475644e740f1b55f19"
+    },
+    {
+      "itemId": "M7.R6.01",
+      "templateId": "qa-match-v1",
+      "generatedFrom": [
+        {
+          "bank": "EA-06"
+        },
+        {
+          "doc": "P",
+          "where": "4 · Ask and answer + E Page 7 · Exercise 6 (every pair that fits, checked by hand)"
+        }
+      ],
+      "sourceCardIds": [
+        "EA-06"
+      ],
+      "factIds": [
+        "m7-r6-matrix"
+      ],
+      "contentVersion": "m7-en-v1",
+      "reviewer": null,
+      "fingerprint": "1911b67b27d0bc74241b44a179a7bb9ffbaaec24de4f1e082309cc90a19eafc3"
+    },
+    {
+      "itemId": "M7.R6.02",
+      "templateId": "qa-match-v1",
+      "generatedFrom": [
+        {
+          "doc": "E",
+          "where": "Page 7 · Exercise 6 (What shape is it?) + Page 4 · Vocabulary (a diamond)"
+        },
+        {
+          "doc": "P",
+          "where": "4 · Ask and answer + E Page 7 · Exercise 6 (every pair that fits, checked by hand)"
+        }
+      ],
+      "sourceCardIds": [],
+      "factIds": [
+        "m7-r6-shape",
+        "m7-r6-matrix"
+      ],
+      "contentVersion": "m7-en-v1",
+      "reviewer": null,
+      "fingerprint": "d1037953d49ec5a84025a7b17db52f8ba92bcfa5fe98119f2243e2291f5a80a1"
+    },
+    {
+      "itemId": "M7.R6.03",
+      "templateId": "qa-match-v1",
+      "generatedFrom": [
+        {
+          "doc": "E",
+          "where": "Page 7 · Exercise 6 (Where is the duck? It’s under the chair.) + P 2A · Clothes and body parts (bag)"
+        },
+        {
+          "doc": "P",
+          "where": "4 · Ask and answer + E Page 7 · Exercise 6 (every pair that fits, checked by hand)"
+        }
+      ],
+      "sourceCardIds": [],
+      "factIds": [
+        "m7-r6-where",
+        "m7-r6-matrix"
+      ],
+      "contentVersion": "m7-en-v1",
+      "reviewer": null,
+      "fingerprint": "0e7b2fb3a3d8d0968f0d7e71f5604cc725e3372e606063a3221e2f1a085e071c"
+    },
+    {
+      "itemId": "M7.R6.04",
+      "templateId": "qa-match-v1",
+      "generatedFrom": [
+        {
+          "bank": "P4-09"
+        },
+        {
+          "doc": "P",
+          "where": "4 · Ask and answer + E Page 7 · Exercise 6 (every pair that fits, checked by hand)"
+        }
+      ],
+      "sourceCardIds": [
+        "P4-09"
+      ],
+      "factIds": [
+        "m7-r6-matrix"
+      ],
+      "contentVersion": "m7-en-v1",
+      "reviewer": null,
+      "fingerprint": "08cfb743e9c38c2af647a1fd6af88a6ad90d8419247f77b15dbc40e34ca2007c"
+    },
+    {
+      "itemId": "M7.R6.05",
+      "templateId": "qa-match-v1",
+      "generatedFrom": [
+        {
+          "bank": "P4-16"
+        },
+        {
+          "doc": "P",
+          "where": "4 · Ask and answer + E Page 7 · Exercise 6 (every pair that fits, checked by hand)"
+        }
+      ],
+      "sourceCardIds": [
+        "P4-16"
+      ],
+      "factIds": [
+        "m7-r6-matrix"
+      ],
+      "contentVersion": "m7-en-v1",
+      "reviewer": null,
+      "fingerprint": "d208e11ed17e64d2ee584aa8e1ae648c2d5f7e7b3ec61ac962c95cce2a1fc73b"
+    },
+    {
+      "itemId": "M7.R7.01",
+      "templateId": "shared-scene-yesno-v1",
+      "generatedFrom": [
+        {
+          "doc": "P",
+          "where": "2A · School (crayon) + 4 · Ask and answer, line 14 (There are two chairs.)"
+        }
+      ],
+      "sourceCardIds": [],
+      "factIds": [
+        "m7-r7-crayons"
+      ],
+      "contentVersion": "m7-en-v1",
+      "reviewer": null,
+      "fingerprint": "d5395659ccd027f715ef3b13b7d7d95996589115afa4a7542de2a3da7efc2764"
+    },
+    {
+      "itemId": "M7.R7.02",
+      "templateId": "shared-scene-yesno-v1",
+      "generatedFrom": [
+        {
+          "doc": "E",
+          "where": "Page 7 · Exercise 6 (I’m making a clown puppet.)"
+        }
+      ],
+      "sourceCardIds": [],
+      "factIds": [
+        "m7-r7-puppet"
+      ],
+      "contentVersion": "m7-en-v1",
+      "reviewer": null,
+      "fingerprint": "9a4fbc09d49cf2e43ba769f8e6dde2262f98afa7eb979fd5eccc7db45bf402ed"
+    },
+    {
+      "itemId": "M7.R7.03",
+      "templateId": "shared-scene-yesno-v1",
+      "generatedFrom": [
+        {
+          "doc": "P",
+          "where": "1 · Colours (purple) + 2A · Clothes and body parts (bag)"
+        }
+      ],
+      "sourceCardIds": [],
+      "factIds": [
+        "m7-r7-bag"
+      ],
+      "contentVersion": "m7-en-v1",
+      "reviewer": null,
+      "fingerprint": "df2f1203d07b50979521da3d920fca9180ae485aa7379208571f9668d1209932"
+    },
+    {
+      "itemId": "M7.R7.04",
+      "templateId": "shared-scene-yesno-v1",
+      "generatedFrom": [
+        {
+          "doc": "P",
+          "where": "5 · Where is it? (next to a book) + 2A · School (book) + 2A · Things at home (box)"
+        }
+      ],
+      "sourceCardIds": [],
+      "factIds": [
+        "m7-r7-book"
+      ],
+      "contentVersion": "m7-en-v1",
+      "reviewer": null,
+      "fingerprint": "9b5831a6e25e98c2f80dbd6615fd3540452478d363530028f919b7fd8214ac34"
+    },
+    {
+      "itemId": "M7.R7.05",
+      "templateId": "shared-scene-yesno-v1",
+      "generatedFrom": [
+        {
+          "doc": "P",
+          "where": "4 · Ask and answer, line 10 (He’s drawing a picture.)"
+        }
+      ],
+      "sourceCardIds": [],
+      "factIds": [
+        "m7-r7-draw"
+      ],
+      "contentVersion": "m7-en-v1",
+      "reviewer": null,
+      "fingerprint": "43ced31473381e6c75740d87dc9f68da57f9d36208fc5d41c215154a89dc6360"
+    },
+    {
       "itemId": "M7.S.A1.01",
       "templateId": "science-bank-v1",
       "generatedFrom": [
@@ -6597,6 +7182,74 @@
       "contentVersion": "m7-sc-v1",
       "reviewer": null,
       "fingerprint": "13d96e94c76ef3fcb595c0533e6289d93c78f36010f748bda7be3bd32f28ce0b"
+    },
+    {
+      "itemId": "M7.S.A3.01",
+      "templateId": "plant-label-v1",
+      "generatedFrom": [
+        {
+          "doc": "S",
+          "where": "U1C/p4 (parts of a plant)"
+        }
+      ],
+      "sourceCardIds": [],
+      "factIds": [
+        "m7-a3-s1"
+      ],
+      "contentVersion": "m7-sc-v1",
+      "reviewer": null,
+      "fingerprint": "5b953a0c906fc9df101bad9c9958a942d7d4edc4ac081d4b49c524954d2d44c5"
+    },
+    {
+      "itemId": "M7.S.A3.02",
+      "templateId": "plant-label-v1",
+      "generatedFrom": [
+        {
+          "doc": "S",
+          "where": "U1C/p4 (parts of a plant)"
+        }
+      ],
+      "sourceCardIds": [],
+      "factIds": [
+        "m7-a3-s2"
+      ],
+      "contentVersion": "m7-sc-v1",
+      "reviewer": null,
+      "fingerprint": "f8bef33c0dae294ab39e5c2a6443c452d16fc59b033886519bf4986c373984bc"
+    },
+    {
+      "itemId": "M7.S.A3.03",
+      "templateId": "plant-label-v1",
+      "generatedFrom": [
+        {
+          "doc": "S",
+          "where": "U1C/p4 (parts of a plant)"
+        }
+      ],
+      "sourceCardIds": [],
+      "factIds": [
+        "m7-a3-s3"
+      ],
+      "contentVersion": "m7-sc-v1",
+      "reviewer": null,
+      "fingerprint": "555a0752adf47166c52ae780aa00d06e998ff807c5d4c0bc86ee66720d78af8b"
+    },
+    {
+      "itemId": "M7.S.A3.04",
+      "templateId": "plant-label-v1",
+      "generatedFrom": [
+        {
+          "doc": "S",
+          "where": "U1C/p4 (parts of a plant)"
+        }
+      ],
+      "sourceCardIds": [],
+      "factIds": [
+        "m7-a3-s4"
+      ],
+      "contentVersion": "m7-sc-v1",
+      "reviewer": null,
+      "fingerprint": "2b40aa410c063c2a560521f7f2f5f1c692c7601060242029fe6ecac43ca70d59"
     },
     {
       "itemId": "M7.S.B1.01",
@@ -6775,6 +7428,200 @@
       "contentVersion": "m7-sc-v1",
       "reviewer": null,
       "fingerprint": "8c3f18f8ae7806f9b53144d55336baacc4fb1c2ee03981143121b0ed2173cc30"
+    },
+    {
+      "itemId": "M7.S.C1.01",
+      "templateId": "science-bank-v1",
+      "generatedFrom": [
+        {
+          "bank": "S.C1.01"
+        },
+        {
+          "asset": "m7-c1-1"
+        }
+      ],
+      "sourceCardIds": [
+        "S.C1.01"
+      ],
+      "factIds": [],
+      "contentVersion": "m7-sc-v1",
+      "reviewer": null,
+      "reuseReason": "Same booklet fact; a new picture shows it (plan §4.4).",
+      "fingerprint": "bdf8fe898a8ec1af07b72e3dcf148456523826a3c376b832e21f09588d9354b8"
+    },
+    {
+      "itemId": "M7.S.C1.02",
+      "templateId": "science-bank-v1",
+      "generatedFrom": [
+        {
+          "bank": "S.C1.02"
+        },
+        {
+          "asset": "m7-c1-2"
+        }
+      ],
+      "sourceCardIds": [
+        "S.C1.02"
+      ],
+      "factIds": [],
+      "contentVersion": "m7-sc-v1",
+      "reviewer": null,
+      "reuseReason": "Same booklet fact; a new picture shows it (plan §4.4).",
+      "fingerprint": "282aa95592a5c75466df4c94d3302ef01390469f1bde1432dfc70072af0dd15c"
+    },
+    {
+      "itemId": "M7.S.C1.03",
+      "templateId": "science-bank-v1",
+      "generatedFrom": [
+        {
+          "bank": "S.C1.03"
+        },
+        {
+          "asset": "m7-c1-3"
+        }
+      ],
+      "sourceCardIds": [
+        "S.C1.03"
+      ],
+      "factIds": [],
+      "contentVersion": "m7-sc-v1",
+      "reviewer": null,
+      "reuseReason": "Same booklet fact; a new picture shows it (plan §4.4).",
+      "fingerprint": "9fd9c038b33eecdd487f8317ba62906f9e444b2446863676940529101ae098af"
+    },
+    {
+      "itemId": "M7.S.C1.04",
+      "templateId": "science-bank-v1",
+      "generatedFrom": [
+        {
+          "bank": "S.C1.04"
+        },
+        {
+          "asset": "m7-c1-4"
+        }
+      ],
+      "sourceCardIds": [
+        "S.C1.04"
+      ],
+      "factIds": [],
+      "contentVersion": "m7-sc-v1",
+      "reviewer": null,
+      "reuseReason": "Same booklet fact; a new picture shows it (plan §4.4).",
+      "fingerprint": "90c02c43c5643d3ddb8712c77e6ba96403c1693d842ff464d3021d2ea9a338a9"
+    },
+    {
+      "itemId": "M7.S.C2.01",
+      "templateId": "science-bank-v1",
+      "generatedFrom": [
+        {
+          "bank": "S.C2.01"
+        },
+        {
+          "asset": "m7-c2-1"
+        }
+      ],
+      "sourceCardIds": [
+        "S.C2.01"
+      ],
+      "factIds": [],
+      "contentVersion": "m7-sc-v1",
+      "reviewer": null,
+      "reuseReason": "Same booklet fact; a new picture shows it (plan §4.4).",
+      "fingerprint": "73e504e836a95bafe3dc97e426fa25043e48c57a3231888e052e0f7bac3a9cb0"
+    },
+    {
+      "itemId": "M7.S.C2.02",
+      "templateId": "science-bank-v1",
+      "generatedFrom": [
+        {
+          "bank": "S.C2.02"
+        },
+        {
+          "asset": "m7-c2-2"
+        }
+      ],
+      "sourceCardIds": [
+        "S.C2.02"
+      ],
+      "factIds": [],
+      "contentVersion": "m7-sc-v1",
+      "reviewer": null,
+      "reuseReason": "Same booklet fact; a new picture shows it (plan §4.4).",
+      "fingerprint": "b21656a24cd68850f02907cf7b6ccbb63d2e278e43e6c63d5c784f95d1f31c0e"
+    },
+    {
+      "itemId": "M7.S.C2.03",
+      "templateId": "science-bank-v1",
+      "generatedFrom": [
+        {
+          "bank": "S.C2.03"
+        },
+        {
+          "asset": "m7-c2-3"
+        }
+      ],
+      "sourceCardIds": [
+        "S.C2.03"
+      ],
+      "factIds": [],
+      "contentVersion": "m7-sc-v1",
+      "reviewer": null,
+      "reuseReason": "Same booklet fact; a new picture shows it (plan §4.4).",
+      "fingerprint": "fe3aaad63b4817361fe97babcb305927a6270c13cabf7e1c49c878871cdde829"
+    },
+    {
+      "itemId": "M7.S.C2.04",
+      "templateId": "science-bank-v1",
+      "generatedFrom": [
+        {
+          "bank": "S.C2.04"
+        },
+        {
+          "asset": "m7-c2-4"
+        }
+      ],
+      "sourceCardIds": [
+        "S.C2.04"
+      ],
+      "factIds": [],
+      "contentVersion": "m7-sc-v1",
+      "reviewer": null,
+      "reuseReason": "Same booklet fact; a new picture shows it (plan §4.4).",
+      "fingerprint": "c81677bb66c6d7a52cc59446a1da3bd17fd444038af60e8399ac33883b578bb9"
+    },
+    {
+      "itemId": "M7.S.C3.01",
+      "templateId": "bend-twist-v1",
+      "generatedFrom": [
+        {
+          "doc": "S",
+          "where": "U3F/p15 · Changing shapes (Turn a towel at both ends: twist)"
+        }
+      ],
+      "sourceCardIds": [],
+      "factIds": [
+        "m7-c3-s1"
+      ],
+      "contentVersion": "m7-sc-v1",
+      "reviewer": null,
+      "fingerprint": "bebe6ba15ddd2c47e86c46394174f4c935e5a5e3693c800543c97d8ccadeb40e"
+    },
+    {
+      "itemId": "M7.S.C3.02",
+      "templateId": "bend-twist-v1",
+      "generatedFrom": [
+        {
+          "doc": "S",
+          "where": "U3F/p15 · Changing shapes (bend — Make a curve.)"
+        }
+      ],
+      "sourceCardIds": [],
+      "factIds": [
+        "m7-c3-s2"
+      ],
+      "contentVersion": "m7-sc-v1",
+      "reviewer": null,
+      "fingerprint": "7b9c03093e1a19724b3b0f014f43cdec3e5923032267d1db50f273671b8695b3"
     },
     {
       "itemId": "M7.O1",

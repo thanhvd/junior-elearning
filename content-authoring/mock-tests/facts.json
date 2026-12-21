@@ -2908,12 +2908,13 @@
       "value": [
         "They",
         "are",
-        "running",
+        "flying",
+        "a kite",
         "."
       ],
       "source": {
         "doc": "P",
-        "where": "4 · Ask and answer, line 12 (What are they doing?) + 2B · Hobbies (running)"
+        "where": "4 · Ask and answer, line 12 (What are they doing?) + 2B · Hobbies (flying a kite)"
       },
       "reviewer": null,
       "status": "draft"
@@ -3178,6 +3179,832 @@
       "source": {
         "doc": "S",
         "where": "U3F/p15 · Changing shapes (twist — Turn the ends in different ways.)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m7-l1-p1-name",
+      "kind": "scene",
+      "entity": "m7-l1:p1",
+      "attribute": "name",
+      "value": "Lucy",
+      "spot": {
+        "label": "Girl cutting paper",
+        "at": [
+          0.392,
+          0.939
+        ]
+      },
+      "source": {
+        "doc": "M2",
+        "where": "Page 1 · Part A · Task 1 (names)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m7-l1-p1-action",
+      "kind": "scene",
+      "entity": "m7-l1:p1",
+      "attribute": "action",
+      "value": "cutting paper",
+      "source": {
+        "doc": "E",
+        "where": "Page 8 · Exercise 8 (The girl ___ cutting paper.)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m7-l1-p2-name",
+      "kind": "scene",
+      "entity": "m7-l1:p2",
+      "attribute": "name",
+      "value": "Dan",
+      "spot": {
+        "label": "Boy making a puppet",
+        "at": [
+          0.683,
+          0.939
+        ]
+      },
+      "source": {
+        "doc": "M1",
+        "where": "Part 1 · Task 1 (names)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m7-l1-p2-action",
+      "kind": "scene",
+      "entity": "m7-l1:p2",
+      "attribute": "action",
+      "value": "making a puppet",
+      "source": {
+        "doc": "E",
+        "where": "Page 7 · Exercise 6 (I’m making a clown puppet.) + Page 3 · Vocabulary (a puppet)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m7-l1-p3-name",
+      "kind": "scene",
+      "entity": "m7-l1:p3",
+      "attribute": "name",
+      "value": "Alice",
+      "spot": {
+        "label": "Girl drawing a picture",
+        "at": [
+          0.25,
+          0.613
+        ]
+      },
+      "source": {
+        "doc": "M1",
+        "where": "Part 1 · Task 1 (names)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m7-l1-p3-action",
+      "kind": "scene",
+      "entity": "m7-l1:p3",
+      "attribute": "action",
+      "value": "drawing a picture",
+      "source": {
+        "doc": "P",
+        "where": "4 · Ask and answer, line 10 (He’s drawing a picture.)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m7-l1-p4-name",
+      "kind": "scene",
+      "entity": "m7-l1:p4",
+      "attribute": "name",
+      "value": "Tom",
+      "spot": {
+        "label": "Boy clapping",
+        "at": [
+          0.5,
+          0.613
+        ]
+      },
+      "source": {
+        "doc": "M1",
+        "where": "Part 1 · Task 1 (names)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m7-l1-p4-action",
+      "kind": "scene",
+      "entity": "m7-l1:p4",
+      "attribute": "action",
+      "value": "clapping",
+      "source": {
+        "doc": "E",
+        "where": "Page 3 · Vocabulary (clap)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m7-l1-p5-name",
+      "kind": "scene",
+      "entity": "m7-l1:p5",
+      "attribute": "name",
+      "value": "Kim",
+      "spot": {
+        "label": "Girl next to the tent",
+        "at": [
+          0.7,
+          0.616
+        ]
+      },
+      "source": {
+        "doc": "M2",
+        "where": "Page 1 · Part A · Task 1 (names)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m7-l1-p5-position",
+      "kind": "scene",
+      "entity": "m7-l1:p5",
+      "attribute": "position",
+      "value": "next to the tent",
+      "source": {
+        "doc": "P",
+        "where": "5 · Where is it? (next to a book) + E Page 4 · Vocabulary (a tent)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m7-l1-p6-name",
+      "kind": "scene",
+      "entity": "m7-l1:p6",
+      "attribute": "name",
+      "value": "Sue",
+      "spot": {
+        "label": "Girl sitting",
+        "at": [
+          0.117,
+          0.939
+        ]
+      },
+      "source": {
+        "doc": "M2",
+        "where": "Page 1 · Part A · Task 1 (names)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m7-l1-p6-pose",
+      "kind": "scene",
+      "entity": "m7-l1:p6",
+      "attribute": "pose",
+      "value": "sitting",
+      "source": {
+        "doc": "P",
+        "where": "2B · Sports and actions (sit)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m7-l2-t1",
+      "kind": "scene",
+      "entity": "m7-l2:t1",
+      "attribute": "colour",
+      "value": "red",
+      "spot": {
+        "label": "Square",
+        "at": [
+          0.183,
+          0.25
+        ]
+      },
+      "source": {
+        "doc": "P",
+        "where": "1 · Colours (red)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m7-l2-t1-thing",
+      "kind": "scene",
+      "entity": "m7-l2:t1",
+      "attribute": "thing",
+      "value": "square",
+      "source": {
+        "doc": "E",
+        "where": "Page 4 · Vocabulary (a square)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m7-l2-t2",
+      "kind": "scene",
+      "entity": "m7-l2:t2",
+      "attribute": "colour",
+      "value": "green",
+      "spot": {
+        "label": "Triangle",
+        "at": [
+          0.5,
+          0.244
+        ]
+      },
+      "source": {
+        "doc": "P",
+        "where": "1 · Colours (green)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m7-l2-t2-thing",
+      "kind": "scene",
+      "entity": "m7-l2:t2",
+      "attribute": "thing",
+      "value": "triangle",
+      "source": {
+        "doc": "E",
+        "where": "Page 4 · Vocabulary (a triangle)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m7-l2-t3",
+      "kind": "scene",
+      "entity": "m7-l2:t3",
+      "attribute": "colour",
+      "value": "yellow",
+      "spot": {
+        "label": "Star",
+        "at": [
+          0.821,
+          0.244
+        ]
+      },
+      "source": {
+        "doc": "P",
+        "where": "1 · Colours (yellow)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m7-l2-t3-thing",
+      "kind": "scene",
+      "entity": "m7-l2:t3",
+      "attribute": "thing",
+      "value": "star",
+      "source": {
+        "doc": "E",
+        "where": "Page 4 · Vocabulary (a star)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m7-l2-t4",
+      "kind": "scene",
+      "entity": "m7-l2:t4",
+      "attribute": "colour",
+      "value": "blue",
+      "spot": {
+        "label": "Rectangle",
+        "at": [
+          0.213,
+          0.688
+        ]
+      },
+      "source": {
+        "doc": "P",
+        "where": "1 · Colours (blue)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m7-l2-t4-thing",
+      "kind": "scene",
+      "entity": "m7-l2:t4",
+      "attribute": "thing",
+      "value": "rectangle",
+      "source": {
+        "doc": "E",
+        "where": "Page 4 · Vocabulary (a rectangle)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m7-l2-t5",
+      "kind": "scene",
+      "entity": "m7-l2:t5",
+      "attribute": "colour",
+      "value": "pink",
+      "spot": {
+        "label": "Diamond",
+        "at": [
+          0.517,
+          0.688
+        ]
+      },
+      "source": {
+        "doc": "P",
+        "where": "1 · Colours (pink)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m7-l2-t5-thing",
+      "kind": "scene",
+      "entity": "m7-l2:t5",
+      "attribute": "thing",
+      "value": "diamond",
+      "source": {
+        "doc": "E",
+        "where": "Page 4 · Vocabulary (a diamond)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m7-l2-t6",
+      "kind": "scene",
+      "entity": "m7-l2:t6",
+      "attribute": "colour",
+      "value": "orange",
+      "spot": {
+        "label": "Crayon",
+        "at": [
+          0.808,
+          0.694
+        ]
+      },
+      "source": {
+        "doc": "P",
+        "where": "1 · Colours (orange)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m7-l2-t6-thing",
+      "kind": "scene",
+      "entity": "m7-l2:t6",
+      "attribute": "thing",
+      "value": "crayon",
+      "source": {
+        "doc": "P",
+        "where": "2A · School (crayon)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m7-r3-shape",
+      "kind": "scene",
+      "entity": "m7-r3-1:shape",
+      "attribute": "shape",
+      "value": "rectangle",
+      "frame": "It is a {value}.",
+      "source": {
+        "doc": "E",
+        "where": "Page 4 · Vocabulary (a rectangle)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m7-r3-cut",
+      "kind": "scene",
+      "entity": "m7-r3-2:boy",
+      "attribute": "action",
+      "value": "cutting paper",
+      "frame": "The boy is {value}.",
+      "source": {
+        "doc": "E",
+        "where": "Page 8 · Exercise 8 (The girl ___ cutting paper.)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m7-r3-crayon",
+      "kind": "scene",
+      "entity": "m7-r3-3:thing",
+      "attribute": "thing",
+      "value": "crayon",
+      "frame": "It is a {value}.",
+      "source": {
+        "doc": "P",
+        "where": "2A · School (crayon) + 4 · Ask and answer, line 1 (What’s this? It’s a goat.)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m7-r3-book",
+      "kind": "scene",
+      "entity": "m7-r3-4:book",
+      "attribute": "colour",
+      "value": "blue",
+      "domain": "colour",
+      "frame": "The book is {value}.",
+      "source": {
+        "doc": "P",
+        "where": "1 · Colours (blue) + 2A · School (book)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m7-r3-in",
+      "kind": "scene",
+      "entity": "m7-r3-5:puppet",
+      "attribute": "position",
+      "value": "in",
+      "domain": "position",
+      "frame": "The puppet is {value} the box.",
+      "source": {
+        "doc": "P",
+        "where": "5 · Where is it? (in a pencil case) + E Page 3 · Vocabulary (a puppet) + P 2A · Things at home (box)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m7-r5-lets",
+      "kind": "sentence",
+      "entity": "m7-r5:lets",
+      "attribute": "tiles",
+      "value": [
+        "Let’s",
+        "make",
+        "a puppet",
+        "."
+      ],
+      "source": {
+        "doc": "E",
+        "where": "Page 7 · Exercise 6 (Let’s make a tent.) + Page 3 · Vocabulary (a puppet)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m7-r5-shape",
+      "kind": "sentence",
+      "entity": "m7-r5:shape",
+      "attribute": "tiles",
+      "value": [
+        "What",
+        "shape",
+        "is",
+        "the box",
+        "?"
+      ],
+      "source": {
+        "doc": "E",
+        "where": "Page 7 · Exercise 6 (What shape is it?) + P 2A · Things at home (box)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m7-r5-she",
+      "kind": "sentence",
+      "entity": "m7-r5:she",
+      "attribute": "tiles",
+      "value": [
+        "She",
+        "is",
+        "making",
+        "a crown",
+        "."
+      ],
+      "source": {
+        "doc": "E",
+        "where": "Page 7 · Exercise 6 (I’m making a clown puppet.) + Page 3 · Vocabulary (a crown)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m7-r5-on",
+      "kind": "sentence",
+      "entity": "m7-r5:on",
+      "attribute": "tiles",
+      "value": [
+        "The",
+        "book",
+        "is",
+        "on",
+        "the table",
+        "."
+      ],
+      "source": {
+        "doc": "E",
+        "where": "Pages 6–7 · Exercise 5 (The ball is on the box.) + P 2A · School (book) + 2A · Things at home (table)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m7-r5-making",
+      "kind": "sentence",
+      "entity": "m7-r5:making",
+      "attribute": "tiles",
+      "value": [
+        "What",
+        "is",
+        "she",
+        "making",
+        "?"
+      ],
+      "source": {
+        "doc": "E",
+        "where": "Page 7 · Exercise 6 (What are you making?) + Page 8 · Exercise 8 (What ___ she doing?)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m7-r5-ex",
+      "kind": "sentence",
+      "entity": "m7-r5:example",
+      "attribute": "tiles",
+      "value": [
+        "I",
+        "like",
+        "drawing",
+        "."
+      ],
+      "source": {
+        "doc": "P",
+        "where": "1 · About me (I like bananas.) + 2B · Hobbies (drawing pictures)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m7-r6-shape",
+      "kind": "qa",
+      "entity": "m7-r6:shape",
+      "attribute": "pair",
+      "value": [
+        "What shape is it?",
+        "It’s a diamond."
+      ],
+      "source": {
+        "doc": "E",
+        "where": "Page 7 · Exercise 6 (What shape is it?) + Page 4 · Vocabulary (a diamond)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m7-r6-where",
+      "kind": "qa",
+      "entity": "m7-r6:where",
+      "attribute": "pair",
+      "value": [
+        "Where is the bag?",
+        "It’s under the chair."
+      ],
+      "source": {
+        "doc": "E",
+        "where": "Page 7 · Exercise 6 (Where is the duck? It’s under the chair.) + P 2A · Clothes and body parts (bag)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m7-r6-matrix",
+      "kind": "qa",
+      "entity": "m7-r6:matrix",
+      "attribute": "compatible",
+      "value": [
+        [
+          "What are you making?",
+          "I’m making a clown puppet."
+        ],
+        [
+          "What shape is it?",
+          "It’s a diamond."
+        ],
+        [
+          "Where is the bag?",
+          "It’s under the chair."
+        ],
+        [
+          "Would you like some bread?",
+          "Yes, please."
+        ],
+        [
+          "Is there a lamp?",
+          "Yes, there is."
+        ]
+      ],
+      "source": {
+        "doc": "P",
+        "where": "4 · Ask and answer + E Page 7 · Exercise 6 (every pair that fits, checked by hand)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m7-r7-crayons",
+      "kind": "scene",
+      "entity": "m7-r7:crayons",
+      "attribute": "count",
+      "value": "four",
+      "domain": "count",
+      "frame": "There are {value} crayons.",
+      "source": {
+        "doc": "P",
+        "where": "2A · School (crayon) + 4 · Ask and answer, line 14 (There are two chairs.)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m7-r7-puppet",
+      "kind": "scene",
+      "entity": "m7-r7:girl",
+      "attribute": "action",
+      "value": "making a puppet",
+      "frame": "The girl is {value}.",
+      "source": {
+        "doc": "E",
+        "where": "Page 7 · Exercise 6 (I’m making a clown puppet.)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m7-r7-bag",
+      "kind": "scene",
+      "entity": "m7-r7:bag",
+      "attribute": "colour",
+      "value": "purple",
+      "domain": "colour",
+      "frame": "The bag is {value}.",
+      "source": {
+        "doc": "P",
+        "where": "1 · Colours (purple) + 2A · Clothes and body parts (bag)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m7-r7-book",
+      "kind": "scene",
+      "entity": "m7-r7:book",
+      "attribute": "position",
+      "value": "next to",
+      "domain": "position",
+      "frame": "The book is {value} the box.",
+      "source": {
+        "doc": "P",
+        "where": "5 · Where is it? (next to a book) + 2A · School (book) + 2A · Things at home (box)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m7-r7-draw",
+      "kind": "scene",
+      "entity": "m7-r7:boy",
+      "attribute": "action",
+      "value": "drawing a picture",
+      "frame": "The boy is {value}.",
+      "source": {
+        "doc": "P",
+        "where": "4 · Ask and answer, line 10 (He’s drawing a picture.)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m7-a3-s1",
+      "kind": "science",
+      "entity": "m7-a3:s1",
+      "attribute": "part",
+      "value": "flower",
+      "spot": {
+        "label": "Box 1",
+        "at": [
+          0.167,
+          0.138
+        ]
+      },
+      "source": {
+        "doc": "S",
+        "where": "U1C/p4 (parts of a plant)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m7-a3-s2",
+      "kind": "science",
+      "entity": "m7-a3:s2",
+      "attribute": "part",
+      "value": "leaf",
+      "spot": {
+        "label": "Box 2",
+        "at": [
+          0.844,
+          0.375
+        ]
+      },
+      "source": {
+        "doc": "S",
+        "where": "U1C/p4 (parts of a plant)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m7-a3-s3",
+      "kind": "science",
+      "entity": "m7-a3:s3",
+      "attribute": "part",
+      "value": "stem",
+      "spot": {
+        "label": "Box 3",
+        "at": [
+          0.167,
+          0.538
+        ]
+      },
+      "source": {
+        "doc": "S",
+        "where": "U1C/p4 (parts of a plant)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m7-a3-s4",
+      "kind": "science",
+      "entity": "m7-a3:s4",
+      "attribute": "part",
+      "value": "roots",
+      "spot": {
+        "label": "Box 4",
+        "at": [
+          0.844,
+          0.825
+        ]
+      },
+      "source": {
+        "doc": "S",
+        "where": "U1C/p4 (parts of a plant)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m7-c3-s1",
+      "kind": "science",
+      "entity": "m7-c3:s1",
+      "attribute": "state",
+      "value": "twisted",
+      "source": {
+        "doc": "S",
+        "where": "U3F/p15 · Changing shapes (Turn a towel at both ends: twist)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m7-c3-s2",
+      "kind": "science",
+      "entity": "m7-c3:s2",
+      "attribute": "state",
+      "value": "bent",
+      "source": {
+        "doc": "S",
+        "where": "U3F/p15 · Changing shapes (bend — Make a curve.)"
       },
       "reviewer": null,
       "status": "draft"

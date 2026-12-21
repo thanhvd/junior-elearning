@@ -8,7 +8,7 @@ English R1–R7: an item is new when its (prompt, picture, key) is not in Mock 1
 | m4 | 38/38 | 38 | 100 % | M4.R1.01 "tractor", M4.R1.02 "cow", M4.R1.05 "goat", M4.R1.06 "boots", M4.R1.07 "mud", M4.R1.08 "a crown", M4.R2.01 "hen", M4.R2.02 "pilot", M4.R2.03 "skirt", M4.R2.05 "duck", M4.R3.01 "✗", M4.R3.02 "✓", M4.R3.03 "✗", M4.R3.04 "✓", M4.R3.05 "✗", M4.R4.03 "dress", M4.R4.04 "egg", M4.R7.01 "no", M4.R7.02 "yes", M4.R7.03 "yes", M4.R7.04 "yes", M4.R7.05 "no" |
 | m5 | 38/38 | 38 | 100 % | M5.R1.04 "a dress", M5.R1.05 "a hat", M5.R2.01 "trousers", M5.R3.01 "✓", M5.R3.02 "✗", M5.R3.03 "✓", M5.R3.04 "✓", M5.R3.05 "✗", M5.R4.05 "boots", M5.R7.01 "yes", M5.R7.02 "no", M5.R7.03 "no", M5.R7.04 "no", M5.R7.05 "yes" |
 | m6 | 38/38 | 38 | 100 % | M6.R1.06 "shorts", M6.R1.08 "a jet", M6.R2.01 "boots", M6.R2.02 "clown", M6.R2.05 "crown", M6.R3.01 "✓", M6.R3.02 "✓", M6.R3.03 "✗", M6.R3.04 "✗", M6.R3.05 "✗", M6.R4.04 "duck", M6.R6.01 "yes i can", M6.R7.01 "yes", M6.R7.02 "no", M6.R7.03 "yes", M6.R7.04 "no", M6.R7.05 "yes" |
-| m7 | 18/38 (so far) | 18 | 100 % | M7.R1.01 "princess", M7.R1.02 "king", M7.R1.04 "cook", M7.R1.05 "a diamond", M7.R2.01 "triangle", M7.R4.02 "tent", M7.R4.04 "hen" |
+| m7 | 38/38 | 38 | 100 % | M7.R1.01 "princess", M7.R1.02 "king", M7.R1.04 "cook", M7.R1.05 "a diamond", M7.R2.01 "triangle", M7.R3.01 "✓", M7.R3.02 "✗", M7.R3.03 "✓", M7.R3.04 "✗", M7.R3.05 "✓", M7.R4.02 "tent", M7.R4.04 "hen", M7.R7.01 "yes", M7.R7.02 "no", M7.R7.03 "no", M7.R7.04 "yes", M7.R7.05 "no" |
 
 ## m3
 
@@ -32,6 +32,6 @@ English R1–R7: an item is new when its (prompt, picture, key) is not in Mock 1
 
 ## m7
 
-- Science items compiled: 16/30; same as the Mini Test (prompt, picture, key): 2; unique facts: 0; unique pictures: 11
-- Reused source items: M7.S.B1.06 ← S.B1.01 (Pool of sound sources is narrow: the Mini Test item is reused as it is (plan §4.4).); M7.S.B1.07 ← S.B1.05 (Pool of sound sources is narrow: the Mini Test item is reused as it is (plan §4.4).)
+- Science items compiled: 30/30; same as the Mini Test (prompt, picture, key): 2; unique facts: 37; unique pictures: 22
+- Reused source items: M7.S.B1.06 ← S.B1.01 (Pool of sound sources is narrow: the Mini Test item is reused as it is (plan §4.4).); M7.S.B1.07 ← S.B1.05 (Pool of sound sources is narrow: the Mini Test item is reused as it is (plan §4.4).); M7.S.C1.01 ← S.C1.01 (Same booklet fact; a new picture shows it (plan §4.4).); M7.S.C1.02 ← S.C1.02 (Same booklet fact; a new picture shows it (plan §4.4).); M7.S.C1.03 ← S.C1.03 (Same booklet fact; a new picture shows it (plan §4.4).); M7.S.C1.04 ← S.C1.04 (Same booklet fact; a new picture shows it (plan §4.4).); M7.S.C2.01 ← S.C2.01 (Same booklet fact; a new picture shows it (plan §4.4).); M7.S.C2.02 ← S.C2.02 (Same booklet fact; a new picture shows it (plan §4.4).); M7.S.C2.03 ← S.C2.03 (Same booklet fact; a new picture shows it (plan §4.4).); M7.S.C2.04 ← S.C2.04 (Same booklet fact; a new picture shows it (plan §4.4).)
 
