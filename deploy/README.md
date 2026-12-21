@@ -124,6 +124,32 @@ Phiên bản ở `package.json` (`__APP_VERSION__`, hiện ở Device check và 
 
 **Stop and roll back (Speaking Coach).** Dừng khi: micro bị xin trước khi bấm, có request ra ngoài hay mang âm/chữ/tên, trộn người chơi, mất dữ liệu, kết quả AI làm đổi điểm/nhãn/thưởng, hoặc treo/rò sau nhiều thẻ. Cách: một commit `src/speaking/policy.json` `"enabled": false` (cùng bốn chỗ test khẳng định flag: `src/speaking/coverage.test.ts` › "pilot level…", `src/speaking/contracts.test.ts` › "feature flag" (`policy.enabled` và `coachEnabled('')`), `src/speaking/assessment/evaluate.test.ts` › "the real policy.json…", `e2e/coach-flag.spec.ts` dòng `expect(policy.enabled)`) → `git pull --rebase origin main && git push origin main` → tự deploy. Chỉ một họ câu sai: bỏ cohort đó khỏi `policy.json`, tăng `policyVersion` (thẻ họ đó thành "Needs a check"). **Không bao giờ** xoá localStorage hay Cache Storage: khi flag tắt, mục Hub Speaking và khu Coach ẩn; bản ghi `speak:`, `speak-text:`, `:coach`, `draft:speak-*` nằm yên, vẫn đi theo tệp sao lưu và hiện lại khi bật; Phase 1–5 không đọc chúng. Gói model trong Cache Storage chỉ phụ huynh xoá ("Remove offline model"). Quay về `1.0.0-rc.1` cũng an toàn với dữ liệu trên máy, nhưng bản đó từ chối tệp sao lưu `schemaVersion: 2` (xem mục dưới).
 
+## Release Mock Test 3–7 (`mt37-release`, nhánh `mt37`)
+
+**Bản build chỉ chở bộ đã phát hành.** `released` trong `src/content/mock-tests/packs.json` quyết định: bản build deploy (không `VITE_MOCK_DRAFTS`) chỉ có dòng registry, JSON phần thi (có khoá) và tranh/MP3 `/content/mock-tests/v1/mN/` của bộ `released: true` (`vite.config.ts` `mockPacks`; `scripts/build-offline.mjs` bỏ thư mục của bộ còn lại trước khi ghi `asset-manifest.json`). `release-check` thất bại nếu `dist/` có tệp, đường dẫn hay testId `mock-test-N-…` của bộ `released: false` (`scripts/check-unreleased-packs.mjs`). Dev server, Vitest và bản `VITE_MOCK_DRAFTS=1` (thư mục scratch, không bao giờ `dist/`) có mọi bộ. Nên merge `mt37` khi mọi bộ còn `released: false` chỉ đưa lên mã compiler/UI: site không đổi gì nhìn thấy (Home "Two English tests and one Science test", không khu "New mock tests", Device check "all four recordings").
+
+**Phát hành một bộ** (sau cổng thủ công của `openspec/changes/mt37-release/acceptance.md`: review nội dung, nghe 10 track, tranh, pilot, ký quyền):
+1. Owner đặt `reviewer` + `status: approved` cho fact, tranh, track của bộ trong `content-authoring/mock-tests/` (design D2 của `mt37-release`).
+2. `npm run mock-tests -- --check --strict` (từ chối mọi fact/tranh draft) → exit 0.
+3. Đổi `"released": true` của bộ đó trong `packs.json` (+ dòng `released` trong `src/content/content.test.ts` và `compile.test.ts` khẳng định m3 hold); `npm run release-check` exit 0 (`compile.test.ts` thất bại nếu bộ released còn draft).
+4. Commit trên `mt37` (trước merge) hoặc trên `main` (sau merge), rồi các bước dưới.
+
+**Merge `mt37` vào `main`** (chỉ khi owner duyệt; design D3):
+```bash
+git checkout mt37 && git fetch origin && git merge origin/main   # giải xung đột nếu có; không rebase
+npm run release-check                                              # exit 0
+git checkout main && git pull --rebase origin main
+git merge --no-ff mt37 -m "Merge mock tests 3–7 (mt37)"
+npm run release-check                                              # exit 0
+git push origin main                                               # tự deploy
+# ≈ 90 s sau:
+scripts/deploy.sh --check https://junior-elearning.thanhvu.work    # index-*.js và build id khớp dist/
+curl -s https://junior-elearning.thanhvu.work/asset-manifest.json | head -2; head -2 dist/asset-manifest.json
+```
+Không force-push, không `--no-verify`. Ghi ngày, build, người kiểm vào `acceptance.md`.
+
+**Quay lại (mt37).** Lỗi chặn sau merge: `git revert -m 1 <merge-commit> && git pull --rebase origin main && git push origin main`. Dữ liệu trên máy an toàn: lượt bộ đề là khoá `attempt:`/`draft:` thường, bản trước merge không xoá hay ghi đè chúng, Home/Today/My results/Parent Hub vẫn mở; nhưng nếu bé đã làm một bộ, bấm "Try again" ở kết quả bộ đó trên bản cũ hiện "Something went wrong. Reload" (đã thử 21/12/2026 trên build `index-B2dXYM3z.js` của `main`; tải lại là xong, không mất gì). Vì vậy khi bé đã làm bộ đề, ưu tiên cách dưới. Chỉ một bộ (hoặc mọi bộ) có lỗi: commit `"released": false` cho bộ đó → bộ đó biến mất khỏi danh mục và Device check; lượt đã làm của bé vẫn nằm trên máy, vẫn mở được trong My results và Parent Hub (nút chính về "My results", không "Try again"; `e2e/offline-prod.spec.ts` "rounds of a held pack"), bài dở của bộ đó nằm yên tới khi bộ được phát hành lại. **Không bao giờ** xoá localStorage hay Cache Storage. Sửa nội dung một phần đã phát hành = thêm bản v2 (giữ v1, design D3 của `mt37-packs-4-7`), không sửa đè.
+
 ## Stop and roll back (PHASE-5 §13.3)
 
 **Dừng ngay khi:** sai khóa, trộn người chơi, mất lịch sử, hỏng nộp bài, lộ đáp án trước khi nộp, hoặc MP3 bắt buộc không phát. Ghi lại build gây lỗi (Device check, hoặc `curl -s https://junior-elearning.thanhvu.work/asset-manifest.json | head -2`). **Không bao giờ** xoá localStorage, Cache Storage hay khôi phục đè hồ sơ thật.
