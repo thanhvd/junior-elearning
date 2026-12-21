@@ -2,7 +2,7 @@
 
 ## Context
 
-Xem proposal.md, quyết định chung trong design của `mt37-compiler` (1–18) và D1–D6 + UI inventory của `mt37-pack3` (đã archive trước change này). Mọi pipeline (compiler, `scripts/mock-art.ts`, `tools/mock-audio/`, review sheet, registry, panel, oral) đã có; change này lặp nội dung cho bộ 4–7 và làm tích hợp.
+Xem proposal.md, quyết định chung trong design của `mt37-compiler` (1–18) và D1–D6 + UI inventory của `mt37-pack3` (`openspec/changes/archive/2026-12-21-mt37-pack3/design.md`, gồm mục "Verify": `released`/`shownPacks`, bundle, bài học pipeline). Mọi pipeline (compiler, `scripts/mock-art.ts`, `tools/mock-audio/`, review sheet, registry, panel, oral) đã có; change này lặp nội dung cho bộ 4–7 và làm tích hợp.
 
 Code đã đọc:
 - `src/screens/DeviceCheck.tsx`: `RECORDINGS = [mockTest1, mockTest2].flatMap(...)` (label "Mock Test N · Task k"), `lengths` tải metadata mọi bản khi mở mục.
