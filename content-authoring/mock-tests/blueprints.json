@@ -1,0 +1,1907 @@
+[
+  {
+    "pack": "m3",
+    "n": 3,
+    "title": "School Day",
+    "theme": "School, lessons, activities, school things, shapes",
+    "seed": 3031,
+    "templateVersion": 1,
+    "version": 1,
+    "english": {
+      "L1": {
+        "template": "listen-match-v1",
+        "image": null,
+        "audio": null,
+        "example": null,
+        "distractor": null,
+        "slots": [
+          {
+            "slot": "writing",
+            "fact": null
+          },
+          {
+            "slot": "reading a book",
+            "fact": null
+          },
+          {
+            "slot": "drawing",
+            "fact": null
+          },
+          {
+            "slot": "shirt, standing",
+            "fact": null
+          },
+          {
+            "slot": "sitting next to the desk",
+            "fact": null
+          }
+        ]
+      },
+      "L2": {
+        "template": "listen-colour-v1",
+        "image": null,
+        "audio": null,
+        "example": null,
+        "slots": [
+          {
+            "slot": "pencil – blue",
+            "fact": null
+          },
+          {
+            "slot": "rubber – pink",
+            "fact": null
+          },
+          {
+            "slot": "ruler – green",
+            "fact": null
+          },
+          {
+            "slot": "bag – orange",
+            "fact": null
+          },
+          {
+            "slot": "book – purple",
+            "fact": null
+          }
+        ]
+      },
+      "R1": {
+        "template": "word-choice-v1",
+        "words": [
+          "EV1-01",
+          "EV1-09",
+          "EV1-18",
+          "EV2-01",
+          "EV4-01",
+          "EV4-02",
+          "EV3-08",
+          "EV1-14"
+        ]
+      },
+      "R2": {
+        "template": "spell-letters-v1",
+        "words": [
+          "EV1-02",
+          "EV2-04",
+          "EV3-07",
+          "EV4-05",
+          "PW09-10"
+        ],
+        "example": "PW01-03"
+      },
+      "R3": {
+        "template": "picture-statement-v1",
+        "slots": [
+          {
+            "slot": "shape",
+            "fact": null
+          },
+          {
+            "slot": "clothing (she)",
+            "fact": null
+          },
+          {
+            "slot": "action (he)",
+            "fact": null
+          },
+          {
+            "slot": "ball under the chair",
+            "fact": null
+          },
+          {
+            "slot": "plural objects",
+            "fact": null
+          }
+        ]
+      },
+      "R4": {
+        "template": "mask-v1",
+        "words": [
+          "EV1-08",
+          "EV3-18",
+          "EV1-05",
+          "E4-06",
+          "EV2-15"
+        ],
+        "masks": [
+          "t__s",
+          "b_i_ge",
+          "k_c_",
+          "c_p",
+          "h_n"
+        ]
+      },
+      "R5": {
+        "template": "word-order-v1",
+        "slots": [
+          {
+            "slot": "wearing",
+            "bank": "E7-02"
+          },
+          {
+            "slot": "Where …?",
+            "fact": null
+          },
+          {
+            "slot": "Can …?",
+            "bank": "E7-05"
+          },
+          {
+            "slot": "He is …",
+            "fact": null
+          },
+          {
+            "slot": "They are …",
+            "fact": null
+          }
+        ],
+        "example": {
+          "slot": "example",
+          "bank": "E7-ex"
+        }
+      },
+      "R6": {
+        "template": "qa-match-v1",
+        "slots": [
+          {
+            "slot": "What shape",
+            "bank": "E6-06"
+          },
+          {
+            "slot": "What is she wearing",
+            "bank": "E6-02"
+          },
+          {
+            "slot": "Where is",
+            "bank": "E6-03"
+          },
+          {
+            "slot": "Can you",
+            "bank": "E6-05"
+          },
+          {
+            "slot": "What are these",
+            "bank": "E6-08"
+          }
+        ],
+        "example": {
+          "slot": "example",
+          "bank": "E6-01"
+        },
+        "matrix": null
+      },
+      "R7": {
+        "template": "shared-scene-yesno-v1",
+        "scene": null,
+        "slots": [
+          {
+            "slot": "number of chairs",
+            "fact": null
+          },
+          {
+            "slot": "things on the desk",
+            "fact": null
+          },
+          {
+            "slot": "child writing",
+            "fact": null
+          },
+          {
+            "slot": "shirt colour",
+            "fact": null
+          },
+          {
+            "slot": "thing under the chair",
+            "fact": null
+          }
+        ]
+      }
+    },
+    "science": {
+      "A1": {
+        "template": "science-bank-v1",
+        "from": [
+          "S1B-01",
+          "S1B-02",
+          "S1B-03"
+        ]
+      },
+      "A2": {
+        "template": "science-bank-v1",
+        "from": [
+          "S1C-03",
+          "S1C-04"
+        ]
+      },
+      "A3": {
+        "template": "plant-label-v1",
+        "image": null,
+        "slots": [
+          {
+            "slot": "Plant form A: flower",
+            "fact": null
+          },
+          {
+            "slot": "Plant form A: leaf",
+            "fact": null
+          },
+          {
+            "slot": "Plant form A: stem",
+            "fact": null
+          },
+          {
+            "slot": "Plant form A: roots",
+            "fact": null
+          }
+        ]
+      },
+      "B1": {
+        "template": "science-bank-v1",
+        "from": [
+          "S2B-01",
+          "S2B-02",
+          "S2B-03",
+          "S2B-04",
+          "S2B-05",
+          "S2B-06",
+          "S2B-07"
+        ]
+      },
+      "B2": {
+        "template": "science-bank-v1",
+        "from": [
+          "S2D-01",
+          "S2D-02",
+          "S2D-03",
+          "S2D-04"
+        ]
+      },
+      "C1": {
+        "template": "science-bank-v1",
+        "from": [
+          "S3B-01",
+          "S3B-02",
+          "S3B-03",
+          "S3B-04"
+        ]
+      },
+      "C2": {
+        "template": "science-bank-v1",
+        "from": [
+          "S3C-01",
+          "S3C-03",
+          "S3C-04",
+          "S3C-06"
+        ]
+      },
+      "C3": {
+        "template": "science-bank-v1",
+        "from": [
+          "S3F-05",
+          "S3F-06"
+        ]
+      }
+    },
+    "oral": [
+      {
+        "slot": "O1",
+        "cards": [
+          "P1-01"
+        ]
+      },
+      {
+        "slot": "O2",
+        "cards": [
+          "P2C-02",
+          "P2N-05"
+        ]
+      },
+      {
+        "slot": "O3",
+        "cards": [
+          "PW09-04"
+        ]
+      },
+      {
+        "slot": "O4",
+        "cards": [
+          "P5W-03"
+        ]
+      },
+      {
+        "slot": "O5",
+        "cards": [
+          "P4-10"
+        ]
+      },
+      {
+        "slot": "O6",
+        "cards": [
+          "P6-03"
+        ]
+      },
+      {
+        "slot": "O7",
+        "cards": [
+          "PC1-01"
+        ]
+      },
+      {
+        "slot": "O8",
+        "cards": [
+          "PC2-01"
+        ]
+      },
+      {
+        "slot": "O9",
+        "cards": [
+          "PC3-01"
+        ]
+      }
+    ],
+    "links": {
+      "L1": [
+        "PW09",
+        "P4"
+      ]
+    }
+  },
+  {
+    "pack": "m4",
+    "n": 4,
+    "title": "A Day on the Farm",
+    "theme": "Farm animals, farm tools, clothes, positions, feeding",
+    "seed": 4047,
+    "templateVersion": 1,
+    "version": 1,
+    "english": {
+      "L1": {
+        "template": "listen-match-v1",
+        "image": null,
+        "audio": null,
+        "example": null,
+        "distractor": null,
+        "slots": [
+          {
+            "slot": "next to the tractor",
+            "fact": null
+          },
+          {
+            "slot": "feeding the hens",
+            "fact": null
+          },
+          {
+            "slot": "next to the goat",
+            "fact": null
+          },
+          {
+            "slot": "wearing boots",
+            "fact": null
+          },
+          {
+            "slot": "next to the horse",
+            "fact": null
+          }
+        ]
+      },
+      "L2": {
+        "template": "listen-colour-v1",
+        "image": null,
+        "audio": null,
+        "example": null,
+        "slots": [
+          {
+            "slot": "hat – yellow",
+            "fact": null
+          },
+          {
+            "slot": "boots – brown",
+            "fact": null
+          },
+          {
+            "slot": "tractor – red",
+            "fact": null
+          },
+          {
+            "slot": "shirt – blue",
+            "fact": null
+          },
+          {
+            "slot": "box – green",
+            "fact": null
+          }
+        ]
+      },
+      "R1": {
+        "template": "word-choice-v1",
+        "words": [
+          "EV2-12",
+          "EV2-13",
+          "EV2-14",
+          "EV2-16",
+          "EV2-17",
+          "EV4-10",
+          "EV2-22",
+          "EV3-16"
+        ]
+      },
+      "R2": {
+        "template": "spell-letters-v1",
+        "words": [
+          "EV2-15",
+          "EV2-10",
+          "EV2-02",
+          "EV4-15",
+          "PW01-08"
+        ],
+        "example": "PW01-06"
+      },
+      "R3": {
+        "template": "picture-statement-v1",
+        "slots": [
+          {
+            "slot": "animal",
+            "fact": null
+          },
+          {
+            "slot": "position next to",
+            "fact": null
+          },
+          {
+            "slot": "wearing boots",
+            "fact": null
+          },
+          {
+            "slot": "feeding",
+            "fact": null
+          },
+          {
+            "slot": "singular or plural",
+            "fact": null
+          }
+        ]
+      },
+      "R4": {
+        "template": "mask-v1",
+        "words": [
+          "EV1-13",
+          "EV1-14",
+          "EV1-17",
+          "PW08-04",
+          "EV3-04"
+        ],
+        "masks": [
+          "s_o_m",
+          "t_a_n",
+          "d_e_s",
+          "e_g",
+          "r_n"
+        ]
+      },
+      "R5": {
+        "template": "word-order-v1",
+        "slots": [
+          {
+            "slot": "What are … doing?",
+            "bank": "E7-07"
+          },
+          {
+            "slot": "tractor next to the tree",
+            "bank": "E7-08"
+          },
+          {
+            "slot": "wearing",
+            "bank": "E7-06"
+          },
+          {
+            "slot": "Let’s + verb",
+            "fact": null
+          },
+          {
+            "slot": "Can …?",
+            "fact": null
+          }
+        ],
+        "example": {
+          "slot": "example",
+          "fact": null
+        }
+      },
+      "R6": {
+        "template": "qa-match-v1",
+        "slots": [
+          {
+            "slot": "What’s this",
+            "bank": "P4-01"
+          },
+          {
+            "slot": "What are these",
+            "bank": "P4-02"
+          },
+          {
+            "slot": "Where is",
+            "fact": null
+          },
+          {
+            "slot": "What is he doing",
+            "bank": "P4-11"
+          },
+          {
+            "slot": "Is it a …?",
+            "bank": "E6-10"
+          }
+        ],
+        "example": {
+          "slot": "example",
+          "bank": "E6-04"
+        },
+        "matrix": null
+      },
+      "R7": {
+        "template": "shared-scene-yesno-v1",
+        "scene": null,
+        "slots": [
+          {
+            "slot": "number of animals",
+            "fact": null
+          },
+          {
+            "slot": "tractor position",
+            "fact": null
+          },
+          {
+            "slot": "hat colour",
+            "fact": null
+          },
+          {
+            "slot": "animal eating",
+            "fact": null
+          },
+          {
+            "slot": "child feeding",
+            "fact": null
+          }
+        ]
+      }
+    },
+    "science": {
+      "A1": {
+        "template": "science-bank-v1",
+        "from": [
+          "S1B-04",
+          "S1B-05",
+          "S1B-06"
+        ]
+      },
+      "A2": {
+        "template": "science-bank-v1",
+        "from": [
+          "S1C-01",
+          "S1C-02"
+        ]
+      },
+      "A3": {
+        "template": "plant-label-v1",
+        "image": null,
+        "slots": [
+          {
+            "slot": "Plant form B: flower",
+            "fact": null
+          },
+          {
+            "slot": "Plant form B: leaf",
+            "fact": null
+          },
+          {
+            "slot": "Plant form B: stem",
+            "fact": null
+          },
+          {
+            "slot": "Plant form B: roots",
+            "fact": null
+          }
+        ]
+      },
+      "B1": {
+        "template": "science-bank-v1",
+        "from": [
+          "S2B-01",
+          "S2B-03",
+          "S2B-04",
+          "S2B-06",
+          "S2B-08",
+          "S2B-09",
+          "S.B1.01"
+        ],
+        "reuseReason": "Pool of sound sources is narrow: the Mini Test item is reused as it is (plan §4.4)."
+      },
+      "B2": {
+        "template": "science-bank-v1",
+        "from": [
+          "S2D-01",
+          "S2D-02",
+          "S2D-05",
+          "S2D-06"
+        ]
+      },
+      "C1": {
+        "template": "science-bank-v1",
+        "from": [
+          "S3B-05",
+          "S3B-06",
+          "S3B-07",
+          "S3B-08"
+        ]
+      },
+      "C2": {
+        "template": "science-bank-v1",
+        "from": [
+          "S3C-02",
+          "S3C-03",
+          "S3C-05",
+          "S3C-06"
+        ]
+      },
+      "C3": {
+        "template": "bend-twist-v1",
+        "slots": [
+          {
+            "slot": "Form B: bent",
+            "fact": null
+          },
+          {
+            "slot": "Form B: twisted",
+            "fact": null
+          }
+        ]
+      }
+    },
+    "oral": [
+      {
+        "slot": "O1",
+        "cards": [
+          "P1-02"
+        ]
+      },
+      {
+        "slot": "O2",
+        "cards": [
+          "P2C-04",
+          "P2N-08"
+        ]
+      },
+      {
+        "slot": "O3",
+        "cards": [
+          "PW01-04"
+        ]
+      },
+      {
+        "slot": "O4",
+        "cards": [
+          "P5M-01"
+        ]
+      },
+      {
+        "slot": "O5",
+        "cards": [
+          "P4-03"
+        ]
+      },
+      {
+        "slot": "O6",
+        "cards": [
+          "P6-01"
+        ]
+      },
+      {
+        "slot": "O7",
+        "cards": [
+          "PC1-02"
+        ]
+      },
+      {
+        "slot": "O8",
+        "cards": [
+          "PC2-02"
+        ]
+      },
+      {
+        "slot": "O9",
+        "cards": [
+          "PC3-02"
+        ]
+      }
+    ],
+    "links": {
+      "L1": [
+        "PW01",
+        "P4"
+      ]
+    }
+  },
+  {
+    "pack": "m5",
+    "n": 5,
+    "title": "At Home",
+    "theme": "Family, rooms, things at home, numbers, activities",
+    "seed": 5059,
+    "templateVersion": 1,
+    "version": 1,
+    "english": {
+      "L1": {
+        "template": "listen-match-v1",
+        "image": null,
+        "audio": null,
+        "example": null,
+        "distractor": null,
+        "slots": [
+          {
+            "slot": "reading a story",
+            "fact": null
+          },
+          {
+            "slot": "next to the window",
+            "fact": null
+          },
+          {
+            "slot": "sleeping",
+            "fact": null
+          },
+          {
+            "slot": "next to the sofa",
+            "fact": null
+          },
+          {
+            "slot": "listening to music",
+            "fact": null
+          }
+        ]
+      },
+      "L2": {
+        "template": "listen-colour-v1",
+        "image": null,
+        "audio": null,
+        "example": null,
+        "slots": [
+          {
+            "slot": "lamp – yellow",
+            "fact": null
+          },
+          {
+            "slot": "chair – red",
+            "fact": null
+          },
+          {
+            "slot": "box – purple",
+            "fact": null
+          },
+          {
+            "slot": "rug – green",
+            "fact": null
+          },
+          {
+            "slot": "clock – blue",
+            "fact": null
+          }
+        ]
+      },
+      "R1": {
+        "template": "word-choice-v1",
+        "words": [
+          "EV1-07",
+          "EV1-10",
+          "EV1-11",
+          "EV1-17",
+          "EV2-05",
+          "EV4-04",
+          "EV3-01",
+          "EV4-06"
+        ]
+      },
+      "R2": {
+        "template": "spell-letters-v1",
+        "words": [
+          "EV1-19",
+          "PW06-04",
+          "EV3-09",
+          "PW04-13",
+          "PW04-10"
+        ],
+        "example": "PW01-02"
+      },
+      "R3": {
+        "template": "picture-statement-v1",
+        "slots": [
+          {
+            "slot": "in or on",
+            "fact": null
+          },
+          {
+            "slot": "room",
+            "fact": null
+          },
+          {
+            "slot": "number",
+            "fact": null
+          },
+          {
+            "slot": "big or small",
+            "fact": null
+          },
+          {
+            "slot": "action",
+            "fact": null
+          }
+        ]
+      },
+      "R4": {
+        "template": "mask-v1",
+        "words": [
+          "E4-08",
+          "E4-06",
+          "EV1-01",
+          "EV3-08",
+          "EV4-10"
+        ],
+        "masks": [
+          "b_d",
+          "c_p",
+          "t_r_w",
+          "s_o_n",
+          "b__ts"
+        ]
+      },
+      "R5": {
+        "template": "word-order-v1",
+        "slots": [
+          {
+            "slot": "Where are …?",
+            "fact": null
+          },
+          {
+            "slot": "There is …",
+            "fact": null
+          },
+          {
+            "slot": "They are …",
+            "fact": null
+          },
+          {
+            "slot": "What can …?",
+            "fact": null
+          },
+          {
+            "slot": "What are you wearing?",
+            "bank": "E7-01"
+          }
+        ],
+        "example": {
+          "slot": "example",
+          "fact": null
+        }
+      },
+      "R6": {
+        "template": "qa-match-v1",
+        "slots": [
+          {
+            "slot": "Where are",
+            "bank": "E6-07"
+          },
+          {
+            "slot": "What can you see",
+            "bank": "P4-15",
+            "alt": 0
+          },
+          {
+            "slot": "What’s this",
+            "bank": "E6-09"
+          },
+          {
+            "slot": "Has it got",
+            "bank": "P4-07",
+            "alt": 0
+          },
+          {
+            "slot": "What’s she doing",
+            "fact": null
+          }
+        ],
+        "example": {
+          "slot": "example",
+          "bank": "P4-08",
+          "alt": 0
+        },
+        "matrix": null
+      },
+      "R7": {
+        "template": "shared-scene-yesno-v1",
+        "scene": null,
+        "slots": [
+          {
+            "slot": "lamp",
+            "fact": null
+          },
+          {
+            "slot": "number of chairs",
+            "fact": null
+          },
+          {
+            "slot": "book on the table",
+            "fact": null
+          },
+          {
+            "slot": "person sitting",
+            "fact": null
+          },
+          {
+            "slot": "box colour",
+            "fact": null
+          }
+        ]
+      }
+    },
+    "science": {
+      "A1": {
+        "template": "science-bank-v1",
+        "from": [
+          "S.A1.01",
+          "S.A1.02",
+          "S.A1.03"
+        ],
+        "images": [
+          null,
+          null,
+          null
+        ],
+        "reuseReason": "Same booklet fact; a new picture shows it (plan §4.4)."
+      },
+      "A2": {
+        "template": "science-bank-v1",
+        "from": [
+          "S1C-05",
+          "S1C-06"
+        ]
+      },
+      "A3": {
+        "template": "plant-label-v1",
+        "image": null,
+        "slots": [
+          {
+            "slot": "Plant form C: flower",
+            "fact": null
+          },
+          {
+            "slot": "Plant form C: leaf",
+            "fact": null
+          },
+          {
+            "slot": "Plant form C: stem",
+            "fact": null
+          },
+          {
+            "slot": "Plant form C: roots",
+            "fact": null
+          }
+        ]
+      },
+      "B1": {
+        "template": "science-bank-v1",
+        "from": [
+          "S2B-02",
+          "S2B-04",
+          "S2B-05",
+          "S2B-06",
+          "S2B-07",
+          "S.B1.03",
+          "S.B1.05"
+        ],
+        "reuseReason": "Pool of sound sources is narrow: the Mini Test item is reused as it is (plan §4.4)."
+      },
+      "B2": {
+        "template": "science-bank-v1",
+        "from": [
+          "S2D-03",
+          "S2D-04",
+          "S2D-05",
+          "S2D-06"
+        ]
+      },
+      "C1": {
+        "template": "science-bank-v1",
+        "from": [
+          "S3G-01",
+          "S3G-02",
+          "S3G-03",
+          "S3G-04"
+        ],
+        "images": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "prompt": false
+      },
+      "C2": {
+        "template": "science-bank-v1",
+        "from": [
+          "S3C-01",
+          "S3C-04",
+          "S3E-01",
+          "S3E-02"
+        ]
+      },
+      "C3": {
+        "template": "bend-twist-v1",
+        "slots": [
+          {
+            "slot": "Form C: bent",
+            "fact": null
+          },
+          {
+            "slot": "Form C: twisted",
+            "fact": null
+          }
+        ]
+      }
+    },
+    "oral": [
+      {
+        "slot": "O1",
+        "cards": [
+          "P1-05"
+        ]
+      },
+      {
+        "slot": "O2",
+        "cards": [
+          "P2C-03",
+          "P2N-12"
+        ]
+      },
+      {
+        "slot": "O3",
+        "cards": [
+          "PW04-14"
+        ]
+      },
+      {
+        "slot": "O4",
+        "cards": [
+          "P5W-02"
+        ]
+      },
+      {
+        "slot": "O5",
+        "cards": [
+          "P4-05"
+        ]
+      },
+      {
+        "slot": "O6",
+        "cards": [
+          "P6-05"
+        ],
+        "image": null
+      },
+      {
+        "slot": "O7",
+        "cards": [
+          "PC1-03"
+        ]
+      },
+      {
+        "slot": "O8",
+        "cards": [
+          "PC2-03"
+        ]
+      },
+      {
+        "slot": "O9",
+        "cards": [
+          "PC3-03"
+        ]
+      }
+    ],
+    "links": {
+      "L1": [
+        "PW04",
+        "P4"
+      ]
+    }
+  },
+  {
+    "pack": "m6",
+    "n": 6,
+    "title": "Play and Sports",
+    "theme": "Park, sports, actions, clothes, hobbies",
+    "seed": 6067,
+    "templateVersion": 1,
+    "version": 1,
+    "english": {
+      "L1": {
+        "template": "listen-match-v1",
+        "image": null,
+        "audio": null,
+        "example": null,
+        "distractor": null,
+        "slots": [
+          {
+            "slot": "running",
+            "fact": null
+          },
+          {
+            "slot": "jumping",
+            "fact": null
+          },
+          {
+            "slot": "kicking a ball",
+            "fact": null
+          },
+          {
+            "slot": "catching a ball",
+            "fact": null
+          },
+          {
+            "slot": "throwing a ball",
+            "fact": null
+          }
+        ]
+      },
+      "L2": {
+        "template": "listen-colour-v1",
+        "image": null,
+        "audio": null,
+        "example": null,
+        "slots": [
+          {
+            "slot": "cap – brown",
+            "fact": null
+          },
+          {
+            "slot": "ball – orange",
+            "fact": null
+          },
+          {
+            "slot": "shorts – blue",
+            "fact": null
+          },
+          {
+            "slot": "shoes – green",
+            "fact": null
+          },
+          {
+            "slot": "T-shirt – purple",
+            "fact": null
+          }
+        ]
+      },
+      "R1": {
+        "template": "word-choice-v1",
+        "words": [
+          "EV1-03",
+          "EV1-04",
+          "EV1-05",
+          "EV1-06",
+          "EV1-12",
+          "EV3-10",
+          "EV3-15",
+          "EV3-17"
+        ]
+      },
+      "R2": {
+        "template": "spell-letters-v1",
+        "words": [
+          "EV4-10",
+          "EV2-06",
+          "EV2-05",
+          "EV1-11",
+          "EV3-16"
+        ],
+        "example": "PW01-17"
+      },
+      "R3": {
+        "template": "picture-statement-v1",
+        "slots": [
+          {
+            "slot": "ball action",
+            "fact": null
+          },
+          {
+            "slot": "clothing",
+            "fact": null
+          },
+          {
+            "slot": "behind or under",
+            "fact": null
+          },
+          {
+            "slot": "number",
+            "fact": null
+          },
+          {
+            "slot": "singular or plural",
+            "fact": null
+          }
+        ]
+      },
+      "R4": {
+        "template": "mask-v1",
+        "words": [
+          "EV3-03",
+          "EV3-05",
+          "EV3-09",
+          "PW01-08",
+          "E4-05"
+        ],
+        "masks": [
+          "j_m_",
+          "f_a_",
+          "g_o_es",
+          "d_ck",
+          "p_n"
+        ]
+      },
+      "R5": {
+        "template": "word-order-v1",
+        "slots": [
+          {
+            "slot": "Can you …?",
+            "fact": null
+          },
+          {
+            "slot": "He is …",
+            "fact": null
+          },
+          {
+            "slot": "What is she doing?",
+            "fact": null
+          },
+          {
+            "slot": "I am wearing …",
+            "fact": null
+          },
+          {
+            "slot": "They are …",
+            "fact": null
+          }
+        ],
+        "example": {
+          "slot": "example",
+          "fact": null
+        }
+      },
+      "R6": {
+        "template": "qa-match-v1",
+        "slots": [
+          {
+            "slot": "Can you",
+            "bank": "P4-10",
+            "alt": 0
+          },
+          {
+            "slot": "What is he doing",
+            "fact": null
+          },
+          {
+            "slot": "What are they doing",
+            "bank": "P4-13"
+          },
+          {
+            "slot": "What are you wearing",
+            "bank": "P4-14"
+          },
+          {
+            "slot": "How many",
+            "fact": null
+          }
+        ],
+        "example": {
+          "slot": "example",
+          "bank": "P4-17",
+          "alt": 0
+        },
+        "matrix": null
+      },
+      "R7": {
+        "template": "shared-scene-yesno-v1",
+        "scene": null,
+        "slots": [
+          {
+            "slot": "running or jumping",
+            "fact": null
+          },
+          {
+            "slot": "ball position",
+            "fact": null
+          },
+          {
+            "slot": "clothes colour",
+            "fact": null
+          },
+          {
+            "slot": "number of balls",
+            "fact": null
+          },
+          {
+            "slot": "action",
+            "fact": null
+          }
+        ]
+      }
+    },
+    "science": {
+      "A1": {
+        "template": "science-bank-v1",
+        "from": [
+          "S1B-02",
+          "S1B-03",
+          "S1B-05"
+        ]
+      },
+      "A2": {
+        "template": "science-bank-v1",
+        "from": [
+          "S.A2.01",
+          "S.A2.02"
+        ],
+        "images": [
+          null,
+          null
+        ],
+        "reuseReason": "Same booklet fact; a new picture shows it (plan §4.4)."
+      },
+      "A3": {
+        "template": "plant-label-v1",
+        "image": null,
+        "slots": [
+          {
+            "slot": "Plant form D: flower",
+            "fact": null
+          },
+          {
+            "slot": "Plant form D: leaf",
+            "fact": null
+          },
+          {
+            "slot": "Plant form D: stem",
+            "fact": null
+          },
+          {
+            "slot": "Plant form D: roots",
+            "fact": null
+          }
+        ]
+      },
+      "B1": {
+        "template": "science-bank-v1",
+        "from": [
+          "S2B-01",
+          "S2B-02",
+          "S2B-03",
+          "S2B-05",
+          "S2B-08",
+          "S2B-09",
+          "S.B1.04"
+        ],
+        "reuseReason": "Pool of sound sources is narrow: the Mini Test item is reused as it is (plan §4.4)."
+      },
+      "B2": {
+        "template": "science-bank-v1",
+        "from": [
+          "S.B2.01",
+          "S.B2.02",
+          "S.B2.03",
+          "S.B2.04"
+        ],
+        "reuseReason": "Loud/quiet pool is narrow: the Mini Test sounds are reused as they are (plan §4.4)."
+      },
+      "C1": {
+        "template": "science-bank-v1",
+        "from": [
+          "S3B-02",
+          "S3B-03",
+          "S3B-05",
+          "S3B-07"
+        ]
+      },
+      "C2": {
+        "template": "science-bank-v1",
+        "from": [
+          "S3C-02",
+          "S3C-05",
+          "S3C-06",
+          "S3E-01"
+        ]
+      },
+      "C3": {
+        "template": "bend-twist-v1",
+        "slots": [
+          {
+            "slot": "Form D: bent",
+            "fact": null
+          },
+          {
+            "slot": "Form D: twisted",
+            "fact": null
+          }
+        ]
+      }
+    },
+    "oral": [
+      {
+        "slot": "O1",
+        "cards": [
+          "P1-06"
+        ]
+      },
+      {
+        "slot": "O2",
+        "cards": [
+          "P2C-05",
+          "P2N-15"
+        ]
+      },
+      {
+        "slot": "O3",
+        "cards": [
+          "PW10-04"
+        ]
+      },
+      {
+        "slot": "O4",
+        "cards": [
+          "P5W-07"
+        ]
+      },
+      {
+        "slot": "O5",
+        "cards": [
+          "P4R-02"
+        ]
+      },
+      {
+        "slot": "O6",
+        "cards": [
+          "P6-04"
+        ]
+      },
+      {
+        "slot": "O7",
+        "cards": [
+          "PC1-04"
+        ]
+      },
+      {
+        "slot": "O8",
+        "cards": [
+          "PC2-04"
+        ]
+      },
+      {
+        "slot": "O9",
+        "cards": [
+          "PC3-04"
+        ]
+      }
+    ],
+    "links": {
+      "L1": [
+        "PW10",
+        "P4"
+      ]
+    }
+  },
+  {
+    "pack": "m7",
+    "n": 7,
+    "title": "Little Explorers",
+    "theme": "Crafts, shapes, food, stories, revision",
+    "seed": 7079,
+    "templateVersion": 1,
+    "version": 1,
+    "english": {
+      "L1": {
+        "template": "listen-match-v1",
+        "image": null,
+        "audio": null,
+        "example": null,
+        "distractor": null,
+        "slots": [
+          {
+            "slot": "cutting paper",
+            "fact": null
+          },
+          {
+            "slot": "making a puppet",
+            "fact": null
+          },
+          {
+            "slot": "drawing a picture",
+            "fact": null
+          },
+          {
+            "slot": "clapping",
+            "fact": null
+          },
+          {
+            "slot": "next to the tent",
+            "fact": null
+          }
+        ]
+      },
+      "L2": {
+        "template": "listen-colour-v1",
+        "image": null,
+        "audio": null,
+        "example": null,
+        "slots": [
+          {
+            "slot": "paper square – red",
+            "fact": null
+          },
+          {
+            "slot": "triangle – green",
+            "fact": null
+          },
+          {
+            "slot": "star – yellow",
+            "fact": null
+          },
+          {
+            "slot": "rectangle – blue",
+            "fact": null
+          },
+          {
+            "slot": "diamond – pink",
+            "fact": null
+          }
+        ]
+      },
+      "R1": {
+        "template": "word-choice-v1",
+        "words": [
+          "EV2-07",
+          "EV2-08",
+          "EV3-12",
+          "EV2-11",
+          "EV4-03",
+          "EV4-05",
+          "EV4-09",
+          "EV3-18"
+        ]
+      },
+      "R2": {
+        "template": "spell-letters-v1",
+        "words": [
+          "EV4-01",
+          "EV3-11",
+          "EV4-02",
+          "PW01-10",
+          "PW01-03"
+        ],
+        "example": "PW04-05"
+      },
+      "R3": {
+        "template": "picture-statement-v1",
+        "slots": [
+          {
+            "slot": "shape",
+            "fact": null
+          },
+          {
+            "slot": "making",
+            "fact": null
+          },
+          {
+            "slot": "object",
+            "fact": null
+          },
+          {
+            "slot": "colours",
+            "fact": null
+          },
+          {
+            "slot": "position",
+            "fact": null
+          }
+        ]
+      },
+      "R4": {
+        "template": "mask-v1",
+        "words": [
+          "EV2-09",
+          "EV4-06",
+          "EV3-04",
+          "EV2-15",
+          "E4-08"
+        ],
+        "masks": [
+          "s_p_rh_r_",
+          "t_n_",
+          "r_n",
+          "h_n",
+          "b_d"
+        ]
+      },
+      "R5": {
+        "template": "word-order-v1",
+        "slots": [
+          {
+            "slot": "Let’s make …",
+            "fact": null
+          },
+          {
+            "slot": "What shape is …?",
+            "fact": null
+          },
+          {
+            "slot": "She is …",
+            "fact": null
+          },
+          {
+            "slot": "The … is on …",
+            "fact": null
+          },
+          {
+            "slot": "What are you making?",
+            "fact": null
+          }
+        ],
+        "example": {
+          "slot": "example",
+          "fact": null
+        }
+      },
+      "R6": {
+        "template": "qa-match-v1",
+        "slots": [
+          {
+            "slot": "What are you making",
+            "bank": "EA-06"
+          },
+          {
+            "slot": "What shape",
+            "bank": "EA-08"
+          },
+          {
+            "slot": "Where is",
+            "fact": null
+          },
+          {
+            "slot": "Would you like",
+            "bank": "P4-09",
+            "alt": 0
+          },
+          {
+            "slot": "Is there",
+            "bank": "P4-16",
+            "alt": 0
+          }
+        ],
+        "example": {
+          "slot": "example",
+          "bank": "P4-04",
+          "alt": 0
+        },
+        "matrix": null
+      },
+      "R7": {
+        "template": "shared-scene-yesno-v1",
+        "scene": null,
+        "slots": [
+          {
+            "slot": "number of shapes",
+            "fact": null
+          },
+          {
+            "slot": "puppet",
+            "fact": null
+          },
+          {
+            "slot": "triangle colour",
+            "fact": null
+          },
+          {
+            "slot": "thing next to the box",
+            "fact": null
+          },
+          {
+            "slot": "child making a craft",
+            "fact": null
+          }
+        ]
+      }
+    },
+    "science": {
+      "A1": {
+        "template": "science-bank-v1",
+        "from": [
+          "S1B-01",
+          "S1B-04",
+          "S1B-06"
+        ]
+      },
+      "A2": {
+        "template": "science-bank-v1",
+        "from": [
+          "S1C-01",
+          "S1C-04"
+        ]
+      },
+      "A3": {
+        "template": "plant-label-v1",
+        "image": null,
+        "slots": [
+          {
+            "slot": "Plant form E: flower",
+            "fact": null
+          },
+          {
+            "slot": "Plant form E: leaf",
+            "fact": null
+          },
+          {
+            "slot": "Plant form E: stem",
+            "fact": null
+          },
+          {
+            "slot": "Plant form E: roots",
+            "fact": null
+          }
+        ]
+      },
+      "B1": {
+        "template": "science-bank-v1",
+        "from": [
+          "S2B-03",
+          "S2B-04",
+          "S2B-06",
+          "S2B-07",
+          "S2B-09",
+          "S.B1.01",
+          "S.B1.05"
+        ],
+        "reuseReason": "Pool of sound sources is narrow: the Mini Test item is reused as it is (plan §4.4)."
+      },
+      "B2": {
+        "template": "science-bank-v1",
+        "from": [
+          "S2D-01",
+          "S2D-04",
+          "S2D-05",
+          "S2D-06"
+        ]
+      },
+      "C1": {
+        "template": "science-bank-v1",
+        "from": [
+          "S.C1.01",
+          "S.C1.02",
+          "S.C1.03",
+          "S.C1.04"
+        ],
+        "images": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "reuseReason": "Same booklet fact; a new picture shows it (plan §4.4)."
+      },
+      "C2": {
+        "template": "science-bank-v1",
+        "from": [
+          "S.C2.01",
+          "S.C2.02",
+          "S.C2.03",
+          "S.C2.04"
+        ],
+        "images": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "reuseReason": "Same booklet fact; a new picture shows it (plan §4.4)."
+      },
+      "C3": {
+        "template": "bend-twist-v1",
+        "slots": [
+          {
+            "slot": "Form E: bent",
+            "fact": null
+          },
+          {
+            "slot": "Form E: twisted",
+            "fact": null
+          }
+        ]
+      }
+    },
+    "oral": [
+      {
+        "slot": "O1",
+        "cards": [
+          "P1-04"
+        ]
+      },
+      {
+        "slot": "O2",
+        "cards": [
+          "P2C-06",
+          "P2N-20"
+        ]
+      },
+      {
+        "slot": "O3",
+        "cards": [
+          "P5B-01"
+        ]
+      },
+      {
+        "slot": "O4",
+        "cards": [
+          "P5M-07"
+        ]
+      },
+      {
+        "slot": "O5",
+        "cards": [
+          "P4R-01"
+        ]
+      },
+      {
+        "slot": "O6",
+        "cards": [
+          "P6-02"
+        ]
+      },
+      {
+        "slot": "O7",
+        "cards": [
+          "PC1-05"
+        ]
+      },
+      {
+        "slot": "O8",
+        "cards": [
+          "PC2-05"
+        ]
+      },
+      {
+        "slot": "O9",
+        "cards": [
+          "PC3-05"
+        ]
+      }
+    ],
+    "links": {
+      "L1": [
+        "PW11",
+        "P4"
+      ]
+    }
+  }
+]

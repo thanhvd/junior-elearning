@@ -1,0 +1,970 @@
+[
+  {
+    "itemId": "M1.L1.01",
+    "task": "M1.L1",
+    "concept": "",
+    "visual": "/content/mock-test-1/street.jpg",
+    "key": "alice=red-dress-girl",
+    "fingerprint": "59538beffcddc4dc3f962adea1fd82a14f6460c518a624cb23263843eb0e6391"
+  },
+  {
+    "itemId": "M1.L1.02",
+    "task": "M1.L1",
+    "concept": "",
+    "visual": "/content/mock-test-1/street.jpg",
+    "key": "jill=reading-girl",
+    "fingerprint": "a10ed5155ab0cd9d8ec0625cb9e05470416b84052baab722f591870538c95794"
+  },
+  {
+    "itemId": "M1.L1.03",
+    "task": "M1.L1",
+    "concept": "",
+    "visual": "/content/mock-test-1/street.jpg",
+    "key": "tom=dog-boy",
+    "fingerprint": "411c73fdc60655b6dd3c1a8d883700bcea26fc25a1243c4f2f5da3caba7d508c"
+  },
+  {
+    "itemId": "M1.L1.04",
+    "task": "M1.L1",
+    "concept": "",
+    "visual": "/content/mock-test-1/street.jpg",
+    "key": "dan=skateboard-boy",
+    "fingerprint": "6727ea31f02c2d24dce84fe31f54a701074c530f65ba1150f67a124e7847f0a9"
+  },
+  {
+    "itemId": "M1.L1.05",
+    "task": "M1.L1",
+    "concept": "",
+    "visual": "/content/mock-test-1/street.jpg",
+    "key": "matt=black-hair-boy",
+    "fingerprint": "488d51999f122d9ce5ca13b27bab50cfea2cc3ff8fb2d960c4b4aa67cb73089a"
+  },
+  {
+    "itemId": "M1.L2.01",
+    "task": "M1.L2",
+    "concept": "",
+    "visual": "/content/mock-test-1/objects.jpg",
+    "key": "bag=red",
+    "fingerprint": "a38a659c584acc933d7661530cb70b26d16109ff72f3761543da05740640ba6d"
+  },
+  {
+    "itemId": "M1.L2.02",
+    "task": "M1.L2",
+    "concept": "",
+    "visual": "/content/mock-test-1/objects.jpg",
+    "key": "pencil=green",
+    "fingerprint": "7e55eeaa34a370ffd92278052c69e736957877bfbcaaff45fc9a7c6d29fd2f73"
+  },
+  {
+    "itemId": "M1.L2.03",
+    "task": "M1.L2",
+    "concept": "",
+    "visual": "/content/mock-test-1/objects.jpg",
+    "key": "ball=orange",
+    "fingerprint": "08ed81b08aac1a0f9514253e2b680126009349811469559d2d8a8961b447ad5f"
+  },
+  {
+    "itemId": "M1.L2.04",
+    "task": "M1.L2",
+    "concept": "",
+    "visual": "/content/mock-test-1/objects.jpg",
+    "key": "book=purple",
+    "fingerprint": "945690cad893993fda3cedbfe2cb877496e45f09ddc9441007766107cd4b17bf"
+  },
+  {
+    "itemId": "M1.L2.05",
+    "task": "M1.L2",
+    "concept": "",
+    "visual": "/content/mock-test-1/objects.jpg",
+    "key": "crown=pink",
+    "fingerprint": "8637f23746303b1a46a0aa6e23e04be38bd486a88dd916e81b32bd94b4ca618a"
+  },
+  {
+    "itemId": "M1.R1.01",
+    "task": "M1.R1",
+    "concept": "",
+    "visual": "/content/mock-test-1/r1-1.png",
+    "key": "a jet",
+    "fingerprint": "42aa5f484c5bd7fd7d0e76a01fcc57fb2df4bd334e502094e31a9d4b8887d8f3"
+  },
+  {
+    "itemId": "M1.R1.02",
+    "task": "M1.R1",
+    "concept": "",
+    "visual": "/content/mock-test-1/r1-2.png",
+    "key": "a king",
+    "fingerprint": "a6bfcaa48c3216f9e8c072488dd726b45927c03a1dd09d5d3378978059607cd4"
+  },
+  {
+    "itemId": "M1.R1.03",
+    "task": "M1.R1",
+    "concept": "",
+    "visual": "/content/mock-test-1/r1-3.png",
+    "key": "shorts",
+    "fingerprint": "bc7c5e68ea85a48a8e7a496b885a8dac5f424d0e83b519c7c2c12c6f5ac41eb5"
+  },
+  {
+    "itemId": "M1.R1.04",
+    "task": "M1.R1",
+    "concept": "",
+    "visual": "/content/mock-test-1/r1-4.png",
+    "key": "a goat",
+    "fingerprint": "10e91c2d28769b22da5a7cf0bd4ff489cb7138695588fb0edbe946d30174a28c"
+  },
+  {
+    "itemId": "M1.R1.05",
+    "task": "M1.R1",
+    "concept": "",
+    "visual": "/content/mock-test-1/r1-5.png",
+    "key": "catch",
+    "fingerprint": "7e74cf8d7a28e8480cf859a2fb6bae627a9bf0ce319c3f775d19f760b166aefc"
+  },
+  {
+    "itemId": "M1.R1.06",
+    "task": "M1.R1",
+    "concept": "",
+    "visual": "/content/mock-test-1/r1-6.png",
+    "key": "a diamond",
+    "fingerprint": "50108d19770348e1bac6e7dfefee25c14d0ec155794208ce326aee56878cbc36"
+  },
+  {
+    "itemId": "M1.R1.07",
+    "task": "M1.R1",
+    "concept": "",
+    "visual": "/content/mock-test-1/r1-7.png",
+    "key": "cook",
+    "fingerprint": "81b48e215307b6be68aef79caa62489e12ff2973cb753ff23889464bcbf2ca8e"
+  },
+  {
+    "itemId": "M1.R1.08",
+    "task": "M1.R1",
+    "concept": "",
+    "visual": "/content/mock-test-1/r1-8.png",
+    "key": "a crown",
+    "fingerprint": "6db36ca58324550aa0b96614ea83dfdf137251ffbcadf1718848ecb92de1dd10"
+  },
+  {
+    "itemId": "M1.R2.01",
+    "task": "M1.R2",
+    "concept": "",
+    "visual": "/content/mock-test-1/r2-1.png",
+    "key": "duck",
+    "fingerprint": "cc695b70896818ff66fff9ea64b6f23786a426991d2dda3371060f281ad6dc47"
+  },
+  {
+    "itemId": "M1.R2.02",
+    "task": "M1.R2",
+    "concept": "",
+    "visual": "/content/mock-test-1/r2-2.png",
+    "key": "t-shirt",
+    "fingerprint": "b5ceda0703de331b48b1c38e1dd3cde59cbaa549074a872b773fbd9b26c54671"
+  },
+  {
+    "itemId": "M1.R2.03",
+    "task": "M1.R2",
+    "concept": "",
+    "visual": "/content/mock-test-1/r2-3.png",
+    "key": "tent",
+    "fingerprint": "d15df245e87e0ff446e04d57a01547b0ef6847f4a69c0fa798a6b9e66ec4cf77"
+  },
+  {
+    "itemId": "M1.R2.04",
+    "task": "M1.R2",
+    "concept": "",
+    "visual": "/content/mock-test-1/r2-4.png",
+    "key": "jeans",
+    "fingerprint": "5c06205951043320a669452165cd56db1485a4435a4a9ce9942d5bb97785d625"
+  },
+  {
+    "itemId": "M1.R2.05",
+    "task": "M1.R2",
+    "concept": "",
+    "visual": "/content/mock-test-1/r2-5.png",
+    "key": "pilot",
+    "fingerprint": "80ebc43a5f0cc6b6410eeef3e1c9f0828ff4ea473d8898be1196980469fd0b49"
+  },
+  {
+    "itemId": "M1.R3.01",
+    "task": "M1.R3",
+    "concept": "the boy is kicking a ball",
+    "visual": "/content/mock-test-1/r3-1.png",
+    "key": "✓",
+    "fingerprint": "a513ac2675fe0ca4e75d5ee5f082bd5e53ac9edd09741daf56356abf29f39d7f"
+  },
+  {
+    "itemId": "M1.R3.02",
+    "task": "M1.R3",
+    "concept": "the man is wearing a red hat",
+    "visual": "/content/mock-test-1/r3-2.png",
+    "key": "✗",
+    "fingerprint": "cff47b8be9515064af25b7c7421161c7236b1395644cbd5decb5fb370feb2b41"
+  },
+  {
+    "itemId": "M1.R3.03",
+    "task": "M1.R3",
+    "concept": "the dog is under the bridge",
+    "visual": "/content/mock-test-1/r3-3.png",
+    "key": "✓",
+    "fingerprint": "67ea8b790e08473dbc8a581cb6d6b8e9e3a5156e88c1afddefe988bc9c50b97f"
+  },
+  {
+    "itemId": "M1.R3.04",
+    "task": "M1.R3",
+    "concept": "the girl is wearing jeans",
+    "visual": "/content/mock-test-1/r3-4.png",
+    "key": "✗",
+    "fingerprint": "321e9d422e710cc9dac003c9eecc5a3c72111ce7c8d2b72aab712ee7228ffa9b"
+  },
+  {
+    "itemId": "M1.R3.05",
+    "task": "M1.R3",
+    "concept": "the boy is catching a ball",
+    "visual": "/content/mock-test-1/r1-5.png",
+    "key": "✓",
+    "fingerprint": "23bd9b1b85c6b81a9f5601a654ba8e4d55b616db449685d565c074bec39a7cca"
+  },
+  {
+    "itemId": "M1.R4.01",
+    "task": "M1.R4",
+    "concept": "b__ts",
+    "visual": "/content/mock-test-1/r4-1.png",
+    "key": "boots",
+    "fingerprint": "fc7ef00d549fa20977b0c37165e6ad6714ed0df576591d309fb58daea586652d"
+  },
+  {
+    "itemId": "M1.R4.02",
+    "task": "M1.R4",
+    "concept": "m_d",
+    "visual": "/content/mock-test-1/r4-2.png",
+    "key": "mud",
+    "fingerprint": "cffc0cc17cbd6125e754b29792a8e72d69db5f49964c4b8774d0973757f7494c"
+  },
+  {
+    "itemId": "M1.R4.03",
+    "task": "M1.R4",
+    "concept": "h_n",
+    "visual": "/content/mock-test-1/r4-3.png",
+    "key": "hen",
+    "fingerprint": "273041602ed7a4f9b9d876bb0f5f8fd724a0c5a4dc08006314d37ac68120b1b7"
+  },
+  {
+    "itemId": "M1.R4.04",
+    "task": "M1.R4",
+    "concept": "cl_w_",
+    "visual": "/content/mock-test-1/r4-4.png",
+    "key": "clown",
+    "fingerprint": "fa6dd27b050306d4ccedd1878433c91820597eb1dd4794f83c8cddea2aa44cfa"
+  },
+  {
+    "itemId": "M1.R4.05",
+    "task": "M1.R4",
+    "concept": "dr_s_",
+    "visual": "/content/mock-test-1/r4-5.png",
+    "key": "dress",
+    "fingerprint": "30c80bf15ee25939d95eec254e57e034fba49002d23b4041160cc49aa651fd8b"
+  },
+  {
+    "itemId": "M1.R5.01",
+    "task": "M1.R5",
+    "concept": "",
+    "visual": "",
+    "key": "he is catching a ball",
+    "fingerprint": "d78ddb5ff69ec61df0e476e28c245983f690447651aa9a5ba04b739453d7198a"
+  },
+  {
+    "itemId": "M1.R5.02",
+    "task": "M1.R5",
+    "concept": "",
+    "visual": "",
+    "key": "the duck is on the chair",
+    "fingerprint": "f9bef417df9aa14fd6ad902e97a5c492ff3b7ffc66cf35db93f57153d1b42f91"
+  },
+  {
+    "itemId": "M1.R5.03",
+    "task": "M1.R5",
+    "concept": "",
+    "visual": "",
+    "key": "i am wearing shorts",
+    "fingerprint": "0336d454d1b809b0fe7cfeeb4f9f33b34a56b07cda66bb4010de3240658a6290"
+  },
+  {
+    "itemId": "M1.R5.04",
+    "task": "M1.R5",
+    "concept": "",
+    "visual": "",
+    "key": "can you throw a ball",
+    "fingerprint": "1b469139a4fdc3ef7caa3a707466b8fe76277e5d66e231dadeb30ce7eb42e6f6"
+  },
+  {
+    "itemId": "M1.R5.05",
+    "task": "M1.R5",
+    "concept": "",
+    "visual": "",
+    "key": "what is she wearing",
+    "fingerprint": "65d6a4fc9269154bc524bbdc4898f40ab60c4119eda46e6d13815efe8779d708"
+  },
+  {
+    "itemId": "M1.R6.01",
+    "task": "M1.R6",
+    "concept": "what are you doing",
+    "visual": "",
+    "key": "i'm making a puppet",
+    "fingerprint": "1c62a60b3a022ed2e12763e553958325df5a34475e8ac76205c04fe663681605"
+  },
+  {
+    "itemId": "M1.R6.02",
+    "task": "M1.R6",
+    "concept": "where is the goat",
+    "visual": "",
+    "key": "it's under the bridge",
+    "fingerprint": "d0a42161eab4cebd8d83d00e688ff05fe2501a260e4524407d0fa0b7a9e85776"
+  },
+  {
+    "itemId": "M1.R6.03",
+    "task": "M1.R6",
+    "concept": "what shape is it",
+    "visual": "",
+    "key": "it's a star",
+    "fingerprint": "95dc8e2644823681b4c202244616f6b433d78884dc03ea491a36b49280569f2e"
+  },
+  {
+    "itemId": "M1.R6.04",
+    "task": "M1.R6",
+    "concept": "can you kick a ball",
+    "visual": "",
+    "key": "yes i can",
+    "fingerprint": "96a0bae09910dba2208d9c61822255ce86c4a50f6b0d31fed69d2f6164d9a164"
+  },
+  {
+    "itemId": "M1.R6.05",
+    "task": "M1.R6",
+    "concept": "how many chairs are there",
+    "visual": "",
+    "key": "there are four",
+    "fingerprint": "1370c920640280f98673c4cc7db740935e006510ac099347e3877f9df79f35a6"
+  },
+  {
+    "itemId": "M1.R7.01",
+    "task": "M1.R7",
+    "concept": "there are two frogs in the water",
+    "visual": "/content/mock-test-1/beach.jpg",
+    "key": "no",
+    "fingerprint": "164b11ca4325468adff83db3c7882b63b891715176091d6b93ae18168bc352b9"
+  },
+  {
+    "itemId": "M1.R7.02",
+    "task": "M1.R7",
+    "concept": "the boy with green t-shirt is throwing a ball",
+    "visual": "/content/mock-test-1/beach.jpg",
+    "key": "no",
+    "fingerprint": "5bdd8402004bcf8ad93f09c927101e8b9ceb101a1c4c5cddf12fd75afe616553"
+  },
+  {
+    "itemId": "M1.R7.03",
+    "task": "M1.R7",
+    "concept": "the girl is wearing a purple skirt",
+    "visual": "/content/mock-test-1/beach.jpg",
+    "key": "yes",
+    "fingerprint": "78edbc287723996b57dc84d161746747c95b259db713d6c7f86ba90a289506b9"
+  },
+  {
+    "itemId": "M1.R7.04",
+    "task": "M1.R7",
+    "concept": "there is a crown in front of the tent",
+    "visual": "/content/mock-test-1/beach.jpg",
+    "key": "yes",
+    "fingerprint": "8566e104cb176ea3a2d9729b1fb2c8e2862f46976aa54233fcb4c5216d2fe51e"
+  },
+  {
+    "itemId": "M1.R7.05",
+    "task": "M1.R7",
+    "concept": "the bag is in the water",
+    "visual": "/content/mock-test-1/beach.jpg",
+    "key": "no",
+    "fingerprint": "3a88b03108270a14d5d7c96d85edbec20335242570b1881145479521833edebd"
+  },
+  {
+    "itemId": "M2.L1.01",
+    "task": "M2.L1",
+    "concept": "",
+    "visual": "/content/discovery-garden/classroom.jpg",
+    "key": "anna=board-girl",
+    "fingerprint": "ba8401b89241c783f1eb8a6f3f7ed4481535689206ad108d38f4ab767240f57f"
+  },
+  {
+    "itemId": "M2.L1.02",
+    "task": "M2.L1",
+    "concept": "",
+    "visual": "/content/discovery-garden/classroom.jpg",
+    "key": "lucy=teacher",
+    "fingerprint": "4b04ae9c614d953f5bebaadd6ea8a3b9a9f8c3f0778b87ec277365dc00e42008"
+  },
+  {
+    "itemId": "M2.L1.03",
+    "task": "M2.L1",
+    "concept": "",
+    "visual": "/content/discovery-garden/classroom.jpg",
+    "key": "tom=hand-up-boy",
+    "fingerprint": "cd7bc71fa58bc9a330067273b17d7bb45135176ad695a7bf402234dc95a03169"
+  },
+  {
+    "itemId": "M2.L1.04",
+    "task": "M2.L1",
+    "concept": "",
+    "visual": "/content/discovery-garden/classroom.jpg",
+    "key": "sue=bag-girl",
+    "fingerprint": "c1c00e9077997214d83261e59b26c9b9f62102c10b98635333b5e0e88329e9be"
+  },
+  {
+    "itemId": "M2.L1.05",
+    "task": "M2.L1",
+    "concept": "",
+    "visual": "/content/discovery-garden/classroom.jpg",
+    "key": "bill=book-boy",
+    "fingerprint": "fec1ee8cbe7f6b4efd9cea52ff54afade96cb3a20c9006ae79effc8572d7dc52"
+  },
+  {
+    "itemId": "M2.L2.01",
+    "task": "M2.L2",
+    "concept": "",
+    "visual": "/content/discovery-garden/trucks.jpg",
+    "key": "between=blue",
+    "fingerprint": "90ff99431e0df063ca87fb3a6144ee456f50228711d3a98dd830c6e468157680"
+  },
+  {
+    "itemId": "M2.L2.02",
+    "task": "M2.L2",
+    "concept": "",
+    "visual": "/content/discovery-garden/trucks.jpg",
+    "key": "behind-ball-boy=orange",
+    "fingerprint": "78c234a3e81270e94a1cdcfb7c7bf4c404b6a3f36d1c9b9b59a54dd757e20ab4"
+  },
+  {
+    "itemId": "M2.L2.03",
+    "task": "M2.L2",
+    "concept": "",
+    "visual": "/content/discovery-garden/trucks.jpg",
+    "key": "front-jumping-girl=purple",
+    "fingerprint": "60d5722978353caef08a74dbac5e8842cbd274b1e55d69145ceac598655c3729"
+  },
+  {
+    "itemId": "M2.L2.04",
+    "task": "M2.L2",
+    "concept": "",
+    "visual": "/content/discovery-garden/trucks.jpg",
+    "key": "in-bag=yellow",
+    "fingerprint": "17676ab811a65c4fc0d87b2bb69a4cbdadc2b32fc5f1b6438e7825f1612608ea"
+  },
+  {
+    "itemId": "M2.L2.05",
+    "task": "M2.L2",
+    "concept": "",
+    "visual": "/content/discovery-garden/trucks.jpg",
+    "key": "on-wall=pink",
+    "fingerprint": "9134f1426698232d2a4748f4459dad9ee245ff5a9b0a3fbc689002ded1794b97"
+  },
+  {
+    "itemId": "M2.R1.01",
+    "task": "M2.R1",
+    "concept": "",
+    "visual": "/content/mock-test-2/r1-1.jpg",
+    "key": "a dress",
+    "fingerprint": "4d5ff071e29b8d1715ba991576b8cc7ceb945437e27b68c13699af9e947b7462"
+  },
+  {
+    "itemId": "M2.R1.02",
+    "task": "M2.R1",
+    "concept": "",
+    "visual": "/content/mock-test-2/r1-2.jpg",
+    "key": "a shirt",
+    "fingerprint": "8d5fca10348b8a5aef347080e241bfde820fc8f7e9010fef6a3e0baf5918b6bb"
+  },
+  {
+    "itemId": "M2.R1.03",
+    "task": "M2.R1",
+    "concept": "",
+    "visual": "/content/mock-test-2/r1-3.jpg",
+    "key": "trousers",
+    "fingerprint": "f7187afdee27a73b3f431e080f81e44f9b841914dab0da0a4a08037729677835"
+  },
+  {
+    "itemId": "M2.R1.04",
+    "task": "M2.R1",
+    "concept": "",
+    "visual": "/content/mock-test-2/r1-4.jpg",
+    "key": "a hat",
+    "fingerprint": "da3cc93e7418e0b3371d3f3e4149188ebb882d78a0ce88bf7be3769387decdd2"
+  },
+  {
+    "itemId": "M2.R1.05",
+    "task": "M2.R1",
+    "concept": "",
+    "visual": "/content/mock-test-2/r1-5.jpg",
+    "key": "clown",
+    "fingerprint": "648f0666d963eab0ec70010ed74cfa249865754507965b996bb8069cfb297f43"
+  },
+  {
+    "itemId": "M2.R1.06",
+    "task": "M2.R1",
+    "concept": "",
+    "visual": "/content/mock-test-2/r1-6.jpg",
+    "key": "princess",
+    "fingerprint": "58d11d700827857b0fb65c18223efebc0e5bd68d0b7c3e7591fdfc0df61bb42d"
+  },
+  {
+    "itemId": "M2.R1.07",
+    "task": "M2.R1",
+    "concept": "",
+    "visual": "/content/mock-test-2/r1-7.jpg",
+    "key": "king",
+    "fingerprint": "2585cc04404582819c8a0321fda115a1b3fff0f3cb11787fa626e708af94f75c"
+  },
+  {
+    "itemId": "M2.R1.08",
+    "task": "M2.R1",
+    "concept": "",
+    "visual": "/content/mock-test-2/r1-8.jpg",
+    "key": "cook",
+    "fingerprint": "4bea2c2a9cea4c49cfe57945481914c0e82f87961a82c0044b70665027b3aabf"
+  },
+  {
+    "itemId": "M2.R2.01",
+    "task": "M2.R2",
+    "concept": "",
+    "visual": "/content/mock-test-2/r2-1.jpg",
+    "key": "cow",
+    "fingerprint": "ebbe7d546bd9358d40d993209df0e25c9b67864e531fb9ffd48b8eba9143d798"
+  },
+  {
+    "itemId": "M2.R2.02",
+    "task": "M2.R2",
+    "concept": "",
+    "visual": "/content/mock-test-2/r2-2.jpg",
+    "key": "goat",
+    "fingerprint": "69d421e9d75f7f2b8ffe2dae36a97b062f68a08aad74e9e31ed3bb9531bdd77f"
+  },
+  {
+    "itemId": "M2.R2.03",
+    "task": "M2.R2",
+    "concept": "",
+    "visual": "/content/mock-test-2/r2-3.jpg",
+    "key": "skirt",
+    "fingerprint": "be3b204842fe1df9a3204848d4e957fff1ed40d9a37da3d7e9ebdb8307077dd8"
+  },
+  {
+    "itemId": "M2.R2.04",
+    "task": "M2.R2",
+    "concept": "",
+    "visual": "/content/mock-test-2/r2-4.jpg",
+    "key": "crown",
+    "fingerprint": "65a2948ccf59aa005f61b1465315d9284eab6917491afffd0c18b181ca860b2b"
+  },
+  {
+    "itemId": "M2.R2.05",
+    "task": "M2.R2",
+    "concept": "",
+    "visual": "/content/mock-test-2/r2-5.jpg",
+    "key": "tractor",
+    "fingerprint": "3dff74666a79adf98f3e39176263d218b92c81291cb4c1e85fd6a9dc0e0674f8"
+  },
+  {
+    "itemId": "M2.R3.01",
+    "task": "M2.R3",
+    "concept": "we are cutting green triangles",
+    "visual": "/content/mock-test-2/r3-1.jpg",
+    "key": "✓",
+    "fingerprint": "e04fb86d4c67cfac86462cb108c66fadca4b703efbef0bc7780a895d0d6fa9db"
+  },
+  {
+    "itemId": "M2.R3.02",
+    "task": "M2.R3",
+    "concept": "she is picking strawberries",
+    "visual": "/content/mock-test-2/r3-2.jpg",
+    "key": "✓",
+    "fingerprint": "2243bff4985f10588e78d8824161c663da50e3a347fe60d86e12c5916c026850"
+  },
+  {
+    "itemId": "M2.R3.03",
+    "task": "M2.R3",
+    "concept": "i'm making glasses for my puppet",
+    "visual": "/content/mock-test-2/r3-3.jpg",
+    "key": "✗",
+    "fingerprint": "498d3f79e9da3cce99baa2e0705de09f3bd0ad1ecedb78229f64085ebdb8e826"
+  },
+  {
+    "itemId": "M2.R3.04",
+    "task": "M2.R3",
+    "concept": "he is driving a tractor",
+    "visual": "/content/mock-test-2/r3-4.jpg",
+    "key": "✓",
+    "fingerprint": "e73e7701e9911ff18f87a2040893cabcfce3b4d9c33039739cb39ba497719a60"
+  },
+  {
+    "itemId": "M2.R3.05",
+    "task": "M2.R3",
+    "concept": "the boy is making a paper quilt with rectangles",
+    "visual": "/content/mock-test-2/r3-5.jpg",
+    "key": "✓",
+    "fingerprint": "124360b7be213cf4c55fa5813f32a828b3c257548fb5603e88256ab27808db0f"
+  },
+  {
+    "itemId": "M2.R4.01",
+    "task": "M2.R4",
+    "concept": "f__d_ng",
+    "visual": "/content/mock-test-2/r4-1.jpg",
+    "key": "feeding",
+    "fingerprint": "c2cbd5953c9cd8b414591606e24883165ac845dc190f6768f30673198f1199a2"
+  },
+  {
+    "itemId": "M2.R4.02",
+    "task": "M2.R4",
+    "concept": "p_ck_ng",
+    "visual": "/content/mock-test-2/r4-2.jpg",
+    "key": "picking",
+    "fingerprint": "40667071c00572a5cc89b5f17cf1d49d3b2b1f62f5c1472edbf59d5b4d32f587"
+  },
+  {
+    "itemId": "M2.R4.03",
+    "task": "M2.R4",
+    "concept": "dr_v_ng",
+    "visual": "/content/mock-test-2/r4-3.jpg",
+    "key": "driving",
+    "fingerprint": "112e283fe81512add593b9c08939d3aa5c79ac69a678b4d27560557c4af6f08f"
+  },
+  {
+    "itemId": "M2.R4.04",
+    "task": "M2.R4",
+    "concept": "e__",
+    "visual": "/content/mock-test-2/r4-4.jpg",
+    "key": "egg",
+    "fingerprint": "47f1a29200937f52073554984e0a61f381aa4005bb2da16ab5ef930720765be4"
+  },
+  {
+    "itemId": "M2.R4.05",
+    "task": "M2.R4",
+    "concept": "tr__ngle",
+    "visual": "/content/mock-test-2/r4-5.jpg",
+    "key": "triangle",
+    "fingerprint": "796023e42e45654dcaa1a60ff336fff5b23bd9e3cc22f1b4234a44611f071aaa"
+  },
+  {
+    "itemId": "M2.R5.01",
+    "task": "M2.R5",
+    "concept": "what is she picking",
+    "visual": "/content/mock-test-2/r5-clues.jpg",
+    "key": "she is picking strawberries",
+    "fingerprint": "2d3dad3beea494a44e07116b7f36c0d93df8d281169d9275d07699be8c7fe16e"
+  },
+  {
+    "itemId": "M2.R5.02",
+    "task": "M2.R5",
+    "concept": "what shape is it",
+    "visual": "/content/mock-test-2/r5-clues.jpg",
+    "key": "it's a blue rectangle",
+    "fingerprint": "073e0924710329655b0c9d9f29cd92a4cd4adf6d053207e39784027572d5c68c"
+  },
+  {
+    "itemId": "M2.R5.03",
+    "task": "M2.R5",
+    "concept": "how many red triangles can you see",
+    "visual": "/content/mock-test-2/r5-clues.jpg",
+    "key": "there are four",
+    "fingerprint": "ec30356d90c9cc51c0e09965b252f394c892ee489e021ec5fe819804a26696a0"
+  },
+  {
+    "itemId": "M2.R5.04",
+    "task": "M2.R5",
+    "concept": "are you picking strawberries",
+    "visual": "/content/mock-test-2/r5-clues.jpg",
+    "key": "no i'm not",
+    "fingerprint": "a266821b783b8ddff17cb6538011b3dcf4ad51d5524fec8111b9b9c6f2174250"
+  },
+  {
+    "itemId": "M2.R5.05",
+    "task": "M2.R5",
+    "concept": "what are they doing",
+    "visual": "/content/mock-test-2/r5-clues.jpg",
+    "key": "they are planting seeds",
+    "fingerprint": "36633d34eb9d887a974100b32ec880b673155991bfeca7f287d93c070b1dbe87"
+  },
+  {
+    "itemId": "M2.R6.01",
+    "task": "M2.R6",
+    "concept": "a girl is picking strawberries",
+    "visual": "/content/mock-test-2/farm.jpg",
+    "key": "yes",
+    "fingerprint": "af9c0231a06174f99cb77b209cb7e0b5db387dfd77af8cb8f98336bbc8dce70c"
+  },
+  {
+    "itemId": "M2.R6.02",
+    "task": "M2.R6",
+    "concept": "the boy feeding the cow is wearing glasses",
+    "visual": "/content/mock-test-2/farm.jpg",
+    "key": "yes",
+    "fingerprint": "8c635a73c8a26d6ccf6210e0ca945054d3075311c954870bc0b6f769f7ee3a9a"
+  },
+  {
+    "itemId": "M2.R6.03",
+    "task": "M2.R6",
+    "concept": "there are four ducks swimming in the pond",
+    "visual": "/content/mock-test-2/farm.jpg",
+    "key": "no",
+    "fingerprint": "117a569afc784b08c2634a73cbf7d9bbbdbf433ad462e6aca0c7139b64a3c85a"
+  },
+  {
+    "itemId": "M2.R6.04",
+    "task": "M2.R6",
+    "concept": "the girl carrying a lamb is wearing a blue dress",
+    "visual": "/content/mock-test-2/farm.jpg",
+    "key": "no",
+    "fingerprint": "7cf10f9ce267b43eb74398ca799474951d938ef63be26dd17bf5fe1d9f712146"
+  },
+  {
+    "itemId": "M2.R6.05",
+    "task": "M2.R6",
+    "concept": "there is a horse near the barn",
+    "visual": "/content/mock-test-2/farm.jpg",
+    "key": "yes",
+    "fingerprint": "68ffdbf837f537f8c2f49d00a62844bb27a75623a62504bbca38b25285406fd6"
+  },
+  {
+    "itemId": "S.A1.01",
+    "task": "S.A1",
+    "concept": "",
+    "visual": "/content/science-mini-test/fish.jpg",
+    "key": "l · living",
+    "fingerprint": "adccba1ee857cea74828d148f4d194f5848fb042f0bbce22ff5d889cac73a668"
+  },
+  {
+    "itemId": "S.A1.02",
+    "task": "S.A1",
+    "concept": "",
+    "visual": "/content/science-mini-test/rock.jpg",
+    "key": "n · non-living",
+    "fingerprint": "e48368d604b478c483b36c6a6a2a0a3ea06831660602619ba71fcd73cb2e20bc"
+  },
+  {
+    "itemId": "S.A1.03",
+    "task": "S.A1",
+    "concept": "",
+    "visual": "/content/science-mini-test/cat.jpg",
+    "key": "l · living",
+    "fingerprint": "f895725620296bdf9804f82aeae2cec99f55996565efafc2be9c9cb1fc162898"
+  },
+  {
+    "itemId": "S.A2.01",
+    "task": "S.A2",
+    "concept": "",
+    "visual": "/content/science-mini-test/tree.jpg",
+    "key": "p · plant",
+    "fingerprint": "5e947b025d5e2afe6633af5fac8fb5304f2fd06a7f9fae4d6b926ef984d36544"
+  },
+  {
+    "itemId": "S.A2.02",
+    "task": "S.A2",
+    "concept": "",
+    "visual": "/content/science-mini-test/lion.jpg",
+    "key": "a · animal",
+    "fingerprint": "da485a5fead0225df3a0cbfc342aa28572e129181a035184bd166dcdbddb7836"
+  },
+  {
+    "itemId": "S.A3.01",
+    "task": "S.A3",
+    "concept": "",
+    "visual": "/content/discovery-garden/plant.png",
+    "key": "box-1=flower",
+    "fingerprint": "058517d64bf96569019075236aa732b235f7f2019d97cd4ab2fafdba1dbc59b2"
+  },
+  {
+    "itemId": "S.A3.02",
+    "task": "S.A3",
+    "concept": "",
+    "visual": "/content/discovery-garden/plant.png",
+    "key": "box-2=leaf",
+    "fingerprint": "2420f91f51b703d62b72b35031e699c1a523351a8d73cabf37b15f0fcb15fb42"
+  },
+  {
+    "itemId": "S.A3.03",
+    "task": "S.A3",
+    "concept": "",
+    "visual": "/content/discovery-garden/plant.png",
+    "key": "box-3=stem",
+    "fingerprint": "93e920313f717e7fd069b633f69d298ed05a7531bd3d24cf763ca99299c6897e"
+  },
+  {
+    "itemId": "S.A3.04",
+    "task": "S.A3",
+    "concept": "",
+    "visual": "/content/discovery-garden/plant.png",
+    "key": "box-4=roots",
+    "fingerprint": "85eab9f7f7cb70d8b17f5d3a71c0a2414206f5d5b4a55c76196513d60e4102b0"
+  },
+  {
+    "itemId": "S.B1.01",
+    "task": "S.B1",
+    "concept": "",
+    "visual": "/content/science-mini-test/television.jpg",
+    "key": "yes",
+    "fingerprint": "c24cb5d2ce989b085998b96f6dafaada197912114f8d7a6eb524cfe7d9a20cc4"
+  },
+  {
+    "itemId": "S.B1.02",
+    "task": "S.B1",
+    "concept": "",
+    "visual": "/content/science-mini-test/chair.jpg",
+    "key": "no",
+    "fingerprint": "fca8bdb9055a3b4d850ccfb50c684fdad149df8f6a653b3f26e0efa45110ab3d"
+  },
+  {
+    "itemId": "S.B1.03",
+    "task": "S.B1",
+    "concept": "",
+    "visual": "/content/science-mini-test/bird.jpg",
+    "key": "yes",
+    "fingerprint": "c69086c11a3c5b9512ce11b93f2a8ddeb41a8816c1c2011854f40e2bf15cbb91"
+  },
+  {
+    "itemId": "S.B1.04",
+    "task": "S.B1",
+    "concept": "",
+    "visual": "/content/science-mini-test/water-bottle.jpg",
+    "key": "no",
+    "fingerprint": "facf5088d313c6436d356323c67e383497768268d600f85eb60e50e39d8e1ae1"
+  },
+  {
+    "itemId": "S.B1.05",
+    "task": "S.B1",
+    "concept": "",
+    "visual": "/content/science-mini-test/car.jpg",
+    "key": "yes",
+    "fingerprint": "c230791df7ed0c8754a4af04bc9be136eec56e0c9b5523d16a4dc454e90d3c26"
+  },
+  {
+    "itemId": "S.B1.06",
+    "task": "S.B1",
+    "concept": "",
+    "visual": "/content/science-mini-test/rock.jpg",
+    "key": "no",
+    "fingerprint": "07de51b4db74f884938038d8cc6889cc97effa785e5d7d3d388e6b305d4d8e88"
+  },
+  {
+    "itemId": "S.B1.07",
+    "task": "S.B1",
+    "concept": "",
+    "visual": "/content/science-mini-test/phone.jpg",
+    "key": "yes",
+    "fingerprint": "0ac16505e680dc12f02e3931f22b5511d56919fc113d8c52be557af93f2812fb"
+  },
+  {
+    "itemId": "S.B2.01",
+    "task": "S.B2",
+    "concept": "a fire engine siren",
+    "visual": "",
+    "key": "loud",
+    "fingerprint": "1b95618df167a89062dff9a1be9328d5dc95231c3753c37e34c263d2f93ec7b4"
+  },
+  {
+    "itemId": "S.B2.02",
+    "task": "S.B2",
+    "concept": "a ticking clock",
+    "visual": "",
+    "key": "quiet",
+    "fingerprint": "9541262c996a298e0edfe4705a78488ced7466ed05230f88b1b96b39246750d0"
+  },
+  {
+    "itemId": "S.B2.03",
+    "task": "S.B2",
+    "concept": "a balloon popping",
+    "visual": "",
+    "key": "loud",
+    "fingerprint": "bf00ac7970d72910efac8346eafb99077780fa006492ef594d92454209c6175e"
+  },
+  {
+    "itemId": "S.B2.04",
+    "task": "S.B2",
+    "concept": "a quiet whisper",
+    "visual": "",
+    "key": "quiet",
+    "fingerprint": "f4655e12a34f5d851bd812a0632abaff9ae8a27408148254a148f779d6317dac"
+  },
+  {
+    "itemId": "S.C1.01",
+    "task": "S.C1",
+    "concept": "",
+    "visual": "/content/science-mini-test/chair.jpg",
+    "key": "wood",
+    "fingerprint": "bebcb14c50774c00f9feb5b42bddaaa282c6fa90378954fe59a5613a0fed0eed"
+  },
+  {
+    "itemId": "S.C1.02",
+    "task": "S.C1",
+    "concept": "",
+    "visual": "/content/science-mini-test/can.jpg",
+    "key": "metal",
+    "fingerprint": "3c2efcbef309bfe0c2cfcc342e875531626264a817415245a7a555f871ffa87b"
+  },
+  {
+    "itemId": "S.C1.03",
+    "task": "S.C1",
+    "concept": "",
+    "visual": "/content/science-mini-test/t-shirt.jpg",
+    "key": "fabric",
+    "fingerprint": "4adf011ce5c1f4d16d8a74a979568e99bc22bc5570f5d2ab9d8c69a426ee5755"
+  },
+  {
+    "itemId": "S.C1.04",
+    "task": "S.C1",
+    "concept": "",
+    "visual": "/content/science-mini-test/cup.jpg",
+    "key": "glass",
+    "fingerprint": "9aa33cbc881e5818ded68e3865b06b9d0ccf6abd8fe1e230d5539db757096384"
+  },
+  {
+    "itemId": "S.C2.01",
+    "task": "S.C2",
+    "concept": "",
+    "visual": "/content/science-mini-test/rock.jpg",
+    "key": "hard",
+    "fingerprint": "4a6602db0b484e6a948175c1b1cab1cecae5b353bc8b24060b7a7d9d5c00337d"
+  },
+  {
+    "itemId": "S.C2.02",
+    "task": "S.C2",
+    "concept": "",
+    "visual": "/content/science-mini-test/cup.jpg",
+    "key": "transparent",
+    "fingerprint": "a76273543bd3dae6f62b040a7bed3b7199d636a4bb4eb10b14bff9b2b162acc9"
+  },
+  {
+    "itemId": "S.C2.03",
+    "task": "S.C2",
+    "concept": "",
+    "visual": "/content/science-mini-test/socks.jpg",
+    "key": "soft",
+    "fingerprint": "b2e0fb6773452e85e0ed1c9f6dec3b3cfe451e90048efbbebfff4c32ef064bdd"
+  },
+  {
+    "itemId": "S.C2.04",
+    "task": "S.C2",
+    "concept": "",
+    "visual": "/content/science-mini-test/plastic-bag.jpg",
+    "key": "waterproof",
+    "fingerprint": "d2e8717bc402549df1639238fcf72ee9b7a859181901b675b710fda0bc63c936"
+  },
+  {
+    "itemId": "S.C3.01",
+    "task": "S.C3",
+    "concept": "",
+    "visual": "/content/science-mini-test/bent.jpg",
+    "key": "bent",
+    "fingerprint": "879a00112ea7e64247cf8b6b25161d56e5a792a76f7a6e4eeb90b2a695c7a867"
+  },
+  {
+    "itemId": "S.C3.02",
+    "task": "S.C3",
+    "concept": "",
+    "visual": "/content/science-mini-test/twisted.jpg",
+    "key": "twisted",
+    "fingerprint": "9dfcfade13e1cbddb3e44091badaa9bf22396f100be09aa95dbf4913c18333cc"
+  }
+]

@@ -1,0 +1,18 @@
+{
+  "sample": {
+    "id": "m3-r7-chairs-count",
+    "kind": "scene",
+    "entity": "m3-r7:chairs",
+    "attribute": "count",
+    "value": "two",
+    "domain": "count",
+    "frame": "There are {value} chairs.",
+    "source": {
+      "asset": "m3-scene-3"
+    },
+    "reviewer": null,
+    "status": "draft",
+    "_note": "Not loaded. kind: scene | word | sentence | qa | science | oral. source: {doc, where} (E/P/S/M1/M2) | {bank} | {asset}. sentence: value = tiles in order. qa pair: attribute 'pair', value [question, answer]; qa matrix: attribute 'compatible', value [[question, answer], …] listing every pair that fits. L1/L2/A3: spot {label, at, tag?}. Only approved facts (with a reviewer) ship."
+  },
+  "facts": []
+}

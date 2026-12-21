@@ -1,0 +1,4026 @@
+{
+  "m3": [
+    {
+      "itemId": "M3.R1.01",
+      "templateId": "word-choice-v1",
+      "generatedFrom": [
+        {
+          "bank": "EV1-01"
+        },
+        {
+          "bank": "EV1-03"
+        }
+      ],
+      "sourceCardIds": [
+        "EV1-01",
+        "EV1-03"
+      ],
+      "factIds": [],
+      "contentVersion": "m3-en-v1",
+      "reviewer": null,
+      "fingerprint": "e12696af6c461e8631a7909de0f1b2d364297f54fd0389c8820b959b97c61f1c"
+    },
+    {
+      "itemId": "M3.R1.02",
+      "templateId": "word-choice-v1",
+      "generatedFrom": [
+        {
+          "bank": "EV1-09"
+        },
+        {
+          "bank": "EV1-07"
+        }
+      ],
+      "sourceCardIds": [
+        "EV1-09",
+        "EV1-07"
+      ],
+      "factIds": [],
+      "contentVersion": "m3-en-v1",
+      "reviewer": null,
+      "fingerprint": "addd7d5aa5ff7fc2c7231be5234b4346563831dadf9835f90d5bc2253ae8f05b"
+    },
+    {
+      "itemId": "M3.R1.03",
+      "templateId": "word-choice-v1",
+      "generatedFrom": [
+        {
+          "bank": "EV1-18"
+        },
+        {
+          "bank": "EV1-17"
+        }
+      ],
+      "sourceCardIds": [
+        "EV1-18",
+        "EV1-17"
+      ],
+      "factIds": [],
+      "contentVersion": "m3-en-v1",
+      "reviewer": null,
+      "fingerprint": "1383dc96397d5924b16466bb8197229abf2e0616fe7043ac9288c5b0790d8247"
+    },
+    {
+      "itemId": "M3.R1.04",
+      "templateId": "word-choice-v1",
+      "generatedFrom": [
+        {
+          "bank": "EV2-01"
+        },
+        {
+          "bank": "EV2-05"
+        }
+      ],
+      "sourceCardIds": [
+        "EV2-01",
+        "EV2-05"
+      ],
+      "factIds": [],
+      "contentVersion": "m3-en-v1",
+      "reviewer": null,
+      "fingerprint": "ec02d63e26b5b5bfde2a90dba6f663282f823feb0f09d2f7aa0c2d569c270152"
+    },
+    {
+      "itemId": "M3.R1.05",
+      "templateId": "word-choice-v1",
+      "generatedFrom": [
+        {
+          "bank": "EV4-01"
+        },
+        {
+          "bank": "EV4-06"
+        }
+      ],
+      "sourceCardIds": [
+        "EV4-01",
+        "EV4-06"
+      ],
+      "factIds": [],
+      "contentVersion": "m3-en-v1",
+      "reviewer": null,
+      "fingerprint": "b01ea4ecbef34ed3ae20d674c608a0858fdb898f1ebb050a48599fb270603c76"
+    },
+    {
+      "itemId": "M3.R1.06",
+      "templateId": "word-choice-v1",
+      "generatedFrom": [
+        {
+          "bank": "EV4-02"
+        },
+        {
+          "bank": "EV4-03"
+        }
+      ],
+      "sourceCardIds": [
+        "EV4-02",
+        "EV4-03"
+      ],
+      "factIds": [],
+      "contentVersion": "m3-en-v1",
+      "reviewer": null,
+      "fingerprint": "624b2fa11f5efbf890a6f089b82436a81bdaf9e75a13af398a9bc8afc462be48"
+    },
+    {
+      "itemId": "M3.R1.07",
+      "templateId": "word-choice-v1",
+      "generatedFrom": [
+        {
+          "bank": "EV3-08"
+        },
+        {
+          "bank": "EV3-12"
+        }
+      ],
+      "sourceCardIds": [
+        "EV3-08",
+        "EV3-12"
+      ],
+      "factIds": [],
+      "contentVersion": "m3-en-v1",
+      "reviewer": null,
+      "fingerprint": "4fed44721d1eef3f51a367c6445c849e6f4c7b97567c8bfb35cfc75f826decf8"
+    },
+    {
+      "itemId": "M3.R1.08",
+      "templateId": "word-choice-v1",
+      "generatedFrom": [
+        {
+          "bank": "EV1-14"
+        },
+        {
+          "bank": "EV1-13"
+        }
+      ],
+      "sourceCardIds": [
+        "EV1-14",
+        "EV1-13"
+      ],
+      "factIds": [],
+      "contentVersion": "m3-en-v1",
+      "reviewer": null,
+      "fingerprint": "e228cc4a8a63006f84a72c44a3e7a4265abfaf73ca2d2f4e9334353bfcdad106"
+    },
+    {
+      "itemId": "M3.R2.01",
+      "templateId": "spell-letters-v1",
+      "generatedFrom": [
+        {
+          "bank": "EV1-02"
+        }
+      ],
+      "sourceCardIds": [
+        "EV1-02"
+      ],
+      "factIds": [],
+      "contentVersion": "m3-en-v1",
+      "reviewer": null,
+      "fingerprint": "d3af847cadc0f6bb06329669f5936ffae9941e0d1b53b6a946acf01df09843ec"
+    },
+    {
+      "itemId": "M3.R2.02",
+      "templateId": "spell-letters-v1",
+      "generatedFrom": [
+        {
+          "bank": "EV2-04"
+        }
+      ],
+      "sourceCardIds": [
+        "EV2-04"
+      ],
+      "factIds": [],
+      "contentVersion": "m3-en-v1",
+      "reviewer": null,
+      "fingerprint": "19c671ad34c5fd8ca331c3a749edd0eee5c4cc8cc0668f468deec3874c2e5651"
+    },
+    {
+      "itemId": "M3.R2.03",
+      "templateId": "spell-letters-v1",
+      "generatedFrom": [
+        {
+          "bank": "EV3-07"
+        }
+      ],
+      "sourceCardIds": [
+        "EV3-07"
+      ],
+      "factIds": [],
+      "contentVersion": "m3-en-v1",
+      "reviewer": null,
+      "fingerprint": "3cea4de3cf5ffd6cdc931244ce723cfaaf9c81dab735b6737f57a6e775771e1b"
+    },
+    {
+      "itemId": "M3.R2.04",
+      "templateId": "spell-letters-v1",
+      "generatedFrom": [
+        {
+          "bank": "EV4-05"
+        }
+      ],
+      "sourceCardIds": [
+        "EV4-05"
+      ],
+      "factIds": [],
+      "contentVersion": "m3-en-v1",
+      "reviewer": null,
+      "fingerprint": "914a8d7f14b849958747aecaed31cba4360fbba9952391c037dd5e127e8b3518"
+    },
+    {
+      "itemId": "M3.R2.05",
+      "templateId": "spell-letters-v1",
+      "generatedFrom": [
+        {
+          "bank": "PW09-10"
+        }
+      ],
+      "sourceCardIds": [
+        "PW09-10"
+      ],
+      "factIds": [],
+      "contentVersion": "m3-en-v1",
+      "reviewer": null,
+      "fingerprint": "a8bbb899c7467398de6427cd9cd9f82d593c9a272de270c3eb17b3ac191811a6"
+    },
+    {
+      "itemId": "M3.R4.01",
+      "templateId": "mask-v1",
+      "generatedFrom": [
+        {
+          "bank": "EV1-08"
+        }
+      ],
+      "sourceCardIds": [
+        "EV1-08"
+      ],
+      "factIds": [],
+      "contentVersion": "m3-en-v1",
+      "reviewer": null,
+      "fingerprint": "d99641f25431dfdefa14d5380cef65ec7c33d9b38056996e0a85d81d6060c5a2"
+    },
+    {
+      "itemId": "M3.R4.02",
+      "templateId": "mask-v1",
+      "generatedFrom": [
+        {
+          "bank": "EV3-18"
+        }
+      ],
+      "sourceCardIds": [
+        "EV3-18"
+      ],
+      "factIds": [],
+      "contentVersion": "m3-en-v1",
+      "reviewer": null,
+      "fingerprint": "43e318b0350a31d480032b5ac318f489156a05218e304734fe056f3dc913d6a0"
+    },
+    {
+      "itemId": "M3.R4.03",
+      "templateId": "mask-v1",
+      "generatedFrom": [
+        {
+          "bank": "EV1-05"
+        }
+      ],
+      "sourceCardIds": [
+        "EV1-05"
+      ],
+      "factIds": [],
+      "contentVersion": "m3-en-v1",
+      "reviewer": null,
+      "fingerprint": "36d9f2b8c6ff41b15d35932f6dfa7f570c65c7b2521465ab64ec862f288e349f"
+    },
+    {
+      "itemId": "M3.R4.04",
+      "templateId": "mask-v1",
+      "generatedFrom": [
+        {
+          "bank": "E4-06"
+        }
+      ],
+      "sourceCardIds": [
+        "E4-06"
+      ],
+      "factIds": [],
+      "contentVersion": "m3-en-v1",
+      "reviewer": null,
+      "fingerprint": "47b1c52bca34550b66501424c5733ea1608f0b490d7776a9abddbecc86a2807a"
+    },
+    {
+      "itemId": "M3.R4.05",
+      "templateId": "mask-v1",
+      "generatedFrom": [
+        {
+          "bank": "EV2-15"
+        }
+      ],
+      "sourceCardIds": [
+        "EV2-15"
+      ],
+      "factIds": [],
+      "contentVersion": "m3-en-v1",
+      "reviewer": null,
+      "fingerprint": "613075e36eb993d10eb04142a9627f7dd0ffada94e3fbe98c14e46f4acd80472"
+    },
+    {
+      "itemId": "M3.S.A1.01",
+      "templateId": "science-bank-v1",
+      "generatedFrom": [
+        {
+          "bank": "S1B-01"
+        }
+      ],
+      "sourceCardIds": [
+        "S1B-01"
+      ],
+      "factIds": [],
+      "contentVersion": "m3-sc-v1",
+      "reviewer": null,
+      "fingerprint": "6d50ccbc8dd1aa0615627651f0fdea53b75091ce03c71cd55fe04f63146a7ff4"
+    },
+    {
+      "itemId": "M3.S.A1.02",
+      "templateId": "science-bank-v1",
+      "generatedFrom": [
+        {
+          "bank": "S1B-02"
+        }
+      ],
+      "sourceCardIds": [
+        "S1B-02"
+      ],
+      "factIds": [],
+      "contentVersion": "m3-sc-v1",
+      "reviewer": null,
+      "fingerprint": "19cab4fec2e4c91f41dd7c5b3ac1528e63bc6140953f6e97c2e6a4e622298cce"
+    },
+    {
+      "itemId": "M3.S.A1.03",
+      "templateId": "science-bank-v1",
+      "generatedFrom": [
+        {
+          "bank": "S1B-03"
+        }
+      ],
+      "sourceCardIds": [
+        "S1B-03"
+      ],
+      "factIds": [],
+      "contentVersion": "m3-sc-v1",
+      "reviewer": null,
+      "fingerprint": "45c3dafa4390deb583423db8a2794bbcc97ddc1c6a282597ecc1c6c4827f366e"
+    },
+    {
+      "itemId": "M3.S.A2.01",
+      "templateId": "science-bank-v1",
+      "generatedFrom": [
+        {
+          "bank": "S1C-03"
+        }
+      ],
+      "sourceCardIds": [
+        "S1C-03"
+      ],
+      "factIds": [],
+      "contentVersion": "m3-sc-v1",
+      "reviewer": null,
+      "fingerprint": "dfd3be743bb339aa0c478c28af15aa8037fc31f419fcab6afd272ed1fcc95a50"
+    },
+    {
+      "itemId": "M3.S.A2.02",
+      "templateId": "science-bank-v1",
+      "generatedFrom": [
+        {
+          "bank": "S1C-04"
+        }
+      ],
+      "sourceCardIds": [
+        "S1C-04"
+      ],
+      "factIds": [],
+      "contentVersion": "m3-sc-v1",
+      "reviewer": null,
+      "fingerprint": "13d96e94c76ef3fcb595c0533e6289d93c78f36010f748bda7be3bd32f28ce0b"
+    },
+    {
+      "itemId": "M3.S.B1.01",
+      "templateId": "science-bank-v1",
+      "generatedFrom": [
+        {
+          "bank": "S2B-01"
+        }
+      ],
+      "sourceCardIds": [
+        "S2B-01"
+      ],
+      "factIds": [],
+      "contentVersion": "m3-sc-v1",
+      "reviewer": null,
+      "fingerprint": "00040de3448ac37a6ef737e344f6e060925acf2640a99655e3e25f96dc5df48b"
+    },
+    {
+      "itemId": "M3.S.B1.02",
+      "templateId": "science-bank-v1",
+      "generatedFrom": [
+        {
+          "bank": "S2B-02"
+        }
+      ],
+      "sourceCardIds": [
+        "S2B-02"
+      ],
+      "factIds": [],
+      "contentVersion": "m3-sc-v1",
+      "reviewer": null,
+      "fingerprint": "c52c84c2c54dadcba6f195a4ff2c2b16b5343990985ee8a2332640e860097bfe"
+    },
+    {
+      "itemId": "M3.S.B1.03",
+      "templateId": "science-bank-v1",
+      "generatedFrom": [
+        {
+          "bank": "S2B-03"
+        }
+      ],
+      "sourceCardIds": [
+        "S2B-03"
+      ],
+      "factIds": [],
+      "contentVersion": "m3-sc-v1",
+      "reviewer": null,
+      "fingerprint": "ca924f78b527465e2d93c0eb7deb0885031e376268a9c7925e70bc89e2890ba7"
+    },
+    {
+      "itemId": "M3.S.B1.04",
+      "templateId": "science-bank-v1",
+      "generatedFrom": [
+        {
+          "bank": "S2B-04"
+        }
+      ],
+      "sourceCardIds": [
+        "S2B-04"
+      ],
+      "factIds": [],
+      "contentVersion": "m3-sc-v1",
+      "reviewer": null,
+      "fingerprint": "613d4cc7f6cd2a922982d6f2c0b5c53dce309186f6c0bb2de86756fb10cc7b9c"
+    },
+    {
+      "itemId": "M3.S.B1.05",
+      "templateId": "science-bank-v1",
+      "generatedFrom": [
+        {
+          "bank": "S2B-05"
+        }
+      ],
+      "sourceCardIds": [
+        "S2B-05"
+      ],
+      "factIds": [],
+      "contentVersion": "m3-sc-v1",
+      "reviewer": null,
+      "fingerprint": "fdb8456d4889278cec2d0d62d840cc91edf8b037edba7d459058c5a639367a4f"
+    },
+    {
+      "itemId": "M3.S.B1.06",
+      "templateId": "science-bank-v1",
+      "generatedFrom": [
+        {
+          "bank": "S2B-06"
+        }
+      ],
+      "sourceCardIds": [
+        "S2B-06"
+      ],
+      "factIds": [],
+      "contentVersion": "m3-sc-v1",
+      "reviewer": null,
+      "fingerprint": "232a2d228e3ce99d491cf7c26d562bd6322874e35213bd23cec4cecd45f4c858"
+    },
+    {
+      "itemId": "M3.S.B1.07",
+      "templateId": "science-bank-v1",
+      "generatedFrom": [
+        {
+          "bank": "S2B-07"
+        }
+      ],
+      "sourceCardIds": [
+        "S2B-07"
+      ],
+      "factIds": [],
+      "contentVersion": "m3-sc-v1",
+      "reviewer": null,
+      "fingerprint": "066f0638bff9c960b3fcf21958cef4f7051cd93b1592c6eb32527b576dcca501"
+    },
+    {
+      "itemId": "M3.S.B2.01",
+      "templateId": "science-bank-v1",
+      "generatedFrom": [
+        {
+          "bank": "S2D-01"
+        }
+      ],
+      "sourceCardIds": [
+        "S2D-01"
+      ],
+      "factIds": [],
+      "contentVersion": "m3-sc-v1",
+      "reviewer": null,
+      "fingerprint": "4d83fffb36c23d69ca5e8e3cb0b81a92c75d6a624c6a970257747dfc48016007"
+    },
+    {
+      "itemId": "M3.S.B2.02",
+      "templateId": "science-bank-v1",
+      "generatedFrom": [
+        {
+          "bank": "S2D-02"
+        }
+      ],
+      "sourceCardIds": [
+        "S2D-02"
+      ],
+      "factIds": [],
+      "contentVersion": "m3-sc-v1",
+      "reviewer": null,
+      "fingerprint": "8c84f118e7ce1aa907b5955a8e8e05c3389ec472926fb584dbefa5ed4fd04d81"
+    },
+    {
+      "itemId": "M3.S.B2.03",
+      "templateId": "science-bank-v1",
+      "generatedFrom": [
+        {
+          "bank": "S2D-03"
+        }
+      ],
+      "sourceCardIds": [
+        "S2D-03"
+      ],
+      "factIds": [],
+      "contentVersion": "m3-sc-v1",
+      "reviewer": null,
+      "fingerprint": "7b5a3f2f83eb9bb09070e69da0085979441655c0ecc718cc48c0a8a823e1b17d"
+    },
+    {
+      "itemId": "M3.S.B2.04",
+      "templateId": "science-bank-v1",
+      "generatedFrom": [
+        {
+          "bank": "S2D-04"
+        }
+      ],
+      "sourceCardIds": [
+        "S2D-04"
+      ],
+      "factIds": [],
+      "contentVersion": "m3-sc-v1",
+      "reviewer": null,
+      "fingerprint": "eabbef96f0c0d1cf781abfb9f9d08a19cf7ba4369c4da4ddefe22eb82be72e6f"
+    },
+    {
+      "itemId": "M3.S.C1.01",
+      "templateId": "science-bank-v1",
+      "generatedFrom": [
+        {
+          "bank": "S3B-01"
+        }
+      ],
+      "sourceCardIds": [
+        "S3B-01"
+      ],
+      "factIds": [],
+      "contentVersion": "m3-sc-v1",
+      "reviewer": null,
+      "fingerprint": "736114a37fd14672c486ba2a9330bbc00b464816db6ae3a1f0ab503fea8547cf"
+    },
+    {
+      "itemId": "M3.S.C1.02",
+      "templateId": "science-bank-v1",
+      "generatedFrom": [
+        {
+          "bank": "S3B-02"
+        }
+      ],
+      "sourceCardIds": [
+        "S3B-02"
+      ],
+      "factIds": [],
+      "contentVersion": "m3-sc-v1",
+      "reviewer": null,
+      "fingerprint": "0e33decc4c86dd8c134d450feb60f0a3918adba9846cbd94e5d3ff939bb72f5e"
+    },
+    {
+      "itemId": "M3.S.C1.03",
+      "templateId": "science-bank-v1",
+      "generatedFrom": [
+        {
+          "bank": "S3B-03"
+        }
+      ],
+      "sourceCardIds": [
+        "S3B-03"
+      ],
+      "factIds": [],
+      "contentVersion": "m3-sc-v1",
+      "reviewer": null,
+      "fingerprint": "7f025ff2baf2f2c3bd3e96321d47dc1029e41398aebf67d0c75062e35dd274aa"
+    },
+    {
+      "itemId": "M3.S.C1.04",
+      "templateId": "science-bank-v1",
+      "generatedFrom": [
+        {
+          "bank": "S3B-04"
+        }
+      ],
+      "sourceCardIds": [
+        "S3B-04"
+      ],
+      "factIds": [],
+      "contentVersion": "m3-sc-v1",
+      "reviewer": null,
+      "fingerprint": "bd392b51cdc2d8f29201e5ba5b1e7b1dd0bd196f1e6c3b16707f3bbd462cd4f1"
+    },
+    {
+      "itemId": "M3.S.C2.01",
+      "templateId": "science-bank-v1",
+      "generatedFrom": [
+        {
+          "bank": "S3C-01"
+        }
+      ],
+      "sourceCardIds": [
+        "S3C-01"
+      ],
+      "factIds": [],
+      "contentVersion": "m3-sc-v1",
+      "reviewer": null,
+      "fingerprint": "4d158ea99a313aa657db97c8a36a97984fefef3a40370ec8ad7405c19c1b7897"
+    },
+    {
+      "itemId": "M3.S.C2.02",
+      "templateId": "science-bank-v1",
+      "generatedFrom": [
+        {
+          "bank": "S3C-03"
+        }
+      ],
+      "sourceCardIds": [
+        "S3C-03"
+      ],
+      "factIds": [],
+      "contentVersion": "m3-sc-v1",
+      "reviewer": null,
+      "fingerprint": "5d77fe314c9e28962dfa379bb82fe59952044a75a85597b215fdd720db52ba5d"
+    },
+    {
+      "itemId": "M3.S.C2.03",
+      "templateId": "science-bank-v1",
+      "generatedFrom": [
+        {
+          "bank": "S3C-04"
+        }
+      ],
+      "sourceCardIds": [
+        "S3C-04"
+      ],
+      "factIds": [],
+      "contentVersion": "m3-sc-v1",
+      "reviewer": null,
+      "fingerprint": "b072b2d1859a10350d48bd158aa19e827c6d3839d3160156324aa9b246a93877"
+    },
+    {
+      "itemId": "M3.S.C2.04",
+      "templateId": "science-bank-v1",
+      "generatedFrom": [
+        {
+          "bank": "S3C-06"
+        }
+      ],
+      "sourceCardIds": [
+        "S3C-06"
+      ],
+      "factIds": [],
+      "contentVersion": "m3-sc-v1",
+      "reviewer": null,
+      "fingerprint": "2d5888e38e5831e867d442f186cca541dca5e48077dbec676ef12cb535ee1a14"
+    },
+    {
+      "itemId": "M3.S.C3.01",
+      "templateId": "science-bank-v1",
+      "generatedFrom": [
+        {
+          "bank": "S3F-05"
+        }
+      ],
+      "sourceCardIds": [
+        "S3F-05"
+      ],
+      "factIds": [],
+      "contentVersion": "m3-sc-v1",
+      "reviewer": null,
+      "fingerprint": "0fad714851709c88db1cd7b6736e7153c37f46bf30ef7bf8344c51ddc0ae3930"
+    },
+    {
+      "itemId": "M3.S.C3.02",
+      "templateId": "science-bank-v1",
+      "generatedFrom": [
+        {
+          "bank": "S3F-06"
+        }
+      ],
+      "sourceCardIds": [
+        "S3F-06"
+      ],
+      "factIds": [],
+      "contentVersion": "m3-sc-v1",
+      "reviewer": null,
+      "fingerprint": "7dad756eb6fa32feec464bd21bec5db5eddabac399a8ba0f6dd8624ddc69049b"
+    },
+    {
+      "itemId": "M3.O1",
+      "templateId": "oral-card-v1",
+      "generatedFrom": [
+        {
+          "bank": "P1-01"
+        }
+      ],
+      "sourceCardIds": [
+        "P1-01"
+      ],
+      "factIds": [],
+      "contentVersion": "m3-or-v1",
+      "reviewer": null,
+      "fingerprint": "04da5bdef1e7325a40dcc0d2ce5c1b1029678a5b116bd555fc453707f42ffe61"
+    },
+    {
+      "itemId": "M3.O2",
+      "templateId": "oral-card-v1",
+      "generatedFrom": [
+        {
+          "bank": "P2C-02"
+        },
+        {
+          "bank": "P2N-05"
+        }
+      ],
+      "sourceCardIds": [
+        "P2C-02",
+        "P2N-05"
+      ],
+      "factIds": [],
+      "contentVersion": "m3-or-v1",
+      "reviewer": null,
+      "fingerprint": "00f65bd1658b28c5318b224f732da792c64b390616433ca3d5ae8bb27150f4e8"
+    },
+    {
+      "itemId": "M3.O3",
+      "templateId": "oral-card-v1",
+      "generatedFrom": [
+        {
+          "bank": "PW09-04"
+        }
+      ],
+      "sourceCardIds": [
+        "PW09-04"
+      ],
+      "factIds": [],
+      "contentVersion": "m3-or-v1",
+      "reviewer": null,
+      "fingerprint": "37c7a6c931ace229975e75fef7fae5f3cc17494cb64ddfdfca636bc3420c8c8b"
+    },
+    {
+      "itemId": "M3.O4",
+      "templateId": "oral-card-v1",
+      "generatedFrom": [
+        {
+          "bank": "P5W-03"
+        }
+      ],
+      "sourceCardIds": [
+        "P5W-03"
+      ],
+      "factIds": [],
+      "contentVersion": "m3-or-v1",
+      "reviewer": null,
+      "fingerprint": "582dbe97634cd6a0d90f8063eca14c922a6e00f06019c295f197a5029c3cc5b0"
+    },
+    {
+      "itemId": "M3.O5",
+      "templateId": "oral-card-v1",
+      "generatedFrom": [
+        {
+          "bank": "P4-10"
+        }
+      ],
+      "sourceCardIds": [
+        "P4-10"
+      ],
+      "factIds": [],
+      "contentVersion": "m3-or-v1",
+      "reviewer": null,
+      "fingerprint": "3b56279ffa084d765568004be19e885535e5f58ea4a90d701712bbce5dabb2ff"
+    },
+    {
+      "itemId": "M3.O6",
+      "templateId": "oral-card-v1",
+      "generatedFrom": [
+        {
+          "bank": "P6-03"
+        }
+      ],
+      "sourceCardIds": [
+        "P6-03"
+      ],
+      "factIds": [],
+      "contentVersion": "m3-or-v1",
+      "reviewer": null,
+      "fingerprint": "baeca4df3f5f8dd80a4c84e1e5998749e78c46208c14d6941ed8653b0ce32d84"
+    },
+    {
+      "itemId": "M3.O7",
+      "templateId": "oral-card-v1",
+      "generatedFrom": [
+        {
+          "bank": "PC1-01"
+        }
+      ],
+      "sourceCardIds": [
+        "PC1-01"
+      ],
+      "factIds": [],
+      "contentVersion": "m3-or-v1",
+      "reviewer": null,
+      "fingerprint": "b7f5a9bbd86672d7bc3c1c9297493e0c83c78eb05b9eb57f3f3a4b0f6b9218f3"
+    },
+    {
+      "itemId": "M3.O8",
+      "templateId": "oral-card-v1",
+      "generatedFrom": [
+        {
+          "bank": "PC2-01"
+        }
+      ],
+      "sourceCardIds": [
+        "PC2-01"
+      ],
+      "factIds": [],
+      "contentVersion": "m3-or-v1",
+      "reviewer": null,
+      "fingerprint": "80ab6876896057e4178d204a109c5f90b71ab1d267c0345ce9421c5fcbe48691"
+    },
+    {
+      "itemId": "M3.O9",
+      "templateId": "oral-card-v1",
+      "generatedFrom": [
+        {
+          "bank": "PC3-01"
+        }
+      ],
+      "sourceCardIds": [
+        "PC3-01"
+      ],
+      "factIds": [],
+      "contentVersion": "m3-or-v1",
+      "reviewer": null,
+      "fingerprint": "70d6f268a94d6f66ec95ecef1659ee3c24c44922051b7cbcb379ff3e40cefe80"
+    }
+  ],
+  "m4": [
+    {
+      "itemId": "M4.R1.01",
+      "templateId": "word-choice-v1",
+      "generatedFrom": [
+        {
+          "bank": "EV2-12"
+        },
+        {
+          "bank": "EV2-09"
+        }
+      ],
+      "sourceCardIds": [
+        "EV2-12",
+        "EV2-09"
+      ],
+      "factIds": [],
+      "contentVersion": "m4-en-v1",
+      "reviewer": null,
+      "fingerprint": "055b2fd4d8c3c6a615f6a34592513563d7f6b4457544d08a47b7a723dbcbfbfd"
+    },
+    {
+      "itemId": "M4.R1.02",
+      "templateId": "word-choice-v1",
+      "generatedFrom": [
+        {
+          "bank": "EV2-13"
+        },
+        {
+          "bank": "EV2-04"
+        }
+      ],
+      "sourceCardIds": [
+        "EV2-13",
+        "EV2-04"
+      ],
+      "factIds": [],
+      "contentVersion": "m4-en-v1",
+      "reviewer": null,
+      "fingerprint": "fe98d690ab1f3b57d0276dfc460443d39c57763659d5a5aa471fa891692a16c4"
+    },
+    {
+      "itemId": "M4.R1.03",
+      "templateId": "word-choice-v1",
+      "generatedFrom": [
+        {
+          "bank": "EV2-14"
+        },
+        {
+          "bank": "EV2-08"
+        }
+      ],
+      "sourceCardIds": [
+        "EV2-14",
+        "EV2-08"
+      ],
+      "factIds": [],
+      "contentVersion": "m4-en-v1",
+      "reviewer": null,
+      "fingerprint": "2aaaf6e535d4ef8f0a164429aa54b26e2c2f9e4b0b084b8f6fa3f2de218d5850"
+    },
+    {
+      "itemId": "M4.R1.04",
+      "templateId": "word-choice-v1",
+      "generatedFrom": [
+        {
+          "bank": "EV2-16"
+        },
+        {
+          "bank": "EV2-21"
+        }
+      ],
+      "sourceCardIds": [
+        "EV2-16",
+        "EV2-21"
+      ],
+      "factIds": [],
+      "contentVersion": "m4-en-v1",
+      "reviewer": null,
+      "fingerprint": "985c8428716da8876888f4ab7ebbbb8d78bdc8afb62c1e853b7a25e8cb695124"
+    },
+    {
+      "itemId": "M4.R1.05",
+      "templateId": "word-choice-v1",
+      "generatedFrom": [
+        {
+          "bank": "EV2-17"
+        },
+        {
+          "bank": "EV2-08"
+        }
+      ],
+      "sourceCardIds": [
+        "EV2-17",
+        "EV2-08"
+      ],
+      "factIds": [],
+      "contentVersion": "m4-en-v1",
+      "reviewer": null,
+      "fingerprint": "561c38bbf111508f0ad83b3252a389721b379aafb69620d376a2e188f8544ffa"
+    },
+    {
+      "itemId": "M4.R1.06",
+      "templateId": "word-choice-v1",
+      "generatedFrom": [
+        {
+          "bank": "EV4-10"
+        },
+        {
+          "bank": "EV4-08"
+        }
+      ],
+      "sourceCardIds": [
+        "EV4-10",
+        "EV4-08"
+      ],
+      "factIds": [],
+      "contentVersion": "m4-en-v1",
+      "reviewer": null,
+      "fingerprint": "0c916d97736d6b3583931aed3902661cefea882a70c7aab3ec93bfbff9939073"
+    },
+    {
+      "itemId": "M4.R1.07",
+      "templateId": "word-choice-v1",
+      "generatedFrom": [
+        {
+          "bank": "EV2-22"
+        },
+        {
+          "bank": "EV2-08"
+        }
+      ],
+      "sourceCardIds": [
+        "EV2-22",
+        "EV2-08"
+      ],
+      "factIds": [],
+      "contentVersion": "m4-en-v1",
+      "reviewer": null,
+      "fingerprint": "1dc22244795f9c8958dc81807d23876c699a8c187e0da0b0b7c6d141746f81e3"
+    },
+    {
+      "itemId": "M4.R1.08",
+      "templateId": "word-choice-v1",
+      "generatedFrom": [
+        {
+          "bank": "EV3-16"
+        },
+        {
+          "bank": "EV3-07"
+        }
+      ],
+      "sourceCardIds": [
+        "EV3-16",
+        "EV3-07"
+      ],
+      "factIds": [],
+      "contentVersion": "m4-en-v1",
+      "reviewer": null,
+      "fingerprint": "984ad35ca44309ac47cb5cd575d06c72d03632015096eab24e6a492bb358282f"
+    },
+    {
+      "itemId": "M4.R2.01",
+      "templateId": "spell-letters-v1",
+      "generatedFrom": [
+        {
+          "bank": "EV2-15"
+        }
+      ],
+      "sourceCardIds": [
+        "EV2-15"
+      ],
+      "factIds": [],
+      "contentVersion": "m4-en-v1",
+      "reviewer": null,
+      "fingerprint": "3d783e5d34fdc8cbbe33e7263478ad68aa60e3073518e3520ca85ad6e523f624"
+    },
+    {
+      "itemId": "M4.R2.02",
+      "templateId": "spell-letters-v1",
+      "generatedFrom": [
+        {
+          "bank": "EV2-10"
+        }
+      ],
+      "sourceCardIds": [
+        "EV2-10"
+      ],
+      "factIds": [],
+      "contentVersion": "m4-en-v1",
+      "reviewer": null,
+      "fingerprint": "90e84879ad8d21436858f297cbbb31112ee6893488294aab48db70b08f18a1c9"
+    },
+    {
+      "itemId": "M4.R2.03",
+      "templateId": "spell-letters-v1",
+      "generatedFrom": [
+        {
+          "bank": "EV2-02"
+        }
+      ],
+      "sourceCardIds": [
+        "EV2-02"
+      ],
+      "factIds": [],
+      "contentVersion": "m4-en-v1",
+      "reviewer": null,
+      "fingerprint": "04aab05a7bc6c3b3a695929310b4fe896cfb787a96075540b4b2090946edc9ca"
+    },
+    {
+      "itemId": "M4.R2.04",
+      "templateId": "spell-letters-v1",
+      "generatedFrom": [
+        {
+          "bank": "EV4-15"
+        }
+      ],
+      "sourceCardIds": [
+        "EV4-15"
+      ],
+      "factIds": [],
+      "contentVersion": "m4-en-v1",
+      "reviewer": null,
+      "fingerprint": "fb42e65776702bc1c008350d16553933aa810d8678abb5c30918b75515cf7ed0"
+    },
+    {
+      "itemId": "M4.R2.05",
+      "templateId": "spell-letters-v1",
+      "generatedFrom": [
+        {
+          "bank": "PW01-08"
+        }
+      ],
+      "sourceCardIds": [
+        "PW01-08"
+      ],
+      "factIds": [],
+      "contentVersion": "m4-en-v1",
+      "reviewer": null,
+      "fingerprint": "89a20007f7b545d78dc6104bde1f76290bc8377c05ecdc6e833eb932978fb8e6"
+    },
+    {
+      "itemId": "M4.R4.01",
+      "templateId": "mask-v1",
+      "generatedFrom": [
+        {
+          "bank": "EV1-13"
+        }
+      ],
+      "sourceCardIds": [
+        "EV1-13"
+      ],
+      "factIds": [],
+      "contentVersion": "m4-en-v1",
+      "reviewer": null,
+      "fingerprint": "e96b536df309f78a3c8318f04a9cd05350f4b9eefee70b0c340c45a11eb29760"
+    },
+    {
+      "itemId": "M4.R4.02",
+      "templateId": "mask-v1",
+      "generatedFrom": [
+        {
+          "bank": "EV1-14"
+        }
+      ],
+      "sourceCardIds": [
+        "EV1-14"
+      ],
+      "factIds": [],
+      "contentVersion": "m4-en-v1",
+      "reviewer": null,
+      "fingerprint": "95bfa43ac5800b64d1e5c36adb49a3d246130e8fe51947314319aeaefdb7c6d3"
+    },
+    {
+      "itemId": "M4.R4.03",
+      "templateId": "mask-v1",
+      "generatedFrom": [
+        {
+          "bank": "EV1-17"
+        }
+      ],
+      "sourceCardIds": [
+        "EV1-17"
+      ],
+      "factIds": [],
+      "contentVersion": "m4-en-v1",
+      "reviewer": null,
+      "fingerprint": "67cd7b0ec92104f626ab808ff542e6cd37ea37a1306483b6ae49a222684620f3"
+    },
+    {
+      "itemId": "M4.R4.04",
+      "templateId": "mask-v1",
+      "generatedFrom": [
+        {
+          "bank": "PW08-04"
+        }
+      ],
+      "sourceCardIds": [
+        "PW08-04"
+      ],
+      "factIds": [],
+      "contentVersion": "m4-en-v1",
+      "reviewer": null,
+      "fingerprint": "651482b356483a0bef5d71ca2d82280ed02ab9e1adc62b4adbe810c6ebc678f9"
+    },
+    {
+      "itemId": "M4.R4.05",
+      "templateId": "mask-v1",
+      "generatedFrom": [
+        {
+          "bank": "EV3-04"
+        }
+      ],
+      "sourceCardIds": [
+        "EV3-04"
+      ],
+      "factIds": [],
+      "contentVersion": "m4-en-v1",
+      "reviewer": null,
+      "fingerprint": "385a4af0cb777c573fbb99dd595dc37bcb88513992106f55c5a547202c0d8723"
+    },
+    {
+      "itemId": "M4.S.A1.01",
+      "templateId": "science-bank-v1",
+      "generatedFrom": [
+        {
+          "bank": "S1B-04"
+        }
+      ],
+      "sourceCardIds": [
+        "S1B-04"
+      ],
+      "factIds": [],
+      "contentVersion": "m4-sc-v1",
+      "reviewer": null,
+      "fingerprint": "a4d60ad1267b00b7b5e3b366a9cba7d62c78e00efcf779ec32a38c071ba12690"
+    },
+    {
+      "itemId": "M4.S.A1.02",
+      "templateId": "science-bank-v1",
+      "generatedFrom": [
+        {
+          "bank": "S1B-05"
+        }
+      ],
+      "sourceCardIds": [
+        "S1B-05"
+      ],
+      "factIds": [],
+      "contentVersion": "m4-sc-v1",
+      "reviewer": null,
+      "fingerprint": "ac3d20568e6d255238cc0c3321037b830a6992d43366c8dde1f5408fd61201f7"
+    },
+    {
+      "itemId": "M4.S.A1.03",
+      "templateId": "science-bank-v1",
+      "generatedFrom": [
+        {
+          "bank": "S1B-06"
+        }
+      ],
+      "sourceCardIds": [
+        "S1B-06"
+      ],
+      "factIds": [],
+      "contentVersion": "m4-sc-v1",
+      "reviewer": null,
+      "fingerprint": "20936f3cb6420ae07aeb20324ce3dd9183077cd064b21e22473685e63990536d"
+    },
+    {
+      "itemId": "M4.S.A2.01",
+      "templateId": "science-bank-v1",
+      "generatedFrom": [
+        {
+          "bank": "S1C-01"
+        }
+      ],
+      "sourceCardIds": [
+        "S1C-01"
+      ],
+      "factIds": [],
+      "contentVersion": "m4-sc-v1",
+      "reviewer": null,
+      "fingerprint": "d7c0f820857068018d01ed4f5016ea4baae24dcefd1626dc48670cb69104456a"
+    },
+    {
+      "itemId": "M4.S.A2.02",
+      "templateId": "science-bank-v1",
+      "generatedFrom": [
+        {
+          "bank": "S1C-02"
+        }
+      ],
+      "sourceCardIds": [
+        "S1C-02"
+      ],
+      "factIds": [],
+      "contentVersion": "m4-sc-v1",
+      "reviewer": null,
+      "fingerprint": "2b889236241939c54b74e5970d932c7d607cceb71d4837f0fa85c181d6763f99"
+    },
+    {
+      "itemId": "M4.S.B1.01",
+      "templateId": "science-bank-v1",
+      "generatedFrom": [
+        {
+          "bank": "S2B-01"
+        }
+      ],
+      "sourceCardIds": [
+        "S2B-01"
+      ],
+      "factIds": [],
+      "contentVersion": "m4-sc-v1",
+      "reviewer": null,
+      "fingerprint": "00040de3448ac37a6ef737e344f6e060925acf2640a99655e3e25f96dc5df48b"
+    },
+    {
+      "itemId": "M4.S.B1.02",
+      "templateId": "science-bank-v1",
+      "generatedFrom": [
+        {
+          "bank": "S2B-03"
+        }
+      ],
+      "sourceCardIds": [
+        "S2B-03"
+      ],
+      "factIds": [],
+      "contentVersion": "m4-sc-v1",
+      "reviewer": null,
+      "fingerprint": "ca924f78b527465e2d93c0eb7deb0885031e376268a9c7925e70bc89e2890ba7"
+    },
+    {
+      "itemId": "M4.S.B1.03",
+      "templateId": "science-bank-v1",
+      "generatedFrom": [
+        {
+          "bank": "S2B-04"
+        }
+      ],
+      "sourceCardIds": [
+        "S2B-04"
+      ],
+      "factIds": [],
+      "contentVersion": "m4-sc-v1",
+      "reviewer": null,
+      "fingerprint": "613d4cc7f6cd2a922982d6f2c0b5c53dce309186f6c0bb2de86756fb10cc7b9c"
+    },
+    {
+      "itemId": "M4.S.B1.04",
+      "templateId": "science-bank-v1",
+      "generatedFrom": [
+        {
+          "bank": "S2B-06"
+        }
+      ],
+      "sourceCardIds": [
+        "S2B-06"
+      ],
+      "factIds": [],
+      "contentVersion": "m4-sc-v1",
+      "reviewer": null,
+      "fingerprint": "232a2d228e3ce99d491cf7c26d562bd6322874e35213bd23cec4cecd45f4c858"
+    },
+    {
+      "itemId": "M4.S.B1.05",
+      "templateId": "science-bank-v1",
+      "generatedFrom": [
+        {
+          "bank": "S2B-08"
+        }
+      ],
+      "sourceCardIds": [
+        "S2B-08"
+      ],
+      "factIds": [],
+      "contentVersion": "m4-sc-v1",
+      "reviewer": null,
+      "fingerprint": "a1fe1d70d086c1ee368fb8dd3d254581edd6f842ff69df7f1a3d6690bd4ce514"
+    },
+    {
+      "itemId": "M4.S.B1.06",
+      "templateId": "science-bank-v1",
+      "generatedFrom": [
+        {
+          "bank": "S2B-09"
+        }
+      ],
+      "sourceCardIds": [
+        "S2B-09"
+      ],
+      "factIds": [],
+      "contentVersion": "m4-sc-v1",
+      "reviewer": null,
+      "fingerprint": "a214e4469c742abf451431185771dbd1813ba9f4b0d526f5a9a4ce5b3ecaf8ce"
+    },
+    {
+      "itemId": "M4.S.B1.07",
+      "templateId": "science-bank-v1",
+      "generatedFrom": [
+        {
+          "bank": "S.B1.01"
+        }
+      ],
+      "sourceCardIds": [
+        "S.B1.01"
+      ],
+      "factIds": [],
+      "contentVersion": "m4-sc-v1",
+      "reviewer": null,
+      "reuseReason": "Pool of sound sources is narrow: the Mini Test item is reused as it is (plan §4.4).",
+      "fingerprint": "25a593e6cfe1901ebeec9fce1a64e05c322a0ad530e5e22e989d442195436db8"
+    },
+    {
+      "itemId": "M4.S.B2.01",
+      "templateId": "science-bank-v1",
+      "generatedFrom": [
+        {
+          "bank": "S2D-01"
+        }
+      ],
+      "sourceCardIds": [
+        "S2D-01"
+      ],
+      "factIds": [],
+      "contentVersion": "m4-sc-v1",
+      "reviewer": null,
+      "fingerprint": "4d83fffb36c23d69ca5e8e3cb0b81a92c75d6a624c6a970257747dfc48016007"
+    },
+    {
+      "itemId": "M4.S.B2.02",
+      "templateId": "science-bank-v1",
+      "generatedFrom": [
+        {
+          "bank": "S2D-02"
+        }
+      ],
+      "sourceCardIds": [
+        "S2D-02"
+      ],
+      "factIds": [],
+      "contentVersion": "m4-sc-v1",
+      "reviewer": null,
+      "fingerprint": "8c84f118e7ce1aa907b5955a8e8e05c3389ec472926fb584dbefa5ed4fd04d81"
+    },
+    {
+      "itemId": "M4.S.B2.03",
+      "templateId": "science-bank-v1",
+      "generatedFrom": [
+        {
+          "bank": "S2D-05"
+        }
+      ],
+      "sourceCardIds": [
+        "S2D-05"
+      ],
+      "factIds": [],
+      "contentVersion": "m4-sc-v1",
+      "reviewer": null,
+      "fingerprint": "2757ba7d7f9779f7f2c4dcf32fae2d5701e1ce333fd535ad83e4ddb159e0d907"
+    },
+    {
+      "itemId": "M4.S.B2.04",
+      "templateId": "science-bank-v1",
+      "generatedFrom": [
+        {
+          "bank": "S2D-06"
+        }
+      ],
+      "sourceCardIds": [
+        "S2D-06"
+      ],
+      "factIds": [],
+      "contentVersion": "m4-sc-v1",
+      "reviewer": null,
+      "fingerprint": "8c3f18f8ae7806f9b53144d55336baacc4fb1c2ee03981143121b0ed2173cc30"
+    },
+    {
+      "itemId": "M4.S.C1.01",
+      "templateId": "science-bank-v1",
+      "generatedFrom": [
+        {
+          "bank": "S3B-05"
+        }
+      ],
+      "sourceCardIds": [
+        "S3B-05"
+      ],
+      "factIds": [],
+      "contentVersion": "m4-sc-v1",
+      "reviewer": null,
+      "fingerprint": "b3ee4393ca62fbec5fb769f0d18d19c0689657c0341e0f86cca6a725344d4af3"
+    },
+    {
+      "itemId": "M4.S.C1.02",
+      "templateId": "science-bank-v1",
+      "generatedFrom": [
+        {
+          "bank": "S3B-06"
+        }
+      ],
+      "sourceCardIds": [
+        "S3B-06"
+      ],
+      "factIds": [],
+      "contentVersion": "m4-sc-v1",
+      "reviewer": null,
+      "fingerprint": "90135f7fcc6770102a296fa0d892e9d29bc95856bb5f82a86aabe00fb497d6d2"
+    },
+    {
+      "itemId": "M4.S.C1.03",
+      "templateId": "science-bank-v1",
+      "generatedFrom": [
+        {
+          "bank": "S3B-07"
+        }
+      ],
+      "sourceCardIds": [
+        "S3B-07"
+      ],
+      "factIds": [],
+      "contentVersion": "m4-sc-v1",
+      "reviewer": null,
+      "fingerprint": "6f3a3aa9f5408ca0bef905855773de94f1fe05fcdebd2e5b5410c4d35b536064"
+    },
+    {
+      "itemId": "M4.S.C1.04",
+      "templateId": "science-bank-v1",
+      "generatedFrom": [
+        {
+          "bank": "S3B-08"
+        }
+      ],
+      "sourceCardIds": [
+        "S3B-08"
+      ],
+      "factIds": [],
+      "contentVersion": "m4-sc-v1",
+      "reviewer": null,
+      "fingerprint": "eab3139a17ff28c052c6374abe388a11245d4648af72c567d87a56382de99c6e"
+    },
+    {
+      "itemId": "M4.S.C2.01",
+      "templateId": "science-bank-v1",
+      "generatedFrom": [
+        {
+          "bank": "S3C-02"
+        }
+      ],
+      "sourceCardIds": [
+        "S3C-02"
+      ],
+      "factIds": [],
+      "contentVersion": "m4-sc-v1",
+      "reviewer": null,
+      "fingerprint": "0f526bb4393da1afcd1f937e3cf9154e9757ab0d6bb944ae2400f1d345bef19a"
+    },
+    {
+      "itemId": "M4.S.C2.02",
+      "templateId": "science-bank-v1",
+      "generatedFrom": [
+        {
+          "bank": "S3C-03"
+        }
+      ],
+      "sourceCardIds": [
+        "S3C-03"
+      ],
+      "factIds": [],
+      "contentVersion": "m4-sc-v1",
+      "reviewer": null,
+      "fingerprint": "5d77fe314c9e28962dfa379bb82fe59952044a75a85597b215fdd720db52ba5d"
+    },
+    {
+      "itemId": "M4.S.C2.03",
+      "templateId": "science-bank-v1",
+      "generatedFrom": [
+        {
+          "bank": "S3C-05"
+        }
+      ],
+      "sourceCardIds": [
+        "S3C-05"
+      ],
+      "factIds": [],
+      "contentVersion": "m4-sc-v1",
+      "reviewer": null,
+      "fingerprint": "c0c7f44cc79d24304eceee93b5c56e5c7177c49b5c1ce967757cd7e8b45a6d71"
+    },
+    {
+      "itemId": "M4.S.C2.04",
+      "templateId": "science-bank-v1",
+      "generatedFrom": [
+        {
+          "bank": "S3C-06"
+        }
+      ],
+      "sourceCardIds": [
+        "S3C-06"
+      ],
+      "factIds": [],
+      "contentVersion": "m4-sc-v1",
+      "reviewer": null,
+      "fingerprint": "2d5888e38e5831e867d442f186cca541dca5e48077dbec676ef12cb535ee1a14"
+    },
+    {
+      "itemId": "M4.O1",
+      "templateId": "oral-card-v1",
+      "generatedFrom": [
+        {
+          "bank": "P1-02"
+        }
+      ],
+      "sourceCardIds": [
+        "P1-02"
+      ],
+      "factIds": [],
+      "contentVersion": "m4-or-v1",
+      "reviewer": null,
+      "fingerprint": "b72b3381520f1d7a0046976bd3ce07bf783e273d8f92daa26623a7ec8f773c6a"
+    },
+    {
+      "itemId": "M4.O2",
+      "templateId": "oral-card-v1",
+      "generatedFrom": [
+        {
+          "bank": "P2C-04"
+        },
+        {
+          "bank": "P2N-08"
+        }
+      ],
+      "sourceCardIds": [
+        "P2C-04",
+        "P2N-08"
+      ],
+      "factIds": [],
+      "contentVersion": "m4-or-v1",
+      "reviewer": null,
+      "fingerprint": "c42db1b2a2a2e92347e259f153e32f4056137caf48996f30f856b4b88880cbb4"
+    },
+    {
+      "itemId": "M4.O3",
+      "templateId": "oral-card-v1",
+      "generatedFrom": [
+        {
+          "bank": "PW01-04"
+        }
+      ],
+      "sourceCardIds": [
+        "PW01-04"
+      ],
+      "factIds": [],
+      "contentVersion": "m4-or-v1",
+      "reviewer": null,
+      "fingerprint": "800e1c7c078efebbbfe8682de9cd6b4dff57a88ccfdfba53037cbc9524dcc642"
+    },
+    {
+      "itemId": "M4.O4",
+      "templateId": "oral-card-v1",
+      "generatedFrom": [
+        {
+          "bank": "P5M-01"
+        }
+      ],
+      "sourceCardIds": [
+        "P5M-01"
+      ],
+      "factIds": [],
+      "contentVersion": "m4-or-v1",
+      "reviewer": null,
+      "fingerprint": "4f6febfa7e877bf6236cd0ea271425b55525acdba86463da9f6c566c394ad565"
+    },
+    {
+      "itemId": "M4.O5",
+      "templateId": "oral-card-v1",
+      "generatedFrom": [
+        {
+          "bank": "P4-03"
+        }
+      ],
+      "sourceCardIds": [
+        "P4-03"
+      ],
+      "factIds": [],
+      "contentVersion": "m4-or-v1",
+      "reviewer": null,
+      "fingerprint": "788c13a120148e43b6e4df9874d4ff13bbc50ed4bf7d711b237b53ad87464851"
+    },
+    {
+      "itemId": "M4.O6",
+      "templateId": "oral-card-v1",
+      "generatedFrom": [
+        {
+          "bank": "P6-01"
+        }
+      ],
+      "sourceCardIds": [
+        "P6-01"
+      ],
+      "factIds": [],
+      "contentVersion": "m4-or-v1",
+      "reviewer": null,
+      "fingerprint": "5f251360a9ed94af6800bfd1986a5f00563d51812b7089cc910d8a72ed357a7c"
+    },
+    {
+      "itemId": "M4.O7",
+      "templateId": "oral-card-v1",
+      "generatedFrom": [
+        {
+          "bank": "PC1-02"
+        }
+      ],
+      "sourceCardIds": [
+        "PC1-02"
+      ],
+      "factIds": [],
+      "contentVersion": "m4-or-v1",
+      "reviewer": null,
+      "fingerprint": "0e580bd485ef141d666ca10f6bfe3f40196cb11d287b7ecb5120cee0f5111bdc"
+    },
+    {
+      "itemId": "M4.O8",
+      "templateId": "oral-card-v1",
+      "generatedFrom": [
+        {
+          "bank": "PC2-02"
+        }
+      ],
+      "sourceCardIds": [
+        "PC2-02"
+      ],
+      "factIds": [],
+      "contentVersion": "m4-or-v1",
+      "reviewer": null,
+      "fingerprint": "a8052fb94821f5976e4534ffbec56bbcb797329fc1d2ea74f9263defae81ce6b"
+    },
+    {
+      "itemId": "M4.O9",
+      "templateId": "oral-card-v1",
+      "generatedFrom": [
+        {
+          "bank": "PC3-02"
+        }
+      ],
+      "sourceCardIds": [
+        "PC3-02"
+      ],
+      "factIds": [],
+      "contentVersion": "m4-or-v1",
+      "reviewer": null,
+      "fingerprint": "09dd89c5b28d3409c26e78ce930bd1e8dafc79b29e06da996d1c6e6ca2e30f69"
+    }
+  ],
+  "m5": [
+    {
+      "itemId": "M5.R1.01",
+      "templateId": "word-choice-v1",
+      "generatedFrom": [
+        {
+          "bank": "EV1-07"
+        },
+        {
+          "bank": "EV1-04"
+        }
+      ],
+      "sourceCardIds": [
+        "EV1-07",
+        "EV1-04"
+      ],
+      "factIds": [],
+      "contentVersion": "m5-en-v1",
+      "reviewer": null,
+      "fingerprint": "b772adabcb63e2d039ab83c30d6aa3e76f92f7e05182cff3a5836d2e5e413da5"
+    },
+    {
+      "itemId": "M5.R1.02",
+      "templateId": "word-choice-v1",
+      "generatedFrom": [
+        {
+          "bank": "EV1-10"
+        },
+        {
+          "bank": "EV1-08"
+        }
+      ],
+      "sourceCardIds": [
+        "EV1-10",
+        "EV1-08"
+      ],
+      "factIds": [],
+      "contentVersion": "m5-en-v1",
+      "reviewer": null,
+      "fingerprint": "87a050a824e02049f6f72079722f6176c3bc7b8f3d752e5279a0d4181de37e4f"
+    },
+    {
+      "itemId": "M5.R1.03",
+      "templateId": "word-choice-v1",
+      "generatedFrom": [
+        {
+          "bank": "EV1-11"
+        },
+        {
+          "bank": "EV1-03"
+        }
+      ],
+      "sourceCardIds": [
+        "EV1-11",
+        "EV1-03"
+      ],
+      "factIds": [],
+      "contentVersion": "m5-en-v1",
+      "reviewer": null,
+      "fingerprint": "3661664894ed984854cfbf1ea61c7180f3946de72428eb0ec68ea4c1b9e0801b"
+    },
+    {
+      "itemId": "M5.R1.04",
+      "templateId": "word-choice-v1",
+      "generatedFrom": [
+        {
+          "bank": "EV1-17"
+        },
+        {
+          "bank": "EV1-14"
+        }
+      ],
+      "sourceCardIds": [
+        "EV1-17",
+        "EV1-14"
+      ],
+      "factIds": [],
+      "contentVersion": "m5-en-v1",
+      "reviewer": null,
+      "fingerprint": "6303aa9e5e324c7c1596d27e71ca36f701426baa9789eee41464c0f643b3a0f1"
+    },
+    {
+      "itemId": "M5.R1.05",
+      "templateId": "word-choice-v1",
+      "generatedFrom": [
+        {
+          "bank": "EV2-05"
+        },
+        {
+          "bank": "EV2-01"
+        }
+      ],
+      "sourceCardIds": [
+        "EV2-05",
+        "EV2-01"
+      ],
+      "factIds": [],
+      "contentVersion": "m5-en-v1",
+      "reviewer": null,
+      "fingerprint": "0bf4b8d0e06f2b98549f223f3829af0be957cc928f258bb4d4b7381fd516dcb4"
+    },
+    {
+      "itemId": "M5.R1.06",
+      "templateId": "word-choice-v1",
+      "generatedFrom": [
+        {
+          "bank": "EV4-04"
+        },
+        {
+          "bank": "EV4-01"
+        }
+      ],
+      "sourceCardIds": [
+        "EV4-04",
+        "EV4-01"
+      ],
+      "factIds": [],
+      "contentVersion": "m5-en-v1",
+      "reviewer": null,
+      "fingerprint": "c6967e521d02e6cd61640bb91c4e2efa125bbd5e53ce58dad2d6e97827877bde"
+    },
+    {
+      "itemId": "M5.R1.07",
+      "templateId": "word-choice-v1",
+      "generatedFrom": [
+        {
+          "bank": "EV3-01"
+        },
+        {
+          "bank": "EV3-05"
+        }
+      ],
+      "sourceCardIds": [
+        "EV3-01",
+        "EV3-05"
+      ],
+      "factIds": [],
+      "contentVersion": "m5-en-v1",
+      "reviewer": null,
+      "fingerprint": "9a6e16da83f0294263662d7c55d8c6ff5db650a0aa4127a8c0a416acec7381ab"
+    },
+    {
+      "itemId": "M5.R1.08",
+      "templateId": "word-choice-v1",
+      "generatedFrom": [
+        {
+          "bank": "EV4-06"
+        },
+        {
+          "bank": "EV4-03"
+        }
+      ],
+      "sourceCardIds": [
+        "EV4-06",
+        "EV4-03"
+      ],
+      "factIds": [],
+      "contentVersion": "m5-en-v1",
+      "reviewer": null,
+      "fingerprint": "06b31644cf1c4e884070fc2fb89b1a0ae5e254d9c49bc258040031e064c615b3"
+    },
+    {
+      "itemId": "M5.R2.01",
+      "templateId": "spell-letters-v1",
+      "generatedFrom": [
+        {
+          "bank": "EV1-19"
+        }
+      ],
+      "sourceCardIds": [
+        "EV1-19"
+      ],
+      "factIds": [],
+      "contentVersion": "m5-en-v1",
+      "reviewer": null,
+      "fingerprint": "7ca1e5c9cde06781631b420c133827a0051c4c94c0d2e1a87e369fca4ca68e6b"
+    },
+    {
+      "itemId": "M5.R2.02",
+      "templateId": "spell-letters-v1",
+      "generatedFrom": [
+        {
+          "bank": "PW06-04"
+        }
+      ],
+      "sourceCardIds": [
+        "PW06-04"
+      ],
+      "factIds": [],
+      "contentVersion": "m5-en-v1",
+      "reviewer": null,
+      "fingerprint": "48b8870d323595f8911a873ecfebd8bef5a638fc491c64487227b6029afc13ff"
+    },
+    {
+      "itemId": "M5.R2.03",
+      "templateId": "spell-letters-v1",
+      "generatedFrom": [
+        {
+          "bank": "EV3-09"
+        }
+      ],
+      "sourceCardIds": [
+        "EV3-09"
+      ],
+      "factIds": [],
+      "contentVersion": "m5-en-v1",
+      "reviewer": null,
+      "fingerprint": "b6186a226093844270ef2b43f612f1ab362e885f46a5be74fd7921a680249df7"
+    },
+    {
+      "itemId": "M5.R2.04",
+      "templateId": "spell-letters-v1",
+      "generatedFrom": [
+        {
+          "bank": "PW04-13"
+        }
+      ],
+      "sourceCardIds": [
+        "PW04-13"
+      ],
+      "factIds": [],
+      "contentVersion": "m5-en-v1",
+      "reviewer": null,
+      "fingerprint": "6d193e42a28a9238d5a12d8dc69e915c383002d90faa6579ac8e6b71b6031e6f"
+    },
+    {
+      "itemId": "M5.R2.05",
+      "templateId": "spell-letters-v1",
+      "generatedFrom": [
+        {
+          "bank": "PW04-10"
+        }
+      ],
+      "sourceCardIds": [
+        "PW04-10"
+      ],
+      "factIds": [],
+      "contentVersion": "m5-en-v1",
+      "reviewer": null,
+      "fingerprint": "d452e8f8237535f971cf5dd090b2064270c0bc9c389b20f71daa098491b6a842"
+    },
+    {
+      "itemId": "M5.R4.01",
+      "templateId": "mask-v1",
+      "generatedFrom": [
+        {
+          "bank": "E4-08"
+        }
+      ],
+      "sourceCardIds": [
+        "E4-08"
+      ],
+      "factIds": [],
+      "contentVersion": "m5-en-v1",
+      "reviewer": null,
+      "fingerprint": "63f7cb87919d9c203df10432ed8d6359f481ea133d0daeb9fbb4ae5252680fdf"
+    },
+    {
+      "itemId": "M5.R4.02",
+      "templateId": "mask-v1",
+      "generatedFrom": [
+        {
+          "bank": "E4-06"
+        }
+      ],
+      "sourceCardIds": [
+        "E4-06"
+      ],
+      "factIds": [],
+      "contentVersion": "m5-en-v1",
+      "reviewer": null,
+      "fingerprint": "47b1c52bca34550b66501424c5733ea1608f0b490d7776a9abddbecc86a2807a"
+    },
+    {
+      "itemId": "M5.R4.03",
+      "templateId": "mask-v1",
+      "generatedFrom": [
+        {
+          "bank": "EV1-01"
+        }
+      ],
+      "sourceCardIds": [
+        "EV1-01"
+      ],
+      "factIds": [],
+      "contentVersion": "m5-en-v1",
+      "reviewer": null,
+      "fingerprint": "844850464479a988d010eab8811ccbdc88798a245bab22e98ca9fb6855f19f9c"
+    },
+    {
+      "itemId": "M5.R4.04",
+      "templateId": "mask-v1",
+      "generatedFrom": [
+        {
+          "bank": "EV3-08"
+        }
+      ],
+      "sourceCardIds": [
+        "EV3-08"
+      ],
+      "factIds": [],
+      "contentVersion": "m5-en-v1",
+      "reviewer": null,
+      "fingerprint": "584c7d051ba4ad83c4f0105aebd1294e59a35c0f8b2874fb65099f0f8463f6ab"
+    },
+    {
+      "itemId": "M5.R4.05",
+      "templateId": "mask-v1",
+      "generatedFrom": [
+        {
+          "bank": "EV4-10"
+        }
+      ],
+      "sourceCardIds": [
+        "EV4-10"
+      ],
+      "factIds": [],
+      "contentVersion": "m5-en-v1",
+      "reviewer": null,
+      "fingerprint": "763836027df0ca7aa2c9ef48af00f05075daca1d7babde88ad618b41f5978ca5"
+    },
+    {
+      "itemId": "M5.S.A2.01",
+      "templateId": "science-bank-v1",
+      "generatedFrom": [
+        {
+          "bank": "S1C-05"
+        }
+      ],
+      "sourceCardIds": [
+        "S1C-05"
+      ],
+      "factIds": [],
+      "contentVersion": "m5-sc-v1",
+      "reviewer": null,
+      "fingerprint": "069b2e7935c753ad0045af993a080f247006d082cd9111d11405d16e0de161ed"
+    },
+    {
+      "itemId": "M5.S.A2.02",
+      "templateId": "science-bank-v1",
+      "generatedFrom": [
+        {
+          "bank": "S1C-06"
+        }
+      ],
+      "sourceCardIds": [
+        "S1C-06"
+      ],
+      "factIds": [],
+      "contentVersion": "m5-sc-v1",
+      "reviewer": null,
+      "fingerprint": "46ec4f2277a0e926c2d61863398623310a429a9f0aae6ed1f87d2705063b1f90"
+    },
+    {
+      "itemId": "M5.S.B1.01",
+      "templateId": "science-bank-v1",
+      "generatedFrom": [
+        {
+          "bank": "S2B-02"
+        }
+      ],
+      "sourceCardIds": [
+        "S2B-02"
+      ],
+      "factIds": [],
+      "contentVersion": "m5-sc-v1",
+      "reviewer": null,
+      "fingerprint": "c52c84c2c54dadcba6f195a4ff2c2b16b5343990985ee8a2332640e860097bfe"
+    },
+    {
+      "itemId": "M5.S.B1.02",
+      "templateId": "science-bank-v1",
+      "generatedFrom": [
+        {
+          "bank": "S2B-04"
+        }
+      ],
+      "sourceCardIds": [
+        "S2B-04"
+      ],
+      "factIds": [],
+      "contentVersion": "m5-sc-v1",
+      "reviewer": null,
+      "fingerprint": "613d4cc7f6cd2a922982d6f2c0b5c53dce309186f6c0bb2de86756fb10cc7b9c"
+    },
+    {
+      "itemId": "M5.S.B1.03",
+      "templateId": "science-bank-v1",
+      "generatedFrom": [
+        {
+          "bank": "S2B-05"
+        }
+      ],
+      "sourceCardIds": [
+        "S2B-05"
+      ],
+      "factIds": [],
+      "contentVersion": "m5-sc-v1",
+      "reviewer": null,
+      "fingerprint": "fdb8456d4889278cec2d0d62d840cc91edf8b037edba7d459058c5a639367a4f"
+    },
+    {
+      "itemId": "M5.S.B1.04",
+      "templateId": "science-bank-v1",
+      "generatedFrom": [
+        {
+          "bank": "S2B-06"
+        }
+      ],
+      "sourceCardIds": [
+        "S2B-06"
+      ],
+      "factIds": [],
+      "contentVersion": "m5-sc-v1",
+      "reviewer": null,
+      "fingerprint": "232a2d228e3ce99d491cf7c26d562bd6322874e35213bd23cec4cecd45f4c858"
+    },
+    {
+      "itemId": "M5.S.B1.05",
+      "templateId": "science-bank-v1",
+      "generatedFrom": [
+        {
+          "bank": "S2B-07"
+        }
+      ],
+      "sourceCardIds": [
+        "S2B-07"
+      ],
+      "factIds": [],
+      "contentVersion": "m5-sc-v1",
+      "reviewer": null,
+      "fingerprint": "066f0638bff9c960b3fcf21958cef4f7051cd93b1592c6eb32527b576dcca501"
+    },
+    {
+      "itemId": "M5.S.B1.06",
+      "templateId": "science-bank-v1",
+      "generatedFrom": [
+        {
+          "bank": "S.B1.03"
+        }
+      ],
+      "sourceCardIds": [
+        "S.B1.03"
+      ],
+      "factIds": [],
+      "contentVersion": "m5-sc-v1",
+      "reviewer": null,
+      "reuseReason": "Pool of sound sources is narrow: the Mini Test item is reused as it is (plan §4.4).",
+      "fingerprint": "f2676a1709789fbd411569efdab148e1518524848f19a17effb4667ea93e7632"
+    },
+    {
+      "itemId": "M5.S.B1.07",
+      "templateId": "science-bank-v1",
+      "generatedFrom": [
+        {
+          "bank": "S.B1.05"
+        }
+      ],
+      "sourceCardIds": [
+        "S.B1.05"
+      ],
+      "factIds": [],
+      "contentVersion": "m5-sc-v1",
+      "reviewer": null,
+      "reuseReason": "Pool of sound sources is narrow: the Mini Test item is reused as it is (plan §4.4).",
+      "fingerprint": "c3f77dd96e691eecec9a7cf39d631c5b6ca484e368e4afd91d1e6b1188516655"
+    },
+    {
+      "itemId": "M5.S.B2.01",
+      "templateId": "science-bank-v1",
+      "generatedFrom": [
+        {
+          "bank": "S2D-03"
+        }
+      ],
+      "sourceCardIds": [
+        "S2D-03"
+      ],
+      "factIds": [],
+      "contentVersion": "m5-sc-v1",
+      "reviewer": null,
+      "fingerprint": "7b5a3f2f83eb9bb09070e69da0085979441655c0ecc718cc48c0a8a823e1b17d"
+    },
+    {
+      "itemId": "M5.S.B2.02",
+      "templateId": "science-bank-v1",
+      "generatedFrom": [
+        {
+          "bank": "S2D-04"
+        }
+      ],
+      "sourceCardIds": [
+        "S2D-04"
+      ],
+      "factIds": [],
+      "contentVersion": "m5-sc-v1",
+      "reviewer": null,
+      "fingerprint": "eabbef96f0c0d1cf781abfb9f9d08a19cf7ba4369c4da4ddefe22eb82be72e6f"
+    },
+    {
+      "itemId": "M5.S.B2.03",
+      "templateId": "science-bank-v1",
+      "generatedFrom": [
+        {
+          "bank": "S2D-05"
+        }
+      ],
+      "sourceCardIds": [
+        "S2D-05"
+      ],
+      "factIds": [],
+      "contentVersion": "m5-sc-v1",
+      "reviewer": null,
+      "fingerprint": "2757ba7d7f9779f7f2c4dcf32fae2d5701e1ce333fd535ad83e4ddb159e0d907"
+    },
+    {
+      "itemId": "M5.S.B2.04",
+      "templateId": "science-bank-v1",
+      "generatedFrom": [
+        {
+          "bank": "S2D-06"
+        }
+      ],
+      "sourceCardIds": [
+        "S2D-06"
+      ],
+      "factIds": [],
+      "contentVersion": "m5-sc-v1",
+      "reviewer": null,
+      "fingerprint": "8c3f18f8ae7806f9b53144d55336baacc4fb1c2ee03981143121b0ed2173cc30"
+    },
+    {
+      "itemId": "M5.S.C2.01",
+      "templateId": "science-bank-v1",
+      "generatedFrom": [
+        {
+          "bank": "S3C-01"
+        }
+      ],
+      "sourceCardIds": [
+        "S3C-01"
+      ],
+      "factIds": [],
+      "contentVersion": "m5-sc-v1",
+      "reviewer": null,
+      "fingerprint": "4d158ea99a313aa657db97c8a36a97984fefef3a40370ec8ad7405c19c1b7897"
+    },
+    {
+      "itemId": "M5.S.C2.02",
+      "templateId": "science-bank-v1",
+      "generatedFrom": [
+        {
+          "bank": "S3C-04"
+        }
+      ],
+      "sourceCardIds": [
+        "S3C-04"
+      ],
+      "factIds": [],
+      "contentVersion": "m5-sc-v1",
+      "reviewer": null,
+      "fingerprint": "b072b2d1859a10350d48bd158aa19e827c6d3839d3160156324aa9b246a93877"
+    },
+    {
+      "itemId": "M5.S.C2.03",
+      "templateId": "science-bank-v1",
+      "generatedFrom": [
+        {
+          "bank": "S3E-01"
+        }
+      ],
+      "sourceCardIds": [
+        "S3E-01"
+      ],
+      "factIds": [],
+      "contentVersion": "m5-sc-v1",
+      "reviewer": null,
+      "fingerprint": "ff984860d9b74b1410d123d9566522f105ef679249904a4aff1e186d1400c55e"
+    },
+    {
+      "itemId": "M5.S.C2.04",
+      "templateId": "science-bank-v1",
+      "generatedFrom": [
+        {
+          "bank": "S3E-02"
+        }
+      ],
+      "sourceCardIds": [
+        "S3E-02"
+      ],
+      "factIds": [],
+      "contentVersion": "m5-sc-v1",
+      "reviewer": null,
+      "fingerprint": "4490aff8d728f57f6357812ccd18102bc266a24453e586bcc1c774a8e001368e"
+    },
+    {
+      "itemId": "M5.O1",
+      "templateId": "oral-card-v1",
+      "generatedFrom": [
+        {
+          "bank": "P1-05"
+        }
+      ],
+      "sourceCardIds": [
+        "P1-05"
+      ],
+      "factIds": [],
+      "contentVersion": "m5-or-v1",
+      "reviewer": null,
+      "fingerprint": "8700ee68f9d2763edd68e6c51aa2ac0922ac7cb44094c33e4f207d41650685ea"
+    },
+    {
+      "itemId": "M5.O2",
+      "templateId": "oral-card-v1",
+      "generatedFrom": [
+        {
+          "bank": "P2C-03"
+        },
+        {
+          "bank": "P2N-12"
+        }
+      ],
+      "sourceCardIds": [
+        "P2C-03",
+        "P2N-12"
+      ],
+      "factIds": [],
+      "contentVersion": "m5-or-v1",
+      "reviewer": null,
+      "fingerprint": "46e51feb19a7c608e3eeb2d9cac948c1859877d02fea8f3fbe3ba2dd0c910b28"
+    },
+    {
+      "itemId": "M5.O3",
+      "templateId": "oral-card-v1",
+      "generatedFrom": [
+        {
+          "bank": "PW04-14"
+        }
+      ],
+      "sourceCardIds": [
+        "PW04-14"
+      ],
+      "factIds": [],
+      "contentVersion": "m5-or-v1",
+      "reviewer": null,
+      "fingerprint": "43db9541c89045b92c55894caf9dfd03051a4c41e5ecff658ab598b3e333aed3"
+    },
+    {
+      "itemId": "M5.O4",
+      "templateId": "oral-card-v1",
+      "generatedFrom": [
+        {
+          "bank": "P5W-02"
+        }
+      ],
+      "sourceCardIds": [
+        "P5W-02"
+      ],
+      "factIds": [],
+      "contentVersion": "m5-or-v1",
+      "reviewer": null,
+      "fingerprint": "e93041354ad23dfb1071f4839a8e20c800f902f6f93ccb23345ccbedc3dff894"
+    },
+    {
+      "itemId": "M5.O5",
+      "templateId": "oral-card-v1",
+      "generatedFrom": [
+        {
+          "bank": "P4-05"
+        }
+      ],
+      "sourceCardIds": [
+        "P4-05"
+      ],
+      "factIds": [],
+      "contentVersion": "m5-or-v1",
+      "reviewer": null,
+      "fingerprint": "974c8d1ac45e918561c4307c819755a5ef87604662156f8d71371a6129dc98d9"
+    },
+    {
+      "itemId": "M5.O7",
+      "templateId": "oral-card-v1",
+      "generatedFrom": [
+        {
+          "bank": "PC1-03"
+        }
+      ],
+      "sourceCardIds": [
+        "PC1-03"
+      ],
+      "factIds": [],
+      "contentVersion": "m5-or-v1",
+      "reviewer": null,
+      "fingerprint": "eaddc05fb1583f2576c521356358ac89960174949b749df78a853f4627990d97"
+    },
+    {
+      "itemId": "M5.O8",
+      "templateId": "oral-card-v1",
+      "generatedFrom": [
+        {
+          "bank": "PC2-03"
+        }
+      ],
+      "sourceCardIds": [
+        "PC2-03"
+      ],
+      "factIds": [],
+      "contentVersion": "m5-or-v1",
+      "reviewer": null,
+      "fingerprint": "80efc0272b277b8843c160c3f613bee026cac50f1d059c962e94ae3ee1d8cae9"
+    },
+    {
+      "itemId": "M5.O9",
+      "templateId": "oral-card-v1",
+      "generatedFrom": [
+        {
+          "bank": "PC3-03"
+        }
+      ],
+      "sourceCardIds": [
+        "PC3-03"
+      ],
+      "factIds": [],
+      "contentVersion": "m5-or-v1",
+      "reviewer": null,
+      "fingerprint": "7fa2e7ae18282e55c6bd9d79703eafe25032508469ae9cf2430fb40a0235b4b1"
+    }
+  ],
+  "m6": [
+    {
+      "itemId": "M6.R1.01",
+      "templateId": "word-choice-v1",
+      "generatedFrom": [
+        {
+          "bank": "EV1-03"
+        },
+        {
+          "bank": "EV1-19"
+        }
+      ],
+      "sourceCardIds": [
+        "EV1-03",
+        "EV1-19"
+      ],
+      "factIds": [],
+      "contentVersion": "m6-en-v1",
+      "reviewer": null,
+      "fingerprint": "6a50af8b579a9009af288ec018f09a89bf19b03d1358e5bfa03466c661933b78"
+    },
+    {
+      "itemId": "M6.R1.02",
+      "templateId": "word-choice-v1",
+      "generatedFrom": [
+        {
+          "bank": "EV1-04"
+        },
+        {
+          "bank": "EV1-09"
+        }
+      ],
+      "sourceCardIds": [
+        "EV1-04",
+        "EV1-09"
+      ],
+      "factIds": [],
+      "contentVersion": "m6-en-v1",
+      "reviewer": null,
+      "fingerprint": "5177aa158e576a5cc9ace619c26e58983fc67eaf580f80c6891fb2d60628081b"
+    },
+    {
+      "itemId": "M6.R1.03",
+      "templateId": "word-choice-v1",
+      "generatedFrom": [
+        {
+          "bank": "EV1-05"
+        },
+        {
+          "bank": "EV1-02"
+        }
+      ],
+      "sourceCardIds": [
+        "EV1-05",
+        "EV1-02"
+      ],
+      "factIds": [],
+      "contentVersion": "m6-en-v1",
+      "reviewer": null,
+      "fingerprint": "41dc1b123587198bfa906ae46ab60e578c9af322923e10d5fa02ef8861bb749a"
+    },
+    {
+      "itemId": "M6.R1.04",
+      "templateId": "word-choice-v1",
+      "generatedFrom": [
+        {
+          "bank": "EV1-06"
+        },
+        {
+          "bank": "EV1-01"
+        }
+      ],
+      "sourceCardIds": [
+        "EV1-06",
+        "EV1-01"
+      ],
+      "factIds": [],
+      "contentVersion": "m6-en-v1",
+      "reviewer": null,
+      "fingerprint": "e5828e2d8adf8f17c464b74120b2b4ed194d6399eeddb0d57524d3d21c93cc76"
+    },
+    {
+      "itemId": "M6.R1.05",
+      "templateId": "word-choice-v1",
+      "generatedFrom": [
+        {
+          "bank": "EV1-12"
+        },
+        {
+          "bank": "EV1-01"
+        }
+      ],
+      "sourceCardIds": [
+        "EV1-12",
+        "EV1-01"
+      ],
+      "factIds": [],
+      "contentVersion": "m6-en-v1",
+      "reviewer": null,
+      "fingerprint": "078b31358c9c0b34080851893de947e22d661a9045d06728c9c12606c4de3a83"
+    },
+    {
+      "itemId": "M6.R1.06",
+      "templateId": "word-choice-v1",
+      "generatedFrom": [
+        {
+          "bank": "EV3-10"
+        },
+        {
+          "bank": "EV3-14"
+        }
+      ],
+      "sourceCardIds": [
+        "EV3-10",
+        "EV3-14"
+      ],
+      "factIds": [],
+      "contentVersion": "m6-en-v1",
+      "reviewer": null,
+      "fingerprint": "c7d96dcdf0706e168b2eb5fd2fdeb3df7e3962071b1831b48093199146258af6"
+    },
+    {
+      "itemId": "M6.R1.07",
+      "templateId": "word-choice-v1",
+      "generatedFrom": [
+        {
+          "bank": "EV3-15"
+        },
+        {
+          "bank": "EV3-01"
+        }
+      ],
+      "sourceCardIds": [
+        "EV3-15",
+        "EV3-01"
+      ],
+      "factIds": [],
+      "contentVersion": "m6-en-v1",
+      "reviewer": null,
+      "fingerprint": "98c072871ff1fc4b7c09c391df258769538c6c9dc79076631466fe52578fd4e6"
+    },
+    {
+      "itemId": "M6.R1.08",
+      "templateId": "word-choice-v1",
+      "generatedFrom": [
+        {
+          "bank": "EV3-17"
+        },
+        {
+          "bank": "EV3-08"
+        }
+      ],
+      "sourceCardIds": [
+        "EV3-17",
+        "EV3-08"
+      ],
+      "factIds": [],
+      "contentVersion": "m6-en-v1",
+      "reviewer": null,
+      "fingerprint": "256509513afe7b6352013023fd5a5bbc0e3c643fb2aba34bf90d97645af4b601"
+    },
+    {
+      "itemId": "M6.R2.01",
+      "templateId": "spell-letters-v1",
+      "generatedFrom": [
+        {
+          "bank": "EV4-10"
+        }
+      ],
+      "sourceCardIds": [
+        "EV4-10"
+      ],
+      "factIds": [],
+      "contentVersion": "m6-en-v1",
+      "reviewer": null,
+      "fingerprint": "96cc7e5a4b95a168673e920d86e5cbed062af0e8f00729458e5ca9df3536d32f"
+    },
+    {
+      "itemId": "M6.R2.02",
+      "templateId": "spell-letters-v1",
+      "generatedFrom": [
+        {
+          "bank": "EV2-06"
+        }
+      ],
+      "sourceCardIds": [
+        "EV2-06"
+      ],
+      "factIds": [],
+      "contentVersion": "m6-en-v1",
+      "reviewer": null,
+      "fingerprint": "036a23678acba6b5aaeea61d294b23ed759c0ece0b6eea6ca83f5a1f04b4a03c"
+    },
+    {
+      "itemId": "M6.R2.03",
+      "templateId": "spell-letters-v1",
+      "generatedFrom": [
+        {
+          "bank": "EV2-05"
+        }
+      ],
+      "sourceCardIds": [
+        "EV2-05"
+      ],
+      "factIds": [],
+      "contentVersion": "m6-en-v1",
+      "reviewer": null,
+      "fingerprint": "9815d2b36c8e839fa7e0476b79c02d498b365dc0c92b1475fa5a1c4db4d95296"
+    },
+    {
+      "itemId": "M6.R2.04",
+      "templateId": "spell-letters-v1",
+      "generatedFrom": [
+        {
+          "bank": "EV1-11"
+        }
+      ],
+      "sourceCardIds": [
+        "EV1-11"
+      ],
+      "factIds": [],
+      "contentVersion": "m6-en-v1",
+      "reviewer": null,
+      "fingerprint": "6f664484e82313325bc3de58f8aa186b0c3eeb975298615ce98775c3b6b414cf"
+    },
+    {
+      "itemId": "M6.R2.05",
+      "templateId": "spell-letters-v1",
+      "generatedFrom": [
+        {
+          "bank": "EV3-16"
+        }
+      ],
+      "sourceCardIds": [
+        "EV3-16"
+      ],
+      "factIds": [],
+      "contentVersion": "m6-en-v1",
+      "reviewer": null,
+      "fingerprint": "3d83f56f767c87592d24f8ed37f74f40f32ef741fedb3aee8ee4186f78f57d2a"
+    },
+    {
+      "itemId": "M6.R4.01",
+      "templateId": "mask-v1",
+      "generatedFrom": [
+        {
+          "bank": "EV3-03"
+        }
+      ],
+      "sourceCardIds": [
+        "EV3-03"
+      ],
+      "factIds": [],
+      "contentVersion": "m6-en-v1",
+      "reviewer": null,
+      "fingerprint": "408f6ecba6af8f109c32a3976f52495e2e6481ed94c568cf581d236608f83ce1"
+    },
+    {
+      "itemId": "M6.R4.02",
+      "templateId": "mask-v1",
+      "generatedFrom": [
+        {
+          "bank": "EV3-05"
+        }
+      ],
+      "sourceCardIds": [
+        "EV3-05"
+      ],
+      "factIds": [],
+      "contentVersion": "m6-en-v1",
+      "reviewer": null,
+      "fingerprint": "de16291fefd68d7fa474edb5430226b0937c376cb219f1b1b94af1d9d5dba94b"
+    },
+    {
+      "itemId": "M6.R4.03",
+      "templateId": "mask-v1",
+      "generatedFrom": [
+        {
+          "bank": "EV3-09"
+        }
+      ],
+      "sourceCardIds": [
+        "EV3-09"
+      ],
+      "factIds": [],
+      "contentVersion": "m6-en-v1",
+      "reviewer": null,
+      "fingerprint": "ca8183183e436a9004ebb28c56320ead173889b5860ba86f5a30c12d47a2bb9f"
+    },
+    {
+      "itemId": "M6.R4.04",
+      "templateId": "mask-v1",
+      "generatedFrom": [
+        {
+          "bank": "PW01-08"
+        }
+      ],
+      "sourceCardIds": [
+        "PW01-08"
+      ],
+      "factIds": [],
+      "contentVersion": "m6-en-v1",
+      "reviewer": null,
+      "fingerprint": "1a2a2a33577ad2720c7ff03076519f611e07577dfc71952cf6969c5a5474f2fe"
+    },
+    {
+      "itemId": "M6.R4.05",
+      "templateId": "mask-v1",
+      "generatedFrom": [
+        {
+          "bank": "E4-05"
+        }
+      ],
+      "sourceCardIds": [
+        "E4-05"
+      ],
+      "factIds": [],
+      "contentVersion": "m6-en-v1",
+      "reviewer": null,
+      "fingerprint": "e69cd6ee6efaa66cd5a7f6be1c31314c4c089034ef23a6ec45e3c3d982dbeb17"
+    },
+    {
+      "itemId": "M6.S.A1.01",
+      "templateId": "science-bank-v1",
+      "generatedFrom": [
+        {
+          "bank": "S1B-02"
+        }
+      ],
+      "sourceCardIds": [
+        "S1B-02"
+      ],
+      "factIds": [],
+      "contentVersion": "m6-sc-v1",
+      "reviewer": null,
+      "fingerprint": "19cab4fec2e4c91f41dd7c5b3ac1528e63bc6140953f6e97c2e6a4e622298cce"
+    },
+    {
+      "itemId": "M6.S.A1.02",
+      "templateId": "science-bank-v1",
+      "generatedFrom": [
+        {
+          "bank": "S1B-03"
+        }
+      ],
+      "sourceCardIds": [
+        "S1B-03"
+      ],
+      "factIds": [],
+      "contentVersion": "m6-sc-v1",
+      "reviewer": null,
+      "fingerprint": "45c3dafa4390deb583423db8a2794bbcc97ddc1c6a282597ecc1c6c4827f366e"
+    },
+    {
+      "itemId": "M6.S.A1.03",
+      "templateId": "science-bank-v1",
+      "generatedFrom": [
+        {
+          "bank": "S1B-05"
+        }
+      ],
+      "sourceCardIds": [
+        "S1B-05"
+      ],
+      "factIds": [],
+      "contentVersion": "m6-sc-v1",
+      "reviewer": null,
+      "fingerprint": "ac3d20568e6d255238cc0c3321037b830a6992d43366c8dde1f5408fd61201f7"
+    },
+    {
+      "itemId": "M6.S.B1.01",
+      "templateId": "science-bank-v1",
+      "generatedFrom": [
+        {
+          "bank": "S2B-01"
+        }
+      ],
+      "sourceCardIds": [
+        "S2B-01"
+      ],
+      "factIds": [],
+      "contentVersion": "m6-sc-v1",
+      "reviewer": null,
+      "fingerprint": "00040de3448ac37a6ef737e344f6e060925acf2640a99655e3e25f96dc5df48b"
+    },
+    {
+      "itemId": "M6.S.B1.02",
+      "templateId": "science-bank-v1",
+      "generatedFrom": [
+        {
+          "bank": "S2B-02"
+        }
+      ],
+      "sourceCardIds": [
+        "S2B-02"
+      ],
+      "factIds": [],
+      "contentVersion": "m6-sc-v1",
+      "reviewer": null,
+      "fingerprint": "c52c84c2c54dadcba6f195a4ff2c2b16b5343990985ee8a2332640e860097bfe"
+    },
+    {
+      "itemId": "M6.S.B1.03",
+      "templateId": "science-bank-v1",
+      "generatedFrom": [
+        {
+          "bank": "S2B-03"
+        }
+      ],
+      "sourceCardIds": [
+        "S2B-03"
+      ],
+      "factIds": [],
+      "contentVersion": "m6-sc-v1",
+      "reviewer": null,
+      "fingerprint": "ca924f78b527465e2d93c0eb7deb0885031e376268a9c7925e70bc89e2890ba7"
+    },
+    {
+      "itemId": "M6.S.B1.04",
+      "templateId": "science-bank-v1",
+      "generatedFrom": [
+        {
+          "bank": "S2B-05"
+        }
+      ],
+      "sourceCardIds": [
+        "S2B-05"
+      ],
+      "factIds": [],
+      "contentVersion": "m6-sc-v1",
+      "reviewer": null,
+      "fingerprint": "fdb8456d4889278cec2d0d62d840cc91edf8b037edba7d459058c5a639367a4f"
+    },
+    {
+      "itemId": "M6.S.B1.05",
+      "templateId": "science-bank-v1",
+      "generatedFrom": [
+        {
+          "bank": "S2B-08"
+        }
+      ],
+      "sourceCardIds": [
+        "S2B-08"
+      ],
+      "factIds": [],
+      "contentVersion": "m6-sc-v1",
+      "reviewer": null,
+      "fingerprint": "a1fe1d70d086c1ee368fb8dd3d254581edd6f842ff69df7f1a3d6690bd4ce514"
+    },
+    {
+      "itemId": "M6.S.B1.06",
+      "templateId": "science-bank-v1",
+      "generatedFrom": [
+        {
+          "bank": "S2B-09"
+        }
+      ],
+      "sourceCardIds": [
+        "S2B-09"
+      ],
+      "factIds": [],
+      "contentVersion": "m6-sc-v1",
+      "reviewer": null,
+      "fingerprint": "a214e4469c742abf451431185771dbd1813ba9f4b0d526f5a9a4ce5b3ecaf8ce"
+    },
+    {
+      "itemId": "M6.S.B1.07",
+      "templateId": "science-bank-v1",
+      "generatedFrom": [
+        {
+          "bank": "S.B1.04"
+        }
+      ],
+      "sourceCardIds": [
+        "S.B1.04"
+      ],
+      "factIds": [],
+      "contentVersion": "m6-sc-v1",
+      "reviewer": null,
+      "reuseReason": "Pool of sound sources is narrow: the Mini Test item is reused as it is (plan §4.4).",
+      "fingerprint": "1c927f15654547a286fd784b098fb989b854df74a4f19c956615ec49930a18eb"
+    },
+    {
+      "itemId": "M6.S.B2.01",
+      "templateId": "science-bank-v1",
+      "generatedFrom": [
+        {
+          "bank": "S.B2.01"
+        }
+      ],
+      "sourceCardIds": [
+        "S.B2.01"
+      ],
+      "factIds": [],
+      "contentVersion": "m6-sc-v1",
+      "reviewer": null,
+      "reuseReason": "Loud/quiet pool is narrow: the Mini Test sounds are reused as they are (plan §4.4).",
+      "fingerprint": "66b0445ecf34575a2dffff19e0ba3f6eb856f71d2a3c5754b853b713d1a2f3d7"
+    },
+    {
+      "itemId": "M6.S.B2.02",
+      "templateId": "science-bank-v1",
+      "generatedFrom": [
+        {
+          "bank": "S.B2.02"
+        }
+      ],
+      "sourceCardIds": [
+        "S.B2.02"
+      ],
+      "factIds": [],
+      "contentVersion": "m6-sc-v1",
+      "reviewer": null,
+      "reuseReason": "Loud/quiet pool is narrow: the Mini Test sounds are reused as they are (plan §4.4).",
+      "fingerprint": "7f5bcc02f3e3de059aec9d7f26991f6a4e08137f3aa7a6c064780fc929c3e959"
+    },
+    {
+      "itemId": "M6.S.B2.03",
+      "templateId": "science-bank-v1",
+      "generatedFrom": [
+        {
+          "bank": "S.B2.03"
+        }
+      ],
+      "sourceCardIds": [
+        "S.B2.03"
+      ],
+      "factIds": [],
+      "contentVersion": "m6-sc-v1",
+      "reviewer": null,
+      "reuseReason": "Loud/quiet pool is narrow: the Mini Test sounds are reused as they are (plan §4.4).",
+      "fingerprint": "117e452949fba49566e64bc333093ce31817998ace13ae8bd15df6a38ff4a52e"
+    },
+    {
+      "itemId": "M6.S.B2.04",
+      "templateId": "science-bank-v1",
+      "generatedFrom": [
+        {
+          "bank": "S.B2.04"
+        }
+      ],
+      "sourceCardIds": [
+        "S.B2.04"
+      ],
+      "factIds": [],
+      "contentVersion": "m6-sc-v1",
+      "reviewer": null,
+      "reuseReason": "Loud/quiet pool is narrow: the Mini Test sounds are reused as they are (plan §4.4).",
+      "fingerprint": "0b108a6308d13b5b6faf230a7d3bebb88ed180da51e21e58e29eba5a682e4a6c"
+    },
+    {
+      "itemId": "M6.S.C1.01",
+      "templateId": "science-bank-v1",
+      "generatedFrom": [
+        {
+          "bank": "S3B-02"
+        }
+      ],
+      "sourceCardIds": [
+        "S3B-02"
+      ],
+      "factIds": [],
+      "contentVersion": "m6-sc-v1",
+      "reviewer": null,
+      "fingerprint": "0e33decc4c86dd8c134d450feb60f0a3918adba9846cbd94e5d3ff939bb72f5e"
+    },
+    {
+      "itemId": "M6.S.C1.02",
+      "templateId": "science-bank-v1",
+      "generatedFrom": [
+        {
+          "bank": "S3B-03"
+        }
+      ],
+      "sourceCardIds": [
+        "S3B-03"
+      ],
+      "factIds": [],
+      "contentVersion": "m6-sc-v1",
+      "reviewer": null,
+      "fingerprint": "7f025ff2baf2f2c3bd3e96321d47dc1029e41398aebf67d0c75062e35dd274aa"
+    },
+    {
+      "itemId": "M6.S.C1.03",
+      "templateId": "science-bank-v1",
+      "generatedFrom": [
+        {
+          "bank": "S3B-05"
+        }
+      ],
+      "sourceCardIds": [
+        "S3B-05"
+      ],
+      "factIds": [],
+      "contentVersion": "m6-sc-v1",
+      "reviewer": null,
+      "fingerprint": "b3ee4393ca62fbec5fb769f0d18d19c0689657c0341e0f86cca6a725344d4af3"
+    },
+    {
+      "itemId": "M6.S.C1.04",
+      "templateId": "science-bank-v1",
+      "generatedFrom": [
+        {
+          "bank": "S3B-07"
+        }
+      ],
+      "sourceCardIds": [
+        "S3B-07"
+      ],
+      "factIds": [],
+      "contentVersion": "m6-sc-v1",
+      "reviewer": null,
+      "fingerprint": "6f3a3aa9f5408ca0bef905855773de94f1fe05fcdebd2e5b5410c4d35b536064"
+    },
+    {
+      "itemId": "M6.S.C2.01",
+      "templateId": "science-bank-v1",
+      "generatedFrom": [
+        {
+          "bank": "S3C-02"
+        }
+      ],
+      "sourceCardIds": [
+        "S3C-02"
+      ],
+      "factIds": [],
+      "contentVersion": "m6-sc-v1",
+      "reviewer": null,
+      "fingerprint": "0f526bb4393da1afcd1f937e3cf9154e9757ab0d6bb944ae2400f1d345bef19a"
+    },
+    {
+      "itemId": "M6.S.C2.02",
+      "templateId": "science-bank-v1",
+      "generatedFrom": [
+        {
+          "bank": "S3C-05"
+        }
+      ],
+      "sourceCardIds": [
+        "S3C-05"
+      ],
+      "factIds": [],
+      "contentVersion": "m6-sc-v1",
+      "reviewer": null,
+      "fingerprint": "c0c7f44cc79d24304eceee93b5c56e5c7177c49b5c1ce967757cd7e8b45a6d71"
+    },
+    {
+      "itemId": "M6.S.C2.03",
+      "templateId": "science-bank-v1",
+      "generatedFrom": [
+        {
+          "bank": "S3C-06"
+        }
+      ],
+      "sourceCardIds": [
+        "S3C-06"
+      ],
+      "factIds": [],
+      "contentVersion": "m6-sc-v1",
+      "reviewer": null,
+      "fingerprint": "2d5888e38e5831e867d442f186cca541dca5e48077dbec676ef12cb535ee1a14"
+    },
+    {
+      "itemId": "M6.S.C2.04",
+      "templateId": "science-bank-v1",
+      "generatedFrom": [
+        {
+          "bank": "S3E-01"
+        }
+      ],
+      "sourceCardIds": [
+        "S3E-01"
+      ],
+      "factIds": [],
+      "contentVersion": "m6-sc-v1",
+      "reviewer": null,
+      "fingerprint": "ff984860d9b74b1410d123d9566522f105ef679249904a4aff1e186d1400c55e"
+    },
+    {
+      "itemId": "M6.O1",
+      "templateId": "oral-card-v1",
+      "generatedFrom": [
+        {
+          "bank": "P1-06"
+        }
+      ],
+      "sourceCardIds": [
+        "P1-06"
+      ],
+      "factIds": [],
+      "contentVersion": "m6-or-v1",
+      "reviewer": null,
+      "fingerprint": "65216f0c3eca81c0316ac3977bcba0ceee0b4918e326945bbb9c2368dbc9d112"
+    },
+    {
+      "itemId": "M6.O2",
+      "templateId": "oral-card-v1",
+      "generatedFrom": [
+        {
+          "bank": "P2C-05"
+        },
+        {
+          "bank": "P2N-15"
+        }
+      ],
+      "sourceCardIds": [
+        "P2C-05",
+        "P2N-15"
+      ],
+      "factIds": [],
+      "contentVersion": "m6-or-v1",
+      "reviewer": null,
+      "fingerprint": "1888fd09e18e701f401edce5f189703ec89f1d022563794ccf7e614f68d3512d"
+    },
+    {
+      "itemId": "M6.O3",
+      "templateId": "oral-card-v1",
+      "generatedFrom": [
+        {
+          "bank": "PW10-04"
+        }
+      ],
+      "sourceCardIds": [
+        "PW10-04"
+      ],
+      "factIds": [],
+      "contentVersion": "m6-or-v1",
+      "reviewer": null,
+      "fingerprint": "d2f29dfcbf656b785fb9ba9382153713f3a8dba18beaf38465e129e2fc9658c6"
+    },
+    {
+      "itemId": "M6.O4",
+      "templateId": "oral-card-v1",
+      "generatedFrom": [
+        {
+          "bank": "P5W-07"
+        }
+      ],
+      "sourceCardIds": [
+        "P5W-07"
+      ],
+      "factIds": [],
+      "contentVersion": "m6-or-v1",
+      "reviewer": null,
+      "fingerprint": "4eb293fb0b8ae3a566f97b17f4729a1c736ed6e0000cbe0bde7d76577336f1e3"
+    },
+    {
+      "itemId": "M6.O5",
+      "templateId": "oral-card-v1",
+      "generatedFrom": [
+        {
+          "bank": "P4R-02"
+        }
+      ],
+      "sourceCardIds": [
+        "P4R-02"
+      ],
+      "factIds": [],
+      "contentVersion": "m6-or-v1",
+      "reviewer": null,
+      "fingerprint": "5712b9c774a90637479ba2a6b3be87a0223cae262671e0daa745e1dc7cb6246f"
+    },
+    {
+      "itemId": "M6.O6",
+      "templateId": "oral-card-v1",
+      "generatedFrom": [
+        {
+          "bank": "P6-04"
+        }
+      ],
+      "sourceCardIds": [
+        "P6-04"
+      ],
+      "factIds": [],
+      "contentVersion": "m6-or-v1",
+      "reviewer": null,
+      "fingerprint": "ac2f34da1ee1e61e66afbe279990a0cf6c09cd617a41c870ef3ba01ef5294841"
+    },
+    {
+      "itemId": "M6.O7",
+      "templateId": "oral-card-v1",
+      "generatedFrom": [
+        {
+          "bank": "PC1-04"
+        }
+      ],
+      "sourceCardIds": [
+        "PC1-04"
+      ],
+      "factIds": [],
+      "contentVersion": "m6-or-v1",
+      "reviewer": null,
+      "fingerprint": "ac9abf36e77c188cf8bc217bb120eeef74676adddef0b32910d4e4774154f7a7"
+    },
+    {
+      "itemId": "M6.O8",
+      "templateId": "oral-card-v1",
+      "generatedFrom": [
+        {
+          "bank": "PC2-04"
+        }
+      ],
+      "sourceCardIds": [
+        "PC2-04"
+      ],
+      "factIds": [],
+      "contentVersion": "m6-or-v1",
+      "reviewer": null,
+      "fingerprint": "ad73261c815fd251daa49e76d7e7e0caf93b53298843c00b9b6ea4b45336c34c"
+    },
+    {
+      "itemId": "M6.O9",
+      "templateId": "oral-card-v1",
+      "generatedFrom": [
+        {
+          "bank": "PC3-04"
+        }
+      ],
+      "sourceCardIds": [
+        "PC3-04"
+      ],
+      "factIds": [],
+      "contentVersion": "m6-or-v1",
+      "reviewer": null,
+      "fingerprint": "1c9e639796ec787b28198c166a113a334cf23b24b33aedf19e489faf8d80b882"
+    }
+  ],
+  "m7": [
+    {
+      "itemId": "M7.R1.01",
+      "templateId": "word-choice-v1",
+      "generatedFrom": [
+        {
+          "bank": "EV2-07"
+        },
+        {
+          "bank": "EV2-22"
+        }
+      ],
+      "sourceCardIds": [
+        "EV2-07",
+        "EV2-22"
+      ],
+      "factIds": [],
+      "contentVersion": "m7-en-v1",
+      "reviewer": null,
+      "fingerprint": "e21253a562673ca039d4ff96b104ce2adec2e718cdfc9cc8520d00c400c8e3ad"
+    },
+    {
+      "itemId": "M7.R1.02",
+      "templateId": "word-choice-v1",
+      "generatedFrom": [
+        {
+          "bank": "EV2-08"
+        },
+        {
+          "bank": "EV2-13"
+        }
+      ],
+      "sourceCardIds": [
+        "EV2-08",
+        "EV2-13"
+      ],
+      "factIds": [],
+      "contentVersion": "m7-en-v1",
+      "reviewer": null,
+      "fingerprint": "295e4b9ceeea03ec7939be67777eb5bb376a879471e996783b02145a43b99d0d"
+    },
+    {
+      "itemId": "M7.R1.03",
+      "templateId": "word-choice-v1",
+      "generatedFrom": [
+        {
+          "bank": "EV3-12"
+        },
+        {
+          "bank": "EV3-16"
+        }
+      ],
+      "sourceCardIds": [
+        "EV3-12",
+        "EV3-16"
+      ],
+      "factIds": [],
+      "contentVersion": "m7-en-v1",
+      "reviewer": null,
+      "fingerprint": "1a0f22645f5272695ff57c22d433ce90093c3f14a962f392faaa8b224915abf8"
+    },
+    {
+      "itemId": "M7.R1.04",
+      "templateId": "word-choice-v1",
+      "generatedFrom": [
+        {
+          "bank": "EV2-11"
+        },
+        {
+          "bank": "EV2-04"
+        }
+      ],
+      "sourceCardIds": [
+        "EV2-11",
+        "EV2-04"
+      ],
+      "factIds": [],
+      "contentVersion": "m7-en-v1",
+      "reviewer": null,
+      "fingerprint": "7dca0c4794d1a330384d59cec8be10749f7c5db9a713a8b6dd5d543597539fb7"
+    },
+    {
+      "itemId": "M7.R1.05",
+      "templateId": "word-choice-v1",
+      "generatedFrom": [
+        {
+          "bank": "EV4-03"
+        },
+        {
+          "bank": "EV4-04"
+        }
+      ],
+      "sourceCardIds": [
+        "EV4-03",
+        "EV4-04"
+      ],
+      "factIds": [],
+      "contentVersion": "m7-en-v1",
+      "reviewer": null,
+      "fingerprint": "0dc7e3eec4595b4e9d9cd97e9c4a1e287fbc9f5e9fe795c6d80af44a3765aefe"
+    },
+    {
+      "itemId": "M7.R1.06",
+      "templateId": "word-choice-v1",
+      "generatedFrom": [
+        {
+          "bank": "EV4-05"
+        },
+        {
+          "bank": "EV4-04"
+        }
+      ],
+      "sourceCardIds": [
+        "EV4-05",
+        "EV4-04"
+      ],
+      "factIds": [],
+      "contentVersion": "m7-en-v1",
+      "reviewer": null,
+      "fingerprint": "6656d5fd15102db0a0cbc49d8969c757882b9cd498e1dcff991ba47ca5ba1a8b"
+    },
+    {
+      "itemId": "M7.R1.07",
+      "templateId": "word-choice-v1",
+      "generatedFrom": [
+        {
+          "bank": "EV4-09"
+        },
+        {
+          "bank": "EV4-04"
+        }
+      ],
+      "sourceCardIds": [
+        "EV4-09",
+        "EV4-04"
+      ],
+      "factIds": [],
+      "contentVersion": "m7-en-v1",
+      "reviewer": null,
+      "fingerprint": "c7b5f9752898d72c4d26ba2a868cd28296d066997445786c44de6db8d58c0916"
+    },
+    {
+      "itemId": "M7.R1.08",
+      "templateId": "word-choice-v1",
+      "generatedFrom": [
+        {
+          "bank": "EV3-18"
+        },
+        {
+          "bank": "EV3-16"
+        }
+      ],
+      "sourceCardIds": [
+        "EV3-18",
+        "EV3-16"
+      ],
+      "factIds": [],
+      "contentVersion": "m7-en-v1",
+      "reviewer": null,
+      "fingerprint": "9b5c96c41f30e9f6a1cec9032875691d2bac7b0b6f7af69a65b24aca7a713a9e"
+    },
+    {
+      "itemId": "M7.R2.01",
+      "templateId": "spell-letters-v1",
+      "generatedFrom": [
+        {
+          "bank": "EV4-01"
+        }
+      ],
+      "sourceCardIds": [
+        "EV4-01"
+      ],
+      "factIds": [],
+      "contentVersion": "m7-en-v1",
+      "reviewer": null,
+      "fingerprint": "5c546746c4fc9c4783b941b890882f86fc3e9284924fbafb6f315dc576f420b6"
+    },
+    {
+      "itemId": "M7.R2.02",
+      "templateId": "spell-letters-v1",
+      "generatedFrom": [
+        {
+          "bank": "EV3-11"
+        }
+      ],
+      "sourceCardIds": [
+        "EV3-11"
+      ],
+      "factIds": [],
+      "contentVersion": "m7-en-v1",
+      "reviewer": null,
+      "fingerprint": "ab99580ab769c9ac83a5f401b056686924d087446943d8af4cc5b6f1f1bdab8d"
+    },
+    {
+      "itemId": "M7.R2.03",
+      "templateId": "spell-letters-v1",
+      "generatedFrom": [
+        {
+          "bank": "EV4-02"
+        }
+      ],
+      "sourceCardIds": [
+        "EV4-02"
+      ],
+      "factIds": [],
+      "contentVersion": "m7-en-v1",
+      "reviewer": null,
+      "fingerprint": "8794d69aee6030a8d5d44a9de3be5c72c657cedba7302f0ae5ab0e02991d0a43"
+    },
+    {
+      "itemId": "M7.R2.04",
+      "templateId": "spell-letters-v1",
+      "generatedFrom": [
+        {
+          "bank": "PW01-10"
+        }
+      ],
+      "sourceCardIds": [
+        "PW01-10"
+      ],
+      "factIds": [],
+      "contentVersion": "m7-en-v1",
+      "reviewer": null,
+      "fingerprint": "c4f18de4512601a5be1cc2cb0bd276ccf4ff1a4ed22ba50de59319182c88f862"
+    },
+    {
+      "itemId": "M7.R2.05",
+      "templateId": "spell-letters-v1",
+      "generatedFrom": [
+        {
+          "bank": "PW01-03"
+        }
+      ],
+      "sourceCardIds": [
+        "PW01-03"
+      ],
+      "factIds": [],
+      "contentVersion": "m7-en-v1",
+      "reviewer": null,
+      "fingerprint": "52ab7dc70ac54a42a9059a1fa0cb2b866bd7a988a3596854e59903c306522f0e"
+    },
+    {
+      "itemId": "M7.R4.01",
+      "templateId": "mask-v1",
+      "generatedFrom": [
+        {
+          "bank": "EV2-09"
+        }
+      ],
+      "sourceCardIds": [
+        "EV2-09"
+      ],
+      "factIds": [],
+      "contentVersion": "m7-en-v1",
+      "reviewer": null,
+      "fingerprint": "887fc03cc03fb590339cba316c8f6c6de838677ad133cb6629a4becf0719b62d"
+    },
+    {
+      "itemId": "M7.R4.02",
+      "templateId": "mask-v1",
+      "generatedFrom": [
+        {
+          "bank": "EV4-06"
+        }
+      ],
+      "sourceCardIds": [
+        "EV4-06"
+      ],
+      "factIds": [],
+      "contentVersion": "m7-en-v1",
+      "reviewer": null,
+      "fingerprint": "6b8cea074a8fefa728dcf3cb7303ec724dda1e6ffbfa922df0fbbb1fd6f866b3"
+    },
+    {
+      "itemId": "M7.R4.03",
+      "templateId": "mask-v1",
+      "generatedFrom": [
+        {
+          "bank": "EV3-04"
+        }
+      ],
+      "sourceCardIds": [
+        "EV3-04"
+      ],
+      "factIds": [],
+      "contentVersion": "m7-en-v1",
+      "reviewer": null,
+      "fingerprint": "385a4af0cb777c573fbb99dd595dc37bcb88513992106f55c5a547202c0d8723"
+    },
+    {
+      "itemId": "M7.R4.04",
+      "templateId": "mask-v1",
+      "generatedFrom": [
+        {
+          "bank": "EV2-15"
+        }
+      ],
+      "sourceCardIds": [
+        "EV2-15"
+      ],
+      "factIds": [],
+      "contentVersion": "m7-en-v1",
+      "reviewer": null,
+      "fingerprint": "613075e36eb993d10eb04142a9627f7dd0ffada94e3fbe98c14e46f4acd80472"
+    },
+    {
+      "itemId": "M7.R4.05",
+      "templateId": "mask-v1",
+      "generatedFrom": [
+        {
+          "bank": "E4-08"
+        }
+      ],
+      "sourceCardIds": [
+        "E4-08"
+      ],
+      "factIds": [],
+      "contentVersion": "m7-en-v1",
+      "reviewer": null,
+      "fingerprint": "63f7cb87919d9c203df10432ed8d6359f481ea133d0daeb9fbb4ae5252680fdf"
+    },
+    {
+      "itemId": "M7.S.A1.01",
+      "templateId": "science-bank-v1",
+      "generatedFrom": [
+        {
+          "bank": "S1B-01"
+        }
+      ],
+      "sourceCardIds": [
+        "S1B-01"
+      ],
+      "factIds": [],
+      "contentVersion": "m7-sc-v1",
+      "reviewer": null,
+      "fingerprint": "6d50ccbc8dd1aa0615627651f0fdea53b75091ce03c71cd55fe04f63146a7ff4"
+    },
+    {
+      "itemId": "M7.S.A1.02",
+      "templateId": "science-bank-v1",
+      "generatedFrom": [
+        {
+          "bank": "S1B-04"
+        }
+      ],
+      "sourceCardIds": [
+        "S1B-04"
+      ],
+      "factIds": [],
+      "contentVersion": "m7-sc-v1",
+      "reviewer": null,
+      "fingerprint": "a4d60ad1267b00b7b5e3b366a9cba7d62c78e00efcf779ec32a38c071ba12690"
+    },
+    {
+      "itemId": "M7.S.A1.03",
+      "templateId": "science-bank-v1",
+      "generatedFrom": [
+        {
+          "bank": "S1B-06"
+        }
+      ],
+      "sourceCardIds": [
+        "S1B-06"
+      ],
+      "factIds": [],
+      "contentVersion": "m7-sc-v1",
+      "reviewer": null,
+      "fingerprint": "20936f3cb6420ae07aeb20324ce3dd9183077cd064b21e22473685e63990536d"
+    },
+    {
+      "itemId": "M7.S.A2.01",
+      "templateId": "science-bank-v1",
+      "generatedFrom": [
+        {
+          "bank": "S1C-01"
+        }
+      ],
+      "sourceCardIds": [
+        "S1C-01"
+      ],
+      "factIds": [],
+      "contentVersion": "m7-sc-v1",
+      "reviewer": null,
+      "fingerprint": "d7c0f820857068018d01ed4f5016ea4baae24dcefd1626dc48670cb69104456a"
+    },
+    {
+      "itemId": "M7.S.A2.02",
+      "templateId": "science-bank-v1",
+      "generatedFrom": [
+        {
+          "bank": "S1C-04"
+        }
+      ],
+      "sourceCardIds": [
+        "S1C-04"
+      ],
+      "factIds": [],
+      "contentVersion": "m7-sc-v1",
+      "reviewer": null,
+      "fingerprint": "13d96e94c76ef3fcb595c0533e6289d93c78f36010f748bda7be3bd32f28ce0b"
+    },
+    {
+      "itemId": "M7.S.B1.01",
+      "templateId": "science-bank-v1",
+      "generatedFrom": [
+        {
+          "bank": "S2B-03"
+        }
+      ],
+      "sourceCardIds": [
+        "S2B-03"
+      ],
+      "factIds": [],
+      "contentVersion": "m7-sc-v1",
+      "reviewer": null,
+      "fingerprint": "ca924f78b527465e2d93c0eb7deb0885031e376268a9c7925e70bc89e2890ba7"
+    },
+    {
+      "itemId": "M7.S.B1.02",
+      "templateId": "science-bank-v1",
+      "generatedFrom": [
+        {
+          "bank": "S2B-04"
+        }
+      ],
+      "sourceCardIds": [
+        "S2B-04"
+      ],
+      "factIds": [],
+      "contentVersion": "m7-sc-v1",
+      "reviewer": null,
+      "fingerprint": "613d4cc7f6cd2a922982d6f2c0b5c53dce309186f6c0bb2de86756fb10cc7b9c"
+    },
+    {
+      "itemId": "M7.S.B1.03",
+      "templateId": "science-bank-v1",
+      "generatedFrom": [
+        {
+          "bank": "S2B-06"
+        }
+      ],
+      "sourceCardIds": [
+        "S2B-06"
+      ],
+      "factIds": [],
+      "contentVersion": "m7-sc-v1",
+      "reviewer": null,
+      "fingerprint": "232a2d228e3ce99d491cf7c26d562bd6322874e35213bd23cec4cecd45f4c858"
+    },
+    {
+      "itemId": "M7.S.B1.04",
+      "templateId": "science-bank-v1",
+      "generatedFrom": [
+        {
+          "bank": "S2B-07"
+        }
+      ],
+      "sourceCardIds": [
+        "S2B-07"
+      ],
+      "factIds": [],
+      "contentVersion": "m7-sc-v1",
+      "reviewer": null,
+      "fingerprint": "066f0638bff9c960b3fcf21958cef4f7051cd93b1592c6eb32527b576dcca501"
+    },
+    {
+      "itemId": "M7.S.B1.05",
+      "templateId": "science-bank-v1",
+      "generatedFrom": [
+        {
+          "bank": "S2B-09"
+        }
+      ],
+      "sourceCardIds": [
+        "S2B-09"
+      ],
+      "factIds": [],
+      "contentVersion": "m7-sc-v1",
+      "reviewer": null,
+      "fingerprint": "a214e4469c742abf451431185771dbd1813ba9f4b0d526f5a9a4ce5b3ecaf8ce"
+    },
+    {
+      "itemId": "M7.S.B1.06",
+      "templateId": "science-bank-v1",
+      "generatedFrom": [
+        {
+          "bank": "S.B1.01"
+        }
+      ],
+      "sourceCardIds": [
+        "S.B1.01"
+      ],
+      "factIds": [],
+      "contentVersion": "m7-sc-v1",
+      "reviewer": null,
+      "reuseReason": "Pool of sound sources is narrow: the Mini Test item is reused as it is (plan §4.4).",
+      "fingerprint": "25a593e6cfe1901ebeec9fce1a64e05c322a0ad530e5e22e989d442195436db8"
+    },
+    {
+      "itemId": "M7.S.B1.07",
+      "templateId": "science-bank-v1",
+      "generatedFrom": [
+        {
+          "bank": "S.B1.05"
+        }
+      ],
+      "sourceCardIds": [
+        "S.B1.05"
+      ],
+      "factIds": [],
+      "contentVersion": "m7-sc-v1",
+      "reviewer": null,
+      "reuseReason": "Pool of sound sources is narrow: the Mini Test item is reused as it is (plan §4.4).",
+      "fingerprint": "c3f77dd96e691eecec9a7cf39d631c5b6ca484e368e4afd91d1e6b1188516655"
+    },
+    {
+      "itemId": "M7.S.B2.01",
+      "templateId": "science-bank-v1",
+      "generatedFrom": [
+        {
+          "bank": "S2D-01"
+        }
+      ],
+      "sourceCardIds": [
+        "S2D-01"
+      ],
+      "factIds": [],
+      "contentVersion": "m7-sc-v1",
+      "reviewer": null,
+      "fingerprint": "4d83fffb36c23d69ca5e8e3cb0b81a92c75d6a624c6a970257747dfc48016007"
+    },
+    {
+      "itemId": "M7.S.B2.02",
+      "templateId": "science-bank-v1",
+      "generatedFrom": [
+        {
+          "bank": "S2D-04"
+        }
+      ],
+      "sourceCardIds": [
+        "S2D-04"
+      ],
+      "factIds": [],
+      "contentVersion": "m7-sc-v1",
+      "reviewer": null,
+      "fingerprint": "eabbef96f0c0d1cf781abfb9f9d08a19cf7ba4369c4da4ddefe22eb82be72e6f"
+    },
+    {
+      "itemId": "M7.S.B2.03",
+      "templateId": "science-bank-v1",
+      "generatedFrom": [
+        {
+          "bank": "S2D-05"
+        }
+      ],
+      "sourceCardIds": [
+        "S2D-05"
+      ],
+      "factIds": [],
+      "contentVersion": "m7-sc-v1",
+      "reviewer": null,
+      "fingerprint": "2757ba7d7f9779f7f2c4dcf32fae2d5701e1ce333fd535ad83e4ddb159e0d907"
+    },
+    {
+      "itemId": "M7.S.B2.04",
+      "templateId": "science-bank-v1",
+      "generatedFrom": [
+        {
+          "bank": "S2D-06"
+        }
+      ],
+      "sourceCardIds": [
+        "S2D-06"
+      ],
+      "factIds": [],
+      "contentVersion": "m7-sc-v1",
+      "reviewer": null,
+      "fingerprint": "8c3f18f8ae7806f9b53144d55336baacc4fb1c2ee03981143121b0ed2173cc30"
+    },
+    {
+      "itemId": "M7.O1",
+      "templateId": "oral-card-v1",
+      "generatedFrom": [
+        {
+          "bank": "P1-04"
+        }
+      ],
+      "sourceCardIds": [
+        "P1-04"
+      ],
+      "factIds": [],
+      "contentVersion": "m7-or-v1",
+      "reviewer": null,
+      "fingerprint": "ef7d6994c62b7c35937161f4d35288a802c73ac9e196f8ae58db5838582fcc44"
+    },
+    {
+      "itemId": "M7.O2",
+      "templateId": "oral-card-v1",
+      "generatedFrom": [
+        {
+          "bank": "P2C-06"
+        },
+        {
+          "bank": "P2N-20"
+        }
+      ],
+      "sourceCardIds": [
+        "P2C-06",
+        "P2N-20"
+      ],
+      "factIds": [],
+      "contentVersion": "m7-or-v1",
+      "reviewer": null,
+      "fingerprint": "8006090615624b5b34e53635addd2d6483911dc2b2c41174186d65df815c1d37"
+    },
+    {
+      "itemId": "M7.O3",
+      "templateId": "oral-card-v1",
+      "generatedFrom": [
+        {
+          "bank": "P5B-01"
+        }
+      ],
+      "sourceCardIds": [
+        "P5B-01"
+      ],
+      "factIds": [],
+      "contentVersion": "m7-or-v1",
+      "reviewer": null,
+      "fingerprint": "15bd78240e429f7a4fb4f54d19ebfaf7fb344488c2c2b38c08e49aafff068ba6"
+    },
+    {
+      "itemId": "M7.O4",
+      "templateId": "oral-card-v1",
+      "generatedFrom": [
+        {
+          "bank": "P5M-07"
+        }
+      ],
+      "sourceCardIds": [
+        "P5M-07"
+      ],
+      "factIds": [],
+      "contentVersion": "m7-or-v1",
+      "reviewer": null,
+      "fingerprint": "5145e9e40f3cac4e8cba98211023f595a46407fa766a6d9013cbf7552d56708c"
+    },
+    {
+      "itemId": "M7.O5",
+      "templateId": "oral-card-v1",
+      "generatedFrom": [
+        {
+          "bank": "P4R-01"
+        }
+      ],
+      "sourceCardIds": [
+        "P4R-01"
+      ],
+      "factIds": [],
+      "contentVersion": "m7-or-v1",
+      "reviewer": null,
+      "fingerprint": "f5f137fbf423d43062c99cf4f9a9044496d213f8455d546bab1edc4809bb0511"
+    },
+    {
+      "itemId": "M7.O6",
+      "templateId": "oral-card-v1",
+      "generatedFrom": [
+        {
+          "bank": "P6-02"
+        }
+      ],
+      "sourceCardIds": [
+        "P6-02"
+      ],
+      "factIds": [],
+      "contentVersion": "m7-or-v1",
+      "reviewer": null,
+      "fingerprint": "3ea58ff3a23dc82baa3e4a63569b9987bb1b9ecaf892d353692ab957480f0221"
+    },
+    {
+      "itemId": "M7.O7",
+      "templateId": "oral-card-v1",
+      "generatedFrom": [
+        {
+          "bank": "PC1-05"
+        }
+      ],
+      "sourceCardIds": [
+        "PC1-05"
+      ],
+      "factIds": [],
+      "contentVersion": "m7-or-v1",
+      "reviewer": null,
+      "fingerprint": "976d63aa78b5a0f50de89c293f15d4a206785aa8033d9d3ae565cf66e27aabce"
+    },
+    {
+      "itemId": "M7.O8",
+      "templateId": "oral-card-v1",
+      "generatedFrom": [
+        {
+          "bank": "PC2-05"
+        }
+      ],
+      "sourceCardIds": [
+        "PC2-05"
+      ],
+      "factIds": [],
+      "contentVersion": "m7-or-v1",
+      "reviewer": null,
+      "fingerprint": "1de04552a70d7a2a128068602e3476c895a0db6acc1aee67b3dcdffc0f34f1e6"
+    },
+    {
+      "itemId": "M7.O9",
+      "templateId": "oral-card-v1",
+      "generatedFrom": [
+        {
+          "bank": "PC3-05"
+        }
+      ],
+      "sourceCardIds": [
+        "PC3-05"
+      ],
+      "factIds": [],
+      "contentVersion": "m7-or-v1",
+      "reviewer": null,
+      "fingerprint": "e3a5c12a8a430c4b16ed8ddbf216afe11da20e26864a5bbbbf630a45484a27ca"
+    }
+  ]
+}

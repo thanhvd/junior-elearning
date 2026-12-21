@@ -1,0 +1,17 @@
+{
+  "sample": {
+    "id": "m3-scene-3",
+    "path": "/content/mock-tests/v1/m3/scene-3.svg",
+    "sha256": "<sha256 of the file>",
+    "origin": "self-made",
+    "licence": "Own work for Little Explorer",
+    "tool": "scripts/mock-art.ts",
+    "alt": "A classroom.",
+    "facts": [
+      "m3-r7-chairs-count"
+    ],
+    "status": "draft",
+    "_note": "Not loaded. origin: self-made | reused (then reusedFrom). Neutral file names: never an answer in the name, alt or label."
+  },
+  "assets": []
+}

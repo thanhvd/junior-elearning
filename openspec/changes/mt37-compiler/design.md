@@ -90,6 +90,25 @@ Quyết định của planner:
 17. **Công cụ TTS nằm ngoài cây dependency của app:** `tools/mock-audio/` (package.json riêng, `node_modules` gitignored); build app không cần nó; MP3 đã encode được commit.
 18. **Thử nghiệm toàn bộ đề bằng `keyAnswers`** chỉ trong test (không có nút điền đáp án trong production), cộng một luồng thao tác thật mỗi loại tương tác trên Chromium/WebKit (plan §9.2).
 
+Quyết định của apply agent (21/12/2026):
+
+19. **CLI chạy bằng `node` thuần + `runnerImport` của Vite** (`scripts/generate-mock-tests.ts`): Node 24 không import được JSON không có import attribute, mà `practice.ts` import bank JSON; Vite đã cài nên không thêm dependency. `tsconfig.json` thêm script vào `include` để `tsc -b` kiểm.
+20. **Schema fact mở rộng nhỏ:** thêm `frame` (câu R3/R7 có `{value}`, lấy từ cấu trúc nguồn) và `spot` (`label`, `at`, `tag?` cho L1/L2/A3). Liên kết tranh ↔ fact qua `asset-registry.json` `facts` (đúng D2). `facts.json`/`asset-registry.json` có dạng `{ sample, facts|assets }`; `sample` không được nạp.
+21. **Nhóm mới chép khung của nhóm cùng task** trong Mock 1 (L1–R7) hoặc Mini Test (A1–C3): type, section, title, instruction, options, labels, bank → dùng lại chữ en-GB đã duyệt. Nguồn nhóm ghi "· format"; ý template ghi nguồn của fact/thẻ + "· derived", không có số câu; ý Science lấy từ bank giữ nguồn thật của item.
+22. **Giá trị sai R3/R7:** miền suy ra từ bank (colour, position, shape, count 1–10, material); seed chọn và bỏ giá trị làm sai is/are; miền khác (hành động, quần áo…) phải ghi `false` trong slot.
+23. **Mẫu đúng/sai:** bộ lẻ R3 3 ✓ + R7 2 YES, bộ chẵn ngược lại → xen kẽ giữa các bộ và giữa R3/R7; vị trí câu sai theo seed.
+24. **R6 luôn cần fact ma trận tương thích** (`qa`, `compatible`) do người duyệt viết, kể cả khi 5 cặp đều từ bank; validator đếm perfect matching (= 1), cộng luật câu trả lời ngắn Yes/No ("Yes, I can." hợp mọi "Can …?"), và ví dụ không được hợp câu hỏi nào.
+25. **R5 "một trật tự":** đếm số thứ tự thẻ cho ra đúng khoá (= 1) và kiểm is/are bằng regex (ghi `ponytail:`); hai câu khác chữ đều đúng ngữ pháp vẫn là việc của người duyệt.
+26. **Prompt chứa khoá:** lỗi build với bài viết (C1/C3); với bài chọn chỉ cảnh báo ⚠ trong review sheet vì đó là chữ nguồn (S2D "A loud alarm", Mini Test "A quiet whisper").
+27. **C1 word bank** = đủ 8 vật liệu của S3B (plan "không cắt còn đúng các đáp án").
+28. **Bộ nào được ghi:** bộ đủ ô + mọi fact approved, hoặc `--pack`, hoặc bộ đã có JSON commit (để `--check` và test tiếp tục canh). `links.json` luôn được ghi (`{}` khi chưa có bộ) để `mt37-pack3` import được. Lỗi ở bộ được chọn → không ghi gì, exit 1.
+29. **Báo cáo `out/` được commit** (repo private, không deploy), tính cả trên phần đã biên dịch ("so far"); novelty theo bộ ba D5 (prompt/mask, tranh, khoá) + cột thông tin "cùng từ khoá với M1/M2".
+30. **15 PC đúng một lần** khi các blueprint có đủ 15 ô O7–O9; tập con chỉ cấm lặp.
+31. `src/quest.ts` export `rng` và `joinOral` (không đổi hành vi; golden qua; bundle build ra cùng hash `index-B2dXYM3z.js`).
+32. Thẻ oral id `M3.O1`…; O1 criterion cố định "…with their own answer. Any true answer is right."; O6 prompt "Look and describe."; sound check dùng `/content/sound-check.mp3` có sẵn.
+33. R1 nhiễu: seed chọn trong cùng nhóm bank (EV1…, PW…, E4), cùng dạng mạo từ, không trùng từ chấm R1/R2/R4 của bộ; ghi đè được bằng `distractors`.
+34. Thay thế ứng viên và gap list: `content-authoring/mock-tests/inventory.md` (ví dụ m5 C1 bỏ prompt S3G vì lộ vật liệu, cần 4 tranh mới).
+
 ## Spike TTS (21/12/2026, scratchpad, không commit)
 
 - Mô hình: `hexgrad/Kokoro-82M` revision `f3ff3571791e39611d31c381e3a41a3af07b4987`, card ghi `license: apache-2.0`, "This is an Apache-licensed model… can be deployed anywhere from production environments to personal projects". ONNX: `onnx-community/Kokoro-82M-v1.0-ONNX` revision `1939ad2a8e416c0acfeecc08a694d14ef25f2231` (`apache-2.0`), `model_quantized.onnx` 92 361 116 byte.

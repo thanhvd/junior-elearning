@@ -287,6 +287,13 @@ export interface QuestRound extends Content {
   quest: QuestTag
 }
 
+/** A Mock Test 3–7 Speaking part (mt37-compiler D2, decision 11): rated cards with their slot headings, never scored. */
+export interface OralExam extends Content {
+  cards: OralCard[]
+  headings: string[]
+  pack: string
+}
+
 /** What the quest generator picks from: the fixed tests and the Phase 3 lessons. */
 export interface QuestBanks {
   tests: Content[]
