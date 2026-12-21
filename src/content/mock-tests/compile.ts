@@ -32,7 +32,7 @@ export interface Fact {
 }
 export interface AssetEntry {
   id: string
-  /** Served path, e.g. /content/mock-tests/v1/m3/scene-1.svg (neutral name, never an answer). */
+  /** Served path under /content/mock-tests/v1/m{n}/, e.g. scene-1 + .svg (neutral name, never an answer). Written in parts here: build-offline treats every whole /content/… file path in src/ as used. */
   path: string
   sha256: string
   origin: 'self-made' | 'reused'
