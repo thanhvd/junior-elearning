@@ -24,4 +24,4 @@
 
 ## Workflow follow-up
 
-- Verify agent: release-check, toàn bộ Playwright; owner duyệt lệch; archive sau khi duyệt.
+- Verify agent: release-check, toàn bộ Playwright; owner duyệt lệch (mục "Lệch so với design"). Verify 2026-12-21: xem design.md "Verify".
