@@ -866,12 +866,12 @@ dialog .checklist .person b { margin-left: auto; }
 .summary-art { width: 64px; height: 64px; flex: none; }
 .section-rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: 16px; font-weight: 750; }
 .section-rows li { display: flex; justify-content: space-between; gap: 12px; }
-.results-card details { margin: 0; border-radius: 18px; padding: 4px 18px; transition: background-color .15s, border-color .15s; }
-.results-card details:hover { border-color: #c9dbe6; background: #fbfdff; }
-.results-card summary { list-style: none; font-size: 17px; min-height: 58px; }
-.results-card summary::-webkit-details-marker { display: none; }
-.results-card summary::before { content: '▶'; font-size: 11px; transition: rotate .15s; }
-.results-card details[open] > summary::before { rotate: 90deg; }
+.results-card details, .device-section details { margin: 0; border-radius: 18px; padding: 4px 18px; transition: background-color .15s, border-color .15s; }
+.results-card details:hover, .device-section details:hover { border-color: #c9dbe6; background: #fbfdff; }
+.results-card summary, .device-section summary { list-style: none; font-size: 17px; min-height: 58px; }
+.results-card summary::-webkit-details-marker, .device-section summary::-webkit-details-marker { display: none; }
+.results-card summary::before, .device-section summary::before { content: '▶'; font-size: 11px; transition: rotate .15s; }
+.results-card details[open] > summary::before, .device-section details[open] > summary::before { rotate: 90deg; }
 .results-card .task { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 8px 12px; }
 .results-card .task > details { grid-column: 1; }
 .results-card .task > details + button { margin: 0; min-height: 52px; white-space: nowrap; }
@@ -883,7 +883,7 @@ dialog .checklist .person b { margin-left: auto; }
   .results-card .summary { flex-wrap: wrap; }
   .results-card .task { grid-template-columns: minmax(0, 1fr); }
 }
-@media (prefers-reduced-motion: reduce) { .results-card summary::before { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .results-card summary::before, .device-section summary::before { transition: none; } }
 .history-card .person.round:not(:hover) { background: #fff; }
 dialog .checklist .round > .go { flex: none; }
 dialog .checklist .round { min-height: 58px; }
@@ -1067,6 +1067,9 @@ dialog .checklist .round { min-height: 58px; }
 .device-actions { margin-top: 14px; gap: 14px; }
 .device-section { margin-top: 25px; }
 .device-section > h3 { margin-bottom: 10px; }
+/* mt37-packs-4-7 D2: the Mock Test 3–7 groups, closed like the task rows of a result (.results-card details) */
+.device-section details + details { margin-top: 10px; }
+.device-section details > .grid { margin: 4px 0 14px; }
 .recording { padding: 14px; background: #f3f8fd; border-radius: 18px; min-width: 0; display: grid; gap: 10px; align-content: start; }
 .recording img { width: 100%; height: 150px; object-fit: contain; mix-blend-mode: multiply; border-radius: 12px; }
 .recording .row button { flex: 1 1 auto; min-width: 0; padding-inline: 6px; white-space: nowrap; }

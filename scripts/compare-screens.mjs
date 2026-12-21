@@ -973,6 +973,20 @@ Object.assign(SCREENS, {
 })
 // mt37-packs-4-7: the shelf with every pack card (five on the dev server), scrolled to the last one.
 SCREENS['mt37-tests-all'] = { ...SCREENS['mt37-tests'], app: { ...SCREENS['mt37-tests'].app, scroll: '.pack-shelf .testbook:last-child' } }
+// mt37-packs-4-7 D6: Device check with the Mock Test 3–7 groups, Mock Test 6 open, beside PHASE-5 hub-device; a pack's
+// recording blocks must be the original blocks (.track in the prototype).
+SCREENS['mt37-device'] = {
+  proto: SCREENS['hub-device'].proto,
+  app: {
+    steps: async (p) => {
+      await appHub('Device check')(p)
+      await p.getByText('Mock Test 6 · Play and Sports', { exact: true }).click()
+      await p.getByRole('group', { name: 'Mock Test 6 · Task 2', exact: true }).locator('img').waitFor()
+    },
+    scroll: '.device-section details[open]',
+  },
+  probe: [...SCREENS['hub-device'].probe, ['track-pack', '.track', '.device-section details .recording'], ['pack-btn', '.track button', '.device-section details .recording .outline', KEYS]],
+}
 
 const args = process.argv.slice(2)
 const names = args.filter((a) => !a.startsWith('--'))
