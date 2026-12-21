@@ -82,3 +82,20 @@ describe('reviewCards ("Review speaking", A3)', () => {
     expect(reviewCards([])).toEqual([])
   })
 })
+
+describe('toCard for every spoken card (p6-coach-every-card D4)', () => {
+  const oralOf = (lessonId: string) => lessons.find((l) => l.id === lessonId)!.cards.find((c) => c.kind === 'oral')!
+  it('finds English and Science spoken cards in the lessons, and a Mock Test card only through its fallback', () => {
+    for (const id of ['EV1', 'EA', 'S1A', 'S3G']) {
+      const card = oralOf(id)
+      expect(toCard(card.id, 'Lesson')).toMatchObject({ id: card.id, title: 'Lesson', items: [card] })
+    }
+    const m = { ...(oralOf('P2C') as object), id: 'M3.O2' } as Parameters<typeof toCard>[2]
+    expect(toCard('M3.O2', 'Colours and numbers')).toBeNull()
+    expect(toCard('M3.O2', 'Colours and numbers', m)).toEqual({ id: 'M3.O2', title: 'Colours and numbers', items: [m] })
+  })
+  it('keeps the banks first: a Garden Quest card of two items stays two items, whatever the fallback', () => {
+    const fb = { ...(oralOf('P2C') as object), id: 'P2C-03+P2N-07' } as Parameters<typeof toCard>[2]
+    expect(toCard('P2C-03+P2N-07', 'x', fb)!.items.map((i) => i.id)).toEqual(['P2C-03', 'P2N-07'])
+  })
+})

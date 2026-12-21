@@ -1,7 +1,7 @@
 import { lazy, Suspense, useEffect, useReducer, useRef, useState } from 'react'
 import { allTests, discoveryGarden, loadPacks, oralExams, packContent, packOf, packs, packsLoaded, packTests, partTitle, tests } from './content/index.ts'
 import { allRounds, lessonRounds, lessons } from './content/practice.ts'
-import type { Content, Lesson, OralExam, PracticeRound, QuestRound } from './content/types.ts'
+import type { Content, Lesson, OralExam, PracticeRound } from './content/types.ts'
 import { editProfile, type Profile } from './profiles.ts'
 import { applyAction, createDraft, draftKey, expired, firstOpenQuestion, outcome, totalItems, totalProgress, upgradeDraft, type Action, type Draft } from './session.ts'
 import { isSubmitted, listAttempts, saveAgain, submit, type AttemptRecord } from './attempts.ts'
@@ -19,7 +19,7 @@ import { questReport } from './report.ts'
 import { Stage } from './screens/Stage.tsx'
 import { CheckAnswers, History, Results } from './screens/Results.tsx'
 import { Ready } from './screens/Ready.tsx'
-import { PracticeCard, PracticeGarden, PracticeResults, ProgressScreen, rangeText, RoundPicker, scienceTalk } from './screens/Practice.tsx'
+import { PracticeCard, PracticeGarden, PracticeResults, ProgressScreen, rangeText, RoundPicker, scienceTalk, type StageCoachSlot } from './screens/Practice.tsx'
 import { progressOf } from './progress.ts'
 import { newQuest, QUEST_DRAFT, questBroken, questStage, questStatus, questTestId, stageLabel, type QuestDraft } from './quest.ts'
 import { QuestMap } from './screens/Quest.tsx'
@@ -554,6 +554,12 @@ export function App() {
   /** The Hub section the grown-up check opens: the Coach's "Setup" goes to Local Speaking Coach (L2). */
   const gateTo = useRef<Section | null>(null)
   const openGate = (to: Section | null = null) => ((gateTo.current = to), setMenu('gate'))
+  /** A spoken card as a Coach card in the round `roundId` (p6-coach-every-card D1): rounds of every area, mock Speaking, review list. */
+  const stageCoach = (roundId: string) => (slot: StageCoachSlot) => (
+    <Suspense fallback={<p>Loading…</p>}>
+      <StageCoach store={store} player={player!} roundId={roundId} slot={slot} onSetup={() => openGate('Local Speaking Coach')} />
+    </Suspense>
+  )
   /** The Hub section open now (D6): Results, Practice progress and Quest report reuse their screens inside the Hub panel. */
   const hubSection = inHub ? (Object.keys(SECTION) as Section[]).find((k) => SECTION[k] === screen) : undefined
   const openSection = (s: Section) => (setHubAt(SECTION[s]), setScreen(SECTION[s]))
@@ -738,6 +744,7 @@ export function App() {
         {screen === 'review' && player && (
           <ReviewList
             key={reviewStep?.itemId}
+            coach={coachOn ? stageCoach : undefined}
             queue={reviewQueue(records(), reviews(), Date.now())}
             reviews={reviews()}
             onSave={saveReview}
@@ -774,15 +781,7 @@ export function App() {
             act={act}
             onHome={() => (packOf(testId) ? backToPack(testId) : setScreen(draft.quest ? 'quest' : 'practice'))}
             onFinish={finish}
-            coach={
-              draft.quest && coachOn
-                ? (slot) => (
-                    <Suspense fallback={<p>Loading…</p>}>
-                      <StageCoach store={store} player={player} roundId={draft.attemptId} items={(contentOf(testId) as QuestRound).cards.map((c, k) => ({ id: c.id, title: (contentOf(testId) as QuestRound).headings[k] }))} slot={slot} onSetup={() => openGate('Local Speaking Coach')} />
-                    </Suspense>
-                  )
-                : undefined
-            }
+            coach={coachOn ? stageCoach(draft.attemptId) : undefined}
           />
         )}
         {screen === 'stage' && player && draft && (

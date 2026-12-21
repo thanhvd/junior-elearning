@@ -785,6 +785,42 @@ Object.assign(SCREENS, {
   ),
 })
 
+// p6-coach-every-card 3.2: the Coach card inside a Practice round (English EV1) and inside the Mock Test 3 Speaking part, beside
+// the prototype's Play card: the same P6 card as Garden Quest stage 7 (A4). Same scratch build on :4174 as the -real screens.
+// Differs by L1–L23, the bank's prompt and card list, and in the exam no "Show an example" (D7).
+const appHome = async (p, tile) => {
+  await p.getByRole('button', { name: 'Little Explorer home' }).click()
+  await p.getByRole('button', { name: new RegExp(`^${tile}`) }).click()
+  await p.waitForTimeout(250)
+}
+const appInRound = (...after) => async (p) => {
+  await appCoach()(p)
+  await appHome(p, 'Learn')
+  await p.getByRole('tab', { name: 'English' }).click()
+  await p.locator('.practice-lesson').filter({ has: p.getByText('Actions and body parts', { exact: true }) }).click()
+  await p.locator('dialog .round').first().click()
+  await p.locator('.stage-coach').waitFor()
+  for (const a of after) await a(p)
+}
+const appInExam = (...after) => async (p) => {
+  await appCoach()(p)
+  await appHome(p, 'Practice Tests')
+  await p.getByRole('button', { name: /Mock Test 3 · School Day/ }).click()
+  await p.getByRole('dialog').locator('.pack-part').filter({ hasText: /^Speaking · / }).getByRole('button', { name: /^Start/ }).click()
+  await byText(p, 'I have spoken')
+  await byText(p, 'Next →')
+  await byText(p, 'On my own')
+  await p.locator('.stage-coach').waitFor()
+  for (const a of after) await a(p)
+}
+const IN_CARD_PROBE = COACH_PROBE.filter(([n]) => !['nav', 'nav-active', 'game', 'stat'].includes(n)).map(([n, proto, app, ...r]) => [n, proto, app.replace('main.coach', '.stage-coach'), ...r])
+const inCard = (proto, app) => ({ ...coach(proto, app), probe: IN_CARD_PROBE })
+Object.assign(SCREENS, {
+  'p6-in-round-real': inCard(protoP6(), appInRound()),
+  'p6-in-round-check-real': inCard(protoP6(protoCard(4), protoSpeak6), appInRound(appSpeakOnce)),
+  'p6-in-exam-real': inCard(protoP6(protoCard(4), protoSpeak6), appInExam(appSpeakOnce)),
+})
+
 // p6-history-parent-hub 3.4 (inventory R01–R16, S19–S21): Parent Hub · Speaking report beside the prototype's "For parents"
 // screen, before a round, after a simulated round, and after "With help". The app plays the same steps in the real Coach
 // (FAKE recognition, same scratch build on :4174 as the -real screens), then its "For parents" goes through the grown-up

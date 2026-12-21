@@ -5,7 +5,7 @@
 // token and epoch are still the current ones (a card, player, hidden page or Coach off starts a new epoch).
 // Never logs or stores what was heard; the recording lives in memory for Hear myself only.
 import type { AsrEvidence, AssessmentPolicy, CommitResult, EvaluationContext, PreparedAudio, SpeakingAssessment, SpeakingAttemptV1, VoiceContext } from '../contracts.ts'
-import type { BuiltRubric } from '../assessment/rubrics.ts'
+import { PRIVATE_PROMPTS, type BuiltRubric } from '../assessment/rubrics.ts'
 import type { Capture } from '../audio/capture.ts'
 import { MAX_MS } from '../audio/capture.ts'
 import type { CoachCard } from './games.ts'
@@ -125,9 +125,13 @@ export class CoachController {
   get live(): Capture | null {
     return this.capture
   }
-  /** "I have spoken" (P16) and Tap to speak may run on this item: the Coach is on and it is not the real-name question. */
+  /**
+   * "I have spoken" (P16) and Tap to speak may run on this item: the Coach is on and it is not the real-name question, by its
+   * rubric, its id or a bank entry (a Mock Test card built on P1-01 has no rubric, p6-coach-every-card D6).
+   */
   aiAllowed(step = this.v.step): boolean {
-    return this.deps.ai && !this.deps.rubric(this.card.items[step].id)?.privatePrompt
+    const it = this.card.items[step]
+    return this.deps.ai && !this.deps.rubric(it.id)?.privatePrompt && ![it.id, ...(it.bank ?? [])].some((id) => PRIVATE_PROMPTS.has(id))
   }
   /** Feedback offers "Next →" (never on Audio issue, B04). */
   get canNext() {

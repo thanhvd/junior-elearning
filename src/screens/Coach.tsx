@@ -271,23 +271,23 @@ export function Coach(props: {
 }
 
 /**
- * A Garden Quest stage 7 card with the Coach (p6-coach-ui-games 7.3, A4): the P6 card inside the stage. Its tries are saved
- * as `…:speak:` under the stage's round id; the card's AI result goes back to the stage (`onResult`), where the grown-up
- * still rates it ("Rated by Parent"): the stage score and seed never use it.
+ * A spoken card of a round with the Coach (p6-coach-ui-games 7.3, A4; p6-coach-every-card D1–D7): the P6 card inside a
+ * Garden Quest stage 7, a Practice round of any area, a Mock Test Speaking part or My review list. Its tries are saved as
+ * `…:speak:` under the round's id; the card's AI result goes back to the round (`onResult`), where the grown-up still rates
+ * it: scores, seeds and ratings never use it. A Mock Test Speaking part (`exam`) listens in memory only: nothing is saved.
  */
 export function StageCoach(props: {
   store: Store
   player: Profile
   roundId: string
-  /** The stage's spoken cards: their ids ("P2C-03+P2N-07" = two items) and headings. */
-  items: { id: string; title: string }[]
   slot: StageCoachSlot
   onSetup: () => void
 }) {
   const { slot } = props
   const { ai, deps } = useCoach(props.store, props.player.profileId)
-  const ids = JSON.stringify(props.items)
-  const cards = useMemo(() => props.items.flatMap((x) => toCard(x.id, x.title) ?? []), [ids]) // eslint-disable-line react-hooks/exhaustive-deps
+  const ids = slot.items.map((x) => x.id).join(' ')
+  // From the banks first ("P2C-03+P2N-07" = two items), else the card itself (a Mock Test card, D4).
+  const cards = useMemo(() => slot.items.flatMap((x) => toCard(x.id, x.title, x.card) ?? []), [ids]) // eslint-disable-line react-hooks/exhaustive-deps
   const round = useMemo(() => ({ cards, position: slot.index }), [cards, slot.index])
   const keep = (r: CardResult) => slot.onResult({ verdict: r.verdict, scope: r.scope, mode: r.mode, attemptIds: r.attemptIds, hintBeforeAttempt: r.hintBeforeAttempt })
   if (!cards[slot.index]) return null
@@ -295,8 +295,9 @@ export function StageCoach(props: {
     <div className="p6 stage-coach">
       <CoachCard
         round={round}
-        deps={() => deps(props.roundId)}
+        deps={() => (slot.exam ? { ...deps(props.roundId), commit: () => ({ ok: true as const, revision: '' }) } : deps(props.roundId))}
         ai={ai}
+        exam={slot.exam}
         onNext={keep}
         onSkip={slot.onSkip}
         onSaveExit={(r) => (r && keep(r), slot.onExit())}

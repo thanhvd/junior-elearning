@@ -34,10 +34,14 @@ export const ROUND_SIZE = 5
 const oral = new Map(lessons.flatMap((l) => l.cards).filter((c): c is OralCard => c.kind === 'oral').map((c) => [c.id, c]))
 const deckOf = new Map(lessons.flatMap((l) => l.cards.map((c) => [c.id, l.id] as const)))
 
-/** A card from its id ("P2C-03+P2N-07" = two items) or null when an item left the banks. */
-export function toCard(id: string, title: string): CoachCard | null {
+/**
+ * A card from its id ("P2C-03+P2N-07" = two items) or null when an item left the banks. `fallback`: the spoken card itself,
+ * for a card outside the lessons (a Mock Test 3–7 Speaking card, p6-coach-every-card D4): used only when the banks miss it.
+ */
+export function toCard(id: string, title: string, fallback?: OralCard): CoachCard | null {
   const items = id.split('+').map((x) => oral.get(x))
-  return items.every(Boolean) ? { id, title, items: items as OralCard[] } : null
+  if (items.every(Boolean)) return { id, title, items: items as OralCard[] }
+  return fallback ? { id, title, items: [fallback] } : null
 }
 
 /**

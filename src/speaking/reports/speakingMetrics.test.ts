@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest'
 import type { AttemptRecord } from '../../attempts.ts'
 import type { CardResult, Verdict } from '../game/coachController.ts'
 import type { ParentMark, SpeakDraft, SpeakRound, StoredAttempt } from '../speakingAdapter.ts'
+import { lessons } from '../../content/practice.ts'
 import { cardRows, measureRows, selectSpeakingMetrics, summaryOf, type Filter, type Row } from './speakingMetrics.ts'
 
 const NOW = Date.UTC(2026, 11, 20, 12)
@@ -98,6 +99,18 @@ describe('rows, filters and the rest of §7.3', () => {
     const rows = cardRows(rounds, drafts, quest)
     expect(rows.map((x) => [x.id, x.roundId, x.result.verdict])).toEqual([['P2C-01', 'round-2', 'verified'], ['P2C-02', 'round-1', 'verified'], ['P1-06', 'q7', 'parent-required']])
     expect(rows[2].title).not.toBe('')
+  })
+
+  it('cardRows: a Practice round spoken with the Coach in the card has rows under its lesson; a Mock Test Speaking part none (p6-coach-every-card D7, D8)', () => {
+    const ai = { verdict: 'parent-required', scope: 'none', mode: 'local-ai', attemptIds: ['a9'], hintBeforeAttempt: false }
+    const records = [
+      { attemptId: 'ev1', mode: 'practice', lessonId: 'EV1', submittedAt: 40, cards: [{ id: 'EV1-01', kind: 'oral', outcome: 'help', ai }, { id: 'EV1-02', kind: 'oral', outcome: 'own' }] },
+      { attemptId: 'm3', mode: 'untimed', testId: 'mock-test-3-oral', submittedAt: 50, cards: [{ id: 'M3.O2', kind: 'oral', outcome: 'help', ai }] },
+      { attemptId: 'mt1', mode: 'timed', submittedAt: 60, groups: [] },
+    ] as unknown as AttemptRecord[]
+    const rows = cardRows([], [], records)
+    expect(rows.map((x) => [x.id, x.roundId, x.title])).toEqual([['EV1-01', 'ev1', lessons.find((l) => l.id === 'EV1')!.title]])
+    expect(run(rows, [attempt('EV1-01', 'parent-required', 0)], [], { ...ALL, days: 0, deck: 'EV1' }).rows).toHaveLength(1)
   })
 
   it('filters by dates, deck and kind; Language only apart from verified answers', () => {

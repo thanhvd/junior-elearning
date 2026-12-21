@@ -2,6 +2,7 @@
 // rows and numbers out; no DOM, store or clock. Each source stays apart (AI, language only, grown-up, self, skipped,
 // technical): never one score, never "independent". Pronunciation is never scored in this version.
 import type { AttemptRecord } from '../../attempts.ts'
+import { lessons } from '../../content/practice.ts'
 import { questBlueprint } from '../../quest.ts'
 import type { CardResult, Verdict } from '../game/coachController.ts'
 import type { Level, ParentMark, SpeakDraft, SpeakRound, StoredAttempt } from '../speakingAdapter.ts'
@@ -29,12 +30,19 @@ export const LEVELS: [Level, string][] = [['own', 'On my own'], ['help', 'With h
 /** One card's result in one round. */
 export interface Row { id: string; title: string; roundId: string; at: number; result: CardResult }
 
-/** Every card result of Coach rounds (finished and open) and Garden Quest stage 7, then the latest one per card (R15). */
-export function cardRows(rounds: SpeakRound[], drafts: SpeakDraft[], quest: AttemptRecord[]): Row[] {
+const lessonTitle = (id?: string) => lessons.find((l) => l.id === id)?.title ?? 'Practice'
+/** A spoken card's heading in a stage-7 or practice record: the stage heading, or the lesson's title (p6-coach-every-card D8). */
+const headingOf = (r: AttemptRecord, i: number) => (r.mode === 'quest' ? questBlueprint.stages[6].cards?.[i]?.title ?? 'Speaking Challenge' : lessonTitle(r.lessonId))
+
+/**
+ * Every card result of Coach rounds (finished and open), Garden Quest stage 7 and Practice rounds spoken with the Coach in the
+ * card (records with an AI result on a card), then the latest one per card (R15). A Mock Test Speaking part never keeps one.
+ */
+export function cardRows(rounds: SpeakRound[], drafts: SpeakDraft[], records: AttemptRecord[]): Row[] {
   const all: Row[] = [
     ...rounds.flatMap((r) => r.cards.map((c) => ({ id: c.id, title: c.title, roundId: r.attemptId, at: r.submittedAt, result: { ...c.ai, mode: c.mode, hintBeforeAttempt: c.hintBeforeAttempt, skipped: c.skipped } as CardResult }))),
     ...drafts.flatMap((d) => d.cards.filter((c) => d.results[c.id]).map((c) => ({ id: c.id, title: c.title, roundId: d.roundId, at: d.updatedAt, result: d.results[c.id] }))),
-    ...quest.flatMap((r) => (r.cards ?? []).flatMap((c, i) => (c.ai ? [{ id: c.id, title: questBlueprint.stages[6].cards?.[i]?.title ?? 'Speaking Challenge', roundId: r.attemptId, at: r.submittedAt, result: { ...c.ai, skipped: false } as CardResult }] : []))),
+    ...records.filter((r) => r.mode === 'quest' || r.mode === 'practice').flatMap((r) => (r.cards ?? []).flatMap((c, i) => (c.ai ? [{ id: c.id, title: headingOf(r, i), roundId: r.attemptId, at: r.submittedAt, result: { ...c.ai, skipped: false } as CardResult }] : []))),
   ]
   const last = new Map<string, Row>()
   for (const r of all.sort((a, b) => a.at - b.at)) last.set(r.id, r) // the prototype's lastRecords(): first place, latest result

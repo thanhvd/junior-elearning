@@ -9,6 +9,8 @@ import { evaluate } from '../assessment/evaluate.ts'
 import { buildRubrics, type Overlay } from '../assessment/rubrics.ts'
 import { policy as live } from '../flag.ts'
 import type { Capture } from '../audio/capture.ts'
+import type { OralCard } from '../../content/types.ts'
+import exam3 from '../../content/mock-tests/mock-test-3-oral.json'
 import { CoachController, maxMsOf, skippedResult, summaryOf, type CardResult, type Deps } from './coachController.ts'
 import { toCard } from './games.ts'
 
@@ -25,7 +27,7 @@ function later<T>() {
 const flush = () => new Promise((r) => setTimeout(r, 0))
 const err = (code: string) => Object.assign(new Error(code), { code })
 
-function setup(cardId = 'P2C-01', o: { ai?: boolean; heard?: string; modelId?: string; prep?: PreparedAudio; commitFails?: boolean } = {}) {
+function setup(cardId = 'P2C-01', o: { ai?: boolean; heard?: string; modelId?: string; prep?: PreparedAudio; commitFails?: boolean; card?: OralCard } = {}) {
   let epoch = 0
   let n = 0
   const committed: (SpeakingAttemptV1 & { policyVersion: string })[] = []
@@ -51,7 +53,7 @@ function setup(cardId = 'P2C-01', o: { ai?: boolean; heard?: string; modelId?: s
     now: () => Date.UTC(2026, 11, 20, 3),
     id: () => `id-${++n}`,
   } satisfies Deps
-  const card = toCard(cardId, 'Colours & Numbers')!
+  const card = toCard(cardId, 'Colours & Numbers', o.card)!
   const c = new CoachController(card, deps)
   /** The microphone opens: a fake capture whose recording the test ends. */
   const grant = async () => {
@@ -324,5 +326,34 @@ describe('Round finished counts (§6.3, C06)', () => {
   })
   it('nothing the AI could conclude → a = 0 ("Not assessed")', () => {
     expect(summaryOf([r('parent-required', 'none'), r('skipped', 'none')])).toMatchObject({ a: 0, check: 1, skipped: 1 })
+  })
+})
+
+describe('Every spoken card (p6-coach-every-card D5, D6)', () => {
+  const mock = (id: string) => (exam3 as unknown as { cards: OralCard[] }).cards.find((c) => c.id === id)!
+  const science = lessons.find((l) => l.id === 'S1A')!.cards.find((c) => c.kind === 'oral') as OralCard
+
+  it('a card without a rubric (Science, Mock Test) records for Hear myself, then waits for a grown-up: never recognition', async () => {
+    for (const card of [science, mock('M3.O2')]) {
+      const t = setup(card.id, { card })
+      expect(t.c.aiAllowed()).toBe(true)
+      await t.speak()
+      expect(t.deps.transcribe).not.toHaveBeenCalled()
+      expect(t.deps.setReplay).toHaveBeenCalledTimes(1)
+      expect(t.c.view.result).toMatchObject({ heard: null, mode: 'local-ai', assessment: { verdict: 'parent-required', reasonCodes: ['NO_RUBRIC'] } })
+      expect(t.c.next()).toMatchObject({ verdict: 'parent-required', scope: 'none' })
+    }
+  })
+
+  it('the real-name question by bank (M3.O1 = P1-01) is Speak together only: Tap to speak does nothing', async () => {
+    const t = setup('M3.O1', { card: mock('M3.O1') })
+    expect(t.c.aiAllowed()).toBe(false)
+    expect(t.c.view.together).toBe(true)
+    await t.c.tap()
+    expect(t.deps.startCapture).not.toHaveBeenCalled()
+    t.c.useAi()
+    expect(t.c.view.together).toBe(true)
+    const p1 = setup('P1-01')
+    expect(p1.c.aiAllowed()).toBe(false) // by its rubric, as before
   })
 })

@@ -42,6 +42,8 @@ export function CoachCard(props: {
   onSetup: () => void
   /** Garden Quest stage 7 (A4): the stage's "Finish stage", which the Coach card keeps beside Save & exit and Skip card. */
   onFinishStage?: () => void
+  /** A Mock Test Speaking part (p6-coach-every-card D7): no example before the grown-up rates, "Finish speaking". */
+  exam?: boolean
 }) {
   const { round, ai } = props
   const card = round.cards[round.position]
@@ -241,10 +243,12 @@ function Play(props: Parameters<typeof CoachCard>[0] & { ctl: CoachController })
           <button type="button" className="plain" disabled={!hasReplay()} onClick={playLatest}>
             🔊 Hear myself
           </button>
-          <button type="button" className="plain" onClick={() => ctl.toggleExample()}>
-            {' '}
-            {v.showExample ? 'Hide example' : 'Show an example'}
-          </button>
+          {!props.exam && (
+            <button type="button" className="plain" onClick={() => ctl.toggleExample()}>
+              {' '}
+              {v.showExample ? 'Hide example' : 'Show an example'}
+            </button>
+          )}
         </div>
         <div className="row">
           <button type="button" className={verified ? 'secondary' : 'primary'} onClick={() => ctl.tryAgain()}>
@@ -287,7 +291,7 @@ function Play(props: Parameters<typeof CoachCard>[0] & { ctl: CoachController })
           {panel}
           <div className="question">
             {content}
-            {v.showExample && (
+            {v.showExample && !props.exam && (
               <div className="subtle stack">
                 <div className="small">One example</div>
                 <b>{item.example}</b>
@@ -309,7 +313,7 @@ function Play(props: Parameters<typeof CoachCard>[0] & { ctl: CoachController })
             </button>
             {props.onFinishStage && (
               <button type="button" className="plain" disabled={busy} onClick={props.onFinishStage}>
-                Finish stage
+                {props.exam ? 'Finish speaking' : 'Finish stage'}
               </button>
             )}
             <button type="button" className="plain" disabled={busy} onClick={() => props.onSkip(ctl)}>

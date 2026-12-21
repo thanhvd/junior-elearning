@@ -46,7 +46,7 @@ export function SpeakingReport(props: { store: Store; player: Profile; onSetting
   const all = cardRows(
     a.rounds(pid),
     a.drafts(pid),
-    records.filter((r) => r.mode === 'quest'),
+    records,
   )
   const attempts = a.attempts(pid)
   const marks = a.marks(pid)

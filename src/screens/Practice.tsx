@@ -273,8 +273,20 @@ export function RoundPicker(props: {
 }
 
 /** One card: a closed card with Check (two tries) or a spoken card with an example and a rating. */
-/** What a Garden Quest stage needs to draw one of its spoken cards as a Speaking Coach card (StageCoach, lazy). */
-export interface StageCoachSlot { index: number; onResult: (ai: AiResult) => void; onSkip: () => void; onExit: () => void; onChoose: (i: number) => void; onFinishStage: () => void }
+/**
+ * What a round needs to draw one of its spoken cards as a Speaking Coach card (StageCoach, lazy; p6-coach-every-card D2): the
+ * round's spoken cards in order (heading, card) and where this one is among them. `exam`: a Mock Test Speaking part (D7).
+ */
+export interface StageCoachSlot {
+  items: { id: string; title: string; card: OralCard }[]
+  index: number
+  exam?: boolean
+  onResult: (ai: AiResult) => void
+  onSkip: () => void
+  onExit: () => void
+  onChoose: (i: number) => void
+  onFinishStage?: () => void
+}
 
 export function PracticeCard(props: {
   round: PracticeRound | QuestRound | OralExam
@@ -282,7 +294,7 @@ export function PracticeCard(props: {
   act: (a: Action) => void
   onHome: () => void
   onFinish: () => void
-  /** Garden Quest with the Speaking Coach on (p6-coach-ui-games 7.3, A4): a spoken card as a Coach card. */
+  /** The Speaking Coach on for this player (p6-coach-ui-games 7.3, A4; p6-coach-every-card D1): a spoken card as a Coach card. */
   coach?: (slot: StageCoachSlot) => ReactNode
 }) {
   const { round, draft, act } = props
@@ -337,21 +349,29 @@ export function PracticeCard(props: {
       </button>
     </Dialog>
   )
-  const coachHere = !!props.coach && quest && card.kind === 'oral' && !out
-  if (coachHere && (mode[card.id] ?? (ai ? 'hand' : 'ai')) === 'ai')
+  // Every spoken card (D1); Garden Quest's Try It Out tasks (stage 6) are hands-on, not spoken: they stay with the grown-up.
+  const coachHere = !!props.coach && card.kind === 'oral' && !out && !(quest && (round as QuestRound).quest.stage !== 7)
+  if (coachHere && (mode[card.id] ?? (ai ? 'hand' : 'ai')) === 'ai') {
+    // The round's spoken cards only (a round can mix closed cards, D3): the Coach card counts and lists those.
+    const at = round.cards.flatMap((c, k) => (c.kind === 'oral' ? [k] : []))
+    const title = (k: number) => (staged ? round.headings[k] : lessonOf((round as PracticeRound).lessonId).title)
     return (
       <>
         {props.coach!({
-          index: i,
-          onResult: (r) => (act({ type: 'ai', cardId: card.id, ai: r }), setMode({ ...mode, [card.id]: 'hand' })),
+          items: at.map((k) => ({ id: round.cards[k].id, title: title(k), card: round.cards[k] as OralCard })),
+          index: at.indexOf(i),
+          exam,
+          // A Mock Test Speaking part keeps no AI result (D7): the card turns to the grown-up's rating, nothing else.
+          onResult: (r) => (exam || act({ type: 'ai', cardId: card.id, ai: r }), setMode({ ...mode, [card.id]: 'hand' })),
           onSkip: () => (act({ type: 'skip', cardId: card.id }), forward()),
           onExit: props.onHome,
-          onChoose: (k) => act({ type: 'card', index: k }),
-          onFinishStage: () => setConfirm(true),
+          onChoose: (k) => act({ type: 'card', index: at[k] }),
+          ...(staged && { onFinishStage: () => setConfirm(true) }),
         })}
         {finishDialog}
       </>
     )
+  }
 
   /** The next card; from the last card, the first one not done yet. */
   function forward() {

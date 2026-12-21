@@ -556,16 +556,24 @@ test.describe('the Speaking part (6.1–6.2, U16, U18, E08)', () => {
 
 test.describe('the Speaking part with the Coach on (U18)', () => {
   test.setTimeout(120_000)
-  test('the exam card never listens; "Practise speaking" on its result opens the Coach for practice only', async ({ page }) => {
+  // p6-coach-every-card D7 (owner 2026-12-21): the exam card may listen with the Coach, in memory only; a grown-up still rates.
+  test('the exam card listens in memory only; "Practise speaking" on its result opens the Coach for practice only', async ({ page }) => {
     await stubCoach(page)
     await openCoach(page)
     await openTests(page)
     await openPanel(page)
     await row(page, 'Speaking').getByRole('button', { name: /^Start/ }).click()
-    await expect(page.locator('main .kicker').first()).toHaveText('Mock Test 3 · Speaking · Card 1/9')
-    await expect(page.getByRole('button', { name: 'Tap to speak' })).toHaveCount(0) // a grown-up rates the exam
-    await expect(page.getByText('Rated by Parent')).toBeVisible()
-    for (let k = 0; k < 9; k++) await page.getByRole('button', { name: k % 2 ? 'With help' : 'On my own', exact: true }).click()
+    await expect(page.locator('.stage-coach').getByText('Card 1 of 9')).toBeVisible()
+    await expect(page.getByRole('button', { name: 'Tap to speak' })).toHaveCount(0) // O1 asks the real name: Speak together only
+    for (let k = 0; k < 9; k++) {
+      await expect(page.locator('.stage-coach').getByText(`Card ${k + 1} of 9`)).toBeVisible()
+      if (k) await page.getByRole('button', { name: 'Speak together', exact: true }).click()
+      await page.getByRole('button', { name: 'I have spoken', exact: true }).click()
+      await page.getByRole('button', { name: 'Next →', exact: true }).click()
+      await expect(page.locator('main .kicker').first()).toHaveText(`Mock Test 3 · Speaking · Card ${k + 1}/9`)
+      await expect(page.getByText('Rated by Parent')).toBeVisible()
+      await page.getByRole('button', { name: k % 2 ? 'With help' : 'On my own', exact: true }).click()
+    }
     await page.getByRole('button', { name: /^Finish speaking/ }).click()
     await expect(page.getByRole('heading', { name: 'You finished Speaking!' })).toBeVisible()
     await expect(page.locator('.tally li')).toHaveText(['5 On my own', '4 With help', '0 Needs practice', '0 Not assessed', '0 Skipped'])

@@ -247,13 +247,17 @@ test('D07: Speak Like a Scientist with AI from Learn: the same PC items, saved o
   await expect(page.getByText('Round finished')).toBeVisible()
   const rounds = await page.evaluate(() => Object.keys(localStorage).filter((k) => k.includes(':attempt:')).map((k) => JSON.parse(localStorage.getItem(k)!).data))
   expect(rounds.map((r: { testId: string; mode: string }) => [r.testId, r.mode])).toEqual([['speak-practice-PC1-r1', 'speaking']])
-  // "Speak together" is the Phase 3 round, unchanged.
+  // "Speak together" is the Phase 3 round (not the Coach area); its spoken cards start with the Coach card (p6-coach-every-card).
   await openLearn(page)
   await page.locator('.practice-lesson').filter({ has: page.getByText('Living things', { exact: true }) }).click()
   await dialog.getByRole('button', { name: 'Speak together' }).click()
   await dialog.locator('.round').first().click()
+  await expect(page.locator('main.coach')).toHaveCount(0)
+  await expect(page.locator('.stage-coach')).toHaveCount(1)
+  await button(page, 'Speak together').click()
+  await button(page, 'I have spoken').click()
+  await button(page, 'Next →').click()
   await expect(button(page, 'On my own')).toBeVisible()
-  await expect(page.locator('.stage-coach, main.coach')).toHaveCount(0)
 })
 
 test('7.1–7.3: with the Coach switched off for the player, Learn, Today and the quest stage show no AI way in', async ({ page }) => {

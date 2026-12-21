@@ -1,6 +1,6 @@
 // My review list (p4-review-queue D7): Try again, Memory check, Finish later; one card at a time, one Check, a new review
 // record each time. The quest score never changes.
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { stopAudio } from '../audio.ts'
 import type { ReviewRecord } from '../evidence.ts'
 import { sourceText } from '../progress.ts'
@@ -11,7 +11,7 @@ import { applyAction, createDraft, type Action, type Draft, type Level, type Ora
 import { Art, Icon } from '../ui/index.tsx'
 import { flowerIcon } from '../ui/art.ts'
 import { Game } from './games.tsx'
-import { LABEL, Spoken } from './Practice.tsx'
+import { LABEL, Spoken, type StageCoachSlot } from './Practice.tsx'
 import { when } from './Results.tsx'
 
 const GROUPS: [ReviewGroup, string][] = [
@@ -32,6 +32,8 @@ export function ReviewList(props: {
   /** Opened from a step of Today's plan: that card opens straight away, and leaving it calls onClose (D3). */
   initial?: { group: ReviewGroup; itemId: string } | null
   onClose?: () => void
+  /** The Speaking Coach on for this player (p6-coach-every-card D9): a spoken card as a Coach card, tries under the quest round. */
+  coach?: (roundId: string) => (slot: StageCoachSlot) => ReactNode
 }) {
   const [open, setOpen] = useState<{ row: QueueRow; card: Card } | null>(() => {
     const row = props.initial && props.queue[props.initial.group].find((r) => r.itemId === props.initial!.itemId)
@@ -51,6 +53,7 @@ export function ReviewList(props: {
         {...open}
         reviews={props.reviews}
         onSave={props.onSave}
+        coach={props.coach?.(open.row.source.attemptId)}
         onResult={() => props.onResult(open.row.source.attemptId)}
         onBack={(lines = []) => (fromToday.current && props.onClose ? props.onClose() : (setNotice(lines), setOpen(null)))}
       />
@@ -135,8 +138,13 @@ function ReviewItem(props: {
   onSave: (r: ReviewRecord) => void
   onResult: () => void
   onBack: (notice?: string[]) => void
+  coach?: (slot: StageCoachSlot) => ReactNode
 }) {
   const { row, card } = props
+  /** Coach first, then the grown-up's rating (A4); "Speak with Little Explorer" goes back to the Coach. */
+  // A spoken card of stage 7 only: a Try It Out task (stage 6) is hands-on, rated as before.
+  const coach = card.kind === 'card' && row.source.quest?.stage === 7 ? props.coach : undefined
+  const [coachMode, setCoachMode] = useState(!!coach)
   const [draft, setDraft] = useState<Draft | null>(() => (card.kind === 'item' ? createDraft(row.source.profileId, card.content, Date.now()) : null))
   const [log, setLog] = useState<OralLog>({})
   const [done, setDone] = useState<ReviewRecord | null>(null)
@@ -179,7 +187,20 @@ function ReviewItem(props: {
         <Game g={g} draft={draft!} act={act} locked={!!done} />
       </>
     )
-  } else
+  } else if (coach && coachMode)
+    return (
+      <>
+        {coach({
+          items: [{ id: card.card.id, title: card.title, card: card.card }],
+          index: 0,
+          onResult: () => setCoachMode(false),
+          onSkip: () => props.onBack(),
+          onExit: () => props.onBack(),
+          onChoose: () => {},
+        })}
+      </>
+    )
+  else
     body = (
       <Spoken
         card={card.card}
@@ -210,6 +231,13 @@ function ReviewItem(props: {
       <h2 ref={head} tabIndex={-1} className="card-head">
         {card.title}
       </h2>
+      {coach && (
+        <div className="p6 row speak-mode">
+          <button type="button" className="secondary" onClick={() => setCoachMode(true)}>
+            Speak with Little Explorer
+          </button>
+        </div>
+      )}
       {body}
       <div className="feedback" aria-live="polite">
         {feedback.map((line, k) => (
