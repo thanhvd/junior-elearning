@@ -314,16 +314,20 @@ export function PracticeCard(props: {
   const head = useRef<HTMLHeadingElement>(null)
   const shown = useRef(-1)
   const opened = !!(log as OralLog | undefined)?.example
-  useEffect(() => {
-    // A new card, or the focused button went away or turned off (Skip, Show an example, a rating on the last card): focus the card heading.
-    const at = document.activeElement as HTMLButtonElement | null
-    if (shown.current !== i || !at || at === document.body || at.disabled) head.current?.focus()
-    shown.current = i
-  }, [i, out, opened])
   useEffect(() => stopAudio, [i]) // a new card (or leaving the round) stops the voice
   // Coach or by hand, per card (A4): a card starts with the Coach until it has an AI result; the grown-up then rates it.
   const [mode, setMode] = useState<Record<string, 'ai' | 'hand'>>({})
   const ai = (log as OralLog | undefined)?.ai
+  // Every spoken card (D1); Garden Quest's Try It Out tasks (stage 6) are hands-on, not spoken: they stay with the grown-up.
+  const coachHere = !!props.coach && card.kind === 'oral' && !out && !(quest && (round as QuestRound).quest.stage !== 7)
+  const coachNow = coachHere && (mode[card.id] ?? (ai ? 'hand' : 'ai')) === 'ai'
+  useEffect(() => {
+    // A new card, or the focused button went away or turned off (Skip, Show an example, a rating on the last card, the Coach
+    // card's Next →): focus the card heading.
+    const at = document.activeElement as HTMLButtonElement | null
+    if (shown.current !== i || !at || at === document.body || at.disabled) head.current?.focus()
+    shown.current = i
+  }, [i, out, opened, coachNow])
   // "Finish stage" (PHASE-4): the same question by hand or with the Coach card (it must never go away in AI mode).
   const finishDialog = confirm && (
     <Dialog title={exam ? 'Finish speaking?' : 'Finish stage?'} onClose={() => setConfirm(false)}>
@@ -349,9 +353,7 @@ export function PracticeCard(props: {
       </button>
     </Dialog>
   )
-  // Every spoken card (D1); Garden Quest's Try It Out tasks (stage 6) are hands-on, not spoken: they stay with the grown-up.
-  const coachHere = !!props.coach && card.kind === 'oral' && !out && !(quest && (round as QuestRound).quest.stage !== 7)
-  if (coachHere && (mode[card.id] ?? (ai ? 'hand' : 'ai')) === 'ai') {
+  if (coachNow) {
     // The round's spoken cards only (a round can mix closed cards, D3): the Coach card counts and lists those.
     const at = round.cards.flatMap((c, k) => (c.kind === 'oral' ? [k] : []))
     const title = (k: number) => (staged ? round.headings[k] : lessonOf((round as PracticeRound).lessonId).title)

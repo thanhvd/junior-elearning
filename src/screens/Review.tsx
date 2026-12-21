@@ -149,10 +149,9 @@ function ReviewItem(props: {
   const [log, setLog] = useState<OralLog>({})
   const [done, setDone] = useState<ReviewRecord | null>(null)
   const head = useRef<HTMLHeadingElement>(null)
-  useEffect(() => {
-    head.current?.focus()
-    return stopAudio
-  }, [])
+  useEffect(() => stopAudio, [])
+  // The card heading on opening and back from the Coach card (its Next → went away); the Coach card focuses its own question.
+  useEffect(() => void head.current?.focus(), [coachMode])
   useEffect(() => void (done && head.current?.focus()), [done])
 
   function save(input: Draft | Exclude<Level, 'skipped'>) {

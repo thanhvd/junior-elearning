@@ -65,6 +65,11 @@ function Play(props: Parameters<typeof CoachCard>[0] & { ctl: CoachController })
   const sound = useSyncExternalStore(subscribeAudio, audioState)
   const [msg, setMsg] = useState('')
   const asked = useRef(false)
+  // Keyboard: a new card whose way in went away (Next →, Skip, a card in the list): "Listen to the question", never the microphone.
+  const first = useRef<HTMLButtonElement>(null)
+  useEffect(() => {
+    if (!document.activeElement || document.activeElement === document.body) first.current?.focus()
+  }, [])
   const item = ctl.item
   const n = round.cards.length
   const i = round.position
@@ -122,7 +127,7 @@ function Play(props: Parameters<typeof CoachCard>[0] & { ctl: CoachController })
     const err = !together && v.error ? ERROR[v.error] : null
     content = (
       <>
-        <button type="button" className="listen" disabled={v.phase === 'requesting'} onClick={() => listen(questionOf(item))}>
+        <button ref={first} type="button" className="listen" disabled={v.phase === 'requesting'} onClick={() => listen(questionOf(item))}>
           🔊 Listen to the question
         </button>
         <h2>{questionOf(item)}</h2>
