@@ -2,7 +2,7 @@
 
 ## Context
 
-Xem proposal.md và quyết định chung trong `openspec/changes/mt37-compiler/design.md` ("Quyết định khi áp" 1–18; sau khi archive: `openspec/changes/archive/*-mt37-compiler/design.md`). Compiler, schema, validator đã có. Không có HTML design cho plan này: giao diện chuẩn là các màn hiện có (Tests.tsx `.testbook`, hộp Get ready `Ready.tsx`, Stage, `PracticeCard`/`Spoken` của chặng 7 Garden Quest, `Results`/`PracticeResults`, `History`) và các prototype PHASE-2/4/5 mà chúng khớp.
+Xem proposal.md và quyết định chung trong `openspec/changes/archive/2026-12-21-mt37-compiler/design.md` ("Quyết định khi áp" 1–34, mục "Verify"; bản đồ plan: `plan-map.md` cạnh tệp đó; kiểm kê: `content-authoring/mock-tests/inventory.md`). Compiler, schema, validator đã có. Không có HTML design cho plan này: giao diện chuẩn là các màn hiện có (Tests.tsx `.testbook`, hộp Get ready `Ready.tsx`, Stage, `PracticeCard`/`Spoken` của chặng 7 Garden Quest, `Results`/`PracticeResults`, `History`) và các prototype PHASE-2/4/5 mà chúng khớp.
 
 Điểm code đã đọc:
 - `Tests.tsx` render `tests.slice(1)` với `COVERS` chỉ cho M1/M2 → giữ, thêm khu mới bên dưới.
