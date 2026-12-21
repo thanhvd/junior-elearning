@@ -89,7 +89,7 @@ test('deploy build: Save for offline use → offline reload → a practice card 
 // Parent Hub; the round's main button goes back to My results instead of Try again (4.1), and its records stay as they were.
 // E12 (Mock Test 5 offline) runs on the VITE_MOCK_DRAFTS=1 build of the "offline" project (offline.spec.ts).
 test('deploy build: no pack that is not released; rounds of a held pack still open and stay on the device', async ({ page }) => {
-  const packs = JSON.parse(readFileSync('src/content/mock-tests/packs.json', 'utf8')) as { pack: string; english: string; science: string; oral: string; released: boolean }[]
+  const packs = JSON.parse(readFileSync('src/content/mock-tests/packs.json', 'utf8')) as { pack: string; n: number; english: string; science: string; oral: string; released: boolean }[]
   const held = packs.filter((p) => !p.released)
   const walk = (dir: string): string[] => readdirSync(dir).flatMap((f) => (statSync(join(dir, f)).isDirectory() ? walk(join(dir, f)) : [join(dir, f)]))
   const manifest = JSON.parse(readFileSync('dist/asset-manifest.json', 'utf8')) as Record<'shell' | 'content', { url: string; sha256: string }[]>
@@ -101,25 +101,30 @@ test('deploy build: no pack that is not released; rounds of a held pack still op
   }
   for (const p of packs.filter((x) => x.released)) expect(scripts.includes(p.english), p.pack).toBe(true)
   for (const e of manifest.content) expect(createHash('sha256').update(readFileSync(join('dist', e.url))).digest('hex'), e.url).toBe(e.sha256)
-  if (!held.some((p) => p.pack === 'm3')) return // the fixture holds Mock Test 3 rounds (made on a VITE_MOCK_DRAFTS=1 build)
+  // The fixture holds Mock Test 3 rounds (made on a VITE_MOCK_DRAFTS=1 build); once m3 is released they become rounds of the
+  // first pack still held (mt37-release verify), so this path stays tested until every pack is out.
+  const h = held[0]
+  if (!h) return
+  const M = `Mock Test ${h.n}`
 
   const errors: string[] = []
   page.on('pageerror', (e) => errors.push(e.message))
-  const saved = JSON.parse(readFileSync('e2e/fixtures/mt37-held-pack.json', 'utf8')) as Record<string, string>
+  const saved = JSON.parse(readFileSync('e2e/fixtures/mt37-held-pack.json', 'utf8').replaceAll('mock-test-3-', `mock-test-${h.n}-`).replaceAll('Mock Test 3', M).replaceAll('"m3-', `"${h.pack}-`)) as Record<string, string>
   await page.goto('/')
   await page.evaluate((ls) => Object.entries(ls).forEach(([k, v]) => localStorage.setItem(k, v)), saved)
   await page.reload()
   await page.getByRole('button', { name: 'Mây' }).click()
   await expect(page.getByRole('heading', { name: 'Hello, Mây!' })).toBeVisible()
-  await expect(page.getByRole('region', { name: 'Today' })).not.toContainText('Mock Test 3')
+  await expect(page.getByRole('region', { name: 'Today' })).not.toContainText(M)
   await openTests(page)
-  await expect(page.locator('[data-pack]')).toHaveCount(0)
+  await expect(page.locator('[data-pack]')).toHaveCount(packs.length - held.length)
+  await expect(page.getByRole('button', { name: new RegExp(M) })).toHaveCount(0)
   await page.getByRole('button', { name: 'My results' }).click()
-  await page.locator('.person.round').filter({ hasText: 'Mock Test 3 · Science' }).click()
+  await page.locator('.person.round').filter({ hasText: `${M} · Science` }).click()
   await expect(page.locator('.score')).toHaveText('0/30')
   await expect(page.getByRole('button', { name: 'Try again' })).toHaveCount(0)
   await page.getByRole('button', { name: 'My results' }).last().click()
-  await expect(page.locator('.person.round').filter({ hasText: 'Mock Test 3 · Science' })).toBeVisible()
+  await expect(page.locator('.person.round').filter({ hasText: `${M} · Science` })).toBeVisible()
   await page.getByRole('button', { name: 'For parents' }).click()
   const [, a, b] = (await gate(page).getByText(/What is \d × \d\?/).innerText()).match(/(\d) × (\d)/)!
   await gate(page).getByRole('textbox').fill(String(Number(a) * Number(b)))

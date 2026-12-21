@@ -1,9 +1,9 @@
 # Nghiệm thu phát hành — Mock Test 3–7 (`mt37-release`)
 
-**Quyết định hiện tại: Not released — hold.** Cả 5 bộ `released: false`. Phần tự động của apply đã chạy (mục 1); `release-check` đầy đủ, WebKit và mọi project Playwright do verifier chạy một lần. Cổng thủ công (mục 4–6) chờ owner. Không merge `mt37` vào `main` trước khi mục 7 có chữ ký.
+**Quyết định hiện tại: Not released — hold.** Cả 5 bộ `released: false`. Phần tự động đã chạy đủ (apply: mục 1; verify: `release-check` đầy đủ exit 0, mục 1a). Cổng thủ công (mục 6–8) chờ owner. Không merge `mt37` vào `main` trước khi mục 7 có chữ ký.
 
 - Nhánh `mt37`, phiên bản `1.1.0-rc.1` (không đổi). Bản build deploy của nhánh (không `VITE_MOCK_DRAFTS`): build `bc7534a9059f` lúc apply, `index-ChE5NMGg.js`, content 418 tệp 25,1 MB (= trước mt37). Bản drafts (`VITE_MOCK_DRAFTS=1`, thư mục scratch): content 499 tệp 42,5 MB.
-- Cách đọc: "Pass" = đã chạy và đạt (ghi ai chạy, ngày). "Not run (verifier)" = chưa chạy trong apply, verifier chạy. "Manual — pending" = cần người/thiết bị thật. Không bao giờ ghi Pass thay cho việc chưa chạy.
+- Cách đọc: "Pass" = đã chạy và đạt (ghi ai chạy, ngày). "Not run (verifier)" = (lúc apply) chờ verifier; verify 21/12 đã chạy hết, không còn dòng nào. "Manual — pending" = cần người/thiết bị thật. Không bao giờ ghi Pass thay cho việc chưa chạy.
 
 ## 1. Lần chạy tự động (apply, 21/12/2026, máy dev macOS)
 
@@ -18,10 +18,23 @@
 | Playwright Chromium (dev server :4174): `mock-packs`, `device`, `tests`, `hub`, `backup` | Pass: 83 passed |
 | Playwright `offline-prod` (bản build deploy, :4174) | Pass: 2 passed (walk offline cũ + test mới "no pack that is not released; rounds of a held pack…") |
 | Playwright `offline` (bản `VITE_COACH=1 VITE_MOCK_DRAFTS=1` trong `dist-e2e`, :4174) | Pass: 12 passed (gồm E12) |
-| `openspec validate --all --strict` | Pass: 58/58 (apply chạy thử; verifier chạy lại) |
-| Số `expect(` (`grep -ro "expect(" src e2e scripts`) | 4142 → 4157 (không giảm) |
-| `npm run release-check` đầy đủ (chromium + webkit + offline + offline-prod + openspec) | Not run (verifier) |
-| WebKit (iPad gen 7) toàn bộ | Not run (verifier) |
+| `openspec validate --all --strict` | Pass: 58/58 (apply; verify chạy lại 21/12: 58 passed, 0 failed) |
+| Số `expect(` (`grep -ro "expect(" src e2e scripts`) | 4142 → 4157 (apply) → 4163 (verify; không giảm) |
+| `npm run release-check` đầy đủ (chromium + webkit + offline + offline-prod + openspec) | Pass (verify 21/12, `caffeinate -i`): exit 0 — mục 1a |
+| WebKit (iPad gen 7) toàn bộ | Pass (verify 21/12): 307 passed trong `release-check` |
+
+## 1a. Lần chạy của verify (21/12/2026, máy dev macOS)
+
+| Bước | Kết quả |
+|---|---|
+| `git fetch origin` | `origin/main` = `51b550e`, đã nằm trong `mt37`: không merge |
+| `caffeinate -i npm run release-check` | **exit 0**: Vitest 47 tệp, 694 passed, 2 skipped; `tsc -b`; build `bc7534a9059f` (entry `index-ChE5NMGg.js` 161,55 kB gzip; content 418 tệp 25,1 MB); `mock-tests --check`; "dist/ (440 files outside models/) has no file, path or testId of the packs not released: m3, m4, m5, m6, m7"; mọi kiểm `dist/`, CSP, flag, Speaking 320/320, checksum PLAN/PHASE-1..5; Playwright 686 ca: **653 passed, 33 skipped, 0 failed, 0 flaky** (chromium 332, webkit 307, offline 12, offline-prod 2); openspec 58/58 |
+| `openspec validate --all --strict` | 58 passed, 0 failed |
+| `npm run mock-tests -- --check` | "25 files up to date (packs: m3, m4, m5, m6, m7)" |
+| So với `origin/main` (worktree scratch, build `6f78976ffd7a` = live) | Tệp mới: `MockPack-*.js`, `packContent-*.js` (rỗng); `dist/content` giống từng byte; chữ của 18 màn (Home, Learn, Quest, Tests, Get ready, My results, 11 mục Hub) giống hệt — design.md mục Verify 1 |
+| Mô phỏng phát hành m3 (bản sao) | Chốt từ chối khi còn draft; sau duyệt giả: chỉ m3 vào build, `check-unreleased-packs` PASS, Mock Test 3 English mở offline có tranh + MP3 — design.md mục Verify 2 |
+| Bộ bị giữ: mọi lối vào (fixture giàu) | Không lỗi, không mất dữ liệu — design.md mục Verify 4 |
+| Live | `curl …/asset-manifest.json`: vẫn `6f78976ffd7a` |
 
 ## 2. Bản build deploy chỉ chở bộ đã phát hành (task 1.4)
 
@@ -72,7 +85,7 @@
 
 | Mã | Bằng chứng | Kết quả |
 |---|---|---|
-| E01 | `e2e/tests.spec.ts` › "E01 (mt37-pack3 5.1): the three original cards, then New mock tests with one card per pack, never its parts"; `mock-packs.spec.ts` › "the part panel (5.2, U4–U11)" | Pass (Chromium, apply) · WebKit Not run (verifier) |
+| E01 | `e2e/tests.spec.ts` › "E01 (mt37-pack3 5.1): the three original cards, then New mock tests with one card per pack, never its parts"; `mock-packs.spec.ts` › "the part panel (5.2, U4–U11)" | Pass (Chromium, apply) · WebKit Pass (verify, `release-check`) |
 | E02 | `mock-packs.spec.ts` › "E02: English needs the sound check, scores 48/48…", data-driven mỗi bộ ("· English: a tap per task, the key 48/48, then 48 blank"), quét DOM lộ khoá | Pass (Chromium) |
 | E03 | `mock-packs.spec.ts` › "E03: Science opens Get ready with no timer…", data-driven mỗi bộ | Pass (Chromium) |
 | E04 | `mock-packs.spec.ts` › "E04: one wrong item in each of 8 tasks and R7 left blank → 35/48…" | Pass (Chromium) |
@@ -85,8 +98,8 @@
 | E11 | `e2e/backup.spec.ts` › "E11 (mt37-packs-4-7 4.2): …"; `src/backup.test.ts` › "Mock Test 3–7 parts (mt37-packs-4-7 4.2, E11)" | Pass |
 | E12 | `e2e/offline.spec.ts` › "E12: Mock Test 5 English offline after Save for offline use…" (bản drafts `dist-e2e`); bản deploy: `offline-prod.spec.ts` (2 ca) | Pass (Chromium, apply) · Safari/iPad thật: Manual — pending (6.6) |
 | E13 | `e2e/device.spec.ts` › "fourteen recordings on seven tests, each with its picture…(D2, E13)", "a pack group whose recordings fail to load says so…" | Pass (Chromium) · nghe thật: Manual — pending (4.2, 6.6) |
-| E14 | `content.test.ts` › "no key in a picture text of Mock Test 3–7 (… E14)"; `mock-packs.spec.ts` › "the part panel on a phone (U22)" + quét DOM ở E02; verify `mt37-pack3`: 1280/820/390/360, Extra large, reduced motion, bàn phím (Chromium + WebKit) | Pass (tự động) · WebKit lần này Not run (verifier) · thiết bị thật Manual — pending |
-| E15 | Bộ đầy đủ `npm run release-check` (mọi spec cũ, golden, PWA, storage) | Not run (verifier) |
+| E14 | `content.test.ts` › "no key in a picture text of Mock Test 3–7 (… E14)"; `mock-packs.spec.ts` › "the part panel on a phone (U22)" + quét DOM ở E02; verify `mt37-pack3`: 1280/820/390/360, Extra large, reduced motion, bàn phím (Chromium + WebKit) | Pass (tự động) · WebKit Pass (verify, `release-check`) · thiết bị thật Manual — pending |
+| E15 | Bộ đầy đủ `npm run release-check` (mọi spec cũ, golden, PWA, storage) | Pass (verify 21/12): exit 0, Playwright 653 passed / 33 skipped / 0 failed, Vitest 694 passed — mục 1a |
 
 ## 4. Compare (task 1.2)
 
@@ -144,11 +157,11 @@ Khoá L2 (màu) trong tên tệp/alt — chạy trên bản drafts (thứ sẽ l
 | R1 | 5 bộ được duyệt nội dung (390 ý + 45 thẻ) | Manual — pending (mục 7.1, 7.7) |
 | R2 | Đủ 10 bundle nghe mới, nghe trọn | Tự động: 10 MP3 có trong `tracks.json`, sha256 đúng (Pass) · nghe trọn: Manual — pending (7.2) |
 | R3 | Ma trận không thiếu, mọi answer key rõ | Pass (C02–C06) |
-| R4 | C/E tests pass | Apply: Pass ở mục 1, 3 · đầy đủ: Not run (verifier) |
+| R4 | C/E tests pass | Pass: apply mục 1, 3; đầy đủ: verify mục 1a |
 | R5 | Review media sign-off | Manual — pending (7.3) |
 | R6 | Pilot sign-off | Manual — pending (7.4) |
 | R7 | Public-data rights sign-off | Manual — pending (mục 8) |
-| R8 | Build/release gate (`release-check`, gồm bước bộ chưa phát hành) | Bước mới Pass (mục 1, 2) · `release-check` đầy đủ: Not run (verifier) |
+| R8 | Build/release gate (`release-check`, gồm bước bộ chưa phát hành) | Pass: bước mới (mục 1, 2) và `release-check` đầy đủ (mục 1a) |
 | R9 | Rollback checklist | Pass: `deploy/README.md` mục "Release Mock Test 3–7" (merge, phát hành từng bộ, quay lại) |
 
 Bộ nào thiếu bất kỳ dòng nào giữ `released: false` (hold, không "Finished").
@@ -167,7 +180,7 @@ Cột Người làm / Ngày / Ký (viết tắt) / Ghi chú để trống cho ow
 | 7.4 | Pilot bộ 3 + một bộ khác với một/vài học sinh lớp 1 trong gia đình, có người lớn đồng ý: thời lượng, hiểu hướng dẫn, khó thao tác, chất lượng nghe; phiếu chỉ ghi tổng, lỗi giao diện, nhận xét không định danh; không quay màn hình/thu âm bé. Chỉnh pacing/độ khó trước freeze | | | | |
 | 7.5 | Phụ huynh xem lịch sử, mẫu số, "Not assessed", nhận xét oral (không điểm phát âm giả) | | | | |
 | 7.6 | Thiết bị thật iPad, iPhone, Android/desktop: nghe mọi track, chạm vùng L1/L2, offline (Save for offline use → mất mạng → làm một phần) | | | | |
-| 7.7 | Đặt `reviewer` + `status: approved` cho fact/tranh đã duyệt trong `content-authoring/mock-tests/` (và `reviewer` của 10 track trong `tracks.json`); `npm run mock-tests -- --check --strict` exit 0 cho bộ phát hành; đổi `released: true` (theo `deploy/README.md` "Phát hành một bộ") | | | | |
+| 7.7 | Đặt `reviewer` + `status: approved` cho fact/tranh đã duyệt trong `content-authoring/mock-tests/` (và `reviewer` của 10 track trong `tracks.json`); `npm run mock-tests` rồi `npm run mock-tests -- --check --strict --pack mN` exit 0 cho bộ phát hành; đổi `released: true` (+ dòng `released` trong `content.test.ts`) (theo `deploy/README.md` "Phát hành một bộ") | | | | |
 | 7.8 | Ký quyền dữ liệu công khai (mục 8) | | | | |
 | 7.9 | Duyệt merge `mt37` → `main` (task 4.2, công thức trong `deploy/README.md`); sau push: `scripts/deploy.sh --check https://junior-elearning.thanhvu.work`, live `index-*.js` + build id khớp `dist/`; ghi vào đây | | | | |
 

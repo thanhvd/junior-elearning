@@ -4,7 +4,7 @@
 //   (no flag)  write the packs that compile with approved facts (or the one named by --pack) and every report
 //   --check    write nothing; exit 1 when a committed file differs from what would be written
 //   --dry-run  write nothing; print the skeleton: every cell of every pack and what it still needs
-//   --strict   refuse draft facts (for freezing a pack)
+//   --strict   refuse draft facts and pictures (for freezing a pack; with --pack mN, that pack only: mt37-release verify)
 // The compiler imports the JSON banks through Vite's module runner, so plain `node` runs this file.
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname } from 'node:path'

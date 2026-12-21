@@ -444,10 +444,20 @@ describe('the five real blueprints', () => {
     expect(JSON.stringify(runAll(bps, realRegistry(), io, {}, b).files)).toBe(JSON.stringify(runAll(bps, realRegistry(), io, {}, b).files))
   })
 
-  it('a released pack has every fact, picture and listening track approved: draft packs never reach the deploy build (mt37-pack3 verify)', () => {
+  it('--strict --pack mN judges that pack only: one pack can be frozen while the others are still draft (mt37-release verify)', () => {
     const reg = realRegistry()
-    const tracks = listening().tracks
-    const drafts = (pack: string) => {
+    const only = (pack: string) => <T extends { id: string }>(x: T): T => ({ ...x, ...(x.id.startsWith(`${pack}-`) ? { status: 'approved', reviewer: 'owner' } : { status: 'draft', reviewer: null }) })
+    const m3: Registry = { facts: reg.facts.map(only('m3')), assets: reg.assets.map(only('m3')) }
+    const strict = (pack?: string) => runAll(bps, m3, io, { strict: true, pack, committed: bps.map((x) => x.pack) }, b).errors.filter((e) => e.endsWith('(strict)'))
+    expect(strict('m3')).toEqual([])
+    expect(strict('m4').length).toBeGreaterThan(0)
+    expect(strict('m4').filter((e) => !e.startsWith('m4: '))).toEqual([])
+    expect(strict().some((e) => e.startsWith('m7: '))).toBe(true) // no --pack: every committed pack, as before
+  })
+
+  it('a released pack has every fact, picture and listening track approved: draft packs never reach the deploy build (mt37-pack3 verify)', () => {
+    const real = { reg: realRegistry(), tracks: listening().tracks }
+    const drafts = (pack: string, { reg, tracks } = real) => {
       const c = compilePack(bps.find((x) => x.pack === pack)!, reg, io, b)
       return [
         ...c.facts.filter((id) => reg.facts.find((f) => f.id === id)?.status !== 'approved').map((id) => `fact ${id}`),
@@ -457,12 +467,17 @@ describe('the five real blueprints', () => {
     }
     const packs: { pack: string; released: boolean }[] = JSON.parse(readFileSync(`${OUT_DIR}/packs.json`, 'utf8'))
     for (const p of packs.filter((x) => x.released)) expect(drafts(p.pack), `${p.pack} is released with draft content`).toEqual([])
-    // Mock Test 3 waits for the owner's content gate (mt37-release): released stays false while any of it is draft.
-    const m3 = drafts('m3')
+    // The guard sees every kind of unapproved content, whatever the owner has approved so far (mt37-release verify: pinning
+    // Mock Test 3's own draft state here made the test fail once the owner approved it).
+    const unapproved = {
+      reg: { facts: real.reg.facts.map((f) => ({ ...f, status: 'draft' })), assets: real.reg.assets.map((a) => ({ ...a, status: 'draft' })) } as Registry,
+      tracks: real.tracks.map((t) => ({ ...t, reviewer: null })),
+    }
+    const m3 = drafts('m3', unapproved)
     expect(m3).toContain('track /content/mock-tests/v1/m3/listen-1.mp3')
     expect(m3.some((d) => d.startsWith('fact m3-l1-'))).toBe(true)
     expect(m3.some((d) => d.startsWith('asset m3-'))).toBe(true)
-    expect(packs.find((x) => x.pack === 'm3')!.released).toBe(false)
+    for (const p of packs) expect(drafts(p.pack, unapproved).length, p.pack).toBeGreaterThan(0)
   })
 })
 
@@ -495,9 +510,10 @@ describe('listening tracks and scripts (mt37-pack3 tasks 3.2–3.3)', () => {
     expect(tracks(() => {})).toBe('')
     expect(scripts(() => {})).toBe('')
   })
-  it('each track is mono 64 kbps, 3–5 min, max under −1 dB, Kokoro voices, a Whisper WER, no reviewer yet', () => {
+  it('each track is mono 64 kbps, 3–5 min, max under −1 dB, Kokoro voices, a Whisper WER, reviewer empty until the owner signs (mt37-release verify)', () => {
     for (const t of listening().tracks.filter((x) => x.path.includes('/m3/'))) {
-      expect(t).toMatchObject({ channels: 1, bitRate: 64000, licence: 'Apache-2.0', reviewer: null, voices: ['bf_emma', 'bm_george'] })
+      expect(t).toMatchObject({ channels: 1, bitRate: 64000, licence: 'Apache-2.0', voices: ['bf_emma', 'bm_george'] })
+      expect(t.reviewer === null || /\S/.test(t.reviewer)).toBe(true)
       expect(t.durationSec).toBeGreaterThanOrEqual(180)
       expect(t.durationSec).toBeLessThanOrEqual(300)
       expect(t.maxVolumeDb).toBeLessThan(-1)

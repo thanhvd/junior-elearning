@@ -1118,7 +1118,7 @@ export function runAll(bps: Blueprint[], reg: Registry, io: Io, opts: { strict?:
   const chosen = packs.filter((p) => p.pack === opts.pack || (opts.committed ?? []).includes(p.pack) || (!p.errors.length && approved(p)))
   for (const p of chosen) {
     errors.push(...p.errors)
-    if (opts.strict) for (const d of drafts(p)) errors.push(`${p.pack}: ${d} is draft (strict)`)
+    if (opts.strict && (!opts.pack || p.pack === opts.pack)) for (const d of drafts(p)) errors.push(`${p.pack}: ${d} is draft (strict)`)
   }
   errors.push(...checkMockPacks(chosen, b.originals, io, b))
   const cross = crossPack(chosen, bps, b.originals, io)
