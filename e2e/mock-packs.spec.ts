@@ -673,6 +673,35 @@ test.describe('content versions (4.4, D3)', () => {
 // mt37-packs-4-7 verify: the pack parts' chunk failed to load when the player came in (offline before "Save for offline use").
 // Opening the pack later, once it loads, shows the part in progress and continues it: never a new round over the kept draft.
 test.describe('the pack chunk loads late (verify)', () => {
+  test('without the chunk: My results, a pack result and the Parent Hub open from the records alone', async ({ page }) => {
+    await start(page)
+    await openPanel(page)
+    await startPart(page, 'Science')
+    await finishTest(page)
+    await page.route(/packContent/, (r) => r.abort())
+    await page.reload()
+    await page.getByRole('button', { name: 'Mây' }).click()
+    await openTests(page)
+    await page.getByRole('button', { name: 'My results' }).click()
+    await page.locator('.person.round').filter({ hasText: 'Mock Test 3 · Science' }).click()
+    await expect(page.locator('.score')).toHaveText('0/30')
+    await expect(page.getByRole('button', { name: /^Back to Mock Test 3/ })).toBeVisible()
+    await page.getByRole('button', { name: 'For parents' }).click()
+    const gate = page.getByRole('dialog', { name: 'A quick grown-up check' })
+    const [, a, b] = (await gate.getByText(/What is \d × \d\?/).innerText()).match(/(\d) × (\d)/)!
+    await gate.getByRole('textbox').fill(String(Number(a) * Number(b)))
+    await gate.getByRole('button', { name: 'Open Parent Hub' }).click()
+    await expect(page.locator('main')).toContainText('Mock Test 3 · Science')
+    for (const s of ['Results', 'Review plan', 'Practice progress']) {
+      await page.getByRole('navigation').getByRole('button', { name: s }).click()
+      await expect(page.locator('main h2').first()).toBeVisible()
+    }
+    await page.getByRole('navigation').getByRole('button', { name: 'Results' }).click()
+    await page.locator('.person.round').filter({ hasText: 'Mock Test 3 · Science' }).click()
+    await page.getByRole('button', { name: 'Back to Results' }).click()
+    await expect(page.locator('.person.round').first()).toBeVisible()
+    await expect(page.getByText('Something went wrong.')).toHaveCount(0)
+  })
   test('a draft missed by a failed load is picked up when the panel opens; Continue keeps its round', async ({ page }) => {
     await start(page)
     await openPanel(page)
