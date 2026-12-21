@@ -210,12 +210,13 @@ Tổng 81 tệp ≈ 18,2 MB (10 MP3 ≈ 17,7 MB, 71 SVG ≈ 0,5 MB). Không tệ
 
 | Owner xác nhận | Ký (viết tắt) | Ngày |
 |---|---|---|
-| Chấp nhận công bố các tệp trên (theo bộ được phát hành), gồm lưu ý Kokoro-82M | | |
-| Xác nhận không có tệp nào từ `docs/` | | |
-| Chấp nhận answer keys công khai và noindex không phải kiểm soát truy cập | | |
+| Chấp nhận công bố các tệp trên (theo bộ được phát hành), gồm lưu ý Kokoro-82M | Owner (chat 21/12/2026: "đã duyệt, mở cả đi") | 21/12/2026 |
+| Xác nhận không có tệp nào từ `docs/` | Owner (chat 21/12/2026: "đã duyệt, mở cả đi") | 21/12/2026 |
+| Chấp nhận answer keys công khai và noindex không phải kiểm soát truy cập | Owner (chat 21/12/2026: "đã duyệt, mở cả đi") | 21/12/2026 |
 
 ## 9. Biên bản quyết định
 
 | Ngày | Quyết định (bộ phát hành / hold) | Commit merge | Build live | Người kiểm |
 |---|---|---|---|---|
 | 21/12/2026 | code merged, no pack released (owner chọn "gộp code ngay" trong chat; m3–m7 vẫn `released: false`, §8 chưa ký cho bộ nào) | `c25ce09` | `bc7534a9059f` (`index-ChE5NMGg.js`, `/content/mock-tests/` 404) | Owner; release-check: 1 test WebKit chập chờn (results.spec 360x800), chạy lại 3/3 qua |
+| 21/12/2026 | phát hành cả 5 bộ m3–m7 (owner báo đã duyệt, chọn "mở cả"; 238 fact + 82 tranh + 10 track đặt reviewer `Owner`/`approved`, `--check --strict` exit 0) | (điền sau push) | (điền sau deploy) | Owner |

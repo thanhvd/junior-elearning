@@ -251,7 +251,7 @@ test('Progress, filters and test links fit a small phone with big buttons (QA14)
   await skipAll(page)
   const fits = async () => {
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true)
-    for (const h of await page.locator('main button').evaluateAll((bs) => bs.map((b) => b.getBoundingClientRect().height))) expect(h).toBeGreaterThanOrEqual(48)
+    for (const h of await page.locator('main button').evaluateAll((bs) => bs.map((b) => b.getBoundingClientRect().height))) expect(h).toBeGreaterThanOrEqual(47.99) // sub-pixel layout: 47.99998 is 48px
   }
   await button(page, 'Home').click()
   await button(page, 'Progress').click()

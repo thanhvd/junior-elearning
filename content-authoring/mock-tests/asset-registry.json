@@ -10,7 +10,7 @@
     "facts": [
       "m3-r7-chairs-count"
     ],
-    "status": "draft",
+    "status": "approved",
     "_note": "Not loaded. origin: self-made | reused (then reusedFrom). Neutral file names: never an answer in the name, alt or label."
   },
   "assets": [
@@ -28,7 +28,7 @@
         "m3-a3-s3",
         "m3-a3-s4"
       ],
-      "status": "draft"
+      "status": "approved"
     },
     {
       "id": "m3-scene-1",
@@ -54,7 +54,7 @@
         "m3-l1-p6-action",
         "m3-l1-p6-name"
       ],
-      "status": "draft"
+      "status": "approved"
     },
     {
       "id": "m3-scene-2",
@@ -78,7 +78,7 @@
         "m3-l2-t6",
         "m3-l2-t6-thing"
       ],
-      "status": "draft"
+      "status": "approved"
     },
     {
       "id": "m3-r3-1",
@@ -91,7 +91,7 @@
       "facts": [
         "m3-r3-shape"
       ],
-      "status": "draft"
+      "status": "approved"
     },
     {
       "id": "m3-r3-2",
@@ -104,7 +104,7 @@
       "facts": [
         "m3-r3-dress"
       ],
-      "status": "draft"
+      "status": "approved"
     },
     {
       "id": "m3-r3-3",
@@ -117,7 +117,7 @@
       "facts": [
         "m3-r3-jump"
       ],
-      "status": "draft"
+      "status": "approved"
     },
     {
       "id": "m3-r3-4",
@@ -130,7 +130,7 @@
       "facts": [
         "m3-r3-ball"
       ],
-      "status": "draft"
+      "status": "approved"
     },
     {
       "id": "m3-r3-5",
@@ -143,7 +143,7 @@
       "facts": [
         "m3-r3-books"
       ],
-      "status": "draft"
+      "status": "approved"
     },
     {
       "id": "m3-scene-3",
@@ -160,7 +160,7 @@
         "m3-r7-girl",
         "m3-r7-table"
       ],
-      "status": "draft"
+      "status": "approved"
     },
     {
       "id": "m3-listen-1",
@@ -185,7 +185,7 @@
         "m3-l1-p6-action",
         "m3-l1-p6-name"
       ],
-      "status": "draft"
+      "status": "approved"
     },
     {
       "id": "m3-listen-2",
@@ -208,7 +208,7 @@
         "m3-l2-t6",
         "m3-l2-t6-thing"
       ],
-      "status": "draft"
+      "status": "approved"
     },
     {
       "id": "m4-plant-1",
@@ -224,7 +224,7 @@
         "m4-a3-s3",
         "m4-a3-s4"
       ],
-      "status": "draft"
+      "status": "approved"
     },
     {
       "id": "m4-c3-1",
@@ -237,7 +237,7 @@
       "facts": [
         "m4-c3-s1"
       ],
-      "status": "draft"
+      "status": "approved"
     },
     {
       "id": "m4-c3-2",
@@ -250,7 +250,7 @@
       "facts": [
         "m4-c3-s2"
       ],
-      "status": "draft"
+      "status": "approved"
     },
     {
       "id": "m4-scene-1",
@@ -274,7 +274,7 @@
         "m4-l1-p6-action",
         "m4-l1-p6-name"
       ],
-      "status": "draft"
+      "status": "approved"
     },
     {
       "id": "m4-scene-2",
@@ -298,7 +298,7 @@
         "m4-l2-t6",
         "m4-l2-t6-thing"
       ],
-      "status": "draft"
+      "status": "approved"
     },
     {
       "id": "m4-r3-1",
@@ -311,7 +311,7 @@
       "facts": [
         "m4-r3-animal"
       ],
-      "status": "draft"
+      "status": "approved"
     },
     {
       "id": "m4-r3-2",
@@ -324,7 +324,7 @@
       "facts": [
         "m4-r3-next"
       ],
-      "status": "draft"
+      "status": "approved"
     },
     {
       "id": "m4-r3-3",
@@ -337,7 +337,7 @@
       "facts": [
         "m4-r3-boots"
       ],
-      "status": "draft"
+      "status": "approved"
     },
     {
       "id": "m4-r3-4",
@@ -350,7 +350,7 @@
       "facts": [
         "m4-r3-feed"
       ],
-      "status": "draft"
+      "status": "approved"
     },
     {
       "id": "m4-r3-5",
@@ -363,7 +363,7 @@
       "facts": [
         "m4-r3-trees"
       ],
-      "status": "draft"
+      "status": "approved"
     },
     {
       "id": "m4-scene-3",
@@ -380,7 +380,7 @@
         "m4-r7-goat",
         "m4-r7-hat"
       ],
-      "status": "draft"
+      "status": "approved"
     },
     {
       "id": "m4-listen-1",
@@ -403,7 +403,7 @@
         "m4-l1-p6-action",
         "m4-l1-p6-name"
       ],
-      "status": "draft"
+      "status": "approved"
     },
     {
       "id": "m4-listen-2",
@@ -426,7 +426,7 @@
         "m4-l2-t6",
         "m4-l2-t6-thing"
       ],
-      "status": "draft"
+      "status": "approved"
     },
     {
       "id": "m5-a1-1",
@@ -437,7 +437,7 @@
       "tool": "scripts/mock-art.ts",
       "alt": "Picture for a question.",
       "facts": [],
-      "status": "draft"
+      "status": "approved"
     },
     {
       "id": "m5-a1-2",
@@ -448,7 +448,7 @@
       "tool": "scripts/mock-art.ts",
       "alt": "Picture for a question.",
       "facts": [],
-      "status": "draft"
+      "status": "approved"
     },
     {
       "id": "m5-a1-3",
@@ -459,7 +459,7 @@
       "tool": "scripts/mock-art.ts",
       "alt": "Picture for a question.",
       "facts": [],
-      "status": "draft"
+      "status": "approved"
     },
     {
       "id": "m5-plant-1",
@@ -475,7 +475,7 @@
         "m5-a3-s3",
         "m5-a3-s4"
       ],
-      "status": "draft"
+      "status": "approved"
     },
     {
       "id": "m5-c1-1",
@@ -486,7 +486,7 @@
       "tool": "scripts/mock-art.ts",
       "alt": "Picture for a question.",
       "facts": [],
-      "status": "draft"
+      "status": "approved"
     },
     {
       "id": "m5-c1-2",
@@ -497,7 +497,7 @@
       "tool": "scripts/mock-art.ts",
       "alt": "Picture for a question.",
       "facts": [],
-      "status": "draft"
+      "status": "approved"
     },
     {
       "id": "m5-c1-3",
@@ -508,7 +508,7 @@
       "tool": "scripts/mock-art.ts",
       "alt": "Picture for a question.",
       "facts": [],
-      "status": "draft"
+      "status": "approved"
     },
     {
       "id": "m5-c1-4",
@@ -519,7 +519,7 @@
       "tool": "scripts/mock-art.ts",
       "alt": "Picture for a question.",
       "facts": [],
-      "status": "draft"
+      "status": "approved"
     },
     {
       "id": "m5-c3-1",
@@ -532,7 +532,7 @@
       "facts": [
         "m5-c3-s1"
       ],
-      "status": "draft"
+      "status": "approved"
     },
     {
       "id": "m5-c3-2",
@@ -545,7 +545,7 @@
       "facts": [
         "m5-c3-s2"
       ],
-      "status": "draft"
+      "status": "approved"
     },
     {
       "id": "m5-scene-1",
@@ -569,7 +569,7 @@
         "m5-l1-p6-name",
         "m5-l1-p6-pose"
       ],
-      "status": "draft"
+      "status": "approved"
     },
     {
       "id": "m5-scene-2",
@@ -593,7 +593,7 @@
         "m5-l2-t6",
         "m5-l2-t6-thing"
       ],
-      "status": "draft"
+      "status": "approved"
     },
     {
       "id": "m5-o6",
@@ -604,7 +604,7 @@
       "tool": "scripts/mock-art.ts",
       "alt": "A room in a home.",
       "facts": [],
-      "status": "draft"
+      "status": "approved"
     },
     {
       "id": "m5-r3-1",
@@ -617,7 +617,7 @@
       "facts": [
         "m5-r3-in"
       ],
-      "status": "draft"
+      "status": "approved"
     },
     {
       "id": "m5-r3-2",
@@ -630,7 +630,7 @@
       "facts": [
         "m5-r3-room"
       ],
-      "status": "draft"
+      "status": "approved"
     },
     {
       "id": "m5-r3-3",
@@ -643,7 +643,7 @@
       "facts": [
         "m5-r3-windows"
       ],
-      "status": "draft"
+      "status": "approved"
     },
     {
       "id": "m5-r3-4",
@@ -656,7 +656,7 @@
       "facts": [
         "m5-r3-teddy"
       ],
-      "status": "draft"
+      "status": "approved"
     },
     {
       "id": "m5-r3-5",
@@ -669,7 +669,7 @@
       "facts": [
         "m5-r3-sleep"
       ],
-      "status": "draft"
+      "status": "approved"
     },
     {
       "id": "m5-scene-3",
@@ -686,7 +686,7 @@
         "m5-r7-girl",
         "m5-r7-lamp"
       ],
-      "status": "draft"
+      "status": "approved"
     },
     {
       "id": "m5-listen-1",
@@ -709,7 +709,7 @@
         "m5-l1-p6-name",
         "m5-l1-p6-pose"
       ],
-      "status": "draft"
+      "status": "approved"
     },
     {
       "id": "m5-listen-2",
@@ -732,7 +732,7 @@
         "m5-l2-t6",
         "m5-l2-t6-thing"
       ],
-      "status": "draft"
+      "status": "approved"
     },
     {
       "id": "m6-a2-1",
@@ -743,7 +743,7 @@
       "tool": "scripts/mock-art.ts",
       "alt": "Picture for a question.",
       "facts": [],
-      "status": "draft"
+      "status": "approved"
     },
     {
       "id": "m6-a2-2",
@@ -754,7 +754,7 @@
       "tool": "scripts/mock-art.ts",
       "alt": "Picture for a question.",
       "facts": [],
-      "status": "draft"
+      "status": "approved"
     },
     {
       "id": "m6-plant-1",
@@ -770,7 +770,7 @@
         "m6-a3-s3",
         "m6-a3-s4"
       ],
-      "status": "draft"
+      "status": "approved"
     },
     {
       "id": "m6-c3-1",
@@ -783,7 +783,7 @@
       "facts": [
         "m6-c3-s1"
       ],
-      "status": "draft"
+      "status": "approved"
     },
     {
       "id": "m6-c3-2",
@@ -796,7 +796,7 @@
       "facts": [
         "m6-c3-s2"
       ],
-      "status": "draft"
+      "status": "approved"
     },
     {
       "id": "m6-scene-1",
@@ -820,7 +820,7 @@
         "m6-l1-p6-name",
         "m6-l1-p6-pose"
       ],
-      "status": "draft"
+      "status": "approved"
     },
     {
       "id": "m6-scene-2",
@@ -844,7 +844,7 @@
         "m6-l2-t6",
         "m6-l2-t6-thing"
       ],
-      "status": "draft"
+      "status": "approved"
     },
     {
       "id": "m6-r3-1",
@@ -857,7 +857,7 @@
       "facts": [
         "m6-r3-kick"
       ],
-      "status": "draft"
+      "status": "approved"
     },
     {
       "id": "m6-r3-2",
@@ -870,7 +870,7 @@
       "facts": [
         "m6-r3-cap"
       ],
-      "status": "draft"
+      "status": "approved"
     },
     {
       "id": "m6-r3-3",
@@ -883,7 +883,7 @@
       "facts": [
         "m6-r3-under"
       ],
-      "status": "draft"
+      "status": "approved"
     },
     {
       "id": "m6-r3-4",
@@ -896,7 +896,7 @@
       "facts": [
         "m6-r3-balls"
       ],
-      "status": "draft"
+      "status": "approved"
     },
     {
       "id": "m6-r3-5",
@@ -909,7 +909,7 @@
       "facts": [
         "m6-r3-socks"
       ],
-      "status": "draft"
+      "status": "approved"
     },
     {
       "id": "m6-scene-3",
@@ -926,7 +926,7 @@
         "m6-r7-girl",
         "m6-r7-shirt"
       ],
-      "status": "draft"
+      "status": "approved"
     },
     {
       "id": "m6-listen-1",
@@ -949,7 +949,7 @@
         "m6-l1-p6-name",
         "m6-l1-p6-pose"
       ],
-      "status": "draft"
+      "status": "approved"
     },
     {
       "id": "m6-listen-2",
@@ -972,7 +972,7 @@
         "m6-l2-t6",
         "m6-l2-t6-thing"
       ],
-      "status": "draft"
+      "status": "approved"
     },
     {
       "id": "m7-plant-1",
@@ -988,7 +988,7 @@
         "m7-a3-s3",
         "m7-a3-s4"
       ],
-      "status": "draft"
+      "status": "approved"
     },
     {
       "id": "m7-c1-1",
@@ -999,7 +999,7 @@
       "tool": "scripts/mock-art.ts",
       "alt": "Picture for a question.",
       "facts": [],
-      "status": "draft"
+      "status": "approved"
     },
     {
       "id": "m7-c1-2",
@@ -1010,7 +1010,7 @@
       "tool": "scripts/mock-art.ts",
       "alt": "Picture for a question.",
       "facts": [],
-      "status": "draft"
+      "status": "approved"
     },
     {
       "id": "m7-c1-3",
@@ -1021,7 +1021,7 @@
       "tool": "scripts/mock-art.ts",
       "alt": "Picture for a question.",
       "facts": [],
-      "status": "draft"
+      "status": "approved"
     },
     {
       "id": "m7-c1-4",
@@ -1032,7 +1032,7 @@
       "tool": "scripts/mock-art.ts",
       "alt": "Picture for a question.",
       "facts": [],
-      "status": "draft"
+      "status": "approved"
     },
     {
       "id": "m7-c2-1",
@@ -1043,7 +1043,7 @@
       "tool": "scripts/mock-art.ts",
       "alt": "Picture for a question.",
       "facts": [],
-      "status": "draft"
+      "status": "approved"
     },
     {
       "id": "m7-c2-2",
@@ -1054,7 +1054,7 @@
       "tool": "scripts/mock-art.ts",
       "alt": "Picture for a question.",
       "facts": [],
-      "status": "draft"
+      "status": "approved"
     },
     {
       "id": "m7-c2-3",
@@ -1065,7 +1065,7 @@
       "tool": "scripts/mock-art.ts",
       "alt": "Picture for a question.",
       "facts": [],
-      "status": "draft"
+      "status": "approved"
     },
     {
       "id": "m7-c2-4",
@@ -1076,7 +1076,7 @@
       "tool": "scripts/mock-art.ts",
       "alt": "Picture for a question.",
       "facts": [],
-      "status": "draft"
+      "status": "approved"
     },
     {
       "id": "m7-c3-1",
@@ -1089,7 +1089,7 @@
       "facts": [
         "m7-c3-s1"
       ],
-      "status": "draft"
+      "status": "approved"
     },
     {
       "id": "m7-c3-2",
@@ -1102,7 +1102,7 @@
       "facts": [
         "m7-c3-s2"
       ],
-      "status": "draft"
+      "status": "approved"
     },
     {
       "id": "m7-scene-1",
@@ -1126,7 +1126,7 @@
         "m7-l1-p6-name",
         "m7-l1-p6-pose"
       ],
-      "status": "draft"
+      "status": "approved"
     },
     {
       "id": "m7-scene-2",
@@ -1150,7 +1150,7 @@
         "m7-l2-t6",
         "m7-l2-t6-thing"
       ],
-      "status": "draft"
+      "status": "approved"
     },
     {
       "id": "m7-r3-1",
@@ -1163,7 +1163,7 @@
       "facts": [
         "m7-r3-shape"
       ],
-      "status": "draft"
+      "status": "approved"
     },
     {
       "id": "m7-r3-2",
@@ -1176,7 +1176,7 @@
       "facts": [
         "m7-r3-cut"
       ],
-      "status": "draft"
+      "status": "approved"
     },
     {
       "id": "m7-r3-3",
@@ -1189,7 +1189,7 @@
       "facts": [
         "m7-r3-crayon"
       ],
-      "status": "draft"
+      "status": "approved"
     },
     {
       "id": "m7-r3-4",
@@ -1202,7 +1202,7 @@
       "facts": [
         "m7-r3-book"
       ],
-      "status": "draft"
+      "status": "approved"
     },
     {
       "id": "m7-r3-5",
@@ -1215,7 +1215,7 @@
       "facts": [
         "m7-r3-in"
       ],
-      "status": "draft"
+      "status": "approved"
     },
     {
       "id": "m7-scene-3",
@@ -1232,7 +1232,7 @@
         "m7-r7-draw",
         "m7-r7-puppet"
       ],
-      "status": "draft"
+      "status": "approved"
     },
     {
       "id": "m7-listen-1",
@@ -1255,7 +1255,7 @@
         "m7-l1-p6-name",
         "m7-l1-p6-pose"
       ],
-      "status": "draft"
+      "status": "approved"
     },
     {
       "id": "m7-listen-2",
@@ -1278,7 +1278,7 @@
         "m7-l2-t6",
         "m7-l2-t6-thing"
       ],
-      "status": "draft"
+      "status": "approved"
     }
   ]
 }

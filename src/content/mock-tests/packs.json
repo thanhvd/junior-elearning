@@ -7,7 +7,7 @@
     "science": "mock-test-3-science",
     "oral": "mock-test-3-oral",
     "art": 2,
-    "released": false
+    "released": true
   },
   {
     "pack": "m4",
@@ -17,7 +17,7 @@
     "science": "mock-test-4-science",
     "oral": "mock-test-4-oral",
     "art": 1,
-    "released": false
+    "released": true
   },
   {
     "pack": "m5",
@@ -27,7 +27,7 @@
     "science": "mock-test-5-science",
     "oral": "mock-test-5-oral",
     "art": 3,
-    "released": false
+    "released": true
   },
   {
     "pack": "m6",
@@ -37,7 +37,7 @@
     "science": "mock-test-6-science",
     "oral": "mock-test-6-oral",
     "art": 0,
-    "released": false
+    "released": true
   },
   {
     "pack": "m7",
@@ -47,6 +47,6 @@
     "science": "mock-test-7-science",
     "oral": "mock-test-7-oral",
     "art": 2,
-    "released": false
+    "released": true
   }
 ]

@@ -229,7 +229,7 @@ Listen to the whole MP3 with the picture open: every line, the example and both 
 
 ### M7.L1 · /content/mock-tests/v1/m7/listen-1.mp3
 
-215.9 s · voices bf_emma, bm_george · max -3.5 dB · mean -25.9 dB · WER 0.019 (263 words) · kokoro-js@1.2.1 + onnx-community/Kokoro-82M-v1.0-ONNX@1939ad2a (q8), speed 0.9 · Apache-2.0 · m7-scene-1@65a54d061308 · m7-listen-1-v1@9a4ec7fff75d · reviewer: –
+215.9 s · voices bf_emma, bm_george · max -3.5 dB · mean -25.9 dB · WER 0.019 (263 words) · kokoro-js@1.2.1 + onnx-community/Kokoro-82M-v1.0-ONNX@1939ad2a (q8), speed 0.9 · Apache-2.0 · m7-scene-1@65a54d061308 · m7-listen-1-v1@9a4ec7fff75d · reviewer: Owner
 
 | # | Voice | Line | Facts | Pause (s) |
 |---|---|---|---|---|
@@ -273,7 +273,7 @@ Listen to the whole MP3 with the picture open: every line, the example and both 
 
 ### M7.L2 · /content/mock-tests/v1/m7/listen-2.mp3
 
-237.1 s · voices bf_emma, bm_george · max -3.6 dB · mean -25.5 dB · WER 0.013 (224 words) · kokoro-js@1.2.1 + onnx-community/Kokoro-82M-v1.0-ONNX@1939ad2a (q8), speed 0.9 · Apache-2.0 · m7-scene-2@467a82387a08 · m7-listen-2-v1@34a871531d9f · reviewer: –
+237.1 s · voices bf_emma, bm_george · max -3.6 dB · mean -25.5 dB · WER 0.013 (224 words) · kokoro-js@1.2.1 + onnx-community/Kokoro-82M-v1.0-ONNX@1939ad2a (q8), speed 0.9 · Apache-2.0 · m7-scene-2@467a82387a08 · m7-listen-2-v1@34a871531d9f · reviewer: Owner
 
 | # | Voice | Line | Facts | Pause (s) |
 |---|---|---|---|---|

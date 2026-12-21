@@ -184,7 +184,7 @@ for (const [width, height] of [[360, 800], [390, 844], [768, 1024], [1366, 768]]
       const small = await page.evaluate(() =>
         [...document.querySelectorAll('button')].filter((b) => {
           const r = b.getBoundingClientRect()
-          return r.width > 0 && (r.width < 48 || r.height < 48)
+          return r.width > 0 && (r.width < 47.99 || r.height < 47.99) // 47.99: WebKit lays a 48px box out as 47.99998
         }).length,
       )
       expect(small).toBe(0)

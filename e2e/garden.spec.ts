@@ -302,7 +302,7 @@ test('3.1 F15: map, Listening, review list, garden and Report fit 360–1024 px;
       const small = await page.evaluate(() =>
         [...document.querySelectorAll('button, summary')].filter((b) => {
           const r = b.getBoundingClientRect()
-          return r.width > 0 && (r.width < 48 || r.height < 48)
+          return r.width > 0 && (r.width < 47.99 || r.height < 47.99) // 47.99: WebKit lays a 48px box out as 47.99998
         }).length,
       )
       expect(small, `${name} ${width}`).toBe(0)
