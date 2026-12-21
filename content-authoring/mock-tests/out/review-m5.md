@@ -65,7 +65,7 @@ Instruction: Tap ✓ or ✗.
 
 | Item | Prompt / picture | Options or tiles | Key | Source | Template |
 |---|---|---|---|---|---|
-| M5.R3.01 | The ball is in the box. · /content/mock-tests/v1/m5/r3-1.svg | ✓ / ✗ | ✓ | P · 5 · Where is it? (in a pencil case) + 2A · Toys (ball) + 2A · Things at home (box) · derived | picture-statement-v1 |
+| M5.R3.01 | The ball is in the box. · /content/mock-tests/v1/m5/r3-1.svg | ✓ / ✗ | ✓ | P · 5 · Where is it? (in a pencil case) + 2A · Things at home (box) + E Pages 6–7 · Exercise 5 (The ball is on the box.) · derived | picture-statement-v1 |
 | M5.R3.02 | It is a kitchen. · /content/mock-tests/v1/m5/r3-2.svg | ✓ / ✗ | ✗ | P · 2A · Rooms and places (living room) · derived | picture-statement-v1 |
 | M5.R3.03 | There are two windows. · /content/mock-tests/v1/m5/r3-3.svg | ✓ / ✗ | ✓ | P · 4 · Ask and answer, line 15 (Are there two windows?) · derived | picture-statement-v1 |
 | M5.R3.04 | The teddy bear is big. · /content/mock-tests/v1/m5/r3-4.svg | ✓ / ✗ | ✓ | P · 2A · Toys and descriptions (teddy bear, big, small) · derived | picture-statement-v1 |

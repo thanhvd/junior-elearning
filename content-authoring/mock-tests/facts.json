@@ -1966,7 +1966,7 @@
       "frame": "The ball is {value} the box.",
       "source": {
         "doc": "P",
-        "where": "5 · Where is it? (in a pencil case) + 2A · Toys (ball) + 2A · Things at home (box)"
+        "where": "5 · Where is it? (in a pencil case) + 2A · Things at home (box) + E Pages 6–7 · Exercise 5 (The ball is on the box.)"
       },
       "reviewer": null,
       "status": "draft"
@@ -2352,6 +2352,832 @@
       "source": {
         "doc": "S",
         "where": "U3F/p15 · Changing shapes (bend — Make a curve.)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m6-l1-p1-name",
+      "kind": "scene",
+      "entity": "m6-l1:p1",
+      "attribute": "name",
+      "value": "Dan",
+      "spot": {
+        "label": "Boy running",
+        "at": [
+          0.692,
+          0.613
+        ]
+      },
+      "source": {
+        "doc": "M1",
+        "where": "Part 1 · Task 1 (names)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m6-l1-p1-action",
+      "kind": "scene",
+      "entity": "m6-l1:p1",
+      "attribute": "action",
+      "value": "running",
+      "source": {
+        "doc": "P",
+        "where": "2B · Hobbies (running)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m6-l1-p2-name",
+      "kind": "scene",
+      "entity": "m6-l1:p2",
+      "attribute": "name",
+      "value": "Anna",
+      "spot": {
+        "label": "Girl jumping",
+        "at": [
+          0.5,
+          0.574
+        ]
+      },
+      "source": {
+        "doc": "M2",
+        "where": "Page 1 · Part A · Task 1 (names)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m6-l1-p2-action",
+      "kind": "scene",
+      "entity": "m6-l1:p2",
+      "attribute": "action",
+      "value": "jumping",
+      "source": {
+        "doc": "P",
+        "where": "2B · Hobbies (jumping)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m6-l1-p3-name",
+      "kind": "scene",
+      "entity": "m6-l1:p3",
+      "attribute": "name",
+      "value": "Bill",
+      "spot": {
+        "label": "Boy kicking a ball",
+        "at": [
+          0.383,
+          0.939
+        ]
+      },
+      "source": {
+        "doc": "M1",
+        "where": "Part 1 · Task 1 (names)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m6-l1-p3-action",
+      "kind": "scene",
+      "entity": "m6-l1:p3",
+      "attribute": "action",
+      "value": "kicking a ball",
+      "source": {
+        "doc": "E",
+        "where": "Page 8 · Exercise 8 (The boy ___ kicking a ball.)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m6-l1-p4-name",
+      "kind": "scene",
+      "entity": "m6-l1:p4",
+      "attribute": "name",
+      "value": "Lucy",
+      "spot": {
+        "label": "Girl catching a ball",
+        "at": [
+          0.275,
+          0.613
+        ]
+      },
+      "source": {
+        "doc": "M2",
+        "where": "Page 1 · Part A · Task 1 (names)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m6-l1-p4-action",
+      "kind": "scene",
+      "entity": "m6-l1:p4",
+      "attribute": "action",
+      "value": "catching a ball",
+      "source": {
+        "doc": "E",
+        "where": "Page 1 · Vocabulary (catch) + Page 8 · Exercise 8 (a ball)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m6-l1-p5-name",
+      "kind": "scene",
+      "entity": "m6-l1:p5",
+      "attribute": "name",
+      "value": "Tom",
+      "spot": {
+        "label": "Boy throwing a ball",
+        "at": [
+          0.817,
+          0.939
+        ]
+      },
+      "source": {
+        "doc": "M1",
+        "where": "Part 1 · Task 1 (names)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m6-l1-p5-action",
+      "kind": "scene",
+      "entity": "m6-l1:p5",
+      "attribute": "action",
+      "value": "throwing a ball",
+      "source": {
+        "doc": "E",
+        "where": "Page 1 · Vocabulary (throw) + Page 8 · Exercise 8 (a ball)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m6-l1-p6-name",
+      "kind": "scene",
+      "entity": "m6-l1:p6",
+      "attribute": "name",
+      "value": "Alice",
+      "spot": {
+        "label": "Girl sitting",
+        "at": [
+          0.108,
+          0.939
+        ]
+      },
+      "source": {
+        "doc": "M1",
+        "where": "Part 1 · Task 1 (names)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m6-l1-p6-pose",
+      "kind": "scene",
+      "entity": "m6-l1:p6",
+      "attribute": "pose",
+      "value": "sitting",
+      "source": {
+        "doc": "P",
+        "where": "2B · Sports and actions (sit)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m6-l2-t1",
+      "kind": "scene",
+      "entity": "m6-l2:t1",
+      "attribute": "colour",
+      "value": "brown",
+      "spot": {
+        "label": "Cap",
+        "at": [
+          0.175,
+          0.269
+        ]
+      },
+      "source": {
+        "doc": "P",
+        "where": "1 · Colours (brown)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m6-l2-t1-thing",
+      "kind": "scene",
+      "entity": "m6-l2:t1",
+      "attribute": "thing",
+      "value": "cap",
+      "source": {
+        "doc": "P",
+        "where": "2A · Clothes and body parts (baseball cap)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m6-l2-t2",
+      "kind": "scene",
+      "entity": "m6-l2:t2",
+      "attribute": "colour",
+      "value": "orange",
+      "spot": {
+        "label": "Ball",
+        "at": [
+          0.5,
+          0.75
+        ]
+      },
+      "source": {
+        "doc": "P",
+        "where": "1 · Colours (orange)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m6-l2-t2-thing",
+      "kind": "scene",
+      "entity": "m6-l2:t2",
+      "attribute": "thing",
+      "value": "ball",
+      "source": {
+        "doc": "E",
+        "where": "Page 8 · Exercise 8 (a ball)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m6-l2-t3",
+      "kind": "scene",
+      "entity": "m6-l2:t3",
+      "attribute": "colour",
+      "value": "blue",
+      "spot": {
+        "label": "Shorts",
+        "at": [
+          0.188,
+          0.719
+        ]
+      },
+      "source": {
+        "doc": "P",
+        "where": "1 · Colours (blue)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m6-l2-t3-thing",
+      "kind": "scene",
+      "entity": "m6-l2:t3",
+      "attribute": "thing",
+      "value": "shorts",
+      "source": {
+        "doc": "P",
+        "where": "2A · Clothes and body parts (shorts)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m6-l2-t4",
+      "kind": "scene",
+      "entity": "m6-l2:t4",
+      "attribute": "colour",
+      "value": "green",
+      "spot": {
+        "label": "Shoes",
+        "at": [
+          0.8,
+          0.794
+        ]
+      },
+      "source": {
+        "doc": "P",
+        "where": "1 · Colours (green)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m6-l2-t4-thing",
+      "kind": "scene",
+      "entity": "m6-l2:t4",
+      "attribute": "thing",
+      "value": "shoes",
+      "source": {
+        "doc": "P",
+        "where": "2A · Clothes and body parts (shoes)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m6-l2-t5",
+      "kind": "scene",
+      "entity": "m6-l2:t5",
+      "attribute": "colour",
+      "value": "purple",
+      "spot": {
+        "label": "T-shirt",
+        "at": [
+          0.479,
+          0.269
+        ]
+      },
+      "source": {
+        "doc": "P",
+        "where": "1 · Colours (purple)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m6-l2-t5-thing",
+      "kind": "scene",
+      "entity": "m6-l2:t5",
+      "attribute": "thing",
+      "value": "T-shirt",
+      "source": {
+        "doc": "P",
+        "where": "2A · Clothes and body parts (T-shirt)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m6-l2-t6",
+      "kind": "scene",
+      "entity": "m6-l2:t6",
+      "attribute": "colour",
+      "value": "red",
+      "spot": {
+        "label": "Socks",
+        "at": [
+          0.796,
+          0.275
+        ]
+      },
+      "source": {
+        "doc": "P",
+        "where": "1 · Colours (red)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m6-l2-t6-thing",
+      "kind": "scene",
+      "entity": "m6-l2:t6",
+      "attribute": "thing",
+      "value": "socks",
+      "source": {
+        "doc": "P",
+        "where": "2A · Clothes and body parts (socks)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m6-r3-kick",
+      "kind": "scene",
+      "entity": "m6-r3-1:boy",
+      "attribute": "action",
+      "value": "kicking a ball",
+      "frame": "The boy is {value}.",
+      "source": {
+        "doc": "E",
+        "where": "Page 8 · Exercise 8 (The boy ___ kicking a ball.)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m6-r3-cap",
+      "kind": "scene",
+      "entity": "m6-r3-2:girl",
+      "attribute": "clothes",
+      "value": "a cap",
+      "frame": "The girl is wearing {value}.",
+      "source": {
+        "doc": "P",
+        "where": "2A · Clothes and body parts (baseball cap)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m6-r3-under",
+      "kind": "scene",
+      "entity": "m6-r3-3:cat",
+      "attribute": "position",
+      "value": "under",
+      "domain": "position",
+      "frame": "The cat is {value} the chair.",
+      "source": {
+        "doc": "P",
+        "where": "5 · Where is it? (under a chair) + 2A · Animals (cat)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m6-r3-balls",
+      "kind": "scene",
+      "entity": "m6-r3-4:balls",
+      "attribute": "count",
+      "value": "five",
+      "domain": "count",
+      "frame": "There are {value} balls.",
+      "source": {
+        "doc": "P",
+        "where": "4 · Ask and answer, line 14 (There are two chairs.) + E Page 8 · Exercise 8 (a ball)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m6-r3-socks",
+      "kind": "scene",
+      "entity": "m6-r3-5:socks",
+      "attribute": "thing",
+      "value": "socks",
+      "frame": "They are {value}.",
+      "source": {
+        "doc": "P",
+        "where": "4 · Ask and answer, line 3 (Are they socks?)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m6-r5-can",
+      "kind": "sentence",
+      "entity": "m6-r5:can",
+      "attribute": "tiles",
+      "value": [
+        "Can",
+        "you",
+        "catch",
+        "a ball",
+        "?"
+      ],
+      "source": {
+        "doc": "E",
+        "where": "Page 7 · Exercise 6 (Can you kick a ball?) + Page 1 · Vocabulary (catch)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m6-r5-he",
+      "kind": "sentence",
+      "entity": "m6-r5:he",
+      "attribute": "tiles",
+      "value": [
+        "He",
+        "is",
+        "playing",
+        "football",
+        "."
+      ],
+      "source": {
+        "doc": "P",
+        "where": "4 · Ask and answer, line 12 (They’re playing tennis.) + 2B · Sports and actions (football)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m6-r5-what",
+      "kind": "sentence",
+      "entity": "m6-r5:what",
+      "attribute": "tiles",
+      "value": [
+        "What",
+        "is",
+        "she",
+        "doing",
+        "?"
+      ],
+      "source": {
+        "doc": "E",
+        "where": "Page 8 · Exercise 8 (What ___ she doing?)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m6-r5-wear",
+      "kind": "sentence",
+      "entity": "m6-r5:wear",
+      "attribute": "tiles",
+      "value": [
+        "I",
+        "am",
+        "wearing",
+        "a T-shirt",
+        "."
+      ],
+      "source": {
+        "doc": "E",
+        "where": "Pages 7–8 · Exercise 7 (I am wearing a hat.) + P 2A · Clothes and body parts (T-shirt)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m6-r5-they",
+      "kind": "sentence",
+      "entity": "m6-r5:they",
+      "attribute": "tiles",
+      "value": [
+        "They",
+        "are",
+        "running",
+        "."
+      ],
+      "source": {
+        "doc": "P",
+        "where": "4 · Ask and answer, line 12 (What are they doing?) + 2B · Hobbies (running)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m6-r5-ex",
+      "kind": "sentence",
+      "entity": "m6-r5:example",
+      "attribute": "tiles",
+      "value": [
+        "We",
+        "are",
+        "in",
+        "the park",
+        "."
+      ],
+      "source": {
+        "doc": "P",
+        "where": "2B · Daily routines (walk in the park) + E Page 8 · Exercise 6 (On the farm: I am on a farm.)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m6-r6-doing",
+      "kind": "qa",
+      "entity": "m6-r6:doing",
+      "attribute": "pair",
+      "value": [
+        "What is he doing?",
+        "He is kicking a ball."
+      ],
+      "source": {
+        "doc": "E",
+        "where": "Page 8 · Exercise 8 (What ___ she doing? The boy ___ kicking a ball.)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m6-r6-many",
+      "kind": "qa",
+      "entity": "m6-r6:many",
+      "attribute": "pair",
+      "value": [
+        "How many dogs are there?",
+        "There are two dogs."
+      ],
+      "source": {
+        "doc": "P",
+        "where": "4 · Ask and answer, line 14 (There are two chairs.) + M1 Reading Part 6 (How many … are there?) + 2A · Animals (dog)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m6-r6-matrix",
+      "kind": "qa",
+      "entity": "m6-r6:matrix",
+      "attribute": "compatible",
+      "value": [
+        [
+          "Can you swim?",
+          "Yes, I can."
+        ],
+        [
+          "What is he doing?",
+          "He is kicking a ball."
+        ],
+        [
+          "What are they doing?",
+          "They’re playing tennis."
+        ],
+        [
+          "What are you wearing?",
+          "I’m wearing shorts."
+        ],
+        [
+          "How many dogs are there?",
+          "There are two dogs."
+        ]
+      ],
+      "source": {
+        "doc": "P",
+        "where": "4 · Ask and answer + E Page 8 · Exercise 8 (every pair that fits, checked by hand)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m6-r7-girl",
+      "kind": "scene",
+      "entity": "m6-r7:girl",
+      "attribute": "action",
+      "value": "running",
+      "frame": "The girl is {value}.",
+      "source": {
+        "doc": "P",
+        "where": "2B · Hobbies (running)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m6-r7-ball",
+      "kind": "scene",
+      "entity": "m6-r7:ball",
+      "attribute": "position",
+      "value": "under",
+      "domain": "position",
+      "frame": "The ball is {value} the tree.",
+      "source": {
+        "doc": "E",
+        "where": "Pages 6–7 · Exercise 5 (The ball is under the chair.) + Page 7 · Exercise 7 (the tree)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m6-r7-shirt",
+      "kind": "scene",
+      "entity": "m6-r7:boy",
+      "attribute": "colour",
+      "value": "green",
+      "domain": "colour",
+      "frame": "The boy is wearing a {value} T-shirt.",
+      "source": {
+        "doc": "P",
+        "where": "1 · Colours (green) + 2A · Clothes and body parts (T-shirt)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m6-r7-birds",
+      "kind": "scene",
+      "entity": "m6-r7:birds",
+      "attribute": "count",
+      "value": "three",
+      "domain": "count",
+      "frame": "There are {value} birds.",
+      "source": {
+        "doc": "P",
+        "where": "2A · Animals (bird) + 4 · Ask and answer, line 14 (There are two chairs.)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m6-r7-clap",
+      "kind": "scene",
+      "entity": "m6-r7:boy",
+      "attribute": "action",
+      "value": "clapping",
+      "frame": "The boy is {value}.",
+      "source": {
+        "doc": "E",
+        "where": "Page 3 · Vocabulary (clap)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m6-a3-s1",
+      "kind": "science",
+      "entity": "m6-a3:s1",
+      "attribute": "part",
+      "value": "flower",
+      "spot": {
+        "label": "Box 1",
+        "at": [
+          0.844,
+          0.138
+        ]
+      },
+      "source": {
+        "doc": "S",
+        "where": "U1C/p4 (parts of a plant)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m6-a3-s2",
+      "kind": "science",
+      "entity": "m6-a3:s2",
+      "attribute": "part",
+      "value": "leaf",
+      "spot": {
+        "label": "Box 2",
+        "at": [
+          0.167,
+          0.413
+        ]
+      },
+      "source": {
+        "doc": "S",
+        "where": "U1C/p4 (parts of a plant)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m6-a3-s3",
+      "kind": "science",
+      "entity": "m6-a3:s3",
+      "attribute": "part",
+      "value": "stem",
+      "spot": {
+        "label": "Box 3",
+        "at": [
+          0.844,
+          0.55
+        ]
+      },
+      "source": {
+        "doc": "S",
+        "where": "U1C/p4 (parts of a plant)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m6-a3-s4",
+      "kind": "science",
+      "entity": "m6-a3:s4",
+      "attribute": "part",
+      "value": "roots",
+      "spot": {
+        "label": "Box 4",
+        "at": [
+          0.167,
+          0.825
+        ]
+      },
+      "source": {
+        "doc": "S",
+        "where": "U1C/p4 (parts of a plant)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m6-c3-s1",
+      "kind": "science",
+      "entity": "m6-c3:s1",
+      "attribute": "state",
+      "value": "bent",
+      "source": {
+        "doc": "S",
+        "where": "U3F/p15 · Changing shapes (bend — Make a curve.)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m6-c3-s2",
+      "kind": "science",
+      "entity": "m6-c3:s2",
+      "attribute": "state",
+      "value": "twisted",
+      "source": {
+        "doc": "S",
+        "where": "U3F/p15 · Changing shapes (twist — Turn the ends in different ways.)"
       },
       "reviewer": null,
       "status": "draft"

@@ -733,6 +733,246 @@
         "m5-l2-t6-thing"
       ],
       "status": "draft"
+    },
+    {
+      "id": "m6-a2-1",
+      "path": "/content/mock-tests/v1/m6/a2-1.svg",
+      "sha256": "c6516aa16f77df65a412da8f5edf1820002e2e4132a98ab10dff7b3d2619fd2c",
+      "origin": "self-made",
+      "licence": "Own work for Little Explorer (drawn from facts by scripts/mock-art.ts)",
+      "tool": "scripts/mock-art.ts",
+      "alt": "Picture for a question.",
+      "facts": [],
+      "status": "draft"
+    },
+    {
+      "id": "m6-a2-2",
+      "path": "/content/mock-tests/v1/m6/a2-2.svg",
+      "sha256": "220d77a8bad7d4cc954d3b5ba93bbb069806dfaea680d51eb93e972715dcbb31",
+      "origin": "self-made",
+      "licence": "Own work for Little Explorer (drawn from facts by scripts/mock-art.ts)",
+      "tool": "scripts/mock-art.ts",
+      "alt": "Picture for a question.",
+      "facts": [],
+      "status": "draft"
+    },
+    {
+      "id": "m6-plant-1",
+      "path": "/content/mock-tests/v1/m6/plant-1.svg",
+      "sha256": "f6c310abba4524e4feb755ec43165e15b94c2eda5c871a94bd3d7a97e3e504c4",
+      "origin": "self-made",
+      "licence": "Own work for Little Explorer (drawn from facts by scripts/mock-art.ts)",
+      "tool": "scripts/mock-art.ts",
+      "alt": "A plant with four boxes.",
+      "facts": [
+        "m6-a3-s1",
+        "m6-a3-s2",
+        "m6-a3-s3",
+        "m6-a3-s4"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "m6-c3-1",
+      "path": "/content/mock-tests/v1/m6/c3-1.svg",
+      "sha256": "be72c7edf61b775c16cbd895f0f5bddc7a206c780cdb9365b03a6751ddfd50bc",
+      "origin": "self-made",
+      "licence": "Own work for Little Explorer (drawn from facts by scripts/mock-art.ts)",
+      "tool": "scripts/mock-art.ts",
+      "alt": "Picture for a question.",
+      "facts": [
+        "m6-c3-s1"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "m6-c3-2",
+      "path": "/content/mock-tests/v1/m6/c3-2.svg",
+      "sha256": "488addf9e50ced479e7a8566cabf6d2b3257a06a29984d5202d182a579fcac81",
+      "origin": "self-made",
+      "licence": "Own work for Little Explorer (drawn from facts by scripts/mock-art.ts)",
+      "tool": "scripts/mock-art.ts",
+      "alt": "Picture for a question.",
+      "facts": [
+        "m6-c3-s2"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "m6-scene-1",
+      "path": "/content/mock-tests/v1/m6/scene-1.svg",
+      "sha256": "cc14271ee3cc866278d9ade68b2385a0fc07e4c352b42b1b9c3e9848979acea6",
+      "origin": "self-made",
+      "licence": "Own work for Little Explorer (drawn from facts by scripts/mock-art.ts)",
+      "tool": "scripts/mock-art.ts",
+      "alt": "A park with children playing.",
+      "facts": [
+        "m6-l1-p1-action",
+        "m6-l1-p1-name",
+        "m6-l1-p2-action",
+        "m6-l1-p2-name",
+        "m6-l1-p3-action",
+        "m6-l1-p3-name",
+        "m6-l1-p4-action",
+        "m6-l1-p4-name",
+        "m6-l1-p5-action",
+        "m6-l1-p5-name",
+        "m6-l1-p6-name",
+        "m6-l1-p6-pose"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "m6-scene-2",
+      "path": "/content/mock-tests/v1/m6/scene-2.svg",
+      "sha256": "91a7dc4b501b1642fd882e4fc8a2acc694960d5ed9cd9f68532ce48ba49a0f72",
+      "origin": "self-made",
+      "licence": "Own work for Little Explorer (drawn from facts by scripts/mock-art.ts)",
+      "tool": "scripts/mock-art.ts",
+      "alt": "Clothes and a ball in a park.",
+      "facts": [
+        "m6-l2-t1",
+        "m6-l2-t1-thing",
+        "m6-l2-t2",
+        "m6-l2-t2-thing",
+        "m6-l2-t3",
+        "m6-l2-t3-thing",
+        "m6-l2-t4",
+        "m6-l2-t4-thing",
+        "m6-l2-t5",
+        "m6-l2-t5-thing",
+        "m6-l2-t6",
+        "m6-l2-t6-thing"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "m6-r3-1",
+      "path": "/content/mock-tests/v1/m6/r3-1.svg",
+      "sha256": "d6bffb77fe41f6ff2f02256db5e36a60b812319ea4fb039c23985966ad3c0b64",
+      "origin": "self-made",
+      "licence": "Own work for Little Explorer (drawn from facts by scripts/mock-art.ts)",
+      "tool": "scripts/mock-art.ts",
+      "alt": "Picture for a question.",
+      "facts": [
+        "m6-r3-kick"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "m6-r3-2",
+      "path": "/content/mock-tests/v1/m6/r3-2.svg",
+      "sha256": "a8148dcb1fb561269ee4ddf0a6d4bea36a60e73ffd8a59821ab6974811c2d960",
+      "origin": "self-made",
+      "licence": "Own work for Little Explorer (drawn from facts by scripts/mock-art.ts)",
+      "tool": "scripts/mock-art.ts",
+      "alt": "Picture for a question.",
+      "facts": [
+        "m6-r3-cap"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "m6-r3-3",
+      "path": "/content/mock-tests/v1/m6/r3-3.svg",
+      "sha256": "8d5215f74dde74c9412ce556dd051f35bac344f18d1d9ebfdb05e6c00fc743d6",
+      "origin": "self-made",
+      "licence": "Own work for Little Explorer (drawn from facts by scripts/mock-art.ts)",
+      "tool": "scripts/mock-art.ts",
+      "alt": "Picture for a question.",
+      "facts": [
+        "m6-r3-under"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "m6-r3-4",
+      "path": "/content/mock-tests/v1/m6/r3-4.svg",
+      "sha256": "fe2df3d5c2921b5ef1182af44906b3c395f73edd747ef52df5805fded38dffcd",
+      "origin": "self-made",
+      "licence": "Own work for Little Explorer (drawn from facts by scripts/mock-art.ts)",
+      "tool": "scripts/mock-art.ts",
+      "alt": "Picture for a question.",
+      "facts": [
+        "m6-r3-balls"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "m6-r3-5",
+      "path": "/content/mock-tests/v1/m6/r3-5.svg",
+      "sha256": "ff746f0649cf44bc15ceeec3fb99e0c20468edc6ab88a4df95ae8db449e9924f",
+      "origin": "self-made",
+      "licence": "Own work for Little Explorer (drawn from facts by scripts/mock-art.ts)",
+      "tool": "scripts/mock-art.ts",
+      "alt": "Picture for a question.",
+      "facts": [
+        "m6-r3-socks"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "m6-scene-3",
+      "path": "/content/mock-tests/v1/m6/scene-3.svg",
+      "sha256": "fa9cb0febd8be034cff20dda99ad274e922e0c817993cdd8a29ba3a165c7391c",
+      "origin": "self-made",
+      "licence": "Own work for Little Explorer (drawn from facts by scripts/mock-art.ts)",
+      "tool": "scripts/mock-art.ts",
+      "alt": "A park with two children.",
+      "facts": [
+        "m6-r7-ball",
+        "m6-r7-birds",
+        "m6-r7-clap",
+        "m6-r7-girl",
+        "m6-r7-shirt"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "m6-listen-1",
+      "path": "/content/mock-tests/v1/m6/listen-1.mp3",
+      "sha256": "1b1340a8c41a03aadc39f8d05b1615fa672599852ad6348adec99e4bfffa1fd1",
+      "origin": "self-made",
+      "licence": "Apache-2.0 (Kokoro-82M voices); script own work, see listening/LICENCES.md",
+      "tool": "kokoro-js@1.2.1 + onnx-community/Kokoro-82M-v1.0-ONNX@1939ad2a (q8), speed 0.9",
+      "facts": [
+        "m6-l1-p1-action",
+        "m6-l1-p1-name",
+        "m6-l1-p2-action",
+        "m6-l1-p2-name",
+        "m6-l1-p3-action",
+        "m6-l1-p3-name",
+        "m6-l1-p4-action",
+        "m6-l1-p4-name",
+        "m6-l1-p5-action",
+        "m6-l1-p5-name",
+        "m6-l1-p6-name",
+        "m6-l1-p6-pose"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "m6-listen-2",
+      "path": "/content/mock-tests/v1/m6/listen-2.mp3",
+      "sha256": "397ab98e71f0a853e1994ad8e8b529f29e1206a8e65ee81e6a8230ed70805c12",
+      "origin": "self-made",
+      "licence": "Apache-2.0 (Kokoro-82M voices); script own work, see listening/LICENCES.md",
+      "tool": "kokoro-js@1.2.1 + onnx-community/Kokoro-82M-v1.0-ONNX@1939ad2a (q8), speed 0.9",
+      "facts": [
+        "m6-l2-t1",
+        "m6-l2-t1-thing",
+        "m6-l2-t2",
+        "m6-l2-t2-thing",
+        "m6-l2-t3",
+        "m6-l2-t3-thing",
+        "m6-l2-t4",
+        "m6-l2-t4-thing",
+        "m6-l2-t5",
+        "m6-l2-t5-thing",
+        "m6-l2-t6",
+        "m6-l2-t6-thing"
+      ],
+      "status": "draft"
     }
   ]
 }

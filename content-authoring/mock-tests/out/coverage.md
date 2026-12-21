@@ -265,6 +265,16 @@ Scored items and speaking cards only: examples and distractors are not counted (
 | m5 | M5.O7 | O7 | PC1-03 | speaking · Speak Like a Scientist |
 | m5 | M5.O8 | O8 | PC2-03 | speaking · Speak Like a Scientist |
 | m5 | M5.O9 | O9 | PC3-03 | speaking · Speak Like a Scientist |
+| m6 | M6.L1.01 | L1 | facts m6-l1-p1-name, m6-l1-p6-name | – |
+| m6 | M6.L1.02 | L1 | facts m6-l1-p2-name, m6-l1-p6-name | – |
+| m6 | M6.L1.03 | L1 | facts m6-l1-p3-name, m6-l1-p6-name | – |
+| m6 | M6.L1.04 | L1 | facts m6-l1-p4-name, m6-l1-p6-name | – |
+| m6 | M6.L1.05 | L1 | facts m6-l1-p5-name, m6-l1-p6-name | – |
+| m6 | M6.L2.01 | L2 | facts m6-l2-t1, m6-l2-t6 | – |
+| m6 | M6.L2.02 | L2 | facts m6-l2-t2, m6-l2-t6 | – |
+| m6 | M6.L2.03 | L2 | facts m6-l2-t3, m6-l2-t6 | – |
+| m6 | M6.L2.04 | L2 | facts m6-l2-t4, m6-l2-t6 | – |
+| m6 | M6.L2.05 | L2 | facts m6-l2-t5, m6-l2-t6 | – |
 | m6 | M6.R1.01 | R1 | EV1-03, EV1-19 | english · Picture words |
 | m6 | M6.R1.02 | R1 | EV1-04, EV1-09 | english · Picture words |
 | m6 | M6.R1.03 | R1 | EV1-05, EV1-02 | english · Picture words |
@@ -278,14 +288,40 @@ Scored items and speaking cards only: examples and distractors are not counted (
 | m6 | M6.R2.03 | R2 | EV2-05 | english · Picture words |
 | m6 | M6.R2.04 | R2 | EV1-11 | english · Picture words |
 | m6 | M6.R2.05 | R2 | EV3-16 | english · Picture words |
+| m6 | M6.R3.01 | R3 | facts m6-r3-kick | – |
+| m6 | M6.R3.02 | R3 | facts m6-r3-cap | – |
+| m6 | M6.R3.03 | R3 | facts m6-r3-under | – |
+| m6 | M6.R3.04 | R3 | facts m6-r3-balls | – |
+| m6 | M6.R3.05 | R3 | facts m6-r3-socks | – |
 | m6 | M6.R4.01 | R4 | EV3-03 | english · Picture words |
 | m6 | M6.R4.02 | R4 | EV3-05 | english · Picture words |
 | m6 | M6.R4.03 | R4 | EV3-09 | english · Picture words |
 | m6 | M6.R4.04 | R4 | PW01-08 | speaking · Look and Say |
 | m6 | M6.R4.05 | R4 | E4-05 | english · Workbook games |
+| m6 | M6.R5.01 | R5 | facts m6-r5-can | – |
+| m6 | M6.R5.02 | R5 | facts m6-r5-he | – |
+| m6 | M6.R5.03 | R5 | facts m6-r5-what | – |
+| m6 | M6.R5.04 | R5 | facts m6-r5-wear | – |
+| m6 | M6.R5.05 | R5 | facts m6-r5-they | – |
+| m6 | M6.R6.01 | R6 | facts m6-r6-matrix | speaking · Ask and Answer |
+| m6 | M6.R6.02 | R6 | facts m6-r6-doing, m6-r6-matrix | – |
+| m6 | M6.R6.03 | R6 | facts m6-r6-matrix | speaking · Ask and Answer |
+| m6 | M6.R6.04 | R6 | facts m6-r6-matrix | speaking · Ask and Answer |
+| m6 | M6.R6.05 | R6 | facts m6-r6-many, m6-r6-matrix | – |
+| m6 | M6.R7.01 | R7 | facts m6-r7-girl | – |
+| m6 | M6.R7.02 | R7 | facts m6-r7-ball | – |
+| m6 | M6.R7.03 | R7 | facts m6-r7-shirt | – |
+| m6 | M6.R7.04 | R7 | facts m6-r7-birds | – |
+| m6 | M6.R7.05 | R7 | facts m6-r7-clap | – |
 | m6 | M6.S.A1.01 | A1 | S1B-02 | science · Living things |
 | m6 | M6.S.A1.02 | A1 | S1B-03 | science · Living things |
 | m6 | M6.S.A1.03 | A1 | S1B-05 | science · Living things |
+| m6 | M6.S.A2.01 | A2 | S.A2.01 | – |
+| m6 | M6.S.A2.02 | A2 | S.A2.02 | – |
+| m6 | M6.S.A3.01 | A3 | facts m6-a3-s1 | – |
+| m6 | M6.S.A3.02 | A3 | facts m6-a3-s2 | – |
+| m6 | M6.S.A3.03 | A3 | facts m6-a3-s3 | – |
+| m6 | M6.S.A3.04 | A3 | facts m6-a3-s4 | – |
 | m6 | M6.S.B1.01 | B1 | S2B-01 | science · Sound |
 | m6 | M6.S.B1.02 | B1 | S2B-02 | science · Sound |
 | m6 | M6.S.B1.03 | B1 | S2B-03 | science · Sound |
@@ -305,6 +341,8 @@ Scored items and speaking cards only: examples and distractors are not counted (
 | m6 | M6.S.C2.02 | C2 | S3C-05 | science · Materials |
 | m6 | M6.S.C2.03 | C2 | S3C-06 | science · Materials |
 | m6 | M6.S.C2.04 | C2 | S3E-01 | science · Materials |
+| m6 | M6.S.C3.01 | C3 | facts m6-c3-s1 | – |
+| m6 | M6.S.C3.02 | C3 | facts m6-c3-s2 | – |
 | m6 | M6.O1 | O1 | P1-06 | speaking · Talk about yourself |
 | m6 | M6.O2 | O2 | P2C-05, P2N-15 | speaking · Colours & Numbers |
 | m6 | M6.O3 | O3 | PW10-04 | speaking · Look and Say |
@@ -382,5 +420,5 @@ Scored items and speaking cards only: examples and distractors are not counted (
 | m3 | 48/48 | 30/30 | 9/9 |
 | m4 | 48/48 | 30/30 | 9/9 |
 | m5 | 48/48 | 30/30 | 9/9 |
-| m6 | 18/48 | 22/30 | 9/9 |
+| m6 | 48/48 | 30/30 | 9/9 |
 | m7 | 18/48 | 16/30 | 9/9 |

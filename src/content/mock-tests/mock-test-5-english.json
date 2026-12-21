@@ -572,7 +572,7 @@
           "id": "M5.R3.01",
           "source": {
             "doc": "P",
-            "where": "5 · Where is it? (in a pencil case) + 2A · Toys (ball) + 2A · Things at home (box) · derived"
+            "where": "5 · Where is it? (in a pencil case) + 2A · Things at home (box) + E Pages 6–7 · Exercise 5 (The ball is on the box.) · derived"
           },
           "prompt": "The ball is in the box.",
           "image": "/content/mock-tests/v1/m5/r3-1.svg",

@@ -1,0 +1,973 @@
+{
+  "testId": "mock-test-6-english",
+  "title": "Mock Test 6 · English",
+  "contentVersion": "m6-en-v1",
+  "timeLimitMin": 40,
+  "soundCheck": "/content/sound-check.mp3",
+  "groups": [
+    {
+      "id": "M6.L1",
+      "type": "match",
+      "subject": "english",
+      "section": "Listening",
+      "title": "Listen and draw lines. There is one example.",
+      "instruction": "Listen. Tap a name. Then tap the right person.",
+      "source": {
+        "doc": "M1",
+        "where": "Part 1 · Task 1 · Task 1 audio · format"
+      },
+      "items": [
+        {
+          "id": "M6.L1.01",
+          "source": {
+            "doc": "M1",
+            "where": "Part 1 · Task 1 (names) · derived"
+          },
+          "ref": "Dan"
+        },
+        {
+          "id": "M6.L1.02",
+          "source": {
+            "doc": "M2",
+            "where": "Page 1 · Part A · Task 1 (names) · derived"
+          },
+          "ref": "Anna"
+        },
+        {
+          "id": "M6.L1.03",
+          "source": {
+            "doc": "M1",
+            "where": "Part 1 · Task 1 (names) · derived"
+          },
+          "ref": "Bill"
+        },
+        {
+          "id": "M6.L1.04",
+          "source": {
+            "doc": "M2",
+            "where": "Page 1 · Part A · Task 1 (names) · derived"
+          },
+          "ref": "Lucy"
+        },
+        {
+          "id": "M6.L1.05",
+          "source": {
+            "doc": "M1",
+            "where": "Part 1 · Task 1 (names) · derived"
+          },
+          "ref": "Tom"
+        }
+      ],
+      "image": {
+        "src": "/content/mock-tests/v1/m6/scene-1.svg",
+        "alt": "A park with children playing."
+      },
+      "audio": {
+        "src": "/content/mock-tests/v1/m6/listen-1.mp3"
+      },
+      "names": [
+        "Dan",
+        "Tom",
+        "Jill",
+        "Anna",
+        "Bill",
+        "Lucy"
+      ],
+      "people": [
+        {
+          "id": "p1",
+          "label": "Boy running",
+          "at": [
+            0.692,
+            0.613
+          ]
+        },
+        {
+          "id": "p2",
+          "label": "Girl jumping",
+          "at": [
+            0.5,
+            0.574
+          ]
+        },
+        {
+          "id": "p3",
+          "label": "Boy kicking a ball",
+          "at": [
+            0.383,
+            0.939
+          ]
+        },
+        {
+          "id": "p4",
+          "label": "Girl catching a ball",
+          "at": [
+            0.275,
+            0.613
+          ]
+        },
+        {
+          "id": "p5",
+          "label": "Boy throwing a ball",
+          "at": [
+            0.817,
+            0.939
+          ]
+        }
+      ],
+      "example": {
+        "name": "Alice",
+        "person": {
+          "id": "p6",
+          "label": "Girl sitting",
+          "at": [
+            0.108,
+            0.939
+          ]
+        }
+      },
+      "key": {
+        "Dan": "p1",
+        "Anna": "p2",
+        "Bill": "p3",
+        "Lucy": "p4",
+        "Tom": "p5"
+      }
+    },
+    {
+      "id": "M6.L2",
+      "type": "colour",
+      "subject": "english",
+      "section": "Listening",
+      "title": "Listen and colour. There is one example.",
+      "instruction": "Listen. Pick a colour. Then tap the right thing.",
+      "source": {
+        "doc": "M1",
+        "where": "Part 1 · Task 2 · Task 2 audio · format"
+      },
+      "items": [
+        {
+          "id": "M6.L2.01",
+          "source": {
+            "doc": "P",
+            "where": "1 · Colours (brown) · derived"
+          },
+          "ref": "t1"
+        },
+        {
+          "id": "M6.L2.02",
+          "source": {
+            "doc": "P",
+            "where": "1 · Colours (orange) · derived"
+          },
+          "ref": "t2"
+        },
+        {
+          "id": "M6.L2.03",
+          "source": {
+            "doc": "P",
+            "where": "1 · Colours (blue) · derived"
+          },
+          "ref": "t3"
+        },
+        {
+          "id": "M6.L2.04",
+          "source": {
+            "doc": "P",
+            "where": "1 · Colours (green) · derived"
+          },
+          "ref": "t4"
+        },
+        {
+          "id": "M6.L2.05",
+          "source": {
+            "doc": "P",
+            "where": "1 · Colours (purple) · derived"
+          },
+          "ref": "t5"
+        }
+      ],
+      "image": {
+        "src": "/content/mock-tests/v1/m6/scene-2.svg",
+        "alt": "Clothes and a ball in a park."
+      },
+      "audio": {
+        "src": "/content/mock-tests/v1/m6/listen-2.mp3"
+      },
+      "colours": [
+        "red",
+        "blue",
+        "green",
+        "orange",
+        "purple",
+        "brown"
+      ],
+      "targets": [
+        {
+          "id": "t1",
+          "label": "Cap",
+          "at": [
+            0.175,
+            0.269
+          ]
+        },
+        {
+          "id": "t2",
+          "label": "Ball",
+          "at": [
+            0.5,
+            0.75
+          ]
+        },
+        {
+          "id": "t3",
+          "label": "Shorts",
+          "at": [
+            0.188,
+            0.719
+          ]
+        },
+        {
+          "id": "t4",
+          "label": "Shoes",
+          "at": [
+            0.8,
+            0.794
+          ]
+        },
+        {
+          "id": "t5",
+          "label": "T-shirt",
+          "at": [
+            0.479,
+            0.269
+          ]
+        }
+      ],
+      "example": {
+        "target": {
+          "id": "t6",
+          "label": "Socks",
+          "at": [
+            0.796,
+            0.275
+          ]
+        },
+        "colour": "red"
+      },
+      "key": {
+        "t1": "brown",
+        "t2": "orange",
+        "t3": "blue",
+        "t4": "green",
+        "t5": "purple"
+      }
+    },
+    {
+      "id": "M6.R1",
+      "type": "choice",
+      "subject": "english",
+      "section": "Reading & Writing",
+      "title": "Look and circle the correct word.",
+      "instruction": "Tap the correct word.",
+      "source": {
+        "doc": "M1",
+        "where": "Part 2 · Task 1 · format"
+      },
+      "items": [
+        {
+          "id": "M6.R1.01",
+          "source": {
+            "doc": "E",
+            "where": "Page 1 · Vocabulary · derived"
+          },
+          "image": "/content/practice/ev1-03.png",
+          "options": [
+            "roll",
+            "trousers"
+          ],
+          "key": "roll"
+        },
+        {
+          "id": "M6.R1.02",
+          "source": {
+            "doc": "E",
+            "where": "Page 1 · Vocabulary · derived"
+          },
+          "image": "/content/practice/ev1-04.png",
+          "options": [
+            "hit",
+            "knee"
+          ],
+          "key": "hit"
+        },
+        {
+          "id": "M6.R1.03",
+          "source": {
+            "doc": "E",
+            "where": "Page 1 · Vocabulary · derived"
+          },
+          "image": "/content/practice/ev1-05.png",
+          "options": [
+            "catch",
+            "kick"
+          ],
+          "key": "kick"
+        },
+        {
+          "id": "M6.R1.04",
+          "source": {
+            "doc": "E",
+            "where": "Page 1 · Vocabulary · derived"
+          },
+          "image": "/content/practice/ev1-06.png",
+          "options": [
+            "throw",
+            "bounce"
+          ],
+          "key": "bounce"
+        },
+        {
+          "id": "M6.R1.05",
+          "source": {
+            "doc": "E",
+            "where": "Page 1 · Vocabulary · derived"
+          },
+          "image": "/content/practice/ev1-12.png",
+          "options": [
+            "throw",
+            "arm"
+          ],
+          "key": "arm"
+        },
+        {
+          "id": "M6.R1.06",
+          "source": {
+            "doc": "E",
+            "where": "Page 3 · Vocabulary · derived"
+          },
+          "image": "/content/practice/ev3-10.png",
+          "options": [
+            "shorts",
+            "in the rain"
+          ],
+          "key": "shorts"
+        },
+        {
+          "id": "M6.R1.07",
+          "source": {
+            "doc": "E",
+            "where": "Page 3 · Vocabulary · derived"
+          },
+          "image": "/content/practice/ev3-15.png",
+          "options": [
+            "clap",
+            "socks"
+          ],
+          "key": "socks"
+        },
+        {
+          "id": "M6.R1.08",
+          "source": {
+            "doc": "E",
+            "where": "Page 3 · Vocabulary · derived"
+          },
+          "image": "/content/practice/ev3-17.png",
+          "options": [
+            "a jet",
+            "a spoon"
+          ],
+          "key": "a jet"
+        }
+      ]
+    },
+    {
+      "id": "M6.R2",
+      "type": "spell",
+      "subject": "english",
+      "section": "Reading & Writing",
+      "title": "Look at the pictures. Look at the letters. Write the words.",
+      "instruction": "Tap the letters to spell the word.",
+      "source": {
+        "doc": "M1",
+        "where": "Part 2 · Task 2 · format"
+      },
+      "items": [
+        {
+          "id": "M6.R2.01",
+          "source": {
+            "doc": "E",
+            "where": "Page 4 · Vocabulary · derived"
+          },
+          "image": "/content/practice/ev4-10.png",
+          "tiles": [
+            {
+              "id": "t1",
+              "text": "s"
+            },
+            {
+              "id": "t2",
+              "text": "o"
+            },
+            {
+              "id": "t3",
+              "text": "o"
+            },
+            {
+              "id": "t4",
+              "text": "b"
+            },
+            {
+              "id": "t5",
+              "text": "t"
+            }
+          ],
+          "key": "boots"
+        },
+        {
+          "id": "M6.R2.02",
+          "source": {
+            "doc": "E",
+            "where": "Page 2 · Vocabulary · derived"
+          },
+          "image": "/content/practice/ev2-06.png",
+          "tiles": [
+            {
+              "id": "t1",
+              "text": "n"
+            },
+            {
+              "id": "t2",
+              "text": "c"
+            },
+            {
+              "id": "t3",
+              "text": "w"
+            },
+            {
+              "id": "t4",
+              "text": "o"
+            },
+            {
+              "id": "t5",
+              "text": "l"
+            }
+          ],
+          "key": "clown"
+        },
+        {
+          "id": "M6.R2.03",
+          "source": {
+            "doc": "E",
+            "where": "Page 2 · Vocabulary · derived"
+          },
+          "image": "/content/practice/ev2-05.png",
+          "tiles": [
+            {
+              "id": "t1",
+              "text": "a"
+            },
+            {
+              "id": "t2",
+              "text": "t"
+            },
+            {
+              "id": "t3",
+              "text": "h"
+            }
+          ],
+          "key": "hat"
+        },
+        {
+          "id": "M6.R2.04",
+          "source": {
+            "doc": "E",
+            "where": "Page 1 · Vocabulary · derived"
+          },
+          "image": "/content/practice/ev1-11.png",
+          "tiles": [
+            {
+              "id": "t1",
+              "text": "s"
+            },
+            {
+              "id": "t2",
+              "text": "o"
+            },
+            {
+              "id": "t3",
+              "text": "e"
+            },
+            {
+              "id": "t4",
+              "text": "n"
+            }
+          ],
+          "key": "nose"
+        },
+        {
+          "id": "M6.R2.05",
+          "source": {
+            "doc": "E",
+            "where": "Page 3 · Vocabulary · derived"
+          },
+          "image": "/content/practice/ev3-16.png",
+          "tiles": [
+            {
+              "id": "t1",
+              "text": "w"
+            },
+            {
+              "id": "t2",
+              "text": "n"
+            },
+            {
+              "id": "t3",
+              "text": "o"
+            },
+            {
+              "id": "t4",
+              "text": "r"
+            },
+            {
+              "id": "t5",
+              "text": "c"
+            }
+          ],
+          "key": "crown"
+        }
+      ],
+      "join": "letters",
+      "example": "a n s k e → snake"
+    },
+    {
+      "id": "M6.R3",
+      "type": "choice",
+      "subject": "english",
+      "section": "Reading & Writing",
+      "title": "Read and put a tick (✓) or a cross (✗) in the box.",
+      "instruction": "Tap ✓ or ✗.",
+      "source": {
+        "doc": "M1",
+        "where": "Part 2 · Task 3 · format"
+      },
+      "items": [
+        {
+          "id": "M6.R3.01",
+          "source": {
+            "doc": "E",
+            "where": "Page 8 · Exercise 8 (The boy ___ kicking a ball.) · derived"
+          },
+          "prompt": "The boy is kicking a ball.",
+          "image": "/content/mock-tests/v1/m6/r3-1.svg",
+          "key": "✓"
+        },
+        {
+          "id": "M6.R3.02",
+          "source": {
+            "doc": "P",
+            "where": "2A · Clothes and body parts (baseball cap) · derived"
+          },
+          "prompt": "The girl is wearing a cap.",
+          "image": "/content/mock-tests/v1/m6/r3-2.svg",
+          "key": "✓"
+        },
+        {
+          "id": "M6.R3.03",
+          "source": {
+            "doc": "P",
+            "where": "5 · Where is it? (under a chair) + 2A · Animals (cat) · derived"
+          },
+          "prompt": "The cat is on the chair.",
+          "image": "/content/mock-tests/v1/m6/r3-3.svg",
+          "key": "✗"
+        },
+        {
+          "id": "M6.R3.04",
+          "source": {
+            "doc": "P",
+            "where": "4 · Ask and answer, line 14 (There are two chairs.) + E Page 8 · Exercise 8 (a ball) · derived"
+          },
+          "prompt": "There are eight balls.",
+          "image": "/content/mock-tests/v1/m6/r3-4.svg",
+          "key": "✗"
+        },
+        {
+          "id": "M6.R3.05",
+          "source": {
+            "doc": "P",
+            "where": "4 · Ask and answer, line 3 (Are they socks?) · derived"
+          },
+          "prompt": "They are shoes.",
+          "image": "/content/mock-tests/v1/m6/r3-5.svg",
+          "key": "✗"
+        }
+      ],
+      "options": [
+        "✓",
+        "✗"
+      ]
+    },
+    {
+      "id": "M6.R4",
+      "type": "write",
+      "subject": "english",
+      "section": "Reading & Writing",
+      "title": "Write the missing letters in the blanks.",
+      "instruction": "Type only the missing letters.",
+      "source": {
+        "doc": "M1",
+        "where": "Part 2 · Task 4 · format"
+      },
+      "items": [
+        {
+          "id": "M6.R4.01",
+          "source": {
+            "doc": "E",
+            "where": "Page 3 · Vocabulary · derived"
+          },
+          "image": "/content/practice/ev3-03.png",
+          "mask": "j_m_",
+          "key": "jump"
+        },
+        {
+          "id": "M6.R4.02",
+          "source": {
+            "doc": "E",
+            "where": "Page 3 · Vocabulary · derived"
+          },
+          "image": "/content/practice/ev3-05.png",
+          "mask": "f_a_",
+          "key": "flap"
+        },
+        {
+          "id": "M6.R4.03",
+          "source": {
+            "doc": "E",
+            "where": "Page 3 · Vocabulary · derived"
+          },
+          "image": "/content/practice/ev3-09.png",
+          "mask": "g_o_es",
+          "key": "gloves"
+        },
+        {
+          "id": "M6.R4.04",
+          "source": {
+            "doc": "P",
+            "where": "2A · Animals · derived"
+          },
+          "image": "/content/practice/pw01-08.jpg",
+          "mask": "d_ck",
+          "key": "duck"
+        },
+        {
+          "id": "M6.R4.05",
+          "source": {
+            "doc": "E",
+            "where": "Page 6 · Exercise 4 · derived"
+          },
+          "image": "/content/practice/e4-05.png",
+          "mask": "p_n",
+          "key": "pen"
+        }
+      ]
+    },
+    {
+      "id": "M6.R5",
+      "type": "spell",
+      "subject": "english",
+      "section": "Reading & Writing",
+      "title": "Put the words in order.",
+      "instruction": "Tap the words in the right order.",
+      "source": {
+        "doc": "M1",
+        "where": "Part 2 · Task 5 · format"
+      },
+      "items": [
+        {
+          "id": "M6.R5.01",
+          "source": {
+            "doc": "E",
+            "where": "Page 7 · Exercise 6 (Can you kick a ball?) + Page 1 · Vocabulary (catch) · derived"
+          },
+          "tiles": [
+            {
+              "id": "t1",
+              "text": "?"
+            },
+            {
+              "id": "t2",
+              "text": "Can"
+            },
+            {
+              "id": "t3",
+              "text": "catch"
+            },
+            {
+              "id": "t4",
+              "text": "you"
+            },
+            {
+              "id": "t5",
+              "text": "a ball"
+            }
+          ],
+          "key": "Can you catch a ball?"
+        },
+        {
+          "id": "M6.R5.02",
+          "source": {
+            "doc": "P",
+            "where": "4 · Ask and answer, line 12 (They’re playing tennis.) + 2B · Sports and actions (football) · derived"
+          },
+          "tiles": [
+            {
+              "id": "t1",
+              "text": "playing"
+            },
+            {
+              "id": "t2",
+              "text": "."
+            },
+            {
+              "id": "t3",
+              "text": "He"
+            },
+            {
+              "id": "t4",
+              "text": "is"
+            },
+            {
+              "id": "t5",
+              "text": "football"
+            }
+          ],
+          "key": "He is playing football."
+        },
+        {
+          "id": "M6.R5.03",
+          "source": {
+            "doc": "E",
+            "where": "Page 8 · Exercise 8 (What ___ she doing?) · derived"
+          },
+          "tiles": [
+            {
+              "id": "t1",
+              "text": "doing"
+            },
+            {
+              "id": "t2",
+              "text": "is"
+            },
+            {
+              "id": "t3",
+              "text": "What"
+            },
+            {
+              "id": "t4",
+              "text": "?"
+            },
+            {
+              "id": "t5",
+              "text": "she"
+            }
+          ],
+          "key": "What is she doing?"
+        },
+        {
+          "id": "M6.R5.04",
+          "source": {
+            "doc": "E",
+            "where": "Pages 7–8 · Exercise 7 (I am wearing a hat.) + P 2A · Clothes and body parts (T-shirt) · derived"
+          },
+          "tiles": [
+            {
+              "id": "t1",
+              "text": "I"
+            },
+            {
+              "id": "t2",
+              "text": "."
+            },
+            {
+              "id": "t3",
+              "text": "wearing"
+            },
+            {
+              "id": "t4",
+              "text": "am"
+            },
+            {
+              "id": "t5",
+              "text": "a T-shirt"
+            }
+          ],
+          "key": "I am wearing a T-shirt."
+        },
+        {
+          "id": "M6.R5.05",
+          "source": {
+            "doc": "P",
+            "where": "4 · Ask and answer, line 12 (What are they doing?) + 2B · Hobbies (running) · derived"
+          },
+          "tiles": [
+            {
+              "id": "t1",
+              "text": "."
+            },
+            {
+              "id": "t2",
+              "text": "are"
+            },
+            {
+              "id": "t3",
+              "text": "running"
+            },
+            {
+              "id": "t4",
+              "text": "They"
+            }
+          ],
+          "key": "They are running."
+        }
+      ],
+      "join": "words",
+      "example": "We / in / . / are / the park → We are in the park."
+    },
+    {
+      "id": "M6.R6",
+      "type": "choice",
+      "subject": "english",
+      "section": "Reading & Writing",
+      "title": "Match the questions and answers. There is one example.",
+      "instruction": "Tap the right answer.",
+      "source": {
+        "doc": "M1",
+        "where": "Part 2 · Task 6 · format"
+      },
+      "items": [
+        {
+          "id": "M6.R6.01",
+          "source": {
+            "doc": "P",
+            "where": "4 · Ask and answer · derived"
+          },
+          "prompt": "Can you swim?",
+          "key": "A. Yes, I can."
+        },
+        {
+          "id": "M6.R6.02",
+          "source": {
+            "doc": "E",
+            "where": "Page 8 · Exercise 8 (What ___ she doing? The boy ___ kicking a ball.) · derived"
+          },
+          "prompt": "What is he doing?",
+          "key": "D. He is kicking a ball."
+        },
+        {
+          "id": "M6.R6.03",
+          "source": {
+            "doc": "P",
+            "where": "4 · Ask and answer · derived"
+          },
+          "prompt": "What are they doing?",
+          "key": "B. They’re playing tennis."
+        },
+        {
+          "id": "M6.R6.04",
+          "source": {
+            "doc": "P",
+            "where": "4 · Ask and answer · derived"
+          },
+          "prompt": "What are you wearing?",
+          "key": "C. I’m wearing shorts."
+        },
+        {
+          "id": "M6.R6.05",
+          "source": {
+            "doc": "P",
+            "where": "4 · Ask and answer, line 14 (There are two chairs.) + M1 Reading Part 6 (How many … are there?) + 2A · Animals (dog) · derived"
+          },
+          "prompt": "How many dogs are there?",
+          "key": "F. There are two dogs."
+        }
+      ],
+      "example": "Are there two windows? → E. Yes, there are.",
+      "options": [
+        "A. Yes, I can.",
+        "B. They’re playing tennis.",
+        "C. I’m wearing shorts.",
+        "D. He is kicking a ball.",
+        "F. There are two dogs."
+      ],
+      "unique": true
+    },
+    {
+      "id": "M6.R7",
+      "type": "choice",
+      "subject": "english",
+      "section": "Reading & Writing",
+      "title": "Look and read. Write YES or NO in the blanks.",
+      "instruction": "Look at the picture. Tap YES or NO.",
+      "source": {
+        "doc": "M1",
+        "where": "Part 2 · Task 7 · format"
+      },
+      "items": [
+        {
+          "id": "M6.R7.01",
+          "source": {
+            "doc": "P",
+            "where": "2B · Hobbies (running) · derived"
+          },
+          "prompt": "The girl is running.",
+          "key": "YES"
+        },
+        {
+          "id": "M6.R7.02",
+          "source": {
+            "doc": "E",
+            "where": "Pages 6–7 · Exercise 5 (The ball is under the chair.) + Page 7 · Exercise 7 (the tree) · derived"
+          },
+          "prompt": "The ball is on the tree.",
+          "key": "NO"
+        },
+        {
+          "id": "M6.R7.03",
+          "source": {
+            "doc": "P",
+            "where": "1 · Colours (green) + 2A · Clothes and body parts (T-shirt) · derived"
+          },
+          "prompt": "The boy is wearing a green T-shirt.",
+          "key": "YES"
+        },
+        {
+          "id": "M6.R7.04",
+          "source": {
+            "doc": "P",
+            "where": "2A · Animals (bird) + 4 · Ask and answer, line 14 (There are two chairs.) · derived"
+          },
+          "prompt": "There are five birds.",
+          "key": "NO"
+        },
+        {
+          "id": "M6.R7.05",
+          "source": {
+            "doc": "E",
+            "where": "Page 3 · Vocabulary (clap) · derived"
+          },
+          "prompt": "The boy is clapping.",
+          "key": "YES"
+        }
+      ],
+      "options": [
+        "YES",
+        "NO"
+      ],
+      "image": {
+        "src": "/content/mock-tests/v1/m6/scene-3.svg",
+        "alt": "A park with two children."
+      }
+    }
+  ]
+}

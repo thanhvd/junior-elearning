@@ -1160,58 +1160,58 @@
     "english": {
       "L1": {
         "template": "listen-match-v1",
-        "image": null,
-        "audio": null,
-        "example": null,
-        "distractor": null,
+        "image": "m6-scene-1",
+        "audio": "m6-listen-1",
+        "example": "m6-l1-p6-name",
+        "distractor": "Jill",
         "slots": [
           {
             "slot": "running",
-            "fact": null
+            "fact": "m6-l1-p1-name"
           },
           {
             "slot": "jumping",
-            "fact": null
+            "fact": "m6-l1-p2-name"
           },
           {
             "slot": "kicking a ball",
-            "fact": null
+            "fact": "m6-l1-p3-name"
           },
           {
             "slot": "catching a ball",
-            "fact": null
+            "fact": "m6-l1-p4-name"
           },
           {
             "slot": "throwing a ball",
-            "fact": null
+            "fact": "m6-l1-p5-name"
           }
         ]
       },
       "L2": {
         "template": "listen-colour-v1",
-        "image": null,
-        "audio": null,
-        "example": null,
+        "image": "m6-scene-2",
+        "audio": "m6-listen-2",
+        "example": "m6-l2-t6",
         "slots": [
           {
             "slot": "cap – brown",
-            "fact": null
+            "fact": "m6-l2-t1"
           },
           {
             "slot": "ball – orange",
-            "fact": null
+            "fact": "m6-l2-t2"
           },
           {
             "slot": "shorts – blue",
-            "fact": null
+            "fact": "m6-l2-t3"
           },
           {
             "slot": "shoes – green",
-            "fact": null
+            "fact": "m6-l2-t4"
           },
           {
             "slot": "T-shirt – purple",
-            "fact": null
+            "fact": "m6-l2-t5"
           }
         ]
       },
@@ -1244,23 +1244,27 @@
         "slots": [
           {
             "slot": "ball action",
-            "fact": null
+            "fact": "m6-r3-kick",
+            "false": "catching a ball"
           },
           {
             "slot": "clothing",
-            "fact": null
+            "fact": "m6-r3-cap",
+            "false": "a dress"
           },
           {
             "slot": "behind or under",
-            "fact": null
+            "fact": "m6-r3-under",
+            "false": "on"
           },
           {
             "slot": "number",
-            "fact": null
+            "fact": "m6-r3-balls"
           },
           {
             "slot": "singular or plural",
-            "fact": null
+            "fact": "m6-r3-socks",
+            "false": "shoes"
           }
         ]
       },
@@ -1286,28 +1290,28 @@
         "slots": [
           {
             "slot": "Can you …?",
-            "fact": null
+            "fact": "m6-r5-can"
           },
           {
             "slot": "He is …",
-            "fact": null
+            "fact": "m6-r5-he"
           },
           {
             "slot": "What is she doing?",
-            "fact": null
+            "fact": "m6-r5-what"
           },
           {
             "slot": "I am wearing …",
-            "fact": null
+            "fact": "m6-r5-wear"
           },
           {
             "slot": "They are …",
-            "fact": null
+            "fact": "m6-r5-they"
           }
         ],
         "example": {
           "slot": "example",
-          "fact": null
+          "fact": "m6-r5-ex"
         }
       },
       "R6": {
@@ -1320,7 +1324,7 @@
           },
           {
             "slot": "What is he doing",
-            "fact": null
+            "fact": "m6-r6-doing"
           },
           {
             "slot": "What are they doing",
@@ -1332,7 +1336,7 @@
           },
           {
             "slot": "How many",
-            "fact": null
+            "fact": "m6-r6-many"
           }
         ],
         "example": {
@@ -1340,31 +1344,34 @@
           "bank": "P4-17",
           "alt": 0
         },
-        "matrix": null
+        "matrix": "m6-r6-matrix"
       },
       "R7": {
         "template": "shared-scene-yesno-v1",
-        "scene": null,
+        "scene": "m6-scene-3",
         "slots": [
           {
-            "slot": "running or jumping",
-            "fact": null
+            "slot": "running (jumping is an R4 word)",
+            "fact": "m6-r7-girl",
+            "false": "sitting"
           },
           {
-            "slot": "ball position",
-            "fact": null
+            "slot": "ball under the tree",
+            "fact": "m6-r7-ball",
+            "false": "on"
           },
           {
-            "slot": "clothes colour",
-            "fact": null
+            "slot": "T-shirt colour",
+            "fact": "m6-r7-shirt"
           },
           {
-            "slot": "number of balls",
-            "fact": null
+            "slot": "number of birds (one ball only, so \"the ball\" is clear)",
+            "fact": "m6-r7-birds"
           },
           {
-            "slot": "action",
-            "fact": null
+            "slot": "boy clapping",
+            "fact": "m6-r7-clap",
+            "false": "running"
           }
         ]
       }
@@ -1385,30 +1392,30 @@
           "S.A2.02"
         ],
         "images": [
-          null,
-          null
+          "m6-a2-1",
+          "m6-a2-2"
         ],
         "reuseReason": "Same booklet fact; a new picture shows it (plan §4.4)."
       },
       "A3": {
         "template": "plant-label-v1",
-        "image": null,
+        "image": "m6-plant-1",
         "slots": [
           {
             "slot": "Plant form D: flower",
-            "fact": null
+            "fact": "m6-a3-s1"
           },
           {
             "slot": "Plant form D: leaf",
-            "fact": null
+            "fact": "m6-a3-s2"
           },
           {
             "slot": "Plant form D: stem",
-            "fact": null
+            "fact": "m6-a3-s3"
           },
           {
             "slot": "Plant form D: roots",
-            "fact": null
+            "fact": "m6-a3-s4"
           }
         ]
       },
@@ -1458,11 +1465,11 @@
         "slots": [
           {
             "slot": "Form D: bent",
-            "fact": null
+            "fact": "m6-c3-s1"
           },
           {
             "slot": "Form D: twisted",
-            "fact": null
+            "fact": "m6-c3-s2"
           }
         ]
       }

@@ -351,6 +351,17 @@ const T: Record<string, Draw> = {
   'ruler-bent': (x, y, w, h, c) => path(`M${r1(x)} ${r1(y + h * 0.9)} Q${r1(x + w / 2)} ${r1(y - h * 0.3)} ${r1(x + w)} ${r1(y + h * 0.9)}`, 'none', 46) + path(`M${r1(x)} ${r1(y + h * 0.9)} Q${r1(x + w / 2)} ${r1(y - h * 0.3)} ${r1(x + w)} ${r1(y + h * 0.9)}`, 'none', 38).replace(`stroke="${INK}"`, `stroke="${c}"`)
     + path(`M${r1(x)} ${r1(y + h * 0.9)} Q${r1(x + w / 2)} ${r1(y - h * 0.3)} ${r1(x + w)} ${r1(y + h * 0.9)}`, 'none', 12).replace('stroke-width="12" stroke-linejoin="round" stroke-linecap="round"', 'stroke-width="30" stroke-linejoin="round" stroke-linecap="butt" stroke-dasharray="3 18"'),
   'paper-twisted': (x, y, w, h, c) => { const n = 4, tab = w * 0.08, sw = (w - 2 * tab) / n, m = y + h / 2; let s = rect(x, y, tab + 4, h, c, 4) + rect(x + w - tab - 4, y, tab + 4, h, c, 4); for (let i = 0; i < n; i++) { const a = x + tab + i * sw, top: Pt[] = [], bot: Pt[] = []; for (let k = 0; k <= 12; k++) { const px = a + (sw * k) / 12, d = (h / 2) * Math.sin((Math.PI * k) / 12); top.push([px, m - d]); bot.unshift([px, m + d]) } s += poly([...top, ...bot], i % 2 ? '#e3b23c' : c) } return s },
+  'pipe-bent': (x, y, w, h, c) => { const d = `M${r1(x)} ${r1(y + h)} L${r1(x + w / 2)} ${r1(y + h * 0.08)} L${r1(x + w)} ${r1(y + h)}`; return `<path d="${d}" fill="none" stroke="${INK}" stroke-width="32" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${c}" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="#ffffff" stroke-opacity="0.6" stroke-width="20" stroke-dasharray="2 7" stroke-linejoin="round"/>` },
+  'rope-twisted': (x, y, w, h, c) => {
+    // Two strands wound round each other: each half turn, the other strand comes to the front.
+    const n = 6, m = y + h / 2, amp = h * 0.28, strand = (sign: number, j: number) => { const p: string[] = []; for (let k = 0; k <= 10; k++) { const t = (j + k / 10) / n; p.push(`${r1(x + w * t)} ${r1(m + sign * amp * Math.sin(Math.PI * n * t))}`) } return `M${p.join(' L')}` }
+    const seg = (d: string, col: string) => `<path d="${d}" fill="none" stroke="${INK}" stroke-width="30" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${col}" stroke-width="22" stroke-linecap="round"/>`
+    const other = '#c98f5a'
+    let back = '', front = ''
+    for (let j = 0; j < n; j++) { const [fa, fb] = j % 2 ? [-1, 1] : [1, -1]; back += seg(strand(fb, j), j % 2 ? c : other); front += seg(strand(fa, j), j % 2 ? other : c) }
+    return back + front
+  },
+  'T-shirt': (x, y, w, h, c) => T.tshirt(x, y, w, h, c),
   'towel-twisted': (x, y, w, h, c) => { const n = 6; const sw = w / n; let s = ''; for (let i = 0; i < n; i++) { const x0 = x + i * sw; s += path(`M${r1(x0)} ${r1(y + h * 0.2)} Q${r1(x0 + sw * 0.5)} ${r1(y - h * 0.05)} ${r1(x0 + sw)} ${r1(y + h * 0.2)} L${r1(x0 + sw * 0.6)} ${r1(y + h * 0.8)} Q${r1(x0 + sw * 0.1)} ${r1(y + h * 1.05)} ${r1(x0 - sw * 0.4)} ${r1(y + h * 0.8)} Z`, c, 3.5) } return rect(x - w * 0.14, y + h * 0.05, w * 0.14, h * 0.9, c, 6) + s + rect(x + w * 0.94, y + h * 0.05, w * 0.14, h * 0.9, c, 6) },
 }
 

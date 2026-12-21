@@ -1,0 +1,28 @@
+{
+  "asset": "m6-r3-2",
+  "file": "m6/r3-2.svg",
+  "size": [
+    600,
+    450
+  ],
+  "alt": "Picture for a question.",
+  "backdrop": "plain",
+  "items": [
+    {
+      "kind": "person",
+      "entity": "m6-r3-2:girl",
+      "x": 300,
+      "y": 425,
+      "s": 1.2,
+      "look": {
+        "skin": "#f5cba7",
+        "hair": "#5a3a22",
+        "hairStyle": "bunches",
+        "top": "tshirt",
+        "topColour": "#f9d238",
+        "bottom": "shorts",
+        "bottomColour": "#368ee8"
+      }
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "asset": "m6-scene-2",
+  "file": "m6/scene-2.svg",
+  "size": [
+    1200,
+    800
+  ],
+  "alt": "Clothes and a ball in a park.",
+  "backdrop": "park",
+  "items": [
+    {
+      "kind": "thing",
+      "entity": "m6-l2:t1",
+      "x": 100,
+      "y": 150,
+      "w": 220,
+      "h": 130
+    },
+    {
+      "kind": "thing",
+      "entity": "m6-l2:t5",
+      "x": 440,
+      "y": 90,
+      "w": 270,
+      "h": 250
+    },
+    {
+      "kind": "thing",
+      "entity": "m6-l2:t6",
+      "example": true,
+      "x": 840,
+      "y": 110,
+      "w": 230,
+      "h": 220
+    },
+    {
+      "kind": "thing",
+      "entity": "m6-l2:t3",
+      "x": 100,
+      "y": 470,
+      "w": 250,
+      "h": 210
+    },
+    {
+      "kind": "thing",
+      "entity": "m6-l2:t2",
+      "x": 510,
+      "y": 510,
+      "w": 180,
+      "h": 180
+    },
+    {
+      "kind": "thing",
+      "entity": "m6-l2:t4",
+      "x": 820,
+      "y": 560,
+      "w": 280,
+      "h": 150
+    }
+  ]
+}

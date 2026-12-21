@@ -26,6 +26,16 @@
     "english": "mock-test-5-english",
     "science": "mock-test-5-science",
     "oral": "mock-test-5-oral",
+    "art": 3,
+    "released": false
+  },
+  {
+    "pack": "m6",
+    "n": 6,
+    "title": "Play and Sports",
+    "english": "mock-test-6-english",
+    "science": "mock-test-6-science",
+    "oral": "mock-test-6-oral",
     "art": 0,
     "released": false
   }

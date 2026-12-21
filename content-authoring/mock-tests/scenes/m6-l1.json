@@ -1,0 +1,118 @@
+{
+  "asset": "m6-scene-1",
+  "file": "m6/scene-1.svg",
+  "size": [
+    1200,
+    740
+  ],
+  "alt": "A park with children playing.",
+  "backdrop": "park",
+  "items": [
+    {
+      "kind": "prop",
+      "thing": "sun",
+      "x": 1070,
+      "y": 24,
+      "w": 90
+    },
+    {
+      "kind": "prop",
+      "thing": "tree",
+      "x": 10,
+      "y": 110,
+      "w": 190,
+      "h": 290,
+      "colour": "#5dba5b"
+    },
+    {
+      "kind": "person",
+      "entity": "m6-l1:p4",
+      "x": 330,
+      "y": 470,
+      "s": 0.75,
+      "look": {
+        "skin": "#e9b48f",
+        "hair": "#3b2a20",
+        "hairStyle": "long",
+        "top": "tshirt",
+        "topColour": "#9a59da",
+        "bottom": "shorts",
+        "bottomColour": "#3d5a80"
+      }
+    },
+    {
+      "kind": "person",
+      "entity": "m6-l1:p2",
+      "x": 600,
+      "y": 470,
+      "s": 0.75,
+      "look": {
+        "skin": "#c98e68",
+        "hair": "#2b1d14",
+        "hairStyle": "bunches",
+        "top": "dress",
+        "topColour": "#f9d238"
+      }
+    },
+    {
+      "kind": "person",
+      "entity": "m6-l1:p1",
+      "x": 830,
+      "y": 470,
+      "s": 0.75,
+      "look": {
+        "skin": "#e9b48f",
+        "hair": "#3b2a20",
+        "hairStyle": "short",
+        "bottom": "shorts",
+        "topColour": "#ed4c3d",
+        "bottomColour": "#4b6584"
+      }
+    },
+    {
+      "kind": "person",
+      "entity": "m6-l1:p6",
+      "x": 130,
+      "y": 715,
+      "s": 0.9,
+      "look": {
+        "skin": "#f5cba7",
+        "hair": "#5a3a22",
+        "hairStyle": "long",
+        "top": "dress",
+        "topColour": "#f474ad"
+      },
+      "seat": "cushion"
+    },
+    {
+      "kind": "person",
+      "entity": "m6-l1:p3",
+      "x": 460,
+      "y": 715,
+      "s": 0.9,
+      "look": {
+        "skin": "#c98e68",
+        "hair": "#3b2a20",
+        "hairStyle": "short",
+        "bottom": "shorts",
+        "topColour": "#368ee8",
+        "bottomColour": "#2f3b4c"
+      }
+    },
+    {
+      "kind": "person",
+      "entity": "m6-l1:p5",
+      "x": 980,
+      "y": 715,
+      "s": 0.9,
+      "look": {
+        "skin": "#f5cba7",
+        "hair": "#a0522d",
+        "hairStyle": "short",
+        "bottom": "shorts",
+        "topColour": "#fa902a",
+        "bottomColour": "#4b6584"
+      }
+    }
+  ]
+}
