@@ -323,7 +323,8 @@ describe('no key in a picture text of Mock Test 3–7 (mt37-packs-4-7 4.5, E14)'
     const hits: string[] = []
     for (const c of packTests) {
       for (const g of c.groups) {
-        const words = keyWords(g)
+        // A Listen and draw lines key pairs a name with a person: a name in a person's label or the alt gives the pair (verify).
+        const words = [...keyWords(g), ...(g.type === 'match' ? g.items.map((it) => it.ref!.toLowerCase()) : [])]
         for (const t of texts(g)) for (const w of words) if (new RegExp(`(^|[^a-z])${w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}([^a-z]|$)`, 'i').test(t)) hits.push(`${g.id}: "${t}" says "${w}"`)
       }
     }
