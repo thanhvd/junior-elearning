@@ -8,6 +8,7 @@ import { flowerIcon, seedIcon } from '../ui/art.ts'
 import { subjectName } from './Garden.tsx'
 import { rangeText, tallyText } from './Practice.tsx'
 import { lessons, testLinks } from '../content/practice.ts'
+import { packOf, packs } from '../content/index.ts'
 
 type Listed = { record: AttemptRecord; round: number }
 const lessonTitle = (id: string) => lessons.find((l) => l.id === id)?.title ?? id
@@ -245,10 +246,15 @@ export function Results(props: {
 
 /** Screen 10: this player's rounds of every test, newest first. */
 const FILTERS = ['All', 'Tests', 'Speaking', 'English', 'Science', 'Quest'] as const
-type Filter = (typeof FILTERS)[number]
+/** One filter per released Mock Test 3–7 pack (mt37-pack3 U20): "Mock Test 3" shows its three parts. */
+const PACK_FILTERS = packs.filter((p) => p.released).map((p) => `Mock Test ${p.n}`)
+type Filter = (typeof FILTERS)[number] | string
 const area = (r: AttemptRecord) => lessons.find((l) => l.id === r.lessonId)?.area
-const showsKind = (f: Filter, r: AttemptRecord) =>
-  f === 'All' ? true : f === 'Quest' ? !!r.quest : f === 'Tests' ? !r.cards && !r.quest : !!r.cards && area(r) === f.toLowerCase()
+const showsKind = (f: Filter, r: AttemptRecord) => {
+  const pack = packOf(r.testId)
+  if (PACK_FILTERS.includes(f)) return !!pack && `Mock Test ${pack.n}` === f
+  return f === 'All' ? true : f === 'Quest' ? !!r.quest : f === 'Tests' ? (!r.cards && !r.quest) || !!pack : !!r.cards && area(r) === f.toLowerCase()
+}
 const RATED = ['own', 'help', 'practice']
 /** Day filter (p5-today-parent-hub D5), by this device's clock and the time the round was finished. */
 const DAYS = ['All time', 'Last 7 days', 'Today'] as const
@@ -260,8 +266,8 @@ const since = (d: Days, now: number) => {
 }
 
 /** `onHome` left out: shown inside the Parent Hub panel, which is its own way back. */
-export function History(props: { list: Listed[]; onOpen: (i: number) => void; onHome?: () => void; homeLabel?: string }) {
-  const [filter, setFilter] = useState<Filter>('All')
+export function History(props: { list: Listed[]; onOpen: (i: number) => void; onHome?: () => void; homeLabel?: string; initial?: string }) {
+  const [filter, setFilter] = useState<Filter>(props.initial ?? 'All')
   const [days, setDays] = useState<Days>('All time')
   const from = since(days, Date.now())
   const shows = (f: Filter, r: AttemptRecord) => r.submittedAt >= from && showsKind(f, r)
@@ -278,7 +284,7 @@ export function History(props: { list: Listed[]; onOpen: (i: number) => void; on
       {props.list.length === 0 && <p>No scores yet. Finish a round to see your score here.</p>}
       {props.list.length > 0 && (
         <div className="filters" role="group" aria-label="Show">
-          {FILTERS.map((f) => (
+          {[...FILTERS, ...PACK_FILTERS].map((f) => (
             <button key={f} type="button" className="chip" aria-pressed={filter === f} onClick={() => setFilter(f)}>
               {f}
             </button>
@@ -308,6 +314,18 @@ export function History(props: { list: Listed[]; onOpen: (i: number) => void; on
                 ? `${record.cards.filter((c) => RATED.includes(c.outcome)).length}/${record.cards.length} rated`
                 : `${record.score.correct}/${record.score.total}`}
             </b>
+            <Icon name="arr" />
+          </button>
+        ) : record.cards && !record.lessonId ? (
+          // A mock test Speaking part (U20): the levels of its cards, never a score.
+          <button key={record.attemptId} type="button" className="person round" onClick={() => props.onOpen(i)}>
+            <span>
+              {titleOf(record)} · Round {round}
+              <br />
+              <small>{when(record.submittedAt)}</small>
+              <br />
+              <small>{tallyText(record.cards)}</small>
+            </span>
             <Icon name="arr" />
           </button>
         ) : record.cards ? (

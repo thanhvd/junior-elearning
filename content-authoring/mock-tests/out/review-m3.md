@@ -216,7 +216,7 @@ Instruction: Type bent or twisted.
 | M3.O1 | About me | What’s your name? | – | My name’s Ben. | Answers in a sentence like the example, with their own answer. Any true answer is right. | P1-01 |
 | M3.O2 | Colours and numbers | What colour is it? What number is it? | 5 | It’s blue. · Five. | Says the colour. · Says the number. | P2C-02 + P2N-05 |
 | M3.O3 | Name it | Look and say the word. | /content/practice/pw09-04.jpg | crayon | Says the word for the picture. | PW09-04 |
-| M3.O4 | One or many | Where’s the rubber? | – | It’s under a chair. | Puts the rubber there and says where it is. | P5W-03 |
+| M3.O4 | Where is it? | Where’s the rubber? | – | It’s under a chair. | Puts the rubber there and says where it is. | P5W-03 |
 | M3.O5 | Ask and answer | Can you swim? | – | Yes, I can. / No, I can’t. | Answers in a sentence like the example. | P4-10 |
 | M3.O6 | Describe a picture | Look and describe. | /content/practice/p6-03.png | He’s listening to music. He’s wearing a red shirt. | Says one sentence that fits the picture. | P6-03 |
 | M3.O7 | Living things | Name one living thing and one non-living thing. | – | living / alive — Something that is alive. · non-living — Something that is not alive. | Answers with what the question asks for. | PC1-01 |

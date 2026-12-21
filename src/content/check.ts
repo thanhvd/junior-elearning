@@ -1,4 +1,4 @@
-import type { Content, Group, GroupAnswer, Item, MapAnswer, SpellAnswer, Lesson, OralCard, PracticeRound, QuestBanks, QuestBlueprint, SpellGroup, SpellItem, Spot } from './types.ts'
+import type { Content, Group, GroupAnswer, Item, MapAnswer, SpellAnswer, Lesson, OralCard, OralExam, PracticeRound, QuestBanks, QuestBlueprint, SpellGroup, SpellItem, Spot } from './types.ts'
 import { blanks, joinTiles, pickMany } from '../scoring.ts'
 import type { Concept, RubricCriteria } from '../speaking/contracts.ts'
 import type { BuiltRubric, Overlay } from '../speaking/assessment/rubrics.ts'
@@ -221,7 +221,8 @@ export function checkLinks(
   words: { term: string; from: string; entry?: string; lesson?: string }[], bankIds: string[],
 ): string[] {
   const errors: string[] = []
-  const tasks = new Set(tests.flatMap((t) => t.groups.map((g) => g.id)))
+  // A mock test Speaking part (OralExam) links each card, like a task.
+  const tasks = new Set(tests.flatMap((t) => [...t.groups.map((g) => g.id), ...('pack' in t ? (t as OralExam).cards.map((c) => c.id) : [])]))
   const lesson = (id: string) => lessons.find((l) => l.id === id)
   const known = new Set(bankIds)
   for (const t of tasks) if (!links[t]?.length) errors.push(`${t}: no practice lesson`)

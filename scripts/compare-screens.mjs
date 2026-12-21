@@ -524,6 +524,15 @@ async function probe(page, rows) {
       await page.mouse.move(1, 1)
       await page.waitForTimeout(200)
       const el = page.locator(sel.split('::')[0]).filter({ visible: true }).first()
+      if (st === 'focus') {
+        // Keyboard focus (mt37-pack3 5.7): focused by script with no click, so :focus-visible applies.
+        if (!(await el.count())) { out[label][st] = null; continue }
+        await el.focus()
+        await page.waitForTimeout(250)
+        out[label][st] = await readStyle(page, sel)
+        await el.evaluate((e) => e.blur())
+        continue
+      }
       if (st !== 'rest') {
         if (!(await el.count())) { out[label][st] = null; continue }
         await el.scrollIntoViewIfNeeded().catch(() => {})
@@ -879,6 +888,88 @@ Object.assign(SCREENS, {
   'p6-preview-setup': preview('Setup'),
   'p6-preview-setup-tiny': preview('Setup', (p) => p.locator('button.model', { hasText: 'Tiny English' }).click()),
   'p6-preview-alex': preview((p) => p.locator('#profile, select[aria-label="Demo player"]').first().selectOption('Alex'), 'Setup'),
+})
+
+// mt37-pack3 5.7, 6.1, 6.2 (design D6): Mock Test 3 has no prototype, so each screen sits beside the nearest PHASE-2/3/4 screen;
+// the cards, dialogs and buttons must match it at rest, hover, pressed and keyboard focus. Layout differences are new content.
+const KEYS = [...BUTTON, 'focus']
+const appPanel = async (p) => (await appArea(p, 'Practice Tests'), await p.getByRole('button', { name: /Mock Test 3 · School Day/ }).click())
+const appPart = (part) => async (p) => (await appPanel(p), await p.getByRole('dialog').getByRole('button', { name: new RegExp(`^(Get ready|Start): ${part}`) }).click())
+const appM3 = async (p) => {
+  await appPart('English')(p)
+  await p.getByRole('button', { name: 'Test my sound' }).click()
+  await p.getByRole('button', { name: 'Start test' }).click({ timeout: 20_000 })
+}
+const appOralRated = async (p) => (await appPart('Speaking')(p), await p.getByRole('button', { name: 'On my own', exact: true }).click(), await p.getByRole('button', { name: 'Back', exact: true }).click())
+const appOralDone = async (p) => {
+  await appPart('Speaking')(p)
+  for (let k = 0; k < 9; k++) await p.getByRole('button', { name: 'On my own', exact: true }).click()
+  await p.getByRole('button', { name: /^Finish speaking/ }).click()
+}
+const DIALOG_PROBE = [
+  ['dialog', 'dialog', 'dialog'],
+  ['backdrop', 'dialog::backdrop', 'dialog::backdrop'],
+  ['dialog-h2', 'dialog h2', 'dialog h2'],
+  ['dialog-close', 'dialog .square', 'dialog .square', KEYS],
+  ['dialog-action', 'dialog .action', 'dialog .action', KEYS],
+]
+Object.assign(SCREENS, {
+  'mt37-tests': {
+    proto: { n: 2, steps: protoLogin },
+    app: { steps: (p) => appArea(p, 'Practice Tests'), scroll: '.pack-shelf' },
+    probe: [
+      ...BASE_PROBE,
+      ['testbook', '.testbook', '.pack-shelf .testbook', KEYS],
+      ['cover', '.testbook .cover', '.pack-shelf .testbook .cover'],
+      ['book-kicker', '.testbook .kicker', '.pack-shelf .testbook .kicker'],
+      ['book-b', '.testbook .body b', '.pack-shelf .testbook .body b'],
+      ['book-small', '.testbook small', '.pack-shelf .testbook small'],
+      ['get-ready', '.testbook .body>span:last-child', '.pack-shelf .testbook .body>span:last-child'],
+      ['grid', '.testgrid', '.pack-shelf .testgrid'],
+    ],
+  },
+  'mt37-pack': {
+    proto: { n: 2, steps: async (p) => (await protoLogin(p), await tap(p, '[data-do="test:0"]')) },
+    app: { steps: appPanel },
+    probe: [...DIALOG_PROBE, ['dialog-flat', 'dialog .ghost, dialog .flat', 'dialog .ghost, dialog .flat', KEYS]],
+  },
+  'mt37-english-ready': { proto: { n: 2, steps: async (p) => (await protoLogin(p), await tap(p, '[data-do="test:0"]')) }, app: { steps: appPart('English') }, probe: [...DIALOG_PROBE, ['dialog-listen', 'dialog .listen', 'dialog .listen', KEYS]] },
+  'mt37-science-ready': { proto: { n: 2, steps: async (p) => (await protoLogin(p), await tap(p, '[data-do="test:2"]')) }, app: { steps: appPart('Science') }, probe: DIALOG_PROBE },
+  'mt37-stage-l1': {
+    proto: { n: 2, steps: protoM1 },
+    app: { steps: appM3 },
+    probe: [...STAGE_PROBE, ['audiobox', '.audiobox', '.audiobox'], ['side', '.controls', '.side'], ['dot', '.dot:enabled', '.spot:enabled', KEYS]],
+  },
+  'mt37-stage-r7': {
+    proto: { n: 2, steps: async (p) => (await protoM1(p), await tap(p, '[data-do="review"]'), await tap(p, '[data-do="jump:2"]')) },
+    app: { steps: async (p) => (await appM3(p), await p.getByRole('button', { name: 'All tasks' }).click(), await p.getByRole('dialog').getByRole('button', { name: /^9\./ }).click()) },
+    probe: PROBLEM_PROBE,
+  },
+  'mt37-oral': { proto: { n: 4, steps: protoQuestStage(7) }, app: { steps: appPart('Speaking') }, probe: [...CARD_PROBE, ['level', '[data-do^="rate:"]', '.levels .chip', KEYS], ['grown-ups', '.say .ghost', '.say .ghost', KEYS]] },
+  'mt37-oral-rated': {
+    proto: { n: 4, steps: async (p) => (await protoQuestStage(7)(p), await tryTap(p, '[data-do^="rate:"]', 'rate')) },
+    app: { steps: appOralRated },
+    probe: [...CARD_PROBE, ['level-on', '.choice.current', '.levels .chip[aria-pressed="true"]']],
+  },
+  'mt37-results': { proto: { n: 2, steps: protoResultMini }, app: { steps: async (p) => (await appM3(p), await appFinish(p)) }, probe: RESULT_PROBE },
+  'mt37-oral-results': {
+    proto: { n: 3, steps: async (p) => { await protoSpeak(p); for (let k = 0; k < 6; k++) { await tryTap(p, '[data-do="reveal"]', 'reveal'); await tryTap(p, '[data-do="rate:0"]', 'rate') } } },
+    app: { steps: appOralDone },
+    probe: RESULT_PROBE,
+  },
+  'mt37-pack-results': {
+    proto: { n: 2, steps: protoResultMini },
+    app: {
+      steps: async (p) => {
+        await appPart('Science')(p)
+        await p.getByRole('button', { name: 'Start test' }).click()
+        await appFinish(p)
+        await p.getByRole('button', { name: /^Back to Mock Test 3/ }).click()
+        await p.getByRole('button', { name: 'See pack results' }).click()
+      },
+    },
+    probe: [['card', '.card', '.card'], ['h2', 'h2', 'h2'], ['action', '.bottom .action', '.results-foot .action', KEYS], ['ghost', '.ghost', '.pack-part .ghost', KEYS], ['flat', '.flat', '.pack-part .flat', KEYS]],
+  },
 })
 
 const args = process.argv.slice(2)

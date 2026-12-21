@@ -1,6 +1,7 @@
 // Quest stage records for unit tests (rewards, report), made through the same path as Finish stage.
 import { buildRecord, type AttemptRecord } from './attempts.ts'
 import { keyAnswers } from './content/check.ts'
+import { oralExams } from './content/index.ts'
 import type { Content, LabelGroup, QuestRound } from './content/types.ts'
 import { newQuest, questStage, type QuestDraft } from './quest.ts'
 import { applyAction, createDraft, type Level, type OralLog } from './session.ts'
@@ -27,4 +28,12 @@ export function stage(q: QuestDraft, k: number, opts: { blank?: boolean; levels?
     return buildRecord({ ...d, practice: { ...d.practice!, log } }, c, at)
   }
   return buildRecord(opts.blank ? d : { ...d, answers: keyAnswers(c) }, c, at)
+}
+
+/** A Mock Test 3 Speaking part (mt37-pack3 6.3) made through Finish speaking: the given levels on the first cards, the rest skipped. */
+export function oralRecord(at = 10, levels: Exclude<Level, 'skipped'>[] = ['practice', 'practice', 'practice']): AttemptRecord {
+  const o = oralExams[0]
+  const d = createDraft('p1', o, at)
+  const log: Record<string, OralLog> = Object.fromEntries(levels.map((l, i) => [o.cards[i].id, { level: l, rater: 'parent' }]))
+  return buildRecord({ ...d, practice: { ...d.practice!, log } }, o, at)
 }

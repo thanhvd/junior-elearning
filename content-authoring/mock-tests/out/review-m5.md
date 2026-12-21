@@ -97,7 +97,7 @@ Instruction: Tap the correct word.
 | M5.O1 | About me | Have you got a pet? | – | Yes, I have. / No, I haven’t. | Answers in a sentence like the example, with their own answer. Any true answer is right. | P1-05 |
 | M5.O2 | Colours and numbers | What colour is it? What number is it? | 12 | It’s yellow. · Twelve. | Says the colour. · Says the number. | P2C-03 + P2N-12 |
 | M5.O3 | Name it | Look and say the word. | /content/practice/pw04-14.jpg | mirror | Says the word for the picture. | PW04-14 |
-| M5.O4 | One or many | Where’s the rubber? | – | It’s in a pencil case. | Puts the rubber there and says where it is. | P5W-02 |
+| M5.O4 | Where is it? | Where’s the rubber? | – | It’s in a pencil case. | Puts the rubber there and says where it is. | P5W-02 |
 | M5.O5 | Ask and answer | Have you got a sister? | – | Yes, I have. / No, I haven’t. | Answers in a sentence like the example. | P4-05 |
 | M5.O7 | Living things | Name four plant parts. | – | roots — Take in water from the soil. · stem — Holds the plant up. · leaf — Makes food for the plant. · flower — Helps make seeds. | Answers with what the question asks for. | PC1-03 |
 | M5.O8 | Sound | What do we use to hear? | – | hear — Use your ears to hear. · We hear sounds with our ears. | Answers with what the question asks for. | PC2-03 |

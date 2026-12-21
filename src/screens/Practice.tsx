@@ -2,8 +2,8 @@
 import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from 'react'
 import { audioSrc, audioState, speak, stopAudio, subscribeAudio } from '../audio.ts'
 import type { AttemptRecord, CardRow } from '../attempts.ts'
-import { cardRange, coverOf, lessonRounds, lessons } from '../content/practice.ts'
-import type { Lesson, OralCard, PracticeRound, QuestRound } from '../content/types.ts'
+import { cardRange, coverOf, lessonRounds, lessons, testLinks } from '../content/practice.ts'
+import type { Lesson, OralCard, OralExam, PracticeRound, QuestRound } from '../content/types.ts'
 import { itemStatus } from '../scoring.ts'
 import { outcome, type Action, type AiResult, type ClosedLog, type Draft, type Level, type OralLog, type Outcome } from '../session.ts'
 import { Art, Avatar, Dialog, Icon, ZoomPicture } from '../ui/index.tsx'
@@ -277,7 +277,7 @@ export function RoundPicker(props: {
 export interface StageCoachSlot { index: number; onResult: (ai: AiResult) => void; onSkip: () => void; onExit: () => void; onChoose: (i: number) => void; onFinishStage: () => void }
 
 export function PracticeCard(props: {
-  round: PracticeRound | QuestRound
+  round: PracticeRound | QuestRound | OralExam
   draft: Draft
   act: (a: Action) => void
   onHome: () => void
@@ -295,7 +295,10 @@ export function PracticeCard(props: {
   const all = round.cards.every((c) => outcome(c, p.log[c.id]))
   const [busy, setBusy] = useState(false)
   const [confirm, setConfirm] = useState(false)
-  const quest = 'headings' in round
+  /** Rated cards with a heading each: a Garden Quest stage, or the Speaking part of a mock test (mt37-pack3 D4, U16). */
+  const staged = 'headings' in round
+  const exam = 'pack' in round
+  const quest = staged && !exam
   const head = useRef<HTMLHeadingElement>(null)
   const shown = useRef(-1)
   const opened = !!(log as OralLog | undefined)?.example
@@ -311,7 +314,7 @@ export function PracticeCard(props: {
   const ai = (log as OralLog | undefined)?.ai
   // "Finish stage" (PHASE-4): the same question by hand or with the Coach card (it must never go away in AI mode).
   const finishDialog = confirm && (
-    <Dialog title="Finish stage?" onClose={() => setConfirm(false)}>
+    <Dialog title={exam ? 'Finish speaking?' : 'Finish stage?'} onClose={() => setConfirm(false)}>
       <p>
         {(() => {
           const left = round.cards.filter((c) => !outcome(c, p.log[c.id])).length
@@ -390,7 +393,7 @@ export function PracticeCard(props: {
         <Game key={card.id} g={g} draft={{ ...draft, question: 0 }} act={act} locked={!!out} alt={`Picture for card ${i + 1}`} />
       </div>
     )
-  } else body = <Spoken key={card.id} card={card} log={log as OralLog | undefined} n={i + 1} rater={p.rater} act={act} onRated={forward} split={quest} />
+  } else body = <Spoken key={card.id} card={card} log={log as OralLog | undefined} n={i + 1} rater={p.rater} act={act} onRated={forward} split={staged} fixed={exam} exam={exam} />
 
   const finished = round.cards.filter((c) => outcome(c, p.log[c.id])).length
   const next =
@@ -406,7 +409,7 @@ export function PracticeCard(props: {
             props.onFinish()
           }}
         >
-          See my results <Icon name="arr" />
+          {exam ? 'Finish speaking' : 'See my results'} <Icon name="arr" />
         </button>
       ) : (
         <button type="button" className="action" onClick={forward}>
@@ -421,10 +424,10 @@ export function PracticeCard(props: {
         </button>
         <div className="card-title">
           <p className="kicker">
-            {quest && `Garden Quest ${round.quest.questNo} · `}{round.title} · Card {i + 1}/{n}
+            {quest && `Garden Quest ${(round as QuestRound).quest.questNo} · `}{round.title} · Card {i + 1}/{n}
           </p>
           <h2 ref={head} tabIndex={-1} className="card-head">
-            {quest ? round.headings[i] : card.kind === 'closed' ? card.group.instruction : lessonOf(round.lessonId).instruction}
+            {staged ? round.headings[i] : card.kind === 'closed' ? card.group.instruction : lessonOf((round as PracticeRound).lessonId).instruction}
           </h2>
         </div>
         <b className="card-count" aria-hidden="true">
@@ -459,9 +462,9 @@ export function PracticeCard(props: {
               <Icon name="back" /> Back
             </button>
           )}
-          {quest && !all && (
+          {staged && !all && (
             <button type="button" className="flat" onClick={() => setConfirm(true)}>
-              Finish stage
+              {exam ? 'Finish speaking' : 'Finish stage'}
             </button>
           )}
         </div>
@@ -491,6 +494,8 @@ export function Spoken(props: {
   fixed?: boolean
   /** Garden Quest (PHASE-4 p4-d-08/09): the task on the left, "With a grown-up" on the right. */
   split?: boolean
+  /** A mock test Speaking part (mt37-pack3 D4): no "Show an example"; the example shows only once the card is rated. */
+  exam?: boolean
 }) {
   const { card, log, n, act } = props
   const level = log?.level
@@ -527,7 +532,7 @@ export function Spoken(props: {
           {listen}
         </>
       )}
-      {log?.example || level ? (
+      {(props.exam ? level && level !== 'skipped' : log?.example || level) ? (
         <div className="example stack">
           <p className="model">
             <span className="kicker">Example</span>
@@ -546,9 +551,11 @@ export function Spoken(props: {
         </div>
       ) : (
         <div className="show-example">
-          <button type="button" className="action" onClick={() => act({ type: 'example', cardId: card.id })}>
-            Show an example <Icon name="arr" />
-          </button>
+          {!props.exam && (
+            <button type="button" className="action" onClick={() => act({ type: 'example', cardId: card.id })}>
+              Show an example <Icon name="arr" />
+            </button>
+          )}
           <small>{props.split ? 'No recording. Take your time.' : 'Try first. Your answer can be different.'}</small>
         </div>
       )}
@@ -640,9 +647,15 @@ export function PracticeResults(props: {
   seeded: boolean
   /** Replaces "Back to map" when the result was opened from somewhere else. */
   mainLabel?: string
+  /** A mock test Speaking part (U18): "Practise this" on each card not On my own opens its Learn lesson. */
+  onPractise?: (lessonId: string) => void
+  /** Only when the Speaking Coach may listen: practice, never a rating of this part. */
+  onPractiseSpeaking?: () => void
 }) {
   const r = props.record
   const quest = r.quest
+  /** A mock test Speaking part (mt37-pack3 D4): rated cards with no lesson. */
+  const exam = !quest && !r.lessonId
   const cards = r.cards!
   const closed = cards.filter((c) => c.kind === 'closed')
   const oral = cards.filter((c) => c.kind === 'oral')
@@ -661,9 +674,9 @@ export function PracticeResults(props: {
       <div className="between">
         <div>
           <p className="kicker">
-            {quest ? `Garden Quest ${quest.questNo} · ${r.title}` : `${r.title} · ${rangeText(r.cardRange!)} · Round ${props.round}`} · {when(r.submittedAt)}
+            {quest ? `Garden Quest ${quest.questNo} · ${r.title}` : exam ? `${r.title} · Round ${props.round}` : `${r.title} · ${rangeText(r.cardRange!)} · Round ${props.round}`} · {when(r.submittedAt)}
           </p>
-          <h2>{quest ? 'You finished the stage!' : 'You finished the round!'}</h2>
+          <h2>{quest ? 'You finished the stage!' : exam ? 'You finished Speaking!' : 'You finished the round!'}</h2>
         </div>
         <button type="button" className="flat" onClick={props.onHistory}>
           <Icon name="clock" /> My results
@@ -691,7 +704,7 @@ export function PracticeResults(props: {
           </div>
         )}
       </div>
-      <details>
+      <details open={exam}>
         <summary>Review the cards</summary>
         {cards.map((c, k) => (
           <div key={c.id} className="answer">
@@ -719,9 +732,19 @@ export function PracticeResults(props: {
                 </>
               )}
             </small>
+            {exam && props.onPractise && c.outcome !== 'own' && testLinks[c.id] && (
+              <button type="button" className="ghost start" aria-label={`Practise this: card ${k + 1}`} onClick={() => props.onPractise!(testLinks[c.id][0])}>
+                Practise this <Icon name="arr" />
+              </button>
+            )}
           </div>
         ))}
       </details>
+      {exam && props.onPractiseSpeaking && (
+        <button type="button" className="flat start" onClick={props.onPractiseSpeaking}>
+          Practise speaking <Icon name="arr" />
+        </button>
+      )}
       {props.onScienceTalk && (
         <div className="banner">
           <b>Talk about it with a grown-up.</b>

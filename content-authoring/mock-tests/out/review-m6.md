@@ -109,8 +109,8 @@ Instruction: Tap the correct word.
 | M6.O1 | About me | What can you do? | – | I can run. | Answers in a sentence like the example, with their own answer. Any true answer is right. | P1-06 |
 | M6.O2 | Colours and numbers | What colour is it? What number is it? | 15 | It’s orange. · Fifteen. | Says the colour. · Says the number. | P2C-05 + P2N-15 |
 | M6.O3 | Name it | Look and say the word. | /content/practice/pw10-04.jpg | football | Says the word for the picture. | PW10-04 |
-| M6.O4 | One or many | Where’s the rubber? | – | It’s between two books. | Puts the rubber there and says where it is. | P5W-07 |
-| M6.O5 | Ask and answer | Mime a hobby: Your friend guesses your action. | – | You’re swimming! | Answers in a sentence like the example. | P4R-02 |
+| M6.O4 | Where is it? | Where’s the rubber? | – | It’s between two books. | Puts the rubber there and says where it is. | P5W-07 |
+| M6.O5 | Role play | Mime a hobby: Your friend guesses your action. | – | You’re swimming! | Answers in a sentence like the example. | P4R-02 |
 | M6.O6 | Describe a picture | Look and describe. | /content/practice/p6-04.png | The child is swimming. The water is blue. | Says one sentence that fits the picture. | P6-04 |
 | M6.O7 | Living things | What do plants need to grow well? | – | Plants need light and water to grow well. | Answers with what the question asks for. | PC1-04 |
 | M6.O8 | Sound | What happens to sound as you move far away? | – | The same sound is usually louder near its source and quieter far away. | Answers with what the question asks for. | PC2-04 |

@@ -132,6 +132,26 @@ test.describe('Practice tests on the garden', () => {
     expect(keys).toEqual([`hk1:v1:${id}:draft:mock-test-1`])
   })
 
+  test('E01 (mt37-pack3 5.1): the three original cards, then New mock tests with one card per pack, never its parts', async ({ page }) => {
+    await newPlayer(page)
+    const shelf = page.getByRole('region', { name: 'New mock tests' })
+    await expect(page.locator('.testgrid').first().locator('.testbook')).toHaveCount(3)
+    await expect(page.locator('.testgrid').first().locator('.testbook .body b')).toHaveText(['Mock Test 1', 'Mock Test 2', 'Science Mini Test'])
+    await expect(shelf.locator('.kicker').first()).toHaveText('Term 1 · More practice')
+    await expect(shelf.getByRole('heading', { name: 'New mock tests' })).toBeVisible()
+    await expect(shelf.locator('.testbook')).toHaveCount(1)
+    const pack = shelf.getByRole('button', { name: /Mock Test 3 · School Day/ })
+    await expect(pack).toContainText('English · Science · Speaking')
+    await expect(pack).toContainText('0 of 3 parts finished')
+    await expect(pack).toContainText('Choose a part')
+    await expect(pack.locator('.cover svg')).toHaveAttribute('aria-hidden', 'true')
+    await expect(page.locator('.testbook')).toHaveCount(4) // no card per part
+    await expect(page.getByRole('button', { name: /Mock Test 3 · (English|Science|Speaking)/ })).toHaveCount(0)
+    await pack.click()
+    await expect(page.getByRole('dialog', { name: 'Mock Test 3 · School Day' })).toBeVisible()
+    await expect(page.getByRole('dialog', { name: 'Get ready' })).toHaveCount(0)
+  })
+
   test('§2 steps 3–5 and T20: three tests open at once, per player, then Mock Test 1 scores 3/48', async ({ page }) => {
     await newPlayer(page)
     await open(page, 'Mock Test 1')

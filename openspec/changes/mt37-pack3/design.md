@@ -78,7 +78,7 @@ Probe: card, dialog, `.testbook`, `.action`, `.flat`, `.ghost`, `.chip` ở rest
 | U21 | Today | "Continue" cho phần dở dùng title Content | 5.6 |
 | U22 | Bố cục | lưới như `.testgrid` (3/2/1 cột ở 1280/820/390), panel xếp dọc ở ≤ 480 px, đích ≥ 48 px, Esc đóng, focus về thẻ, reduced motion, Extra large text | 5.7 |
 
-Không có lệch so với design (không có design HTML; mọi phần tử dùng thành phần sẵn có).
+Không có design HTML; mọi phần tử dùng thành phần sẵn có. Lệch so với D4/D5 khi áp: xem cuối tệp.
 
 ## Risks / Trade-offs
 
@@ -104,3 +104,24 @@ Không đổi dữ liệu cũ; bộ 3 chỉ thêm testId mới. Chưa vào main 
 9. **Kiểm track/kịch bản trong compiler** (`checkTracks`, `checkScripts`, `runAll({ listening })`): mỗi MP3 dưới thư mục bộ đề có dòng `tracks.json` đủ trường và sha256 khớp (lỗi nêu đường dẫn MP3); mỗi kịch bản chỉ nhắc fact của tranh nhóm, nói đủ fact khoá + ví dụ, và mỗi dòng nói đúng giá trị fact của nó. CLI và test "committed JSON" truyền `listening`, nên `npm run build` (vitest) thất bại khi thiếu.
 10. **`make.mjs` tự ghi mục registry MP3** (`m3-listen-1/2`: sha256, facts = factIds của kịch bản, licence Apache-2.0 + kịch bản tự viết, `draft` khi sha đổi) và dùng `process.exitCode` (gọi `process.exit` làm onnxruntime-node crash lúc thoát trên macOS).
 11. **`content.test.ts`** thêm M3 vào tập "ships only files some content uses" bằng import JSON trực tiếp cho tới khi task 4.1 đưa bộ vào `allTests` (agent B đổi sang `allTests`).
+
+## Quyết định khi áp (agent B, tasks 4–7)
+
+12. **Registry** `src/content/mock-tests/packs.json` viết tay (bộ 3: `art: 2` = tranh chữ A B của `gameArt`, hợp "School Day"); test "committed JSON" của compiler bỏ qua `packs.json` (không phải đầu ra compiler). `packOf(testId)` trong `index.ts` là nguồn duy nhất để biết một phần thuộc bộ nào.
+13. **Heading thẻ oral theo thẻ** (`headingOf` trong `compile.ts`, sửa lỗi O4 agent A nêu): slot hai kỹ năng lấy tên theo thẻ thật — O3 "Name it" / "First sound" (P5B), O4 "One or many" (P5M) / **"Where is it?"** (P5W, đúng tên mục nguồn P5), O5 "Ask and answer" / "Role play" (P4R). Sinh lại `mock-test-3-oral.json` (O4 = "Where is it?"), `--check` qua; review sheet dùng cùng hàm.
+14. **Record oral** dùng `mode: 'untimed'` (không thêm mode mới vào `AttemptRecord`), không `lessonId`/`cardRange`, có `cards` như vòng luyện. Loại khỏi thống kê ở gốc: `progressOf` chỉ đọc `mode === 'practice'`; `itemEvents` bỏ testId `mock-test-N-oral`; `reviewQueue`, `gardenOf`, Report chỉ đọc quest; `planOf` chỉ gợi ý bài Learn. Mỗi chỗ có test riêng.
+15. **Panel** = `Dialog` của Get ready + hàng `.device-row` và chip `.state` của Device check (U8): Finished = `.state.pass`, In progress = `.state.manual`, Not started = `.state.todo` (modifier mới, chỉ dùng giá trị sẵn có: nền `#f5f9fc` của `.person`, chữ `var(--muted)`). Dòng chính là chữ đúng U5–U7 ("English · 48 questions · 40 min or no timer"); dòng phụ chỉ khi dở ("5/48 answered · 39 min left", "x/30 answered", "x/9 done"). Nút chính `.action`, "Results" `.ghost`, "See pack results" `.flat`. Panel không tạo draft; Get ready đóng → panel hiện lại; Esc/Close → focus về thẻ bộ (`data-pack`, cả khi panel mở lại sau một phần).
+16. **Làm lại một phần** từ panel ("Get ready" khi đã Finished) tạo lượt mới có `parentAttemptId` = lượt mới nhất của phần đó; Speaking "Start" cũng nối như vòng luyện. `fromAttempt` ("Practise this skill") không bao giờ gắn vào draft oral.
+17. **Về panel**: "Home" trong Stage và trên thẻ oral, nút chính kết quả ("Back to Mock Test N", cả khi mở từ panel/tổng quan) → Practice Tests với panel mở; panel tự đóng khi rời các màn của bộ (Home, Learn, Hub…). "Home" ở màn kết quả về Practice Tests (vùng của đề, như đề gốc).
+18. **Tổng quan bộ** dùng hàng `.device-row` (mỗi hàng có hai nút "Open" + "Other tries", không thể là nút `.person`), ngày giờ `when()` en-GB, điểm theo phần từ `score.sections`, Speaking = `tallyText` các mức; không tổng, không /87.
+19. **"Other tries"** mở My results với bộ lọc "Mock Test N" (cả ba phần của bộ, mỗi dòng ghi tên phần) — U20 chỉ có bộ lọc theo bộ, không có lọc theo từng phần. Bộ lọc "Tests" gồm cả ba phần của bộ; "Speaking" vẫn chỉ là vòng Learn.
+20. **Thẻ oral chế độ thi**: kicker "Mock Test 3 · Speaking · Card i/9", heading slot, `split` + `fixed` ("Rated by Parent", không chip Self/Parent), không "Show an example", câu mẫu chỉ hiện khi thẻ đã có mức (thẻ Skipped cũng không hiện mẫu); "Finish speaking" vừa là nút cuối khi đủ 9 thẻ vừa là nút kết thúc sớm (hộp "Finish speaking?" như "Finish stage"). Coach không bao giờ hiện trên thẻ thi.
+21. **Kết quả oral**: "You finished Speaking!", đếm 5 mức, "Review the cards" mở sẵn, mỗi thẻ chưa "On my own" có "Practise this" → bài đầu của `links.json[M3.Ok]`; "Practise speaking" chỉ khi Coach nghe được cho bé (`coachOn`) và mở khu Coach (luyện, không chấm phần thi).
+22. **Bundle**: nội dung bộ 3 (3 JSON + links) nằm trong entry vì `contentOf` đồng bộ như M1/M2 (+4,33 kB gzip: 158,79 → 163,12 kB); `MockPack.tsx` (panel + tổng quan) là chunk lazy riêng 1,31 kB gzip. Khi thêm bộ 4–7 nên cân nhắc nạp JSON bộ theo yêu cầu.
+23. **Compare**: `--probe` có thêm trạng thái `focus` (focus bằng script, không click → `:focus-visible`); các screen `mt37-*` theo bảng D6.
+
+## Lệch so với design (cần user duyệt)
+
+- **D4 nút về của thẻ oral**: D4 ghi "Back", app dùng "Home" (như U14 của Stage): chân thẻ đã có nút "Back" (thẻ trước); hai nút "Back" cùng tên trên một thẻ gây nhầm cho bàn phím và trình đọc màn hình (hard rule: dùng được bằng bàn phím, một chỉ dẫn mỗi màn).
+- **D5 hàng tổng quan**: D5 ghi "`.person`-style"; app dùng `.device-row` vì mỗi hàng có hai nút (`.person` là một nút, không chứa nút khác được).
+- **D5 "Other tries" lọc theo testId**: app lọc theo bộ (U20); phần được ghi trên từng dòng.

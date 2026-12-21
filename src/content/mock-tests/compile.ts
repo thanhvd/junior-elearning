@@ -132,6 +132,17 @@ export const SCIENCE: ScienceTask[] = ['A1', 'A2', 'A3', 'B1', 'B2', 'C1', 'C2',
 export const SCIENCE_SIZES = [3, 2, 4, 7, 4, 4, 4, 2]
 export const ORAL = ['O1', 'O2', 'O3', 'O4', 'O5', 'O6', 'O7', 'O8', 'O9']
 export const HEADINGS = ['About me', 'Colours and numbers', 'Name it', 'One or many', 'Ask and answer', 'Describe a picture', 'Living things', 'Sound', 'Materials']
+/**
+ * The heading of one card (plan §3.3, mt37-pack3 decision B2): slots with two skills take the one its card practises —
+ * O3 "Name it" / "First sound" (P5B), O4 "One or many" (P5M) / "Where is it?" (P5W), O5 "Ask and answer" / "Role play" (P4R).
+ */
+export function headingOf(slot: string, cards: string[]): string {
+  const from = (prefix: string) => cards.some((id) => id.startsWith(prefix))
+  if (slot === 'O3' && from('P5B-')) return 'First sound'
+  if (slot === 'O4' && from('P5W-')) return 'Where is it?'
+  if (slot === 'O5' && from('P4R-')) return 'Role play'
+  return HEADINGS[ORAL.indexOf(slot)]
+}
 const TEMPLATES: Record<string, string[]> = {
   L1: ['listen-match-v1'], L2: ['listen-colour-v1'], R1: ['word-choice-v1'], R2: ['spell-letters-v1'], R3: ['picture-statement-v1'],
   R4: ['mask-v1'], R5: ['word-order-v1'], R6: ['qa-match-v1'], R7: ['shared-scene-yesno-v1'],
@@ -720,10 +731,11 @@ function sciencePart(c: Ctx): { groups: Group[]; cells: Cell[] } {
   return { groups, cells }
 }
 
-function oralPart(c: Ctx): { cards: OralCard[]; cells: Cell[] } {
+function oralPart(c: Ctx): { cards: OralCard[]; headings: string[]; cells: Cell[] } {
   const { bp, b, P } = c
   const cv = `${bp.pack}-or-v${bp.version}`
   const cards: OralCard[] = []
+  const headings: string[] = []
   const cells: Cell[] = []
   ORAL.forEach((slot, k) => {
     const spec = bp.oral.find((o) => o.slot === slot)
@@ -743,11 +755,12 @@ function oralPart(c: Ctx): { cards: OralCard[]; cells: Cell[] } {
         ...(pic && { image: pic.path }),
       }
       cards.push(card)
+      headings.push(headingOf(slot, spec.cards))
       addProv(c, cid, 'oral-card-v1', { from: spec.cards.map((bank) => ({ bank })), cards: spec.cards, contentVersion: cv })
     }
     cells.push({ part: 'Speaking', task: slot, template: 'oral-card-v1', items: c.problems.length === before ? 1 : 0, problems: c.problems.slice(before) })
   })
-  return { cards, cells }
+  return { cards, headings, cells }
 }
 
 /** Every item's semantic fingerprint (design D5): skill, template, concept, fact, picture and key; never order, number or id. */
@@ -770,7 +783,7 @@ export function compilePack(bp: Blueprint, reg: Registry, io: Io, b: Banks = rea
   const done = (cells: Cell[]) => cells.every((x) => !x.problems.length)
   const englishC: Content | null = done(en.cells) ? { testId: `mock-test-${n}-english`, title: `Mock Test ${n} · English`, contentVersion: `${bp.pack}-en-v${bp.version}`, timeLimitMin: 40, soundCheck: '/content/sound-check.mp3', groups: en.groups } : null
   const scienceC: Content | null = done(sc.cells) ? { testId: `mock-test-${n}-science`, title: `Mock Test ${n} · Science`, contentVersion: `${bp.pack}-sc-v${bp.version}`, groups: sc.groups } : null
-  const oralC: OralExam | null = done(or.cells) ? { testId: `mock-test-${n}-oral`, title: `Mock Test ${n} · Speaking`, contentVersion: `${bp.pack}-or-v${bp.version}`, pack: bp.pack, groups: [], cards: or.cards, headings: HEADINGS } : null
+  const oralC: OralExam | null = done(or.cells) ? { testId: `mock-test-${n}-oral`, title: `Mock Test ${n} · Speaking`, contentVersion: `${bp.pack}-or-v${bp.version}`, pack: bp.pack, groups: [], cards: or.cards, headings: or.headings } : null
   // Fingerprints for every scored item that compiled.
   for (const g of [...en.groups, ...sc.groups])
     for (const it of g.items) {
@@ -1016,7 +1029,7 @@ export function reviewSheet(p: Compiled, listening?: Listening): string {
   }
   if (p.parts.oral.length) {
     lines.push(`## Mock Test ${p.pack.slice(1)} · Speaking`, '', '| Card | Heading | Prompt | Picture | Example (shown after rating) | Criterion | From |', '|---|---|---|---|---|---|---|')
-    p.parts.oral.forEach((card) => lines.push(`| ${card.id} | ${HEADINGS[ORAL.indexOf(card.id.split('.').pop()!)]} | ${card.prompt} | ${[card.image ?? []].flat().join(', ') || card.big || card.swatch || '–'} | ${card.example} | ${card.criterion} | ${p.provenance.find((x) => x.itemId === card.id)?.sourceCardIds.join(' + ')} |`))
+    p.parts.oral.forEach((card) => lines.push(`| ${card.id} | ${headingOf(card.id.split('.').pop()!, p.provenance.find((x) => x.itemId === card.id)?.sourceCardIds ?? [])} | ${card.prompt} | ${[card.image ?? []].flat().join(', ') || card.big || card.swatch || '–'} | ${card.example} | ${card.criterion} | ${p.provenance.find((x) => x.itemId === card.id)?.sourceCardIds.join(' + ')} |`))
     lines.push('')
   }
   const audio = p.parts.english.filter((g) => g.audio?.src.startsWith('/content/mock-tests/'))

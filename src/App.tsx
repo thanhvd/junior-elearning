@@ -1,7 +1,7 @@
 import { lazy, Suspense, useEffect, useReducer, useRef, useState } from 'react'
-import { discoveryGarden, tests } from './content/index.ts'
+import { allTests, discoveryGarden, oralExams, packOf, packs, tests } from './content/index.ts'
 import { allRounds, lessonRounds, lessons } from './content/practice.ts'
-import type { Content, Lesson, PracticeRound, QuestRound } from './content/types.ts'
+import type { Content, Lesson, OralExam, PracticeRound, QuestRound } from './content/types.ts'
 import { editProfile, type Profile } from './profiles.ts'
 import { applyAction, createDraft, draftKey, expired, firstOpenQuestion, outcome, totalItems, totalProgress, upgradeDraft, type Action, type Draft } from './session.ts'
 import { isSubmitted, listAttempts, saveAgain, submit, type AttemptRecord } from './attempts.ts'
@@ -50,15 +50,19 @@ const StageCoach = lazy(() => import('./screens/Coach.tsx').then((m) => ({ defau
 const CoachPreview = lazy(() => import('./screens/CoachPreview.tsx').then((m) => ({ default: m.CoachPreview })))
 // Parent Hub · Speaking report (p6-history-parent-hub D3): its own chunk, with the §7.3 numbers.
 const SpeakingReport = lazy(() => import('./screens/SpeakingReport.tsx').then((m) => ({ default: m.SpeakingReport })))
+// Mock Test 3–7 (mt37-pack3 D5): the part panel and the pack results, in their own chunk.
+const PackPanel = lazy(() => import('./screens/MockPack.tsx').then((m) => ({ default: m.PackPanel })))
+const PackResults = lazy(() => import('./screens/MockPack.tsx').then((m) => ({ default: m.PackResults })))
 const coachWork = (f: (m: typeof import('./speaking/asr/asrClient.ts')) => void) => void import('./speaking/asr/asrClient.ts').then(f)
 const rounds = new Map(allRounds().map((r) => [r.testId, r]))
 /** 'garden' is Home (app-shell); 'discovery', 'tests', 'practice' and 'quest' are the area screens it opens. */
-type Screen = 'welcome' | 'players' | 'garden' | 'discovery' | 'tests' | 'stage' | 'results' | 'history' | 'practice' | 'play' | 'progress' | 'quest' | 'review' | 'my-garden' | 'report'
+type Screen = 'welcome' | 'players' | 'garden' | 'discovery' | 'tests' | 'stage' | 'results' | 'history' | 'practice' | 'play' | 'progress' | 'quest' | 'review' | 'my-garden' | 'report' | 'pack-results'
   | 'overview' | 'plan' | 'backup' | 'device' | 'settings' | 'about' | 'coach-setup' | 'coach' | 'coach-preview' | 'speaking-report'
 type Menu = null | 'player' | 'edit' | 'gate' | 'check' | 'rounds'
 /** Where a result opened from goes back to with its main button (quest stages), and that button's words. */
 const RETURN = { review: 'Back to my list', report: 'Back to report', overview: 'Back to Overview', plan: 'Back to Review plan', history: 'Back to Results' } as const
-type ReturnTo = keyof typeof RETURN | null
+/** 'pack': a part of a Mock Test 3–7 pack goes back to its panel ("Back to Mock Test N", mt37-pack3 D5). */
+type ReturnTo = keyof typeof RETURN | 'pack' | null
 /** The area screen a round belongs to: where its "Home" button goes (design D7). */
 const areaOf = (testId: string): Screen =>
   testId === discoveryGarden.testId ? 'discovery' : testId.startsWith('quest-s') ? 'quest' : testId.startsWith('practice-') ? 'practice' : 'tests'
@@ -83,7 +87,7 @@ export function App() {
   const [questError, setQuestError] = useState<string | null>(null)
   /** A test, a practice round, or a stage of the open quest ('quest-s{k}'). Falls back to Discovery Garden when the quest is gone. */
   const contentOf = (id: string): Content => {
-    if (!id.startsWith('quest-s')) return tests.find((t) => t.testId === id) ?? rounds.get(id)!
+    if (!id.startsWith('quest-s')) return allTests.find((t) => t.testId === id) ?? oralExams.find((t) => t.testId === id) ?? rounds.get(id)!
     const c = questRef.current && questStage(questRef.current, Number(id.slice(7)))
     return c && !('error' in c) ? c : discoveryGarden
   }
@@ -112,6 +116,10 @@ export function App() {
   /** The Coach area's nav sits in the header, between the logo and the app's buttons, as in docs/PHASE-6.html (G02). */
   const [coachNav, setCoachNav] = useState<HTMLDivElement | null>(null)
   const openCoach = (open: CoachOpen) => (setMenu(null), setCoachOpen((c) => ({ open, n: c.n + 1 })), setScreen('coach'))
+  /** The Mock Test 3–7 pack whose panel is open on Practice Tests (or comes back when a part is left). */
+  const [pack, setPack] = useState<string | null>(null)
+  /** My results opened from "Other tries": the pack filter it starts on. */
+  const [historyFilter, setHistoryFilter] = useState<string | undefined>(undefined)
   /** A practice test waiting on Get ready; its round starts only at Start test. */
   const [ready, setReady] = useState<{ testId: string; parentAttemptId?: string } | null>(null)
   const [viewing, setViewing] = useState<{ record: AttemptRecord; round: number } | null>(null)
@@ -164,6 +172,10 @@ export function App() {
   useEffect(() => {
     if (screen === 'garden' || !player) fromAttempt.current = null
   }, [screen, player])
+  useEffect(() => {
+    if (!['tests', 'stage', 'play', 'results', 'pack-results'].includes(screen)) setPack(null) // the panel comes back only from its own parts
+    if (screen !== 'history') setHistoryFilter(undefined)
+  }, [screen])
   // The deadline is checked every second (which also redraws the clock), when the page shows again, and on entering a player.
   const expireLatest = useRef(expireDue)
   expireLatest.current = expireDue
@@ -198,9 +210,11 @@ export function App() {
 
   function enter(p: Profile) {
     const found: Record<string, Draft> = {}
-    for (const c of tests) {
+    for (const c of [...allTests, ...oralExams]) {
       const saved = store.read<Draft>(draftKey(p.profileId, c.testId))
-      if (saved?.status === 'in-progress' && saved.answers && !isSubmitted(store, saved)) found[c.testId] = upgradeDraft(saved, c)
+      // A Speaking part (OralExam) opens only when its card is still in it.
+      const fits = !('cards' in c) || (saved?.practice && saved.practice.card < (c as OralExam).cards.length)
+      if (saved?.status === 'in-progress' && saved.answers && fits && !isSubmitted(store, saved)) found[c.testId] = upgradeDraft(saved, c)
     }
     // Practice rounds: one draft per round. A draft whose cards are no longer in its round stays on the device, unopened (design D6).
     for (const k of store.keys(`${p.profileId}:draft:practice-`)) {
@@ -288,8 +302,9 @@ export function App() {
     if (!current()) {
       retryUnsaved()
       const parent = parentAttemptId ?? listAttempts(store, player!.profileId).find((x) => x.record.testId === id)?.record.attemptId
-      const d = createDraft(player!.profileId, contentOf(id), Date.now(), parent)
-      commit(fromAttempt.current && d.practice ? { ...d, practice: { ...d.practice, sourceAttemptId: fromAttempt.current } } : d)
+      const c = contentOf(id)
+      const d = createDraft(player!.profileId, c, Date.now(), parent)
+      commit(fromAttempt.current && d.practice && !('pack' in c) ? { ...d, practice: { ...d.practice, sourceAttemptId: fromAttempt.current } } : d)
     }
     setScreen('play')
   }
@@ -302,6 +317,15 @@ export function App() {
     setLessonId(l.id)
     setMenu('rounds')
   }
+  /** A part from the pack panel (U9, U12–U13): English/Science through Get ready (a new round links to the latest), Speaking on its card. */
+  function openPart(id: string) {
+    if ('pack' in contentOf(id)) return openRound(id)
+    if (draftsRef.current[id]) return openStage(id)
+    setReady({ testId: id, parentAttemptId: listAttempts(store, player!.profileId).find((x) => x.record.testId === id)?.record.attemptId })
+  }
+  /** "Home" in a part, or the main button of its result: Practice Tests with the pack's panel open again (U14, U17). */
+  const backToPack = (testId: string) => (setPack(packOf(testId)!.pack), setScreen('tests'))
+  const packLabel = (testId: string) => `Back to Mock Test ${packOf(testId)!.n}`
   const latestPractice = Object.values(drafts)
     .filter((d) => d.practice && !d.quest)
     .sort((a, b) => b.updatedAt - a.updatedAt)[0]
@@ -614,7 +638,28 @@ export function App() {
             onHome={() => setScreen('practice')}
           />
         )}
-        {screen === 'tests' && player && <Tests player={player} drafts={drafts} onOpen={openStage} onHistory={() => setScreen('history')} onHome={() => setScreen('garden')} />}
+        {screen === 'tests' && player && (
+          <Tests
+            player={player}
+            drafts={drafts}
+            submitted={submitted()}
+            onOpen={openStage}
+            onPack={setPack}
+            onHistory={() => setScreen('history')}
+            onHome={() => setScreen('garden')}
+          />
+        )}
+        {screen === 'pack-results' && player && pack && (
+          <Suspense fallback={<p>Loading…</p>}>
+            <PackResults
+              pack={packs.find((p) => p.pack === pack)!}
+              list={listAttempts(store, player.profileId)}
+              onOpen={(id) => showRound(id, 'pack')}
+              onOther={() => (setHistoryFilter(`Mock Test ${packs.find((p) => p.pack === pack)!.n}`), setScreen('history'))}
+              onBack={() => setScreen('tests')}
+            />
+          </Suspense>
+        )}
         {screen === 'quest' && player && (
           <QuestMap
             name={player.displayName}
@@ -672,7 +717,7 @@ export function App() {
             round={contentOf(testId) as PracticeRound}
             draft={draft}
             act={act}
-            onHome={() => setScreen(draft.quest ? 'quest' : 'practice')}
+            onHome={() => (packOf(testId) ? backToPack(testId) : setScreen(draft.quest ? 'quest' : 'practice'))}
             onFinish={finish}
             coach={
               draft.quest && coachOn
@@ -686,7 +731,7 @@ export function App() {
           />
         )}
         {screen === 'stage' && player && draft && (
-          <Stage content={content} draft={draft} act={act} onGarden={() => setScreen(draft.quest ? 'quest' : areaOf(testId))} onCheck={() => setMenu('check')} />
+          <Stage content={content} draft={draft} act={act} onGarden={() => (packOf(testId) ? backToPack(testId) : setScreen(draft.quest ? 'quest' : areaOf(testId)))} onCheck={() => setMenu('check')} />
         )}
         {screen === 'results' && player && viewing?.record.cards && (
           <PracticeResults
@@ -697,10 +742,12 @@ export function App() {
             onSaveAgain={retryUnsaved}
             onHistory={() => setScreen('history')}
             onHome={() => setScreen(inHub ? hubAt : viewing.record.quest ? 'garden' : 'practice')}
-            onMain={() => (returnTo ? setScreen(returnTo) : viewing.record.quest ? setScreen('quest') : openRound(viewing.record.testId, viewing.record.attemptId))}
+            onMain={() => (returnTo && returnTo !== 'pack' ? setScreen(returnTo) : packOf(viewing.record.testId) ? backToPack(viewing.record.testId) : viewing.record.quest ? setScreen('quest') : openRound(viewing.record.testId, viewing.record.attemptId))}
             onScienceTalk={talk && (() => openLesson(talk))}
             seeded={(viewing.record.quest ? garden().seeded : progress().seededAttempts).has(viewing.record.attemptId)}
-            mainLabel={returnTo ? RETURN[returnTo] : undefined}
+            mainLabel={returnTo && returnTo !== 'pack' ? RETURN[returnTo] : packOf(viewing.record.testId) ? packLabel(viewing.record.testId) : undefined}
+            onPractise={(id: string) => practiseFrom(lessons.find((l) => l.id === id))}
+            onPractiseSpeaking={coachOn ? () => (setMenu(null), setScreen('coach')) : undefined}
           />
         )}
         {screen === 'results' && player && viewing && !viewing.record.cards && (
@@ -712,16 +759,16 @@ export function App() {
             onSaveAgain={retryUnsaved}
             onHistory={() => setScreen('history')}
             onHome={() => setScreen(inHub ? hubAt : viewing.record.quest ? 'garden' : areaOf(viewing.record.testId))}
-            onMain={() => (returnTo ? setScreen(returnTo) : viewing.record.quest ? setScreen('quest') : drafts[viewing.record.testId] ? openStage(viewing.record.testId) : tryAgain())}
+            onMain={() => (returnTo && returnTo !== 'pack' ? setScreen(returnTo) : packOf(viewing.record.testId) ? backToPack(viewing.record.testId) : viewing.record.quest ? setScreen('quest') : drafts[viewing.record.testId] ? openStage(viewing.record.testId) : tryAgain())}
             seeded={!!viewing.record.quest && garden().seeded.has(viewing.record.attemptId)}
-            mainLabel={returnTo ? RETURN[returnTo] : undefined}
+            mainLabel={returnTo && returnTo !== 'pack' ? RETURN[returnTo] : packOf(viewing.record.testId) ? packLabel(viewing.record.testId) : undefined}
             practised={listAttempts(store, player.profileId).filter((x) => x.record.sourceAttemptId === viewing.record.attemptId)}
             onOpen={showRound}
             onPractise={(id) => practiseFrom(lessons.find((l) => l.id === id))}
             onPractiseSpeaking={() => practiseFrom()}
           />
         )}
-        {screen === 'history' && player && !hubSection && <History list={listAttempts(store, player.profileId)} onOpen={openListed} onHome={() => setScreen('garden')} />}
+        {screen === 'history' && player && !hubSection && <History key={historyFilter ?? 'All'} initial={historyFilter} list={listAttempts(store, player.profileId)} onOpen={openListed} onHome={() => setScreen('garden')} />}
         {screen === 'coach' && player && coachEnabled() && (
           <Suspense fallback={<p>Loading…</p>}>
             <Coach
@@ -795,6 +842,20 @@ export function App() {
             setReady(null)
           }}
         />
+      )}
+      {pack && screen === 'tests' && !ready && player && (
+        <Suspense fallback={null}>
+          <PackPanel
+            pack={packs.find((p) => p.pack === pack)!}
+            drafts={drafts}
+            list={listAttempts(store, player.profileId)}
+            onPart={openPart}
+            onResults={(id) => showRound(id, 'pack')}
+            onOverview={() => setScreen('pack-results')}
+            // Focus goes back to the pack's card, also when the panel came back from a part (U22; Safari does not focus a clicked button).
+            onClose={() => (setPack(null), setTimeout(() => document.querySelector<HTMLElement>(`[data-pack="${pack}"]`)?.focus()))}
+          />
+        </Suspense>
       )}
       {menu === 'rounds' && player && lessonId && (
         <Dialog title={lessons.find((l) => l.id === lessonId)!.title} onClose={() => (setMenu(null), setTimeout(() => lessonCard.current?.focus()))}>

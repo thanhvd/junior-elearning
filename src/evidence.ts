@@ -53,6 +53,8 @@ export function itemEvents(records: AttemptRecord[], tests: Content[], reviews: 
   for (const r of sorted) {
     const push = (itemId: string, result: Result) => out.push({ itemId, at: r.submittedAt, attemptId: r.attemptId, result })
     if (r.cards) {
+      // A mock test Speaking part (mt37-pack3 D4) is an exam rated by a grown-up: never practice evidence.
+      if (/^mock-test-\d+-oral$/.test(r.testId)) continue
       // Practice round: the cards hold every outcome (closed cards are also rows; count them once).
       for (const c of r.cards) for (const id of c.id.split('+')) push(id, byOutcome[c.outcome])
       continue

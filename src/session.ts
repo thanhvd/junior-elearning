@@ -96,7 +96,7 @@ export function createDraft(profileId: string, content: Content, now = Date.now(
     stageId: content.groups[0]?.id ?? '', // a round of spoken cards has no groups
     question: 0,
     answers: {},
-    ...('cards' in content ? { practice: { card: 0, rater: content.quest ? ('parent' as const) : ('self' as const), log: {} } } : {}),
+    ...('cards' in content ? { practice: { card: 0, rater: content.quest || 'pack' in content ? ('parent' as const) : ('self' as const), log: {} } } : {}),
     ...(content.quest ? { quest: { questId: content.quest.questId, stage: content.quest.stage } } : {}),
   }
 }

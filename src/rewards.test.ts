@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { ReviewRecord } from './evidence.ts'
-import { q1, science, stage } from './quest-fixtures.ts'
+import { oralRecord, q1, science, stage } from './quest-fixtures.ts'
 import { gardenOf, speakingStickers } from './rewards.ts'
 
 const flower = (rewardId?: string) => ({ reviewId: Math.random().toString(), rewardId }) as ReviewRecord
@@ -85,5 +85,14 @@ describe('Speaking stickers (p6-history-parent-hub D5, quest-rewards)', () => {
     const withSpeaking = gardenOf([r], [], { rounds: [round('r1', 'picture'), round('r2'), round('r3')], tries: [t('PC1-01'), t('PC2-01'), t('PC3-01')] })
     expect(withSpeaking).toEqual({ ...plain, speaking: ['Brave Speaker', 'Science Speaker', 'Picture Detective'] })
     expect(plain.speaking).toEqual([])
+  })
+})
+
+describe('a mock test Speaking part (mt37-pack3 6.3)', () => {
+  it('gives no seed, flower or sticker: three Needs practice change nothing', () => {
+    const r = oralRecord(10)
+    expect(gardenOf([r], [])).toEqual(gardenOf([], []))
+    const s = science(q1)
+    expect(gardenOf([s, r], [])).toEqual(gardenOf([s], []))
   })
 })

@@ -1251,3 +1251,17 @@ header .coach-nav .nav { margin: 0; flex-wrap: nowrap; }
 /* Learn → Speaking with the Coach on (p6-coach-ui-games 7.1, A1): how to speak, above the rounds. The pressed one is marked. */
 .speak-mode { margin-bottom: 4px; }
 .p6.speak-mode button[aria-pressed="true"] { box-shadow: inset 0 0 0 2px #4ca98d; }
+
+/* Mock Test 3–7 packs (mt37-pack3 U1–U22): the Practice Tests shelf and test cards, Device check rows and state chips in the
+   Get ready dialog, the Results card. Existing classes and values only. */
+.testgrid + .pack-shelf { margin-top: 30px; }
+.pack-shelf > .kicker { margin-bottom: 4px; }
+.pack-parts { gap: 11px; }
+.pack-part { flex-wrap: wrap; margin: 0; }
+.pack-part > .row { flex: 1 1 100%; }
+.state.todo { background: #f5f9fc; color: var(--muted); }
+@media (max-width: 480px) {
+  .pack-part > div:first-child { flex-basis: 100%; }
+  .device-row.pack-part .state { margin-left: 0; }
+  .pack-part > .row > button { flex: 1 1 100%; }
+}

@@ -95,9 +95,9 @@ Instruction: Tap Loud or Quiet.
 |---|---|---|---|---|---|---|
 | M7.O1 | About me | What food do you like? | – | I like bananas. | Answers in a sentence like the example, with their own answer. Any true answer is right. | P1-04 |
 | M7.O2 | Colours and numbers | What colour is it? What number is it? | 20 | It’s purple. · Twenty. | Says the colour. · Says the number. | P2C-06 + P2N-20 |
-| M7.O3 | Name it | Say each word, then say another word from the same group. | /content/practice/pw01-02.jpg, /content/practice/pw07-02.jpg, /content/practice/pw08-01.jpg | bird, banana, bread | Says each word with the right first sound, then one more word. | P5B-01 |
+| M7.O3 | First sound | Say each word, then say another word from the same group. | /content/practice/pw01-02.jpg, /content/practice/pw07-02.jpg, /content/practice/pw08-01.jpg | bird, banana, bread | Says each word with the right first sound, then one more word. | P5B-01 |
 | M7.O4 | One or many | Two or more? | a child | children | Says the word for two or more. | P5M-07 |
-| M7.O5 | Ask and answer | Food shop: Offer a friend a banana or a pear. Take turns saying Yes, please. or No, thank you. | – | Yes, please. / No, thank you. | Answers in a sentence like the example. | P4R-01 |
+| M7.O5 | Role play | Food shop: Offer a friend a banana or a pear. Take turns saying Yes, please. or No, thank you. | – | Yes, please. / No, thank you. | Answers in a sentence like the example. | P4R-01 |
 | M7.O6 | Describe a picture | Look and describe. | /content/practice/p6-02.png | It’s a robot. It’s got two arms. | Says one sentence that fits the picture. | P6-02 |
 | M7.O7 | Living things | Which part takes in water? | – | roots — Take in water from the soil. | Answers with what the question asks for. | PC1-05 |
 | M7.O8 | Sound | How can we protect our ears? | – | Very loud sounds can hurt our ears. · To be safe: turn it down | Answers with what the question asks for. | PC2-05 |

@@ -6,6 +6,7 @@ import { discoveryGarden } from './content/index.ts'
 import { keyAnswers } from './content/check.ts'
 import { progressOf, sourceText } from './progress.ts'
 import type { Outcome, Rater } from './session.ts'
+import { oralRecord } from './quest-fixtures.ts'
 
 type Row = [id: string, outcome: Outcome, extra?: Partial<CardRow>]
 const oralIds = new Set(lessons.flatMap((l) => l.cards).filter((c) => c.kind === 'oral').map((c) => c.id))
@@ -120,5 +121,17 @@ describe('"Answer checked by AI" in Practice progress (p6-history-parent-hub ite
     expect(after.areas.speaking.aiChecked).toBe(3)
     expect(after.areas.english.aiChecked).toBe(0)
     expect(before.areas.speaking.aiChecked).toBeUndefined() // Coach off: the line is not there
+  })
+})
+
+describe('a mock test Speaking part (mt37-pack3 6.3)', () => {
+  it('never counts in Practice progress: three Needs practice change nothing, no seed', () => {
+    const r = oralRecord(5000)
+    expect(r).toMatchObject({ testId: 'mock-test-3-oral', mode: 'untimed' })
+    expect(r.cards!.filter((c) => c.outcome === 'practice')).toHaveLength(3)
+    expect(r.lessonId).toBeUndefined()
+    expect(p([r])).toEqual(p([]))
+    const five: Outcome[] = ['first-try', 'help', 'first-try', 'first-try', 'corrected']
+    expect(p([e8(1, five), r])).toEqual(p([e8(1, five)]))
   })
 })

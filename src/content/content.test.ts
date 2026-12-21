@@ -1,6 +1,6 @@
 import { existsSync, readdirSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { discoveryGarden, mockTest1, mockTest2, scienceMiniTest, tests } from './index.ts'
+import { allTests, discoveryGarden, mockTest1, mockTest2, oralExams, packOf, packs, packTests, scienceMiniTest, tests } from './index.ts'
 import { checkContent, checkQuest, checkSpeakingRubrics, contentFiles, keyAnswers, spoil } from './check.ts'
 import { allRounds, covers, coverOf, lessons } from './practice.ts'
 import type { ChoiceGroup, Content, Group, OralExam, QuestBlueprint, SpellGroup, WriteGroup } from './types.ts'
@@ -267,6 +267,29 @@ describe('Mock Test 3 content (mt37-pack3 task 2.1)', () => {
   })
 })
 
+describe('pack registry (mt37-pack3 task 4.1, design D3)', () => {
+  it('keeps the four original Content first and unchanged, then adds the English and Science parts of each pack', () => {
+    expect(tests.map((t) => t.testId)).toEqual(['discovery-garden', 'mock-test-1', 'mock-test-2', 'science-mini-test'])
+    expect(allTests.slice(0, 4)).toEqual(tests)
+    expect(allTests.map((t) => t.testId)).toEqual([...tests.map((t) => t.testId), 'mock-test-3-english', 'mock-test-3-science'])
+    expect(packTests).toEqual([m3English, m3Science])
+    expect(oralExams.map((o) => o.testId)).toEqual(['mock-test-3-oral'])
+  })
+  it('names three real parts per pack, each part in one pack only, with titles "Mock Test N · English / Science / Speaking"', () => {
+    expect(packs).toEqual([{ pack: 'm3', n: 3, title: 'School Day', english: 'mock-test-3-english', science: 'mock-test-3-science', oral: 'mock-test-3-oral', art: 2, released: true }])
+    for (const p of packs) {
+      expect(allTests.find((t) => t.testId === p.english)?.title).toBe(`Mock Test ${p.n} · English`)
+      expect(allTests.find((t) => t.testId === p.science)?.title).toBe(`Mock Test ${p.n} · Science`)
+      expect(oralExams.find((t) => t.testId === p.oral)?.title).toBe(`Mock Test ${p.n} · Speaking`)
+      expect(oralExams.find((t) => t.testId === p.oral)?.pack).toBe(p.pack)
+      expect([packOf(p.english), packOf(p.science), packOf(p.oral)]).toEqual([p, p, p])
+    }
+    expect(tests.map((t) => packOf(t.testId))).toEqual([undefined, undefined, undefined, undefined])
+    const ids = [...allTests, ...oralExams].map((t) => t.testId)
+    expect(new Set(ids).size).toBe(ids.length)
+  })
+})
+
 describe('science-mini-test content', () => {
   const c = scienceMiniTest
   it('passes every check', () => expect(checkContent(c, onDisk)).toEqual([]))
@@ -313,8 +336,7 @@ describe('content files', () => {
   })
 
   it('ships only files some content or practice round uses', () => {
-    // Mock Test 3 until the pack registry (mt37-pack3 task 4.1) puts it in allTests.
-    const used = new Set([...[...tests, m3English as unknown as Content, m3Science as unknown as Content, ...allRounds()].flatMap(contentFiles), ...Object.values(covers)])
+    const used = new Set([...[...allTests, ...allRounds()].flatMap(contentFiles), ...Object.values(covers)])
     const all = readdirSync('public/content', { recursive: true, withFileTypes: true })
       .filter((f) => f.isFile())
       .map((f) => `${f.parentPath.slice('public'.length)}/${f.name}`)

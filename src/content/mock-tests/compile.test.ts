@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest'
 import { checkContent, keyAnswers } from '../check.ts'
 import { score } from '../../scoring.ts'
 import type { ChoiceGroup, ChoiceItem, Content, SpellGroup } from '../types.ts'
-import {
+import { headingOf,
   agreement, checkBlueprint, checkMockPacks, checkPacks, checkRegistry, checkScripts, checkTracks, compilePack, coverageReport, matchings, noveltyReport, OUT_DIR, realBanks, runAll, sha256, shortFits,
   reviewSheet, type AssetEntry, type Blueprint, type Compiled, type Fact, type Io, type Listening, type Registry,
 } from './compile.ts'
@@ -168,10 +168,20 @@ describe('fixture pack: every template (tasks 3.1–3.3)', () => {
     expect(r6.options!.some((o) => o.includes('I’m wearing shorts.'))).toBe(false)
   })
 
+  it('heads each two-skill slot by what its card asks (O4 P5W is a position question, not One or many)', () => {
+    expect(headingOf('O4', ['P5W-03'])).toBe('Where is it?')
+    expect(headingOf('O4', ['P5M-02'])).toBe('One or many')
+    expect(headingOf('O3', ['P5B-01'])).toBe('First sound')
+    expect(headingOf('O3', ['PW09-04'])).toBe('Name it')
+    expect(headingOf('O5', ['P4R-02'])).toBe('Role play')
+    expect(headingOf('O5', ['P4-10'])).toBe('Ask and answer')
+    expect(headingOf('O9', ['PC3-01'])).toBe('Materials')
+  })
+
   it('Speaking has 9 cards with the slot headings, O2 joins two cards, O6 is neutral, O1 never requires Ben, 7 or bananas', () => {
     const o = p.oral!
     expect(o.cards.map((c) => c.id)).toEqual(['O1', 'O2', 'O3', 'O4', 'O5', 'O6', 'O7', 'O8', 'O9'].map((s) => `M3.${s}`))
-    expect(o.headings).toEqual(['About me', 'Colours and numbers', 'Name it', 'One or many', 'Ask and answer', 'Describe a picture', 'Living things', 'Sound', 'Materials'])
+    expect(o.headings).toEqual(['About me', 'Colours and numbers', 'Name it', 'Where is it?', 'Ask and answer', 'Describe a picture', 'Living things', 'Sound', 'Materials'])
     expect(o.cards.filter((c) => c.source.doc === 'S')).toHaveLength(3)
     expect(o.cards[1].bank).toEqual(['P2C-02', 'P2N-05'])
     expect(o.cards[1].swatch && o.cards[1].big).toBeTruthy()
@@ -378,7 +388,8 @@ describe('the five real blueprints', () => {
     const run = runAll(bps, realRegistry(), io, { committed: readdirSync(OUT_DIR).filter((f) => /^mock-test-\d+-/.test(f)).map((f) => `m${f.split('-')[2]}`), listening: listening() }, b)
     expect(run.errors).toEqual([])
     const ours = Object.keys(run.files).filter((f) => f.startsWith(OUT_DIR)).sort()
-    expect(readdirSync(OUT_DIR).filter((f) => f.endsWith('.json')).map((f) => `${OUT_DIR}/${f}`).sort()).toEqual(ours)
+    // packs.json is the hand-written pack registry (mt37-pack3 D3), not compiler output.
+    expect(readdirSync(OUT_DIR).filter((f) => f.endsWith('.json') && f !== 'packs.json').map((f) => `${OUT_DIR}/${f}`).sort()).toEqual(ours)
     for (const f of ours) expect(readFileSync(f, 'utf8'), `${f} differs from the compiler: run npm run mock-tests`).toBe(run.files[f])
     expect(JSON.stringify(runAll(bps, realRegistry(), io, {}, b).files)).toBe(JSON.stringify(runAll(bps, realRegistry(), io, {}, b).files))
   })
