@@ -8,7 +8,7 @@ import { flowerIcon, seedIcon } from '../ui/art.ts'
 import { subjectName } from './Garden.tsx'
 import { rangeText, tallyText } from './Practice.tsx'
 import { lessons, testLinks } from '../content/practice.ts'
-import { allTests, oralExams, packOf, packs, shownPacks } from '../content/index.ts'
+import { packOf, packs, partTitle, shownPacks } from '../content/index.ts'
 
 type Listed = { record: AttemptRecord; round: number }
 const lessonTitle = (id: string) => lessons.find((l) => l.id === id)?.title ?? id
@@ -249,9 +249,7 @@ const FILTERS = ['All', 'Tests', 'Speaking', 'English', 'Science', 'Quest'] as c
 /** One filter per shown Mock Test 3–7 pack (mt37-pack3 U20): "Mock Test 3" shows its three parts. */
 const PACK_FILTERS = shownPacks.map((p) => `Mock Test ${p.n}`)
 /** "Other tries" on the pack results (design D5): one part's rounds ("Mock Test 3 · English"); its chip shows only then. */
-const PART_FILTERS = new Map(
-  packs.flatMap((p) => [p.english, p.science, p.oral]).map((id) => [[...allTests, ...oralExams].find((c) => c.testId === id)!.title, id]),
-)
+const PART_FILTERS = new Map(packs.flatMap((p) => [p.english, p.science, p.oral]).map((id) => [partTitle(id), id]))
 type Filter = (typeof FILTERS)[number] | string
 const area = (r: AttemptRecord) => lessons.find((l) => l.id === r.lessonId)?.area
 const showsKind = (f: Filter, r: AttemptRecord) => {

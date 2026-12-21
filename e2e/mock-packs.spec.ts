@@ -602,3 +602,48 @@ test.describe('players and tabs (6.4, E09)', () => {
     expect(Object.values(saved.practice.log).map((l: any) => l.level)).toEqual(['own', 'practice'])
   })
 })
+
+// mt37-packs-4-7 4.4 (design D3): a draft whose version this build no longer has is never opened, replaced or deleted.
+test.describe('content versions (4.4, D3)', () => {
+  test('a draft of a missing version: "This test was updated", the draft kept as it was, a backup file can carry it', async ({ page }) => {
+    test.setTimeout(120_000)
+    const M4 = 'Mock Test 4 · A Day on the Farm'
+    const en4: Content = load('mock-test-4-english')
+    await start(page)
+    await openPanel(page, M4)
+    await startPart(page, 'English', 'No timer', M4)
+    await answer(page, en4.groups[0], 0)
+    await page.getByRole('button', { name: 'Home', exact: true }).click()
+    expect(await draftOf(page, 'mock-test-4-english')).toMatchObject({ contentVersion: 'm4-en-v1' })
+    // As if a later build had dropped v1: the saved draft says a version this build does not serve.
+    const before = await page.evaluate(() => {
+      const k = Object.keys(localStorage).find((x) => x.endsWith(':draft:mock-test-4-english'))!
+      const env = JSON.parse(localStorage.getItem(k)!)
+      localStorage.setItem(k, JSON.stringify({ ...env, data: { ...env.data, contentVersion: 'm4-en-v9' } }))
+      return localStorage.getItem(k)
+    })
+    await page.reload()
+    await page.getByRole('button', { name: 'Mây' }).click()
+    await expect(page.getByText('This test was updated. Your answers are kept.')).toBeVisible()
+    await expect(page.getByRole('region', { name: 'Today' })).not.toContainText('Mock Test 4') // never offered as a round to continue
+    await openTests(page)
+    await openPanel(page, M4)
+    await expect(row(page, 'English', M4)).not.toContainText('answered')
+    await row(page, 'English', M4).getByRole('button', { name: /^Get ready/ }).click()
+    const updated = page.getByRole('dialog', { name: 'This test was updated.' })
+    await expect(updated).toContainText('Your answers are kept.')
+    await expect(ready(page)).toHaveCount(0) // no new round over the kept draft
+    const download = page.waitForEvent('download')
+    await updated.getByRole('button', { name: 'Save a backup file' }).click()
+    const file = JSON.parse(readFileSync(await (await download).path(), 'utf8'))
+    expect(Object.keys(file.profiles[0].records)).toContain('draft:mock-test-4-english')
+    expect(file.profiles[0].records['draft:mock-test-4-english'].contentVersion).toBe('m4-en-v9')
+    await updated.getByRole('button', { name: 'Close' }).click()
+    const after = await page.evaluate(() => localStorage.getItem(Object.keys(localStorage).find((x) => x.endsWith(':draft:mock-test-4-english'))!))
+    expect(after).toBe(before) // not opened, not upgraded, not replaced, not deleted
+    // The panel is still there; another part of the same pack starts on its newest version.
+    await expect(panel(page, M4)).toBeVisible()
+    await startPart(page, 'Science', 'No timer', M4)
+    expect(await draftOf(page, 'mock-test-4-science')).toMatchObject({ contentVersion: 'm4-sc-v1' })
+  })
+})

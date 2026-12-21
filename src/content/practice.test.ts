@@ -2,9 +2,11 @@ import { existsSync } from 'node:fs'
 import { describe, expect, it, vi } from 'vitest'
 import { allRounds, bankIds, english, lessonRounds, lessons, pictureWords, practiceRound, roundsOf, science, speaking, testLinks, type TestWord } from './practice.ts'
 import { checkLinks, checkPractice, checkContent, keyAnswers } from './check.ts'
-import { allTests, oralExams, tests } from './index.ts'
+import { allTests, loadPacks, oralExams, tests } from './index.ts'
 import type { ChoiceGroup, ChoiceItem, ClosedCard, Lesson, OralCard, PracticeCard, SpellGroup, WriteGroup } from './types.ts'
 import { itemStatus, score } from '../scoring.ts'
+
+await loadPacks() // the pack parts' own chunk (mt37-packs-4-7 decision 1)
 
 const onDisk = (src: string) => existsSync(`public${src}`)
 const lesson = (id: string) => lessons.find((l) => l.id === id)!

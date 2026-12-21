@@ -1,6 +1,6 @@
 import { existsSync, readdirSync } from 'node:fs'
-import { describe, expect, it } from 'vitest'
-import { allTests, discoveryGarden, mockTest1, mockTest2, oralExams, packOf, packs, packTests, scienceMiniTest, tests } from './index.ts'
+import { describe, expect, it, vi } from 'vitest'
+import { allTests, discoveryGarden, loadPacks, mockTest1, mockTest2, oralExams, packContent, packOf, packs, packsLoaded, packTests, partTitle, scienceMiniTest, tests, versionOf } from './index.ts'
 import { checkContent, checkQuest, checkSpeakingRubrics, contentFiles, keyAnswers, spoil } from './check.ts'
 import { allRounds, covers, coverOf, lessons } from './practice.ts'
 import type { ChoiceGroup, Content, Group, QuestBlueprint, SpellGroup, WriteGroup } from './types.ts'
@@ -15,6 +15,8 @@ import rubricOverlay from './speaking-rubrics.json'
 import type { RubricCriteria } from '../speaking/contracts.ts'
 import { speakingInventory } from '../speaking/inventory.ts'
 import { buildRubrics, LEARNER_SPECIFIC, PRIVATE_PROMPTS, type BuiltRubric, type Overlay } from '../speaking/assessment/rubrics.ts'
+
+await loadPacks() // the pack parts' own chunk (mt37-packs-4-7 decision 1)
 
 const onDisk = (src: string) => existsSync(`public${src}`)
 const broken = (edit: (c: Content) => void, base: Content = discoveryGarden) => {
@@ -291,6 +293,40 @@ describe('pack registry (mt37-pack3 task 4.1, design D3)', () => {
     expect(tests.map((t) => packOf(t.testId))).toEqual([undefined, undefined, undefined, undefined])
     const ids = [...allTests, ...oralExams].map((t) => t.testId)
     expect(new Set(ids).size).toBe(ids.length)
+    for (const p of packs) expect([p.english, p.science, p.oral].map(partTitle)).toEqual([p.english, p.science, p.oral].map((id) => [...allTests, ...oralExams].find((c) => c.testId === id)!.title))
+  })
+  it('loads the pack parts in their own chunk, once; the entry holds the originals and the registry only (decision 1)', async () => {
+    expect(packsLoaded()).toBe(true)
+    vi.resetModules()
+    const m = await import('./index.ts')
+    expect(m.packsLoaded()).toBe(false)
+    expect(m.allTests.map((t) => t.testId)).toEqual(tests.map((t) => t.testId))
+    expect([m.packTests, m.oralExams, m.packContent('mock-test-4-english')]).toEqual([[], [], undefined])
+    expect(m.partTitle('mock-test-6-science')).toBe('Mock Test 6 · Science') // Hub, My results and Today titles need no content
+    const once = m.loadPacks()
+    expect(m.loadPacks()).toBe(once)
+    await once
+    expect(m.allTests.map((t) => t.testId)).toEqual(allTests.map((t) => t.testId))
+    expect(m.packContent('mock-test-4-english')?.contentVersion).toBe('m4-en-v1')
+  })
+})
+
+describe('content versions (design D3)', () => {
+  const v1 = packContent('mock-test-4-english')!
+  const v2 = { ...v1, contentVersion: 'm4-en-v2', groups: [...v1.groups].reverse() }
+  const list = [v1, v2, oralExams[0]]
+  it('a draft opens on its own version, a new round on the newest, a missing version on nothing', () => {
+    expect(versionOf(list, 'mock-test-4-english', 'm4-en-v1')).toBe(v1)
+    expect(versionOf(list, 'mock-test-4-english')).toBe(v2)
+    expect(versionOf(list, 'mock-test-4-english', 'm4-en-v9')).toBeUndefined()
+    expect(versionOf(list, 'mock-test-12-english')).toBeUndefined()
+  })
+  it('every pack part has exactly one served version today, the one in its JSON', () => {
+    for (const c of [...packTests, ...oralExams]) {
+      expect(packContent(c.testId)).toBe(c)
+      expect(packContent(c.testId, c.contentVersion)).toBe(c)
+      expect(c.contentVersion).toMatch(/^m[3-7]-(en|sc|or)-v1$/)
+    }
   })
 })
 

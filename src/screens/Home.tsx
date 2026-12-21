@@ -3,12 +3,21 @@
 import type { ReactNode } from 'react'
 import type { Profile } from '../profiles.ts'
 import type { Garden } from '../rewards.ts'
+import { shownPacks } from '../content/index.ts'
 import { Icon } from '../ui/index.tsx'
+
+const WORDS = ['one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve']
+/** The Practice Tests line, from what Practice Tests shows (mt37-packs-4-7 decision 3): the PHASE-5 words while no pack is shown. */
+export function testsLine(packs: number): string {
+  if (!packs) return 'Two English tests and one Science test'
+  const [en, sc, sp] = [2 + packs, 1 + packs, packs].map((n) => WORDS[n - 1] ?? String(n))
+  return `${en[0].toUpperCase()}${en.slice(1)} English, ${sc} Science and ${sp} Speaking test${packs === 1 ? '' : 's'}`
+}
 
 const ACTIVITIES = [
   ['📚', 'Learn', 'Speaking, English and Science lessons'],
   ['🗺️', 'Garden Quest', 'A seven-stage mixed challenge'],
-  ['📝', 'Practice Tests', 'Two English tests and one Science test'],
+  ['📝', 'Practice Tests', testsLine(shownPacks.length)],
 ] as const
 
 export function Home(props: {

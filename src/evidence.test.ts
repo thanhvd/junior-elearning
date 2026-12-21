@@ -1,10 +1,12 @@
 import { describe, expect, it } from 'vitest'
 import { buildRecord, type AttemptRecord, type CardRow } from './attempts.ts'
-import { allTests, mockTest1, mockTest2, packTests, scienceMiniTest } from './content/index.ts'
+import { allTests, loadPacks, mockTest1, mockTest2, packTests, scienceMiniTest } from './content/index.ts'
 import type { ChoiceGroup, Content } from './content/types.ts'
 import { aiChecked, itemEvents, schedule, seenIndex, type ItemEvent, type ReviewRecord, type Result } from './evidence.ts'
 import { applyAction, createDraft, type Outcome } from './session.ts'
 import { oralRecord } from './quest-fixtures.ts'
+
+await loadPacks() // the pack parts' own chunk (mt37-packs-4-7 decision 1)
 
 const tests = [mockTest1, mockTest2, scienceMiniTest]
 const DAY = 86_400_000
@@ -138,7 +140,7 @@ describe('"Answer checked by AI" (p6-history-parent-hub D4, item-evidence)', () 
 
 describe('mock test packs (mt37-pack3 4.1)', () => {
   it('an M3 English record gives one event per item, by its own ids; the Speaking part gives none', () => {
-    const en = packTests[0]
+    const en = packTests.find((t) => t.testId === 'mock-test-3-english')!
     const r1 = en.groups.find((g) => g.id === 'M3.R1') as ChoiceGroup
     const wrong = (r1.items[0].options ?? r1.options)!.find((o) => o !== r1.items[0].key)!
     const r = testRecord(en, { 'M3.R1.01': wrong }, DAY)

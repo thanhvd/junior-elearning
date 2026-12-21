@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useReducer, useRef, useState } from 'react'
-import { allTests, discoveryGarden, oralExams, packOf, packs, tests } from './content/index.ts'
+import { allTests, discoveryGarden, loadPacks, oralExams, packContent, packOf, packs, packsLoaded, partTitle, tests } from './content/index.ts'
 import { allRounds, lessonRounds, lessons } from './content/practice.ts'
 import type { Content, Lesson, OralExam, PracticeRound, QuestRound } from './content/types.ts'
 import { editProfile, type Profile } from './profiles.ts'
@@ -51,14 +51,15 @@ const CoachPreview = lazy(() => import('./screens/CoachPreview.tsx').then((m) =>
 // Parent Hub · Speaking report (p6-history-parent-hub D3): its own chunk, with the §7.3 numbers.
 const SpeakingReport = lazy(() => import('./screens/SpeakingReport.tsx').then((m) => ({ default: m.SpeakingReport })))
 // Mock Test 3–7 (mt37-pack3 D5): the part panel and the pack results, in their own chunk.
-const PackPanel = lazy(() => import('./screens/MockPack.tsx').then((m) => ({ default: m.PackPanel })))
+// The panel waits for the pack parts' own chunk too (mt37-packs-4-7 decision 1): opening a pack loads them.
+const PackPanel = lazy(() => Promise.all([import('./screens/MockPack.tsx'), loadPacks()]).then(([m]) => ({ default: m.PackPanel })))
 const PackResults = lazy(() => import('./screens/MockPack.tsx').then((m) => ({ default: m.PackResults })))
 const coachWork = (f: (m: typeof import('./speaking/asr/asrClient.ts')) => void) => void import('./speaking/asr/asrClient.ts').then(f)
 const rounds = new Map(allRounds().map((r) => [r.testId, r]))
 /** 'garden' is Home (app-shell); 'discovery', 'tests', 'practice' and 'quest' are the area screens it opens. */
 type Screen = 'welcome' | 'players' | 'garden' | 'discovery' | 'tests' | 'stage' | 'results' | 'history' | 'practice' | 'play' | 'progress' | 'quest' | 'review' | 'my-garden' | 'report' | 'pack-results'
   | 'overview' | 'plan' | 'backup' | 'device' | 'settings' | 'about' | 'coach-setup' | 'coach' | 'coach-preview' | 'speaking-report'
-type Menu = null | 'player' | 'edit' | 'gate' | 'check' | 'rounds'
+type Menu = null | 'player' | 'edit' | 'gate' | 'check' | 'rounds' | 'updated'
 /** Where a result opened from goes back to with its main button (quest stages), and that button's words. */
 const RETURN = { review: 'Back to my list', report: 'Back to report', overview: 'Back to Overview', plan: 'Back to Review plan', history: 'Back to Results' } as const
 /** 'pack': a part of a Mock Test 3–7 pack goes back to its panel ("Back to Mock Test N", mt37-pack3 D5). */
@@ -85,9 +86,15 @@ export function App() {
     setQuestState(q)
   }
   const [questError, setQuestError] = useState<string | null>(null)
-  /** A test, a practice round, or a stage of the open quest ('quest-s{k}'). Falls back to Discovery Garden when the quest is gone. */
+  /** Pack parts with a draft of a version this build no longer has (design D3): kept on the device, never opened or replaced. */
+  const [outdated, setOutdated] = useState<string[]>([])
+  /**
+   * A test, a practice round, or a stage of the open quest ('quest-s{k}'). Falls back to Discovery Garden when the quest is gone.
+   * A pack part opens on the version its draft started with (design D3), a new round on the newest.
+   */
   const contentOf = (id: string): Content => {
-    if (!id.startsWith('quest-s')) return allTests.find((t) => t.testId === id) ?? oralExams.find((t) => t.testId === id) ?? rounds.get(id)!
+    if (packOf(id)) return packContent(id, draftsRef.current[id]?.contentVersion) as Content
+    if (!id.startsWith('quest-s')) return tests.find((t) => t.testId === id) ?? rounds.get(id)!
     const c = questRef.current && questStage(questRef.current, Number(id.slice(7)))
     return c && !('error' in c) ? c : discoveryGarden
   }
@@ -208,14 +215,26 @@ export function App() {
     return true
   }
 
-  function enter(p: Profile) {
+  function enter(p: Profile, packsFailed = false) {
+    // A part of a pack in progress: its content chunk first, so Today, Continue and the clock see it (decision 1).
+    const packDraft = packs.some((k) => [k.english, k.science, k.oral].some((id) => store.read(draftKey(p.profileId, id))))
+    if (packDraft && !packsLoaded() && !packsFailed) return void loadPacks().then(() => enter(p), () => enter(p, true))
     const found: Record<string, Draft> = {}
-    for (const c of [...allTests, ...oralExams]) {
-      const saved = store.read<Draft>(draftKey(p.profileId, c.testId))
+    const gone: string[] = []
+    for (const latest of [...allTests, ...oralExams]) {
+      const saved = store.read<Draft>(draftKey(p.profileId, latest.testId))
+      if (saved?.status !== 'in-progress' || !saved.answers || isSubmitted(store, saved)) continue
+      // A pack part reopens on the version it started with (design D3); a version that is gone stays on the device, untouched.
+      const c = packOf(latest.testId) ? packContent(latest.testId, saved.contentVersion) : latest
+      if (!c) {
+        gone.push(latest.testId)
+        continue
+      }
       // A Speaking part (OralExam) opens only when its card is still in it.
-      const fits = !('cards' in c) || (saved?.practice && saved.practice.card < (c as OralExam).cards.length)
-      if (saved?.status === 'in-progress' && saved.answers && fits && !isSubmitted(store, saved)) found[c.testId] = upgradeDraft(saved, c)
+      const fits = !('cards' in c) || (saved.practice && saved.practice.card < (c as OralExam).cards.length)
+      if (fits) found[c.testId] = upgradeDraft(saved, c as Content)
     }
+    setOutdated(gone)
     // Practice rounds: one draft per round. A draft whose cards are no longer in its round stays on the device, unopened (design D6).
     for (const k of store.keys(`${p.profileId}:draft:practice-`)) {
       const saved = store.read<Draft>(k)
@@ -319,6 +338,7 @@ export function App() {
   }
   /** A part from the pack panel (U9, U12–U13): English/Science through Get ready (a new round links to the latest), Speaking on its card. */
   function openPart(id: string) {
+    if (outdated.includes(id)) return setMenu('updated') // never a new round over the kept draft (design D3)
     if ('pack' in contentOf(id)) return openRound(id)
     if (draftsRef.current[id]) return openStage(id)
     setReady({ testId: id, parentAttemptId: listAttempts(store, player!.profileId).find((x) => x.record.testId === id)?.record.attemptId })
@@ -461,6 +481,7 @@ export function App() {
     setMenu(null)
     setReady(null)
     setPlayer(null)
+    setOutdated([])
     setQuest(null)
     setQuestError(null)
     setDrafts({})
@@ -600,6 +621,14 @@ export function App() {
           </button>
         </Notice>
       )}
+      {player && outdated.length > 0 && (
+        <Notice>
+          This test was updated. Your answers are kept.{' '}
+          <button type="button" className="flat" onClick={() => void saveFamily(store)}>
+            Save a backup file
+          </button>
+        </Notice>
+      )}
       {quarantinedPlayers && <Notice>We couldn’t open the saved list of players. It has been kept safe.</Notice>}
       {status.quarantined.some((k) => k !== 'profiles') && <Notice>We couldn’t open some saved work. It has been kept safe.</Notice>}
 
@@ -656,7 +685,7 @@ export function App() {
               pack={packs.find((p) => p.pack === pack)!}
               list={listAttempts(store, player.profileId)}
               onOpen={(id) => showRound(id, 'pack')}
-              onOther={(id) => (setHistoryFilter(contentOf(id).title), setScreen('history'))}
+              onOther={(id) => (setHistoryFilter(partTitle(id)), setScreen('history'))}
               onBack={() => setScreen('tests')}
             />
           </Suspense>
@@ -820,6 +849,14 @@ export function App() {
         )}
       </main>
 
+      {menu === 'updated' && (
+        <Dialog title="This test was updated." onClose={() => setMenu(null)}>
+          <p>Your answers are kept.</p>
+          <button type="button" className="outline" onClick={() => void saveFamily(store)}>
+            Save a backup file
+          </button>
+        </Dialog>
+      )}
       {menu === 'check' && player && draft && (
         <Dialog title="Check your work" onClose={() => setMenu(null)}>
           <CheckAnswers
