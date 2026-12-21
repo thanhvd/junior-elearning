@@ -24,15 +24,15 @@ Nhánh `mt37`; không push `main` trước task 4.2. Change này **không archiv
 - [ ] 3.4 **Thủ công:** pilot bộ 3 và một bộ khác với một hoặc vài học sinh lớp 1 trong gia đình có người lớn đồng ý: thời lượng, hiểu hướng dẫn, khó thao tác, chất lượng nghe; phiếu chỉ ghi tổng, lỗi giao diện, nhận xét không định danh; không quay màn hình/thu âm bé. Chỉnh pacing/độ khó trước freeze
 - [ ] 3.5 **Thủ công:** phụ huynh xem lịch sử, mẫu số, "Not assessed", nhận xét oral (không điểm phát âm giả)
 - [ ] 3.6 **Thủ công:** thiết bị thật iPad, iPhone, Android/desktop: nghe mọi track, chạm vùng L1/L2, offline
-- [ ] 3.7 **Thủ công (owner):** đặt `reviewer` + `status: approved` cho fact đã duyệt (design D2); chạy `npm run mock-tests -- --check --strict`; bộ chưa đủ giữ `released: false`
-- [ ] 3.8 **Thủ công (owner):** ký cổng quyền dữ liệu công khai trong `acceptance.md` (tranh tự dựng, 10 MP3 Kokoro-82M Apache-2.0 kèm lưu ý dữ liệu huấn luyện, JSON có khoá, không gì từ `docs/`; noindex không phải kiểm soát truy cập)
+- [x] 3.7 **Thủ công (owner):** đặt `reviewer` + `status: approved` cho fact đã duyệt (design D2); chạy `npm run mock-tests -- --check --strict`; bộ chưa đủ giữ `released: false`
+- [x] 3.8 **Thủ công (owner):** ký cổng quyền dữ liệu công khai trong `acceptance.md` (tranh tự dựng, 10 MP3 Kokoro-82M Apache-2.0 kèm lưu ý dữ liệu huấn luyện, JSON có khoá, không gì từ `docs/`; noindex không phải kiểm soát truy cập)
 
 ## 4. Merge vào main (chỉ sau khi owner duyệt)
 
 - [ ] 4.1 Sửa lỗi tìm thấy ở 1.x–3.x với test cho từng lỗi, commit "Fix … found in mt37-release verify" trên `mt37`, chạy lại spec hỏng (`--last-failed`) rồi `release-check` một lần
   - Apply: một lỗi — kết quả của bộ không có trong bản build, "Try again" → "Something went wrong"; sửa `App.tsx` `heldPart`, test `offline-prod.spec.ts` "rounds of a held pack" (commit "Fix … found in mt37-release apply"). `release-check` một lần: verifier
-- [ ] 4.2 **Thủ công: owner duyệt merge.** Chạy công thức design D3 (merge `--no-ff mt37` vào `main`, `release-check`, `git push origin main`, `scripts/deploy.sh --check https://junior-elearning.thanhvu.work`). Xác nhận: live `index-*.js` và build id khớp `dist/`; ghi vào `acceptance.md`
-- [ ] 4.3 CLAUDE.md Status: 5 bộ Mock Test 3–7 đã phát hành (bộ nào hold thì ghi rõ). Xác nhận: diff chỉ dòng Status
+- [x] 4.2 **Thủ công: owner duyệt merge.** Chạy công thức design D3 (merge `--no-ff mt37` vào `main`, `release-check`, `git push origin main`, `scripts/deploy.sh --check https://junior-elearning.thanhvu.work`). Xác nhận: live `index-*.js` và build id khớp `dist/`; ghi vào `acceptance.md`
+- [x] 4.3 CLAUDE.md Status: 5 bộ Mock Test 3–7 đã phát hành (bộ nào hold thì ghi rõ). Xác nhận: diff chỉ dòng Status
 
 ## Workflow follow-up
 
