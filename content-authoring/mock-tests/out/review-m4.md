@@ -4,6 +4,34 @@ Answer each item first without looking at the key, then compare. Mark "Needs fix
 
 ## Mock Test 4 · English
 
+### M4.L1 · Listen and draw lines. There is one example.
+
+Instruction: Listen. Tap a name. Then tap the right person. · Picture: /content/mock-tests/v1/m4/scene-1.svg · Audio: /content/mock-tests/v1/m4/listen-1.mp3 · Example: {"name":"Jill","person":{"id":"p6","label":"Girl clapping","at":[0.45,0.953]}}
+
+Hotspots: p1 "Boy next to the tractor" at 0.267, 0.628 · p2 "Girl feeding the hens" at 0.142, 0.946 · p3 "Boy next to the goat" at 0.55, 0.631 · p4 "Girl wearing boots" at 0.717, 0.946 · p5 "Boy next to the horse" at 0.925, 0.631 · p6 "Girl clapping" at 0.45, 0.953
+
+| Item | Prompt / picture | Options or tiles | Key | Source | Template |
+|---|---|---|---|---|---|
+| M4.L1.01 | – | – | Nick → p1 | M1 · Part 1 · Task 1 (names) · derived | listen-match-v1 |
+| M4.L1.02 | – | – | Anna → p2 | M2 · Page 1 · Part A · Task 1 (names) · derived | listen-match-v1 |
+| M4.L1.03 | – | – | Bill → p3 | M1 · Part 1 · Task 1 (names) · derived | listen-match-v1 |
+| M4.L1.04 | – | – | Kim → p4 | M2 · Page 1 · Part A · Task 1 (names) · derived | listen-match-v1 |
+| M4.L1.05 | – | – | Matt → p5 | M1 · Part 1 · Task 1 (names) · derived | listen-match-v1 |
+
+### M4.L2 · Listen and colour. There is one example.
+
+Instruction: Listen. Pick a colour. Then tap the right thing. · Picture: /content/mock-tests/v1/m4/scene-2.svg · Audio: /content/mock-tests/v1/m4/listen-2.mp3 · Example: {"target":{"id":"t6","label":"Bag","at":[0.413,0.3]},"colour":"purple"}
+
+Hotspots: t1 "Hat" at 0.171, 0.344 · t2 "Boots" at 0.713, 0.856 · t3 "Tractor" at 0.775, 0.563 · t4 "Shirt" at 0.163, 0.731 · t5 "Box" at 0.475, 0.7 · t6 "Bag" at 0.413, 0.3
+
+| Item | Prompt / picture | Options or tiles | Key | Source | Template |
+|---|---|---|---|---|---|
+| M4.L2.01 | – | – | t1 → yellow | P · 1 · Colours (yellow) · derived | listen-colour-v1 |
+| M4.L2.02 | – | – | t2 → brown | P · 1 · Colours (brown) · derived | listen-colour-v1 |
+| M4.L2.03 | – | – | t3 → red | P · 1 · Colours (red) · derived | listen-colour-v1 |
+| M4.L2.04 | – | – | t4 → blue | P · 1 · Colours (blue) · derived | listen-colour-v1 |
+| M4.L2.05 | – | – | t5 → green | P · 1 · Colours (green) · derived | listen-colour-v1 |
+
 ### M4.R1 · Look and circle the correct word.
 
 Instruction: Tap the correct word.
@@ -31,6 +59,18 @@ Instruction: Tap the letters to spell the word. · Example: o g d → dog
 | M4.R2.04 | /content/practice/ev4-15.png | a / m / b / l | lamb | E · Page 4 · Vocabulary · derived | spell-letters-v1 |
 | M4.R2.05 | /content/practice/pw01-08.jpg | c / u / k / d | duck | P · 2A · Animals · derived | spell-letters-v1 |
 
+### M4.R3 · Read and put a tick (✓) or a cross (✗) in the box.
+
+Instruction: Tap ✓ or ✗.
+
+| Item | Prompt / picture | Options or tiles | Key | Source | Template |
+|---|---|---|---|---|---|
+| M4.R3.01 | It is a cat. · /content/mock-tests/v1/m4/r3-1.svg | ✓ / ✗ | ✗ | P · 4 · Ask and answer, line 1 (What’s this? It’s a goat.) + 2A · Animals (dog) · derived | picture-statement-v1 |
+| M4.R3.02 | The cat is next to the box. · /content/mock-tests/v1/m4/r3-2.svg | ✓ / ✗ | ✓ | P · 5 · Where is it? (next to a book) + 2A · Animals (cat) + 2A · Things at home (box) · derived | picture-statement-v1 |
+| M4.R3.03 | The girl is wearing a hat. · /content/mock-tests/v1/m4/r3-3.svg | ✓ / ✗ | ✗ | E · Page 8 · Exercise 6 (On the farm: I am wearing trousers, a shirt and boots.) · derived | picture-statement-v1 |
+| M4.R3.04 | The boy is feeding the chickens. · /content/mock-tests/v1/m4/r3-4.svg | ✓ / ✗ | ✓ | E · Page 8 · Exercise 6 (On the farm: Lucy feeds the hens.) + P 2A · Animals (chicken) · derived | picture-statement-v1 |
+| M4.R3.05 | There are eight trees. · /content/mock-tests/v1/m4/r3-5.svg | ✓ / ✗ | ✗ | E · Page 8 · Exercise 6 (On the farm: There are cows, sheep, hens and goats on the farm.) + Page 7 · Exercise 7 (the tree) · derived | picture-statement-v1 |
+
 ### M4.R4 · Write the missing letters in the blanks.
 
 Instruction: Type only the missing letters.
@@ -42,6 +82,42 @@ Instruction: Type only the missing letters.
 | M4.R4.03 | d_e_s · /content/practice/ev1-17.png | – | dress | E · Page 1 · Vocabulary · derived | mask-v1 |
 | M4.R4.04 | e_g · /content/practice/pw08-04.jpg | – | egg | P · 2B · Food and meals · derived | mask-v1 |
 | M4.R4.05 | r_n · /content/practice/ev3-04.png | – | run | E · Page 3 · Vocabulary · derived | mask-v1 |
+
+### M4.R5 · Put the words in order.
+
+Instruction: Tap the words in the right order. · Example: I / a farm / am / . / on → I am on a farm.
+
+| Item | Prompt / picture | Options or tiles | Key | Source | Template |
+|---|---|---|---|---|---|
+| M4.R5.01 | – | ? / doing / are / What / they | What are they doing? | E · Pages 7–8 · Exercise 7 · derived | word-order-v1 |
+| M4.R5.02 | – | is / next to / the tree / . / The tractor | The tractor is next to the tree. | E · Pages 7–8 · Exercise 7 · derived | word-order-v1 |
+| M4.R5.03 | – | is / He / blue trousers / . / wearing | He is wearing blue trousers. | E · Pages 7–8 · Exercise 7 · derived | word-order-v1 |
+| M4.R5.04 | – | . / feed / the goats / Let’s | Let’s feed the goats. | E · Page 4 · Structures (Let’s + verb.) + Page 8 · Exercise 6 (On the farm: I feed the lambs.) · derived | word-order-v1 |
+| M4.R5.05 | – | ride / you / Can / ? / a horse | Can you ride a horse? | P · 4 · Ask and answer, line 9 (Can you swim?) + 2B · Sports and actions (ride) + 6 · Describe a picture (She’s riding a horse.) · derived | word-order-v1 |
+
+### M4.R6 · Match the questions and answers. There is one example.
+
+Instruction: Tap the right answer. · Example: What is he wearing? → E. He is wearing a blue shirt.
+
+| Item | Prompt / picture | Options or tiles | Key | Source | Template |
+|---|---|---|---|---|---|
+| M4.R6.01 | What’s this? | A. It’s a goat. / B. He’s drawing a picture. / C. No, it isn’t. / D. They’re frogs. / F. It’s next to the tractor. | A. It’s a goat. | P · 4 · Ask and answer · derived | qa-match-v1 |
+| M4.R6.02 | What are these? | A. It’s a goat. / B. He’s drawing a picture. / C. No, it isn’t. / D. They’re frogs. / F. It’s next to the tractor. | D. They’re frogs. | P · 4 · Ask and answer · derived | qa-match-v1 |
+| M4.R6.03 | Where is the dog? | A. It’s a goat. / B. He’s drawing a picture. / C. No, it isn’t. / D. They’re frogs. / F. It’s next to the tractor. | F. It’s next to the tractor. | E · Page 7 · Exercise 6 (Where is the duck? It’s under the chair.) + Page 2 · Vocabulary (next to, tractor) · derived | qa-match-v1 |
+| M4.R6.04 | What’s he doing? | A. It’s a goat. / B. He’s drawing a picture. / C. No, it isn’t. / D. They’re frogs. / F. It’s next to the tractor. | B. He’s drawing a picture. | P · 4 · Ask and answer · derived | qa-match-v1 |
+| M4.R6.05 | Is it a goat? | A. It’s a goat. / B. He’s drawing a picture. / C. No, it isn’t. / D. They’re frogs. / F. It’s next to the tractor. | C. No, it isn’t. | E · Page 7 · Exercise 6 · derived | qa-match-v1 |
+
+### M4.R7 · Look and read. Write YES or NO in the blanks.
+
+Instruction: Look at the picture. Tap YES or NO. · Picture: /content/mock-tests/v1/m4/scene-3.svg
+
+| Item | Prompt / picture | Options or tiles | Key | Source | Template |
+|---|---|---|---|---|---|
+| M4.R7.01 | There are eight cows. | YES / NO | NO | E · Page 8 · Exercise 6 (On the farm: There are cows, sheep, hens and goats on the farm.) · derived | shared-scene-yesno-v1 |
+| M4.R7.02 | The cat is on the tractor. | YES / NO | YES | E · Page 2 · Vocabulary (on, tractor) + P 2A · Animals (cat) · derived | shared-scene-yesno-v1 |
+| M4.R7.03 | The girl is wearing a red hat. | YES / NO | YES | E · Page 8 · Exercise 6 (On the farm: Lucy is wearing a pretty dress and a hat.) + P 1 · Colours · derived | shared-scene-yesno-v1 |
+| M4.R7.04 | The goat is under the tree. | YES / NO | YES | E · Page 2 · Vocabulary (under, goat) + Page 7 · Exercise 7 (the tree) · derived | shared-scene-yesno-v1 |
+| M4.R7.05 | The boy is clapping. | YES / NO | NO | E · Page 8 · Exercise 6 (On the farm: I feed the lambs.) + Page 2 · Vocabulary (sheep) · derived | shared-scene-yesno-v1 |
 
 ## Mock Test 4 · Science
 
@@ -63,6 +139,19 @@ Instruction: Tap A or P.
 |---|---|---|---|---|---|
 | M4.S.A2.01 | /content/practice/s1c-01.jpg | A · Animal / P · Plant | A · Animal | S · U1B/p3 | science-bank-v1 |
 | M4.S.A2.02 | /content/practice/s1c-02.jpg | A · Animal / P · Plant | P · Plant | S · U1B/p3 | science-bank-v1 |
+
+### M4.S.A3 · Label the plant.
+
+Instruction: Pick a word. Then tap the right box. · Picture: /content/mock-tests/v1/m4/plant-1.svg
+
+Hotspots: s1 "Box 1" at 0.844, 0.813 · s2 "Box 2" at 0.167, 0.375 · s3 "Box 3" at 0.844, 0.525 · s4 "Box 4" at 0.844, 0.138
+
+| Item | Prompt / picture | Options or tiles | Key | Source | Template |
+|---|---|---|---|---|---|
+| M4.S.A3.01 | – | – | s1 → roots | S · U1C/p4 (parts of a plant) · derived | plant-label-v1 |
+| M4.S.A3.02 | – | – | s2 → leaf | S · U1C/p4 (parts of a plant) · derived | plant-label-v1 |
+| M4.S.A3.03 | – | – | s3 → stem | S · U1C/p4 (parts of a plant) · derived | plant-label-v1 |
+| M4.S.A3.04 | – | – | s4 → flower | S · U1C/p4 (parts of a plant) · derived | plant-label-v1 |
 
 ### M4.S.B1 · Can it usually make a sound? Tick Yes or No.
 
@@ -111,6 +200,15 @@ Instruction: Tap the correct word.
 | M4.S.C2.03 | band · /content/practice/s3b-07.jpg | flexible / transparent | flexible | S · U3D/p13 | science-bank-v1 |
 | M4.S.C2.04 | rock · /content/practice/s1b-04.jpg | hard / soft | hard | S · U3D/p13 | science-bank-v1 |
 
+### M4.S.C3 · Write bent or twisted.
+
+Instruction: Type bent or twisted.
+
+| Item | Prompt / picture | Options or tiles | Key | Source | Template |
+|---|---|---|---|---|---|
+| M4.S.C3.01 | /content/mock-tests/v1/m4/c3-1.svg | bent / twisted | bent | S · U3F/p15 · Changing shapes (Make a straw curve: bend) · derived | bend-twist-v1 |
+| M4.S.C3.02 | /content/mock-tests/v1/m4/c3-2.svg | bent / twisted | twisted | S · U3F/p15 · Changing shapes (Turn a towel at both ends: twist) · derived | bend-twist-v1 |
+
 ## Mock Test 4 · Speaking
 
 | Card | Heading | Prompt | Picture | Example (shown after rating) | Criterion | From |
@@ -125,44 +223,105 @@ Instruction: Tap the correct word.
 | M4.O8 | Sound | Name a loud sound and a quiet sound. | – | loud — A strong sound. · quiet — A soft sound. | Answers with what the question asks for. | PC2-02 |
 | M4.O9 | Materials | What is your T-shirt made of? | – | fabric — A cloth. | Answers with what the question asks for. | PC3-02 |
 
-## Not compiled yet
+## Mock Test 4 · Listening scripts
 
-- English L1: M4.L1: missing picture
-- English L1: M4.L1: missing recording
-- English L1: M4.L1 example: missing example fact
-- English L1: M4.L1.01 (next to the tractor): missing fact
-- English L1: M4.L1.02 (feeding the hens): missing fact
-- English L1: M4.L1.03 (next to the goat): missing fact
-- English L1: M4.L1.04 (wearing boots): missing fact
-- English L1: M4.L1.05 (next to the horse): missing fact
-- English L2: M4.L2: missing picture
-- English L2: M4.L2: missing recording
-- English L2: M4.L2 example: missing example fact
-- English L2: M4.L2.01 (hat – yellow): missing fact
-- English L2: M4.L2.02 (boots – brown): missing fact
-- English L2: M4.L2.03 (tractor – red): missing fact
-- English L2: M4.L2.04 (shirt – blue): missing fact
-- English L2: M4.L2.05 (box – green): missing fact
-- English R3: M4.R3.01 (animal): missing fact
-- English R3: M4.R3.02 (position next to): missing fact
-- English R3: M4.R3.03 (wearing boots): missing fact
-- English R3: M4.R3.04 (feeding): missing fact
-- English R3: M4.R3.05 (singular or plural): missing fact
-- English R5: M4.R5.04 (Let’s + verb): missing fact
-- English R5: M4.R5.05 (Can …?): missing fact
-- English R5: M4.R5 example: missing fact
-- English R6: M4.R6.03 (Where is): missing fact
-- English R6: M4.R6: missing compatibility matrix fact
-- English R7: M4.R7: missing scene picture
-- English R7: M4.R7.01 (number of animals): missing fact
-- English R7: M4.R7.02 (tractor position): missing fact
-- English R7: M4.R7.03 (hat colour): missing fact
-- English R7: M4.R7.04 (animal eating): missing fact
-- English R7: M4.R7.05 (child feeding): missing fact
-- Science A3: M4.S.A3: missing plant picture
-- Science A3: M4.S.A3.01 (Plant form B: flower): missing fact
-- Science A3: M4.S.A3.02 (Plant form B: leaf): missing fact
-- Science A3: M4.S.A3.03 (Plant form B: stem): missing fact
-- Science A3: M4.S.A3.04 (Plant form B: roots): missing fact
-- Science C3: M4.S.C3.01 (Form B: bent): missing fact
-- Science C3: M4.S.C3.02 (Form B: twisted): missing fact
+Listen to the whole MP3 with the picture open: every line, the example and both rounds. The WER is a Whisper tiny.en round trip (machine check only).
+
+### M4.L1 · /content/mock-tests/v1/m4/listen-1.mp3
+
+216.7 s · voices bf_emma, bm_george · max -3.5 dB · mean -25.8 dB · WER 0.03 (271 words) · kokoro-js@1.2.1 + onnx-community/Kokoro-82M-v1.0-ONNX@1939ad2a (q8), speed 0.9 · Apache-2.0 · m4-scene-1@9c342c82c13f · m4-listen-1-v1@e7f6b5d65021 · reviewer: –
+
+| # | Voice | Line | Facts | Pause (s) |
+|---|---|---|---|---|
+| 1 | bf_emma | Listen and draw lines. There is one example. | – | 1.5 |
+| 2 | bm_george | Look at the picture. Can you see the girl? She is clapping. | m4-l1-p6-action | 0.7 |
+| 3 | bf_emma | Yes, I can. What’s her name? | – | 0.7 |
+| 4 | bm_george | Her name is Jill. | m4-l1-p6-name | 1 |
+| 5 | bf_emma | Can you see the line? This is an example. Now you listen and draw lines. | – | 3 |
+| 6 | bm_george | Can you see the boy? He is next to the tractor. | m4-l1-p1-position | 0.7 |
+| 7 | bf_emma | Yes, I can. What’s his name? | – | 0.7 |
+| 8 | bm_george | His name is Nick. | m4-l1-p1-name | 8 |
+| 9 | bm_george | Can you see the girl? She is feeding the hens. | m4-l1-p2-action | 0.7 |
+| 10 | bf_emma | Yes, I can. What’s her name? | – | 0.7 |
+| 11 | bm_george | Her name is Anna. | m4-l1-p2-name | 8 |
+| 12 | bm_george | Can you see the boy? He is next to the goat. | m4-l1-p3-position | 0.7 |
+| 13 | bf_emma | Yes, I can. What’s his name? | – | 0.7 |
+| 14 | bm_george | His name is Bill. | m4-l1-p3-name | 8 |
+| 15 | bm_george | Can you see the girl? She is wearing boots. | m4-l1-p4-clothes | 0.7 |
+| 16 | bf_emma | Yes, I can. What’s her name? | – | 0.7 |
+| 17 | bm_george | Her name is Kim. | m4-l1-p4-name | 8 |
+| 18 | bm_george | Can you see the boy? He is next to the horse. | m4-l1-p5-position | 0.7 |
+| 19 | bf_emma | Yes, I can. What’s his name? | – | 0.7 |
+| 20 | bm_george | His name is Matt. | m4-l1-p5-name | 8 |
+| 21 | bf_emma | Now listen again. | – | 2 |
+| 22 | bm_george | Can you see the boy? He is next to the tractor. | m4-l1-p1-position | 0.7 |
+| 23 | bf_emma | Yes, I can. What’s his name? | – | 0.7 |
+| 24 | bm_george | His name is Nick. | m4-l1-p1-name | 8 |
+| 25 | bm_george | Can you see the girl? She is feeding the hens. | m4-l1-p2-action | 0.7 |
+| 26 | bf_emma | Yes, I can. What’s her name? | – | 0.7 |
+| 27 | bm_george | Her name is Anna. | m4-l1-p2-name | 8 |
+| 28 | bm_george | Can you see the boy? He is next to the goat. | m4-l1-p3-position | 0.7 |
+| 29 | bf_emma | Yes, I can. What’s his name? | – | 0.7 |
+| 30 | bm_george | His name is Bill. | m4-l1-p3-name | 8 |
+| 31 | bm_george | Can you see the girl? She is wearing boots. | m4-l1-p4-clothes | 0.7 |
+| 32 | bf_emma | Yes, I can. What’s her name? | – | 0.7 |
+| 33 | bm_george | Her name is Kim. | m4-l1-p4-name | 8 |
+| 34 | bm_george | Can you see the boy? He is next to the horse. | m4-l1-p5-position | 0.7 |
+| 35 | bf_emma | Yes, I can. What’s his name? | – | 0.7 |
+| 36 | bm_george | His name is Matt. | m4-l1-p5-name | 8 |
+| 37 | bf_emma | That is the end of the first part. | – | 1 |
+
+### M4.L2 · /content/mock-tests/v1/m4/listen-2.mp3
+
+230 s · voices bf_emma, bm_george · max -3.5 dB · mean -25.9 dB · WER 0.018 (224 words) · kokoro-js@1.2.1 + onnx-community/Kokoro-82M-v1.0-ONNX@1939ad2a (q8), speed 0.9 · Apache-2.0 · m4-scene-2@c4c60360e702 · m4-listen-2-v1@92d7490dc2b4 · reviewer: –
+
+| # | Voice | Line | Facts | Pause (s) |
+|---|---|---|---|---|
+| 1 | bf_emma | Listen and colour. There is one example. | – | 1.5 |
+| 2 | bm_george | Look at the picture. Can you see the bag? | m4-l2-t6-thing | 0.7 |
+| 3 | bf_emma | Yes, I can. | – | 0.7 |
+| 4 | bm_george | Colour the bag purple. | m4-l2-t6-thing, m4-l2-t6 | 0.7 |
+| 5 | bf_emma | OK. The bag is purple. | m4-l2-t6-thing, m4-l2-t6 | 1 |
+| 6 | bf_emma | Can you see the purple bag? This is an example. Now you listen and colour. | m4-l2-t6-thing, m4-l2-t6 | 3 |
+| 7 | bm_george | Can you see the hat? | m4-l2-t1-thing | 0.7 |
+| 8 | bf_emma | Yes, I can. | – | 0.7 |
+| 9 | bm_george | Colour the hat yellow. | m4-l2-t1-thing, m4-l2-t1 | 0.7 |
+| 10 | bf_emma | OK. The hat is yellow. | m4-l2-t1-thing, m4-l2-t1 | 8 |
+| 11 | bm_george | Can you see the boots? | m4-l2-t2-thing | 0.7 |
+| 12 | bf_emma | Yes, I can. | – | 0.7 |
+| 13 | bm_george | Colour the boots brown. | m4-l2-t2-thing, m4-l2-t2 | 0.7 |
+| 14 | bf_emma | OK. The boots are brown. | m4-l2-t2-thing, m4-l2-t2 | 8 |
+| 15 | bm_george | Can you see the tractor? | m4-l2-t3-thing | 0.7 |
+| 16 | bf_emma | Yes, I can. | – | 0.7 |
+| 17 | bm_george | Colour the tractor red. | m4-l2-t3-thing, m4-l2-t3 | 0.7 |
+| 18 | bf_emma | OK. The tractor is red. | m4-l2-t3-thing, m4-l2-t3 | 8 |
+| 19 | bm_george | Can you see the shirt? | m4-l2-t4-thing | 0.7 |
+| 20 | bf_emma | Yes, I can. | – | 0.7 |
+| 21 | bm_george | Colour the shirt blue. | m4-l2-t4-thing, m4-l2-t4 | 0.7 |
+| 22 | bf_emma | OK. The shirt is blue. | m4-l2-t4-thing, m4-l2-t4 | 8 |
+| 23 | bm_george | Can you see the box? | m4-l2-t5-thing | 0.7 |
+| 24 | bf_emma | Yes, I can. | – | 0.7 |
+| 25 | bm_george | Colour the box green. | m4-l2-t5-thing, m4-l2-t5 | 0.7 |
+| 26 | bf_emma | OK. The box is green. | m4-l2-t5-thing, m4-l2-t5 | 8 |
+| 27 | bf_emma | Now listen again. | – | 2 |
+| 28 | bm_george | Can you see the hat? | m4-l2-t1-thing | 0.7 |
+| 29 | bf_emma | Yes, I can. | – | 0.7 |
+| 30 | bm_george | Colour the hat yellow. | m4-l2-t1-thing, m4-l2-t1 | 0.7 |
+| 31 | bf_emma | OK. The hat is yellow. | m4-l2-t1-thing, m4-l2-t1 | 8 |
+| 32 | bm_george | Can you see the boots? | m4-l2-t2-thing | 0.7 |
+| 33 | bf_emma | Yes, I can. | – | 0.7 |
+| 34 | bm_george | Colour the boots brown. | m4-l2-t2-thing, m4-l2-t2 | 0.7 |
+| 35 | bf_emma | OK. The boots are brown. | m4-l2-t2-thing, m4-l2-t2 | 8 |
+| 36 | bm_george | Can you see the tractor? | m4-l2-t3-thing | 0.7 |
+| 37 | bf_emma | Yes, I can. | – | 0.7 |
+| 38 | bm_george | Colour the tractor red. | m4-l2-t3-thing, m4-l2-t3 | 0.7 |
+| 39 | bf_emma | OK. The tractor is red. | m4-l2-t3-thing, m4-l2-t3 | 8 |
+| 40 | bm_george | Can you see the shirt? | m4-l2-t4-thing | 0.7 |
+| 41 | bf_emma | Yes, I can. | – | 0.7 |
+| 42 | bm_george | Colour the shirt blue. | m4-l2-t4-thing, m4-l2-t4 | 0.7 |
+| 43 | bf_emma | OK. The shirt is blue. | m4-l2-t4-thing, m4-l2-t4 | 8 |
+| 44 | bm_george | Can you see the box? | m4-l2-t5-thing | 0.7 |
+| 45 | bf_emma | Yes, I can. | – | 0.7 |
+| 46 | bm_george | Colour the box green. | m4-l2-t5-thing, m4-l2-t5 | 0.7 |
+| 47 | bf_emma | OK. The box is green. | m4-l2-t5-thing, m4-l2-t5 | 8 |
+| 48 | bf_emma | That is the end of the second part. | – | 1 |

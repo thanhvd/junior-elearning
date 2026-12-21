@@ -5,7 +5,7 @@ English R1–R7: an item is new when its (prompt, picture, key) is not in Mock 1
 | Pack | R1–R7 compiled | New | Rate | Same key word as M1/M2 (info) |
 |---|---:|---:|---:|---|
 | m3 | 38/38 | 38 | 100 % | M3.R1.03 "a shirt", M3.R2.01 "catch", M3.R3.01 "✗", M3.R3.02 "✓", M3.R3.03 "✗", M3.R3.04 "✓", M3.R3.05 "✓", M3.R4.05 "hen", M3.R6.04 "yes i can", M3.R7.01 "yes", M3.R7.02 "no", M3.R7.03 "no", M3.R7.04 "no", M3.R7.05 "yes" |
-| m4 | 18/38 (so far) | 18 | 100 % | M4.R1.01 "tractor", M4.R1.02 "cow", M4.R1.05 "goat", M4.R1.06 "boots", M4.R1.07 "mud", M4.R1.08 "a crown", M4.R2.01 "hen", M4.R2.02 "pilot", M4.R2.03 "skirt", M4.R2.05 "duck", M4.R4.03 "dress", M4.R4.04 "egg" |
+| m4 | 38/38 | 38 | 100 % | M4.R1.01 "tractor", M4.R1.02 "cow", M4.R1.05 "goat", M4.R1.06 "boots", M4.R1.07 "mud", M4.R1.08 "a crown", M4.R2.01 "hen", M4.R2.02 "pilot", M4.R2.03 "skirt", M4.R2.05 "duck", M4.R3.01 "✗", M4.R3.02 "✓", M4.R3.03 "✗", M4.R3.04 "✓", M4.R3.05 "✗", M4.R4.03 "dress", M4.R4.04 "egg", M4.R7.01 "no", M4.R7.02 "yes", M4.R7.03 "yes", M4.R7.04 "yes", M4.R7.05 "no" |
 | m5 | 18/38 (so far) | 18 | 100 % | M5.R1.04 "a dress", M5.R1.05 "a hat", M5.R2.01 "trousers", M5.R4.05 "boots" |
 | m6 | 18/38 (so far) | 18 | 100 % | M6.R1.06 "shorts", M6.R1.08 "a jet", M6.R2.01 "boots", M6.R2.02 "clown", M6.R2.05 "crown", M6.R4.04 "duck" |
 | m7 | 18/38 (so far) | 18 | 100 % | M7.R1.01 "princess", M7.R1.02 "king", M7.R1.04 "cook", M7.R1.05 "a diamond", M7.R2.01 "triangle", M7.R4.02 "tent", M7.R4.04 "hen" |
@@ -17,7 +17,7 @@ English R1–R7: an item is new when its (prompt, picture, key) is not in Mock 1
 
 ## m4
 
-- Science items compiled: 24/30; same as the Mini Test (prompt, picture, key): 1; unique facts: 0; unique pictures: 16
+- Science items compiled: 30/30; same as the Mini Test (prompt, picture, key): 1; unique facts: 33; unique pictures: 19
 - Reused source items: M4.S.B1.07 ← S.B1.01 (Pool of sound sources is narrow: the Mini Test item is reused as it is (plan §4.4).)
 
 ## m5

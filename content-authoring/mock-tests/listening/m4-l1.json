@@ -1,0 +1,261 @@
+{
+  "track": "m4-listen-1",
+  "file": "m4/listen-1.mp3",
+  "group": "M4.L1",
+  "scene": "m4-scene-1",
+  "scriptVersion": 1,
+  "_note": "Lines are templates over facts: every factId’s value is in its line (checked). Instruction lines copy the M1 task wording. Pauses are fixed.",
+  "lines": [
+    {
+      "voice": "bf_emma",
+      "text": "Listen and draw lines. There is one example.",
+      "pauseAfterSec": 1.5
+    },
+    {
+      "voice": "bm_george",
+      "text": "Look at the picture. Can you see the girl? She is clapping.",
+      "factIds": [
+        "m4-l1-p6-action"
+      ],
+      "pauseAfterSec": 0.7
+    },
+    {
+      "voice": "bf_emma",
+      "text": "Yes, I can. What’s her name?",
+      "pauseAfterSec": 0.7
+    },
+    {
+      "voice": "bm_george",
+      "text": "Her name is Jill.",
+      "factIds": [
+        "m4-l1-p6-name"
+      ],
+      "pauseAfterSec": 1
+    },
+    {
+      "voice": "bf_emma",
+      "text": "Can you see the line? This is an example. Now you listen and draw lines.",
+      "pauseAfterSec": 3
+    },
+    {
+      "voice": "bm_george",
+      "text": "Can you see the boy? He is next to the tractor.",
+      "factIds": [
+        "m4-l1-p1-position"
+      ],
+      "pauseAfterSec": 0.7
+    },
+    {
+      "voice": "bf_emma",
+      "text": "Yes, I can. What’s his name?",
+      "pauseAfterSec": 0.7
+    },
+    {
+      "voice": "bm_george",
+      "text": "His name is Nick.",
+      "factIds": [
+        "m4-l1-p1-name"
+      ],
+      "pauseAfterSec": 8
+    },
+    {
+      "voice": "bm_george",
+      "text": "Can you see the girl? She is feeding the hens.",
+      "factIds": [
+        "m4-l1-p2-action"
+      ],
+      "pauseAfterSec": 0.7
+    },
+    {
+      "voice": "bf_emma",
+      "text": "Yes, I can. What’s her name?",
+      "pauseAfterSec": 0.7
+    },
+    {
+      "voice": "bm_george",
+      "text": "Her name is Anna.",
+      "factIds": [
+        "m4-l1-p2-name"
+      ],
+      "pauseAfterSec": 8
+    },
+    {
+      "voice": "bm_george",
+      "text": "Can you see the boy? He is next to the goat.",
+      "factIds": [
+        "m4-l1-p3-position"
+      ],
+      "pauseAfterSec": 0.7
+    },
+    {
+      "voice": "bf_emma",
+      "text": "Yes, I can. What’s his name?",
+      "pauseAfterSec": 0.7
+    },
+    {
+      "voice": "bm_george",
+      "text": "His name is Bill.",
+      "factIds": [
+        "m4-l1-p3-name"
+      ],
+      "pauseAfterSec": 8
+    },
+    {
+      "voice": "bm_george",
+      "text": "Can you see the girl? She is wearing boots.",
+      "factIds": [
+        "m4-l1-p4-clothes"
+      ],
+      "pauseAfterSec": 0.7
+    },
+    {
+      "voice": "bf_emma",
+      "text": "Yes, I can. What’s her name?",
+      "pauseAfterSec": 0.7
+    },
+    {
+      "voice": "bm_george",
+      "text": "Her name is Kim.",
+      "factIds": [
+        "m4-l1-p4-name"
+      ],
+      "pauseAfterSec": 8
+    },
+    {
+      "voice": "bm_george",
+      "text": "Can you see the boy? He is next to the horse.",
+      "factIds": [
+        "m4-l1-p5-position"
+      ],
+      "pauseAfterSec": 0.7
+    },
+    {
+      "voice": "bf_emma",
+      "text": "Yes, I can. What’s his name?",
+      "pauseAfterSec": 0.7
+    },
+    {
+      "voice": "bm_george",
+      "text": "His name is Matt.",
+      "factIds": [
+        "m4-l1-p5-name"
+      ],
+      "pauseAfterSec": 8
+    },
+    {
+      "voice": "bf_emma",
+      "text": "Now listen again.",
+      "pauseAfterSec": 2
+    },
+    {
+      "voice": "bm_george",
+      "text": "Can you see the boy? He is next to the tractor.",
+      "factIds": [
+        "m4-l1-p1-position"
+      ],
+      "pauseAfterSec": 0.7
+    },
+    {
+      "voice": "bf_emma",
+      "text": "Yes, I can. What’s his name?",
+      "pauseAfterSec": 0.7
+    },
+    {
+      "voice": "bm_george",
+      "text": "His name is Nick.",
+      "factIds": [
+        "m4-l1-p1-name"
+      ],
+      "pauseAfterSec": 8
+    },
+    {
+      "voice": "bm_george",
+      "text": "Can you see the girl? She is feeding the hens.",
+      "factIds": [
+        "m4-l1-p2-action"
+      ],
+      "pauseAfterSec": 0.7
+    },
+    {
+      "voice": "bf_emma",
+      "text": "Yes, I can. What’s her name?",
+      "pauseAfterSec": 0.7
+    },
+    {
+      "voice": "bm_george",
+      "text": "Her name is Anna.",
+      "factIds": [
+        "m4-l1-p2-name"
+      ],
+      "pauseAfterSec": 8
+    },
+    {
+      "voice": "bm_george",
+      "text": "Can you see the boy? He is next to the goat.",
+      "factIds": [
+        "m4-l1-p3-position"
+      ],
+      "pauseAfterSec": 0.7
+    },
+    {
+      "voice": "bf_emma",
+      "text": "Yes, I can. What’s his name?",
+      "pauseAfterSec": 0.7
+    },
+    {
+      "voice": "bm_george",
+      "text": "His name is Bill.",
+      "factIds": [
+        "m4-l1-p3-name"
+      ],
+      "pauseAfterSec": 8
+    },
+    {
+      "voice": "bm_george",
+      "text": "Can you see the girl? She is wearing boots.",
+      "factIds": [
+        "m4-l1-p4-clothes"
+      ],
+      "pauseAfterSec": 0.7
+    },
+    {
+      "voice": "bf_emma",
+      "text": "Yes, I can. What’s her name?",
+      "pauseAfterSec": 0.7
+    },
+    {
+      "voice": "bm_george",
+      "text": "Her name is Kim.",
+      "factIds": [
+        "m4-l1-p4-name"
+      ],
+      "pauseAfterSec": 8
+    },
+    {
+      "voice": "bm_george",
+      "text": "Can you see the boy? He is next to the horse.",
+      "factIds": [
+        "m4-l1-p5-position"
+      ],
+      "pauseAfterSec": 0.7
+    },
+    {
+      "voice": "bf_emma",
+      "text": "Yes, I can. What’s his name?",
+      "pauseAfterSec": 0.7
+    },
+    {
+      "voice": "bm_george",
+      "text": "His name is Matt.",
+      "factIds": [
+        "m4-l1-p5-name"
+      ],
+      "pauseAfterSec": 8
+    },
+    {
+      "voice": "bf_emma",
+      "text": "That is the end of the first part.",
+      "pauseAfterSec": 1
+    }
+  ]
+}

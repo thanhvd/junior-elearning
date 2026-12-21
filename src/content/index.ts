@@ -6,6 +6,9 @@ import packList from './mock-tests/packs.json'
 import m3e from './mock-tests/mock-test-3-english.json'
 import m3s from './mock-tests/mock-test-3-science.json'
 import m3o from './mock-tests/mock-test-3-oral.json'
+import m4e from './mock-tests/mock-test-4-english.json'
+import m4s from './mock-tests/mock-test-4-science.json'
+import m4o from './mock-tests/mock-test-4-oral.json'
 import type { Content, OralExam } from './types.ts'
 
 // Shape is checked by content.test.ts, which runs before every build.
@@ -34,9 +37,9 @@ export const packs = packList as Pack[]
  */
 export const shownPacks = packs.filter((p) => p.released || import.meta.env.DEV || import.meta.env.VITE_MOCK_DRAFTS === '1')
 /** The English and Science parts of every pack: scored like the original tests. */
-export const packTests: Content[] = [m3e as Content, m3s as Content]
+export const packTests: Content[] = [m3e, m3s, m4e, m4s] as Content[]
 /** The Speaking parts: rated by a grown-up, never scored. */
-export const oralExams: OralExam[] = [m3o as OralExam]
+export const oralExams: OralExam[] = [m3o, m4o] as OralExam[]
 /** Every scored test: the four originals (unchanged) and the pack parts. */
 export const allTests: Content[] = [...tests, ...packTests]
 /** The pack a part belongs to, if any. */

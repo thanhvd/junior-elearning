@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest'
 import { allTests, discoveryGarden, mockTest1, mockTest2, oralExams, packOf, packs, packTests, scienceMiniTest, tests } from './index.ts'
 import { checkContent, checkQuest, checkSpeakingRubrics, contentFiles, keyAnswers, spoil } from './check.ts'
 import { allRounds, covers, coverOf, lessons } from './practice.ts'
-import type { ChoiceGroup, Content, Group, OralExam, QuestBlueprint, SpellGroup, WriteGroup } from './types.ts'
+import type { ChoiceGroup, Content, Group, QuestBlueprint, SpellGroup, WriteGroup } from './types.ts'
 import m3English from './mock-tests/mock-test-3-english.json'
 import m3Science from './mock-tests/mock-test-3-science.json'
 import m3Oral from './mock-tests/mock-test-3-oral.json'
@@ -213,28 +213,30 @@ describe('mock-test-2 content', () => {
   })
 })
 
-describe('Mock Test 3 content (mt37-pack3 task 2.1)', () => {
+// Every pack Mock Test 3–7 (mt37-pack3 task 2.1, mt37-packs-4-7 tasks 1.1–2.2): the same matrix from its compiled JSON.
+describe.each(packs.map((p) => [p.pack, p] as const))('Mock Test pack %s content', (pack, p) => {
   const realFacts = authoredFacts.facts as unknown as Fact[]
-  const en = m3English as unknown as Content
-  const sc = m3Science as unknown as Content
-  const oral = m3Oral as unknown as OralExam
+  const M = pack.toUpperCase()
+  const en = allTests.find((t) => t.testId === p.english)!
+  const sc = allTests.find((t) => t.testId === p.science)!
+  const oral = oralExams.find((t) => t.testId === p.oral)!
   it('passes every check', () => {
     expect(checkContent(en, onDisk)).toEqual([])
     expect(checkContent(sc, onDisk)).toEqual([])
   })
 
   it('English: 9 tasks [5,5,8,5,5,5,5,5,5], Listening 10 + Reading & Writing 38, 40 minutes with the sound check, own bundles', () => {
-    expect(en).toMatchObject({ testId: 'mock-test-3-english', contentVersion: 'm3-en-v1', timeLimitMin: 40, soundCheck: '/content/sound-check.mp3' })
+    expect(en).toMatchObject({ testId: `mock-test-${p.n}-english`, contentVersion: `${pack}-en-v1`, timeLimitMin: 40, soundCheck: '/content/sound-check.mp3' })
     expect(sizes(en)).toEqual([5, 5, 8, 5, 5, 5, 5, 5, 5])
     expect(perSection(en)).toEqual({ Listening: 10, 'Reading & Writing': 38 })
     expect(en.groups.map((g) => g.type)).toEqual(['match', 'colour', 'choice', 'spell', 'choice', 'write', 'spell', 'choice', 'choice'])
-    expect([byId(en, 'M3.L1').audio!.src, byId(en, 'M3.L1').image!.src]).toEqual(['/content/mock-tests/v1/m3/listen-1.mp3', '/content/mock-tests/v1/m3/scene-1.svg'])
-    expect([byId(en, 'M3.L2').audio!.src, byId(en, 'M3.L2').image!.src]).toEqual(['/content/mock-tests/v1/m3/listen-2.mp3', '/content/mock-tests/v1/m3/scene-2.svg'])
+    expect([byId(en, `${M}.L1`).audio!.src, byId(en, `${M}.L1`).image!.src]).toEqual([`/content/mock-tests/v1/${pack}/listen-1.mp3`, `/content/mock-tests/v1/${pack}/scene-1.svg`])
+    expect([byId(en, `${M}.L2`).audio!.src, byId(en, `${M}.L2`).image!.src]).toEqual([`/content/mock-tests/v1/${pack}/listen-2.mp3`, `/content/mock-tests/v1/${pack}/scene-2.svg`])
     expect(en.groups.flatMap((g) => g.items).some((it) => it.clip)).toBe(false)
   })
 
   it('Science: [3,2,4,7,4,4,4,2] = Living things 9, Sound 11, Materials 10, no timer and no audio', () => {
-    expect(sc).toMatchObject({ testId: 'mock-test-3-science', contentVersion: 'm3-sc-v1' })
+    expect(sc).toMatchObject({ testId: `mock-test-${p.n}-science`, contentVersion: `${pack}-sc-v1` })
     expect([sc.timeLimitMin, sc.soundCheck, sc.notAssessed]).toEqual([undefined, undefined, undefined])
     expect(sizes(sc)).toEqual([3, 2, 4, 7, 4, 4, 4, 2])
     expect(perSection(sc)).toEqual({ 'Living things': 9, Sound: 11, Materials: 10 })
@@ -242,7 +244,7 @@ describe('Mock Test 3 content (mt37-pack3 task 2.1)', () => {
   })
 
   it('Speaking: 9 cards, 6 English + 3 Science, no items to score', () => {
-    expect(oral).toMatchObject({ testId: 'mock-test-3-oral', contentVersion: 'm3-or-v1', pack: 'm3', groups: [] })
+    expect(oral).toMatchObject({ testId: `mock-test-${p.n}-oral`, contentVersion: `${pack}-or-v1`, pack, groups: [] })
     expect(oral.cards).toHaveLength(9)
     expect(oral.cards.filter((c) => c.source.doc === 'S')).toHaveLength(3)
     expect(oral.headings).toHaveLength(9)
@@ -256,14 +258,14 @@ describe('Mock Test 3 content (mt37-pack3 task 2.1)', () => {
   })
 
   it('R1 keys are 4 first and 4 second option; R6 has exactly one way to match', () => {
-    const r1 = byId<ChoiceGroup>(en, 'M3.R1')
+    const r1 = byId<ChoiceGroup>(en, `${M}.R1`)
     expect(r1.items.filter((it) => (it.options ?? r1.options)![0] === it.key)).toHaveLength(4)
-    const r6 = byId<ChoiceGroup>(en, 'M3.R6')
-    const pairs = (realFacts.find((f) => f.id === 'm3-r6-matrix')!.value as string[][])
+    const r6 = byId<ChoiceGroup>(en, `${M}.R6`)
+    const pairs = (realFacts.find((f) => f.id === `${pack}-r6-matrix`)!.value as string[][])
     const answer = (o: string) => o.slice(3)
     const ok = r6.items.map((it) => r6.options!.map((o) => pairs.some(([q, a]) => q === it.prompt && a === answer(o)) || shortFits(it.prompt!, answer(o))))
     expect(matchings(ok)).toBe(1)
-    expect(new Set(keys(en, 'M3.R6')).size).toBe(5)
+    expect(new Set(keys(en, `${M}.R6`)).size).toBe(5)
   })
 })
 
@@ -271,12 +273,14 @@ describe('pack registry (mt37-pack3 task 4.1, design D3)', () => {
   it('keeps the four original Content first and unchanged, then adds the English and Science parts of each pack', () => {
     expect(tests.map((t) => t.testId)).toEqual(['discovery-garden', 'mock-test-1', 'mock-test-2', 'science-mini-test'])
     expect(allTests.slice(0, 4)).toEqual(tests)
-    expect(allTests.map((t) => t.testId)).toEqual([...tests.map((t) => t.testId), 'mock-test-3-english', 'mock-test-3-science'])
-    expect(packTests).toEqual([m3English, m3Science])
-    expect(oralExams.map((o) => o.testId)).toEqual(['mock-test-3-oral'])
+    expect(allTests.map((t) => t.testId)).toEqual([...tests.map((t) => t.testId), ...packs.flatMap((p) => [p.english, p.science])])
+    expect(packTests.slice(0, 2)).toEqual([m3English, m3Science])
+    expect(oralExams.map((o) => o.testId)).toEqual(packs.map((p) => p.oral))
+    expect(oralExams[0]).toEqual(m3Oral)
   })
   it('names three real parts per pack, each part in one pack only, with titles "Mock Test N · English / Science / Speaking"', () => {
-    expect(packs).toEqual([{ pack: 'm3', n: 3, title: 'School Day', english: 'mock-test-3-english', science: 'mock-test-3-science', oral: 'mock-test-3-oral', art: 2, released: false }])
+    expect(packs.map((p) => [p.pack, p.n, p.title, p.released])).toEqual([['m3', 3, 'School Day', false], ['m4', 4, 'A Day on the Farm', false]])
+    expect(packs[0]).toEqual({ pack: 'm3', n: 3, title: 'School Day', english: 'mock-test-3-english', science: 'mock-test-3-science', oral: 'mock-test-3-oral', art: 2, released: false })
     for (const p of packs) {
       expect(allTests.find((t) => t.testId === p.english)?.title).toBe(`Mock Test ${p.n} · English`)
       expect(allTests.find((t) => t.testId === p.science)?.title).toBe(`Mock Test ${p.n} · Science`)

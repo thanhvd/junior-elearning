@@ -91,6 +91,16 @@ Scored items and speaking cards only: examples and distractors are not counted (
 | m3 | M3.O7 | O7 | PC1-01 | speaking · Speak Like a Scientist |
 | m3 | M3.O8 | O8 | PC2-01 | speaking · Speak Like a Scientist |
 | m3 | M3.O9 | O9 | PC3-01 | speaking · Speak Like a Scientist |
+| m4 | M4.L1.01 | L1 | facts m4-l1-p1-name, m4-l1-p6-name | – |
+| m4 | M4.L1.02 | L1 | facts m4-l1-p2-name, m4-l1-p6-name | – |
+| m4 | M4.L1.03 | L1 | facts m4-l1-p3-name, m4-l1-p6-name | – |
+| m4 | M4.L1.04 | L1 | facts m4-l1-p4-name, m4-l1-p6-name | – |
+| m4 | M4.L1.05 | L1 | facts m4-l1-p5-name, m4-l1-p6-name | – |
+| m4 | M4.L2.01 | L2 | facts m4-l2-t1, m4-l2-t6 | – |
+| m4 | M4.L2.02 | L2 | facts m4-l2-t2, m4-l2-t6 | – |
+| m4 | M4.L2.03 | L2 | facts m4-l2-t3, m4-l2-t6 | – |
+| m4 | M4.L2.04 | L2 | facts m4-l2-t4, m4-l2-t6 | – |
+| m4 | M4.L2.05 | L2 | facts m4-l2-t5, m4-l2-t6 | – |
 | m4 | M4.R1.01 | R1 | EV2-12, EV2-09 | english · Picture words |
 | m4 | M4.R1.02 | R1 | EV2-13, EV2-04 | english · Picture words |
 | m4 | M4.R1.03 | R1 | EV2-14, EV2-08 | english · Picture words |
@@ -104,16 +114,40 @@ Scored items and speaking cards only: examples and distractors are not counted (
 | m4 | M4.R2.03 | R2 | EV2-02 | english · Picture words |
 | m4 | M4.R2.04 | R2 | EV4-15 | english · Picture words |
 | m4 | M4.R2.05 | R2 | PW01-08 | speaking · Look and Say |
+| m4 | M4.R3.01 | R3 | facts m4-r3-animal | – |
+| m4 | M4.R3.02 | R3 | facts m4-r3-next | – |
+| m4 | M4.R3.03 | R3 | facts m4-r3-boots | – |
+| m4 | M4.R3.04 | R3 | facts m4-r3-feed | – |
+| m4 | M4.R3.05 | R3 | facts m4-r3-trees | – |
 | m4 | M4.R4.01 | R4 | EV1-13 | english · Picture words |
 | m4 | M4.R4.02 | R4 | EV1-14 | english · Picture words |
 | m4 | M4.R4.03 | R4 | EV1-17 | english · Picture words |
 | m4 | M4.R4.04 | R4 | PW08-04 | speaking · Look and Say |
 | m4 | M4.R4.05 | R4 | EV3-04 | english · Picture words |
+| m4 | M4.R5.01 | R5 | E7-07 | english · Workbook games |
+| m4 | M4.R5.02 | R5 | E7-08 | english · Workbook games |
+| m4 | M4.R5.03 | R5 | E7-06 | english · Workbook games |
+| m4 | M4.R5.04 | R5 | facts m4-r5-lets | – |
+| m4 | M4.R5.05 | R5 | facts m4-r5-can | – |
+| m4 | M4.R6.01 | R6 | facts m4-r6-matrix | speaking · Ask and Answer |
+| m4 | M4.R6.02 | R6 | facts m4-r6-matrix | speaking · Ask and Answer |
+| m4 | M4.R6.03 | R6 | facts m4-r6-where, m4-r6-matrix | – |
+| m4 | M4.R6.04 | R6 | facts m4-r6-matrix | speaking · Ask and Answer |
+| m4 | M4.R6.05 | R6 | facts m4-r6-matrix | english · Workbook games |
+| m4 | M4.R7.01 | R7 | facts m4-r7-cows | – |
+| m4 | M4.R7.02 | R7 | facts m4-r7-cat | – |
+| m4 | M4.R7.03 | R7 | facts m4-r7-hat | – |
+| m4 | M4.R7.04 | R7 | facts m4-r7-goat | – |
+| m4 | M4.R7.05 | R7 | facts m4-r7-boy | – |
 | m4 | M4.S.A1.01 | A1 | S1B-04 | science · Living things |
 | m4 | M4.S.A1.02 | A1 | S1B-05 | science · Living things |
 | m4 | M4.S.A1.03 | A1 | S1B-06 | science · Living things |
 | m4 | M4.S.A2.01 | A2 | S1C-01 | science · Living things |
 | m4 | M4.S.A2.02 | A2 | S1C-02 | science · Living things |
+| m4 | M4.S.A3.01 | A3 | facts m4-a3-s1 | – |
+| m4 | M4.S.A3.02 | A3 | facts m4-a3-s2 | – |
+| m4 | M4.S.A3.03 | A3 | facts m4-a3-s3 | – |
+| m4 | M4.S.A3.04 | A3 | facts m4-a3-s4 | – |
 | m4 | M4.S.B1.01 | B1 | S2B-01 | science · Sound |
 | m4 | M4.S.B1.02 | B1 | S2B-03 | science · Sound |
 | m4 | M4.S.B1.03 | B1 | S2B-04 | science · Sound |
@@ -133,6 +167,8 @@ Scored items and speaking cards only: examples and distractors are not counted (
 | m4 | M4.S.C2.02 | C2 | S3C-03 | science · Materials |
 | m4 | M4.S.C2.03 | C2 | S3C-05 | science · Materials |
 | m4 | M4.S.C2.04 | C2 | S3C-06 | science · Materials |
+| m4 | M4.S.C3.01 | C3 | facts m4-c3-s1 | – |
+| m4 | M4.S.C3.02 | C3 | facts m4-c3-s2 | – |
 | m4 | M4.O1 | O1 | P1-02 | speaking · Talk about yourself |
 | m4 | M4.O2 | O2 | P2C-04, P2N-08 | speaking · Colours & Numbers |
 | m4 | M4.O3 | O3 | PW01-04 | speaking · Look and Say |
@@ -300,7 +336,7 @@ Scored items and speaking cards only: examples and distractors are not counted (
 | Pack | English | Science | Speaking cards |
 |---|---:|---:|---:|
 | m3 | 48/48 | 30/30 | 9/9 |
-| m4 | 18/48 | 24/30 | 9/9 |
+| m4 | 48/48 | 30/30 | 9/9 |
 | m5 | 18/48 | 17/30 | 8/9 |
 | m6 | 18/48 | 22/30 | 9/9 |
 | m7 | 18/48 | 16/30 | 9/9 |

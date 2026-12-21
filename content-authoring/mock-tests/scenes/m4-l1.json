@@ -1,0 +1,170 @@
+{
+  "asset": "m4-scene-1",
+  "file": "m4/scene-1.svg",
+  "size": [
+    1200,
+    740
+  ],
+  "alt": "A farm with children and animals.",
+  "backdrop": "farm",
+  "items": [
+    {
+      "kind": "prop",
+      "thing": "sun",
+      "x": 1080,
+      "y": 24,
+      "w": 90
+    },
+    {
+      "kind": "prop",
+      "thing": "fence",
+      "x": 0,
+      "y": 280,
+      "w": 1200,
+      "h": 70
+    },
+    {
+      "kind": "prop",
+      "thing": "tractor",
+      "id": "tractor",
+      "x": 30,
+      "y": 300,
+      "w": 240,
+      "h": 175,
+      "colour": "#5dba5b"
+    },
+    {
+      "kind": "person",
+      "entity": "m4-l1:p1",
+      "x": 320,
+      "y": 480,
+      "s": 0.7,
+      "look": {
+        "skin": "#e9b48f",
+        "hair": "#3b2a20",
+        "hairStyle": "short",
+        "bottom": "shorts",
+        "topColour": "#f9d238",
+        "bottomColour": "#4b6584"
+      },
+      "next": "tractor"
+    },
+    {
+      "kind": "prop",
+      "thing": "goat",
+      "id": "goat",
+      "x": 450,
+      "y": 355,
+      "w": 160,
+      "h": 125
+    },
+    {
+      "kind": "person",
+      "entity": "m4-l1:p3",
+      "x": 660,
+      "y": 482,
+      "s": 0.7,
+      "look": {
+        "skin": "#c98e68",
+        "hair": "#3b2a20",
+        "hairStyle": "short",
+        "bottom": "shorts",
+        "topColour": "#fa902a",
+        "bottomColour": "#3d5a80"
+      },
+      "next": "goat"
+    },
+    {
+      "kind": "prop",
+      "thing": "horse",
+      "id": "horse",
+      "x": 830,
+      "y": 280,
+      "w": 220,
+      "h": 200,
+      "colour": "#b07a4a"
+    },
+    {
+      "kind": "person",
+      "entity": "m4-l1:p5",
+      "x": 1110,
+      "y": 482,
+      "s": 0.7,
+      "look": {
+        "skin": "#f5cba7",
+        "hair": "#a0522d",
+        "hairStyle": "short",
+        "bottom": "trousers",
+        "topColour": "#ed4c3d",
+        "bottomColour": "#4b6584"
+      },
+      "next": "horse"
+    },
+    {
+      "kind": "person",
+      "entity": "m4-l1:p2",
+      "x": 170,
+      "y": 720,
+      "s": 0.9,
+      "look": {
+        "skin": "#f5cba7",
+        "hair": "#5a3a22",
+        "hairStyle": "bunches",
+        "top": "dress",
+        "topColour": "#f474ad"
+      }
+    },
+    {
+      "kind": "prop",
+      "thing": "hen",
+      "x": 255,
+      "y": 615,
+      "w": 90,
+      "h": 80
+    },
+    {
+      "kind": "prop",
+      "thing": "hen",
+      "x": 290,
+      "y": 665,
+      "w": 90,
+      "h": 80
+    },
+    {
+      "kind": "prop",
+      "thing": "hen",
+      "x": 370,
+      "y": 630,
+      "w": 90,
+      "h": 80
+    },
+    {
+      "kind": "person",
+      "entity": "m4-l1:p6",
+      "x": 540,
+      "y": 725,
+      "s": 0.9,
+      "look": {
+        "skin": "#e9b48f",
+        "hair": "#2b1d14",
+        "hairStyle": "long",
+        "top": "dress",
+        "topColour": "#9a59da"
+      }
+    },
+    {
+      "kind": "person",
+      "entity": "m4-l1:p4",
+      "x": 860,
+      "y": 720,
+      "s": 0.9,
+      "look": {
+        "skin": "#c98e68",
+        "hair": "#3b2a20",
+        "hairStyle": "bunches",
+        "top": "dress",
+        "topColour": "#7fc4e8"
+      }
+    }
+  ]
+}

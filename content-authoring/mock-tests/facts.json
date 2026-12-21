@@ -805,6 +805,760 @@
       },
       "reviewer": null,
       "status": "draft"
+    },
+    {
+      "id": "m4-l1-p1-name",
+      "kind": "scene",
+      "entity": "m4-l1:p1",
+      "attribute": "name",
+      "value": "Nick",
+      "spot": {
+        "label": "Boy next to the tractor",
+        "at": [
+          0.267,
+          0.628
+        ]
+      },
+      "source": {
+        "doc": "M1",
+        "where": "Part 1 · Task 1 (names)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m4-l1-p1-position",
+      "kind": "scene",
+      "entity": "m4-l1:p1",
+      "attribute": "position",
+      "value": "next to the tractor",
+      "source": {
+        "doc": "P",
+        "where": "5 · Where is it? (next to a book) + E Page 2 · Vocabulary (tractor)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m4-l1-p2-name",
+      "kind": "scene",
+      "entity": "m4-l1:p2",
+      "attribute": "name",
+      "value": "Anna",
+      "spot": {
+        "label": "Girl feeding the hens",
+        "at": [
+          0.142,
+          0.946
+        ]
+      },
+      "source": {
+        "doc": "M2",
+        "where": "Page 1 · Part A · Task 1 (names)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m4-l1-p2-action",
+      "kind": "scene",
+      "entity": "m4-l1:p2",
+      "attribute": "action",
+      "value": "feeding the hens",
+      "source": {
+        "doc": "E",
+        "where": "Page 8 · Exercise 6 (On the farm: Lucy feeds the hens.)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m4-l1-p3-name",
+      "kind": "scene",
+      "entity": "m4-l1:p3",
+      "attribute": "name",
+      "value": "Bill",
+      "spot": {
+        "label": "Boy next to the goat",
+        "at": [
+          0.55,
+          0.631
+        ]
+      },
+      "source": {
+        "doc": "M1",
+        "where": "Part 1 · Task 1 (names)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m4-l1-p3-position",
+      "kind": "scene",
+      "entity": "m4-l1:p3",
+      "attribute": "position",
+      "value": "next to the goat",
+      "source": {
+        "doc": "P",
+        "where": "5 · Where is it? (next to a book) + E Page 2 · Vocabulary (goat)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m4-l1-p4-name",
+      "kind": "scene",
+      "entity": "m4-l1:p4",
+      "attribute": "name",
+      "value": "Kim",
+      "spot": {
+        "label": "Girl wearing boots",
+        "at": [
+          0.717,
+          0.946
+        ]
+      },
+      "source": {
+        "doc": "M2",
+        "where": "Page 1 · Part A · Task 1 (names)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m4-l1-p4-clothes",
+      "kind": "scene",
+      "entity": "m4-l1:p4",
+      "attribute": "clothes",
+      "value": "boots",
+      "source": {
+        "doc": "E",
+        "where": "Page 4 · Vocabulary (boots)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m4-l1-p5-name",
+      "kind": "scene",
+      "entity": "m4-l1:p5",
+      "attribute": "name",
+      "value": "Matt",
+      "spot": {
+        "label": "Boy next to the horse",
+        "at": [
+          0.925,
+          0.631
+        ]
+      },
+      "source": {
+        "doc": "M1",
+        "where": "Part 1 · Task 1 (names)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m4-l1-p5-position",
+      "kind": "scene",
+      "entity": "m4-l1:p5",
+      "attribute": "position",
+      "value": "next to the horse",
+      "source": {
+        "doc": "P",
+        "where": "5 · Where is it? (next to a book) + E Page 2 · Vocabulary (horse)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m4-l1-p6-name",
+      "kind": "scene",
+      "entity": "m4-l1:p6",
+      "attribute": "name",
+      "value": "Jill",
+      "spot": {
+        "label": "Girl clapping",
+        "at": [
+          0.45,
+          0.953
+        ]
+      },
+      "source": {
+        "doc": "M1",
+        "where": "Part 1 · Task 1 (names)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m4-l1-p6-action",
+      "kind": "scene",
+      "entity": "m4-l1:p6",
+      "attribute": "action",
+      "value": "clapping",
+      "source": {
+        "doc": "E",
+        "where": "Page 3 · Vocabulary (clap)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m4-l2-t1",
+      "kind": "scene",
+      "entity": "m4-l2:t1",
+      "attribute": "colour",
+      "value": "yellow",
+      "spot": {
+        "label": "Hat",
+        "at": [
+          0.171,
+          0.344
+        ]
+      },
+      "source": {
+        "doc": "P",
+        "where": "1 · Colours (yellow)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m4-l2-t1-thing",
+      "kind": "scene",
+      "entity": "m4-l2:t1",
+      "attribute": "thing",
+      "value": "hat",
+      "source": {
+        "doc": "E",
+        "where": "Page 2 · Vocabulary (a hat)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m4-l2-t2",
+      "kind": "scene",
+      "entity": "m4-l2:t2",
+      "attribute": "colour",
+      "value": "brown",
+      "spot": {
+        "label": "Boots",
+        "at": [
+          0.713,
+          0.856
+        ]
+      },
+      "source": {
+        "doc": "P",
+        "where": "1 · Colours (brown)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m4-l2-t2-thing",
+      "kind": "scene",
+      "entity": "m4-l2:t2",
+      "attribute": "thing",
+      "value": "boots",
+      "source": {
+        "doc": "E",
+        "where": "Page 4 · Vocabulary (boots)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m4-l2-t3",
+      "kind": "scene",
+      "entity": "m4-l2:t3",
+      "attribute": "colour",
+      "value": "red",
+      "spot": {
+        "label": "Tractor",
+        "at": [
+          0.775,
+          0.563
+        ]
+      },
+      "source": {
+        "doc": "P",
+        "where": "1 · Colours (red)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m4-l2-t3-thing",
+      "kind": "scene",
+      "entity": "m4-l2:t3",
+      "attribute": "thing",
+      "value": "tractor",
+      "source": {
+        "doc": "E",
+        "where": "Page 2 · Vocabulary (tractor)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m4-l2-t4",
+      "kind": "scene",
+      "entity": "m4-l2:t4",
+      "attribute": "colour",
+      "value": "blue",
+      "spot": {
+        "label": "Shirt",
+        "at": [
+          0.163,
+          0.731
+        ]
+      },
+      "source": {
+        "doc": "P",
+        "where": "1 · Colours (blue)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m4-l2-t4-thing",
+      "kind": "scene",
+      "entity": "m4-l2:t4",
+      "attribute": "thing",
+      "value": "shirt",
+      "source": {
+        "doc": "P",
+        "where": "2A · Clothes and body parts (shirt)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m4-l2-t5",
+      "kind": "scene",
+      "entity": "m4-l2:t5",
+      "attribute": "colour",
+      "value": "green",
+      "spot": {
+        "label": "Box",
+        "at": [
+          0.475,
+          0.7
+        ]
+      },
+      "source": {
+        "doc": "P",
+        "where": "1 · Colours (green)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m4-l2-t5-thing",
+      "kind": "scene",
+      "entity": "m4-l2:t5",
+      "attribute": "thing",
+      "value": "box",
+      "source": {
+        "doc": "P",
+        "where": "2A · Things at home (box)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m4-l2-t6",
+      "kind": "scene",
+      "entity": "m4-l2:t6",
+      "attribute": "colour",
+      "value": "purple",
+      "spot": {
+        "label": "Bag",
+        "at": [
+          0.413,
+          0.3
+        ]
+      },
+      "source": {
+        "doc": "P",
+        "where": "1 · Colours (purple)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m4-l2-t6-thing",
+      "kind": "scene",
+      "entity": "m4-l2:t6",
+      "attribute": "thing",
+      "value": "bag",
+      "source": {
+        "doc": "P",
+        "where": "2A · Clothes and body parts (bag)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m4-r3-animal",
+      "kind": "scene",
+      "entity": "m4-r3-1:animal",
+      "attribute": "thing",
+      "value": "dog",
+      "frame": "It is a {value}.",
+      "source": {
+        "doc": "P",
+        "where": "4 · Ask and answer, line 1 (What’s this? It’s a goat.) + 2A · Animals (dog)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m4-r3-next",
+      "kind": "scene",
+      "entity": "m4-r3-2:cat",
+      "attribute": "position",
+      "value": "next to",
+      "domain": "position",
+      "frame": "The cat is {value} the box.",
+      "source": {
+        "doc": "P",
+        "where": "5 · Where is it? (next to a book) + 2A · Animals (cat) + 2A · Things at home (box)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m4-r3-boots",
+      "kind": "scene",
+      "entity": "m4-r3-3:girl",
+      "attribute": "clothes",
+      "value": "boots",
+      "frame": "The girl is wearing {value}.",
+      "source": {
+        "doc": "E",
+        "where": "Page 8 · Exercise 6 (On the farm: I am wearing trousers, a shirt and boots.)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m4-r3-feed",
+      "kind": "scene",
+      "entity": "m4-r3-4:boy",
+      "attribute": "action",
+      "value": "feeding the chickens",
+      "frame": "The boy is {value}.",
+      "source": {
+        "doc": "E",
+        "where": "Page 8 · Exercise 6 (On the farm: Lucy feeds the hens.) + P 2A · Animals (chicken)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m4-r3-trees",
+      "kind": "scene",
+      "entity": "m4-r3-5:trees",
+      "attribute": "count",
+      "value": "four",
+      "domain": "count",
+      "frame": "There are {value} trees.",
+      "source": {
+        "doc": "E",
+        "where": "Page 8 · Exercise 6 (On the farm: There are cows, sheep, hens and goats on the farm.) + Page 7 · Exercise 7 (the tree)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m4-r5-lets",
+      "kind": "sentence",
+      "entity": "m4-r5:lets",
+      "attribute": "tiles",
+      "value": [
+        "Let’s",
+        "feed",
+        "the goats",
+        "."
+      ],
+      "source": {
+        "doc": "E",
+        "where": "Page 4 · Structures (Let’s + verb.) + Page 8 · Exercise 6 (On the farm: I feed the lambs.)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m4-r5-can",
+      "kind": "sentence",
+      "entity": "m4-r5:can",
+      "attribute": "tiles",
+      "value": [
+        "Can",
+        "you",
+        "ride",
+        "a horse",
+        "?"
+      ],
+      "source": {
+        "doc": "P",
+        "where": "4 · Ask and answer, line 9 (Can you swim?) + 2B · Sports and actions (ride) + 6 · Describe a picture (She’s riding a horse.)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m4-r5-ex",
+      "kind": "sentence",
+      "entity": "m4-r5:example",
+      "attribute": "tiles",
+      "value": [
+        "I",
+        "am",
+        "on",
+        "a farm",
+        "."
+      ],
+      "source": {
+        "doc": "E",
+        "where": "Page 8 · Exercise 6 (On the farm: I am on a farm with my sister, Lucy.)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m4-r6-where",
+      "kind": "qa",
+      "entity": "m4-r6:where",
+      "attribute": "pair",
+      "value": [
+        "Where is the dog?",
+        "It’s next to the tractor."
+      ],
+      "source": {
+        "doc": "E",
+        "where": "Page 7 · Exercise 6 (Where is the duck? It’s under the chair.) + Page 2 · Vocabulary (next to, tractor)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m4-r6-matrix",
+      "kind": "qa",
+      "entity": "m4-r6:matrix",
+      "attribute": "compatible",
+      "value": [
+        [
+          "What’s this?",
+          "It’s a goat."
+        ],
+        [
+          "What are these?",
+          "They’re frogs."
+        ],
+        [
+          "Where is the dog?",
+          "It’s next to the tractor."
+        ],
+        [
+          "What’s he doing?",
+          "He’s drawing a picture."
+        ],
+        [
+          "Is it a goat?",
+          "No, it isn’t."
+        ]
+      ],
+      "source": {
+        "doc": "P",
+        "where": "4 · Ask and answer + E Page 7 · Exercise 6 (every pair that fits, checked by hand)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m4-r7-cows",
+      "kind": "scene",
+      "entity": "m4-r7:cows",
+      "attribute": "count",
+      "value": "three",
+      "domain": "count",
+      "frame": "There are {value} cows.",
+      "source": {
+        "doc": "E",
+        "where": "Page 8 · Exercise 6 (On the farm: There are cows, sheep, hens and goats on the farm.)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m4-r7-cat",
+      "kind": "scene",
+      "entity": "m4-r7:cat",
+      "attribute": "position",
+      "value": "on",
+      "domain": "position",
+      "frame": "The cat is {value} the tractor.",
+      "source": {
+        "doc": "E",
+        "where": "Page 2 · Vocabulary (on, tractor) + P 2A · Animals (cat)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m4-r7-hat",
+      "kind": "scene",
+      "entity": "m4-r7:girl",
+      "attribute": "colour",
+      "value": "red",
+      "domain": "colour",
+      "frame": "The girl is wearing a {value} hat.",
+      "source": {
+        "doc": "E",
+        "where": "Page 8 · Exercise 6 (On the farm: Lucy is wearing a pretty dress and a hat.) + P 1 · Colours"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m4-r7-goat",
+      "kind": "scene",
+      "entity": "m4-r7:goat",
+      "attribute": "position",
+      "value": "under",
+      "domain": "position",
+      "frame": "The goat is {value} the tree.",
+      "source": {
+        "doc": "E",
+        "where": "Page 2 · Vocabulary (under, goat) + Page 7 · Exercise 7 (the tree)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m4-r7-boy",
+      "kind": "scene",
+      "entity": "m4-r7:boy",
+      "attribute": "action",
+      "value": "feeding the sheep",
+      "frame": "The boy is {value}.",
+      "source": {
+        "doc": "E",
+        "where": "Page 8 · Exercise 6 (On the farm: I feed the lambs.) + Page 2 · Vocabulary (sheep)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m4-a3-s1",
+      "kind": "science",
+      "entity": "m4-a3:s1",
+      "attribute": "part",
+      "value": "roots",
+      "spot": {
+        "label": "Box 1",
+        "at": [
+          0.844,
+          0.813
+        ]
+      },
+      "source": {
+        "doc": "S",
+        "where": "U1C/p4 (parts of a plant)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m4-a3-s2",
+      "kind": "science",
+      "entity": "m4-a3:s2",
+      "attribute": "part",
+      "value": "leaf",
+      "spot": {
+        "label": "Box 2",
+        "at": [
+          0.167,
+          0.375
+        ]
+      },
+      "source": {
+        "doc": "S",
+        "where": "U1C/p4 (parts of a plant)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m4-a3-s3",
+      "kind": "science",
+      "entity": "m4-a3:s3",
+      "attribute": "part",
+      "value": "stem",
+      "spot": {
+        "label": "Box 3",
+        "at": [
+          0.844,
+          0.525
+        ]
+      },
+      "source": {
+        "doc": "S",
+        "where": "U1C/p4 (parts of a plant)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m4-a3-s4",
+      "kind": "science",
+      "entity": "m4-a3:s4",
+      "attribute": "part",
+      "value": "flower",
+      "spot": {
+        "label": "Box 4",
+        "at": [
+          0.844,
+          0.138
+        ]
+      },
+      "source": {
+        "doc": "S",
+        "where": "U1C/p4 (parts of a plant)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m4-c3-s1",
+      "kind": "science",
+      "entity": "m4-c3:s1",
+      "attribute": "state",
+      "value": "bent",
+      "source": {
+        "doc": "S",
+        "where": "U3F/p15 · Changing shapes (Make a straw curve: bend)"
+      },
+      "reviewer": null,
+      "status": "draft"
+    },
+    {
+      "id": "m4-c3-s2",
+      "kind": "science",
+      "entity": "m4-c3:s2",
+      "attribute": "state",
+      "value": "twisted",
+      "source": {
+        "doc": "S",
+        "where": "U3F/p15 · Changing shapes (Turn a towel at both ends: twist)"
+      },
+      "reviewer": null,
+      "status": "draft"
     }
   ]
 }

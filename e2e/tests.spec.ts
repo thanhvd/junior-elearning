@@ -7,6 +7,7 @@ const load = (f: string) => JSON.parse(readFileSync(`src/content/${f}.json`, 'ut
 const m1 = load('mock-test-1')
 const m2 = load('mock-test-2')
 const sci = load('science-mini-test')
+const packs: { n: number; title: string }[] = load('mock-tests/packs')
 const group = (c: any, id: string) => c.groups.find((g: any) => g.id === id)
 const cap = (s: string) => s[0].toUpperCase() + s.slice(1)
 
@@ -139,13 +140,14 @@ test.describe('Practice tests on the garden', () => {
     await expect(page.locator('.testgrid').first().locator('.testbook .body b')).toHaveText(['Mock Test 1', 'Mock Test 2', 'Science Mini Test'])
     await expect(shelf.locator('.kicker').first()).toHaveText('Term 1 · More practice')
     await expect(shelf.getByRole('heading', { name: 'New mock tests' })).toBeVisible()
-    await expect(shelf.locator('.testbook')).toHaveCount(1)
+    await expect(shelf.locator('.testbook')).toHaveCount(packs.length) // dev server: draft packs show (mt37-packs-4-7 2.4)
+    await expect(shelf.locator('.testbook .body b')).toHaveText(packs.map((p) => `Mock Test ${p.n} · ${p.title}`))
     const pack = shelf.getByRole('button', { name: /Mock Test 3 · School Day/ })
     await expect(pack).toContainText('English · Science · Speaking')
     await expect(pack).toContainText('0 of 3 parts finished')
     await expect(pack).toContainText('Choose a part')
     await expect(pack.locator('.cover svg')).toHaveAttribute('aria-hidden', 'true')
-    await expect(page.locator('.testbook')).toHaveCount(4) // no card per part
+    await expect(page.locator('.testbook')).toHaveCount(3 + packs.length) // no card per part
     await expect(page.getByRole('button', { name: /Mock Test 3 · (English|Science|Speaking)/ })).toHaveCount(0)
     await pack.click()
     await expect(page.getByRole('dialog', { name: 'Mock Test 3 · School Day' })).toBeVisible()

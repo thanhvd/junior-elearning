@@ -1540,6 +1540,226 @@
   ],
   "m4": [
     {
+      "itemId": "M4.L1.01",
+      "templateId": "listen-match-v1",
+      "generatedFrom": [
+        {
+          "doc": "M1",
+          "where": "Part 1 · Task 1 (names)"
+        },
+        {
+          "doc": "M1",
+          "where": "Part 1 · Task 1 (names)"
+        }
+      ],
+      "sourceCardIds": [],
+      "factIds": [
+        "m4-l1-p1-name",
+        "m4-l1-p6-name"
+      ],
+      "contentVersion": "m4-en-v1",
+      "reviewer": null,
+      "fingerprint": "b441b5e4d02cc3b312160ceffe2bcd2629970ce0a821436b80094fb3db6e66e0"
+    },
+    {
+      "itemId": "M4.L1.02",
+      "templateId": "listen-match-v1",
+      "generatedFrom": [
+        {
+          "doc": "M2",
+          "where": "Page 1 · Part A · Task 1 (names)"
+        },
+        {
+          "doc": "M1",
+          "where": "Part 1 · Task 1 (names)"
+        }
+      ],
+      "sourceCardIds": [],
+      "factIds": [
+        "m4-l1-p2-name",
+        "m4-l1-p6-name"
+      ],
+      "contentVersion": "m4-en-v1",
+      "reviewer": null,
+      "fingerprint": "2d4f8d1b4e1e53c44daf54c6edf3c8d0d4f3c147e705abd74fbec133a1fe05a9"
+    },
+    {
+      "itemId": "M4.L1.03",
+      "templateId": "listen-match-v1",
+      "generatedFrom": [
+        {
+          "doc": "M1",
+          "where": "Part 1 · Task 1 (names)"
+        },
+        {
+          "doc": "M1",
+          "where": "Part 1 · Task 1 (names)"
+        }
+      ],
+      "sourceCardIds": [],
+      "factIds": [
+        "m4-l1-p3-name",
+        "m4-l1-p6-name"
+      ],
+      "contentVersion": "m4-en-v1",
+      "reviewer": null,
+      "fingerprint": "aab93003aaa3b1d9d7af333c17d672776218b6f7689b37ab2d63fbb6b6fde38b"
+    },
+    {
+      "itemId": "M4.L1.04",
+      "templateId": "listen-match-v1",
+      "generatedFrom": [
+        {
+          "doc": "M2",
+          "where": "Page 1 · Part A · Task 1 (names)"
+        },
+        {
+          "doc": "M1",
+          "where": "Part 1 · Task 1 (names)"
+        }
+      ],
+      "sourceCardIds": [],
+      "factIds": [
+        "m4-l1-p4-name",
+        "m4-l1-p6-name"
+      ],
+      "contentVersion": "m4-en-v1",
+      "reviewer": null,
+      "fingerprint": "5e1aed6b2a068e43bd95c324e1a3b9903d68cfdd39e2341ac4875803741771be"
+    },
+    {
+      "itemId": "M4.L1.05",
+      "templateId": "listen-match-v1",
+      "generatedFrom": [
+        {
+          "doc": "M1",
+          "where": "Part 1 · Task 1 (names)"
+        },
+        {
+          "doc": "M1",
+          "where": "Part 1 · Task 1 (names)"
+        }
+      ],
+      "sourceCardIds": [],
+      "factIds": [
+        "m4-l1-p5-name",
+        "m4-l1-p6-name"
+      ],
+      "contentVersion": "m4-en-v1",
+      "reviewer": null,
+      "fingerprint": "a7712dc194a9d211db4d110aa58b5c3b02c8d8379c72450c7d63112151887437"
+    },
+    {
+      "itemId": "M4.L2.01",
+      "templateId": "listen-colour-v1",
+      "generatedFrom": [
+        {
+          "doc": "P",
+          "where": "1 · Colours (yellow)"
+        },
+        {
+          "doc": "P",
+          "where": "1 · Colours (purple)"
+        }
+      ],
+      "sourceCardIds": [],
+      "factIds": [
+        "m4-l2-t1",
+        "m4-l2-t6"
+      ],
+      "contentVersion": "m4-en-v1",
+      "reviewer": null,
+      "fingerprint": "19322e2a9f3d0a7057c26c3903643f0fd2bb41949de6bd938d55b2e635551661"
+    },
+    {
+      "itemId": "M4.L2.02",
+      "templateId": "listen-colour-v1",
+      "generatedFrom": [
+        {
+          "doc": "P",
+          "where": "1 · Colours (brown)"
+        },
+        {
+          "doc": "P",
+          "where": "1 · Colours (purple)"
+        }
+      ],
+      "sourceCardIds": [],
+      "factIds": [
+        "m4-l2-t2",
+        "m4-l2-t6"
+      ],
+      "contentVersion": "m4-en-v1",
+      "reviewer": null,
+      "fingerprint": "9eab04fab35218cc6efe5f268cabd5c17088e2a16cc604352199074777aa52bb"
+    },
+    {
+      "itemId": "M4.L2.03",
+      "templateId": "listen-colour-v1",
+      "generatedFrom": [
+        {
+          "doc": "P",
+          "where": "1 · Colours (red)"
+        },
+        {
+          "doc": "P",
+          "where": "1 · Colours (purple)"
+        }
+      ],
+      "sourceCardIds": [],
+      "factIds": [
+        "m4-l2-t3",
+        "m4-l2-t6"
+      ],
+      "contentVersion": "m4-en-v1",
+      "reviewer": null,
+      "fingerprint": "d8328ea49cee278d50f38024cff71e7d3b048870b832badf4e23aa16cc1c5db0"
+    },
+    {
+      "itemId": "M4.L2.04",
+      "templateId": "listen-colour-v1",
+      "generatedFrom": [
+        {
+          "doc": "P",
+          "where": "1 · Colours (blue)"
+        },
+        {
+          "doc": "P",
+          "where": "1 · Colours (purple)"
+        }
+      ],
+      "sourceCardIds": [],
+      "factIds": [
+        "m4-l2-t4",
+        "m4-l2-t6"
+      ],
+      "contentVersion": "m4-en-v1",
+      "reviewer": null,
+      "fingerprint": "c4932d89026371a70f6eceedb72ad7cb190b4fa415f1b620115c4216b8e2e7fc"
+    },
+    {
+      "itemId": "M4.L2.05",
+      "templateId": "listen-colour-v1",
+      "generatedFrom": [
+        {
+          "doc": "P",
+          "where": "1 · Colours (green)"
+        },
+        {
+          "doc": "P",
+          "where": "1 · Colours (purple)"
+        }
+      ],
+      "sourceCardIds": [],
+      "factIds": [
+        "m4-l2-t5",
+        "m4-l2-t6"
+      ],
+      "contentVersion": "m4-en-v1",
+      "reviewer": null,
+      "fingerprint": "88956b7595674938193d9451160b1df3a8ce54155ebd358c7c6d447591ef8016"
+    },
+    {
       "itemId": "M4.R1.01",
       "templateId": "word-choice-v1",
       "generatedFrom": [
@@ -1780,6 +2000,91 @@
       "fingerprint": "89a20007f7b545d78dc6104bde1f76290bc8377c05ecdc6e833eb932978fb8e6"
     },
     {
+      "itemId": "M4.R3.01",
+      "templateId": "picture-statement-v1",
+      "generatedFrom": [
+        {
+          "doc": "P",
+          "where": "4 · Ask and answer, line 1 (What’s this? It’s a goat.) + 2A · Animals (dog)"
+        }
+      ],
+      "sourceCardIds": [],
+      "factIds": [
+        "m4-r3-animal"
+      ],
+      "contentVersion": "m4-en-v1",
+      "reviewer": null,
+      "fingerprint": "c71e5d0de2b4bcaf77ebca761975e4f203ba110ec44f75f1ebd55a648b5ca030"
+    },
+    {
+      "itemId": "M4.R3.02",
+      "templateId": "picture-statement-v1",
+      "generatedFrom": [
+        {
+          "doc": "P",
+          "where": "5 · Where is it? (next to a book) + 2A · Animals (cat) + 2A · Things at home (box)"
+        }
+      ],
+      "sourceCardIds": [],
+      "factIds": [
+        "m4-r3-next"
+      ],
+      "contentVersion": "m4-en-v1",
+      "reviewer": null,
+      "fingerprint": "7679a4e3a3e5b7061396d936659159e101a708492c710ef272e4da8ef4112d02"
+    },
+    {
+      "itemId": "M4.R3.03",
+      "templateId": "picture-statement-v1",
+      "generatedFrom": [
+        {
+          "doc": "E",
+          "where": "Page 8 · Exercise 6 (On the farm: I am wearing trousers, a shirt and boots.)"
+        }
+      ],
+      "sourceCardIds": [],
+      "factIds": [
+        "m4-r3-boots"
+      ],
+      "contentVersion": "m4-en-v1",
+      "reviewer": null,
+      "fingerprint": "d4b13dc5329b8b91d7cccbd85e55e597b3ca819f88868d139a7b8e544080dbad"
+    },
+    {
+      "itemId": "M4.R3.04",
+      "templateId": "picture-statement-v1",
+      "generatedFrom": [
+        {
+          "doc": "E",
+          "where": "Page 8 · Exercise 6 (On the farm: Lucy feeds the hens.) + P 2A · Animals (chicken)"
+        }
+      ],
+      "sourceCardIds": [],
+      "factIds": [
+        "m4-r3-feed"
+      ],
+      "contentVersion": "m4-en-v1",
+      "reviewer": null,
+      "fingerprint": "39449db210277a043ad0e1b8c01f397e07f5440f01309313c7c80b391e77312a"
+    },
+    {
+      "itemId": "M4.R3.05",
+      "templateId": "picture-statement-v1",
+      "generatedFrom": [
+        {
+          "doc": "E",
+          "where": "Page 8 · Exercise 6 (On the farm: There are cows, sheep, hens and goats on the farm.) + Page 7 · Exercise 7 (the tree)"
+        }
+      ],
+      "sourceCardIds": [],
+      "factIds": [
+        "m4-r3-trees"
+      ],
+      "contentVersion": "m4-en-v1",
+      "reviewer": null,
+      "fingerprint": "cf538b09655b7998ebaf297d2470b5651d82db1b262a5c5ac9773e15b880b125"
+    },
+    {
       "itemId": "M4.R4.01",
       "templateId": "mask-v1",
       "generatedFrom": [
@@ -1860,6 +2165,283 @@
       "fingerprint": "385a4af0cb777c573fbb99dd595dc37bcb88513992106f55c5a547202c0d8723"
     },
     {
+      "itemId": "M4.R5.01",
+      "templateId": "word-order-v1",
+      "generatedFrom": [
+        {
+          "bank": "E7-07"
+        }
+      ],
+      "sourceCardIds": [
+        "E7-07"
+      ],
+      "factIds": [],
+      "contentVersion": "m4-en-v1",
+      "reviewer": null,
+      "fingerprint": "42a08506accfbcbaaa2a3e8dff1c9a1c83e0116dfbad84c124350f241f91b5a1"
+    },
+    {
+      "itemId": "M4.R5.02",
+      "templateId": "word-order-v1",
+      "generatedFrom": [
+        {
+          "bank": "E7-08"
+        }
+      ],
+      "sourceCardIds": [
+        "E7-08"
+      ],
+      "factIds": [],
+      "contentVersion": "m4-en-v1",
+      "reviewer": null,
+      "fingerprint": "6854c365e779b512543a8ca323ff29b6410175dfc482c1c0443c0b4145e4005d"
+    },
+    {
+      "itemId": "M4.R5.03",
+      "templateId": "word-order-v1",
+      "generatedFrom": [
+        {
+          "bank": "E7-06"
+        }
+      ],
+      "sourceCardIds": [
+        "E7-06"
+      ],
+      "factIds": [],
+      "contentVersion": "m4-en-v1",
+      "reviewer": null,
+      "fingerprint": "30d5645a02ede1c846b6cd7cf2d54fbe1c26dabb03b6d159fb4549518fb974e9"
+    },
+    {
+      "itemId": "M4.R5.04",
+      "templateId": "word-order-v1",
+      "generatedFrom": [
+        {
+          "doc": "E",
+          "where": "Page 4 · Structures (Let’s + verb.) + Page 8 · Exercise 6 (On the farm: I feed the lambs.)"
+        }
+      ],
+      "sourceCardIds": [],
+      "factIds": [
+        "m4-r5-lets"
+      ],
+      "contentVersion": "m4-en-v1",
+      "reviewer": null,
+      "fingerprint": "c6b7f26e7c213d02f3a40474f160146122c146220b2f82cc44dac6c631a858eb"
+    },
+    {
+      "itemId": "M4.R5.05",
+      "templateId": "word-order-v1",
+      "generatedFrom": [
+        {
+          "doc": "P",
+          "where": "4 · Ask and answer, line 9 (Can you swim?) + 2B · Sports and actions (ride) + 6 · Describe a picture (She’s riding a horse.)"
+        }
+      ],
+      "sourceCardIds": [],
+      "factIds": [
+        "m4-r5-can"
+      ],
+      "contentVersion": "m4-en-v1",
+      "reviewer": null,
+      "fingerprint": "64f17bfa5ae15239ed574314929de9f8b5ffa0ddfe78986cb47d1a4f67d8cfa1"
+    },
+    {
+      "itemId": "M4.R6.01",
+      "templateId": "qa-match-v1",
+      "generatedFrom": [
+        {
+          "bank": "P4-01"
+        },
+        {
+          "doc": "P",
+          "where": "4 · Ask and answer + E Page 7 · Exercise 6 (every pair that fits, checked by hand)"
+        }
+      ],
+      "sourceCardIds": [
+        "P4-01"
+      ],
+      "factIds": [
+        "m4-r6-matrix"
+      ],
+      "contentVersion": "m4-en-v1",
+      "reviewer": null,
+      "fingerprint": "de97ad7d1fa75b54064212be4c2180d4433afea54b87c6013032a63c4f82dd7b"
+    },
+    {
+      "itemId": "M4.R6.02",
+      "templateId": "qa-match-v1",
+      "generatedFrom": [
+        {
+          "bank": "P4-02"
+        },
+        {
+          "doc": "P",
+          "where": "4 · Ask and answer + E Page 7 · Exercise 6 (every pair that fits, checked by hand)"
+        }
+      ],
+      "sourceCardIds": [
+        "P4-02"
+      ],
+      "factIds": [
+        "m4-r6-matrix"
+      ],
+      "contentVersion": "m4-en-v1",
+      "reviewer": null,
+      "fingerprint": "b9a9fb3c646c79ed80932f94c2f116ef473d2e43b508005ebac3c09eebfe0c31"
+    },
+    {
+      "itemId": "M4.R6.03",
+      "templateId": "qa-match-v1",
+      "generatedFrom": [
+        {
+          "doc": "E",
+          "where": "Page 7 · Exercise 6 (Where is the duck? It’s under the chair.) + Page 2 · Vocabulary (next to, tractor)"
+        },
+        {
+          "doc": "P",
+          "where": "4 · Ask and answer + E Page 7 · Exercise 6 (every pair that fits, checked by hand)"
+        }
+      ],
+      "sourceCardIds": [],
+      "factIds": [
+        "m4-r6-where",
+        "m4-r6-matrix"
+      ],
+      "contentVersion": "m4-en-v1",
+      "reviewer": null,
+      "fingerprint": "57ebdd0c3c4afd4889d62d8322e0c97a958f772eb85bf4bda966a3426920f6da"
+    },
+    {
+      "itemId": "M4.R6.04",
+      "templateId": "qa-match-v1",
+      "generatedFrom": [
+        {
+          "bank": "P4-11"
+        },
+        {
+          "doc": "P",
+          "where": "4 · Ask and answer + E Page 7 · Exercise 6 (every pair that fits, checked by hand)"
+        }
+      ],
+      "sourceCardIds": [
+        "P4-11"
+      ],
+      "factIds": [
+        "m4-r6-matrix"
+      ],
+      "contentVersion": "m4-en-v1",
+      "reviewer": null,
+      "fingerprint": "1d2eb68623b7cba0c62fb1e8580970f1ae0ee548b0fc015bd32856a6929e95f9"
+    },
+    {
+      "itemId": "M4.R6.05",
+      "templateId": "qa-match-v1",
+      "generatedFrom": [
+        {
+          "bank": "E6-10"
+        },
+        {
+          "doc": "P",
+          "where": "4 · Ask and answer + E Page 7 · Exercise 6 (every pair that fits, checked by hand)"
+        }
+      ],
+      "sourceCardIds": [
+        "E6-10"
+      ],
+      "factIds": [
+        "m4-r6-matrix"
+      ],
+      "contentVersion": "m4-en-v1",
+      "reviewer": null,
+      "fingerprint": "4f4ba18029b0bb9c8e452a5850e72ef3ff48bbca9eff09225128ef5633377b4a"
+    },
+    {
+      "itemId": "M4.R7.01",
+      "templateId": "shared-scene-yesno-v1",
+      "generatedFrom": [
+        {
+          "doc": "E",
+          "where": "Page 8 · Exercise 6 (On the farm: There are cows, sheep, hens and goats on the farm.)"
+        }
+      ],
+      "sourceCardIds": [],
+      "factIds": [
+        "m4-r7-cows"
+      ],
+      "contentVersion": "m4-en-v1",
+      "reviewer": null,
+      "fingerprint": "8be8d49bc751358f68ef43192bd94b980cc3f3b18b94d5d3f32d12e0b1e1e9e9"
+    },
+    {
+      "itemId": "M4.R7.02",
+      "templateId": "shared-scene-yesno-v1",
+      "generatedFrom": [
+        {
+          "doc": "E",
+          "where": "Page 2 · Vocabulary (on, tractor) + P 2A · Animals (cat)"
+        }
+      ],
+      "sourceCardIds": [],
+      "factIds": [
+        "m4-r7-cat"
+      ],
+      "contentVersion": "m4-en-v1",
+      "reviewer": null,
+      "fingerprint": "42a606403f90509316e82ce8f97868f74f838d8d8e3672c9d66820e83b6c88ed"
+    },
+    {
+      "itemId": "M4.R7.03",
+      "templateId": "shared-scene-yesno-v1",
+      "generatedFrom": [
+        {
+          "doc": "E",
+          "where": "Page 8 · Exercise 6 (On the farm: Lucy is wearing a pretty dress and a hat.) + P 1 · Colours"
+        }
+      ],
+      "sourceCardIds": [],
+      "factIds": [
+        "m4-r7-hat"
+      ],
+      "contentVersion": "m4-en-v1",
+      "reviewer": null,
+      "fingerprint": "b2cf3f2282b63ae9f070ad8e61f561cf73c90f58c729b2f1124fa9848a7c635d"
+    },
+    {
+      "itemId": "M4.R7.04",
+      "templateId": "shared-scene-yesno-v1",
+      "generatedFrom": [
+        {
+          "doc": "E",
+          "where": "Page 2 · Vocabulary (under, goat) + Page 7 · Exercise 7 (the tree)"
+        }
+      ],
+      "sourceCardIds": [],
+      "factIds": [
+        "m4-r7-goat"
+      ],
+      "contentVersion": "m4-en-v1",
+      "reviewer": null,
+      "fingerprint": "2cd226770207067a593d09ca01e82c2a77e8b56f81f3e0dfc0f1414e2897cbb8"
+    },
+    {
+      "itemId": "M4.R7.05",
+      "templateId": "shared-scene-yesno-v1",
+      "generatedFrom": [
+        {
+          "doc": "E",
+          "where": "Page 8 · Exercise 6 (On the farm: I feed the lambs.) + Page 2 · Vocabulary (sheep)"
+        }
+      ],
+      "sourceCardIds": [],
+      "factIds": [
+        "m4-r7-boy"
+      ],
+      "contentVersion": "m4-en-v1",
+      "reviewer": null,
+      "fingerprint": "204ac3b5b36cab88f7199697c74c5a3931ba377eb9b61c223ed8bf7e779cfe62"
+    },
+    {
       "itemId": "M4.S.A1.01",
       "templateId": "science-bank-v1",
       "generatedFrom": [
@@ -1938,6 +2520,74 @@
       "contentVersion": "m4-sc-v1",
       "reviewer": null,
       "fingerprint": "2b889236241939c54b74e5970d932c7d607cceb71d4837f0fa85c181d6763f99"
+    },
+    {
+      "itemId": "M4.S.A3.01",
+      "templateId": "plant-label-v1",
+      "generatedFrom": [
+        {
+          "doc": "S",
+          "where": "U1C/p4 (parts of a plant)"
+        }
+      ],
+      "sourceCardIds": [],
+      "factIds": [
+        "m4-a3-s1"
+      ],
+      "contentVersion": "m4-sc-v1",
+      "reviewer": null,
+      "fingerprint": "31d88628cb1b6315455c224ecd48e92c555d44dcc9b0057d283c7e2e454f579e"
+    },
+    {
+      "itemId": "M4.S.A3.02",
+      "templateId": "plant-label-v1",
+      "generatedFrom": [
+        {
+          "doc": "S",
+          "where": "U1C/p4 (parts of a plant)"
+        }
+      ],
+      "sourceCardIds": [],
+      "factIds": [
+        "m4-a3-s2"
+      ],
+      "contentVersion": "m4-sc-v1",
+      "reviewer": null,
+      "fingerprint": "1f92ccf96c07b07b96aeb491fe8e154f2ec903832e6b6af50914b0674dde7f9b"
+    },
+    {
+      "itemId": "M4.S.A3.03",
+      "templateId": "plant-label-v1",
+      "generatedFrom": [
+        {
+          "doc": "S",
+          "where": "U1C/p4 (parts of a plant)"
+        }
+      ],
+      "sourceCardIds": [],
+      "factIds": [
+        "m4-a3-s3"
+      ],
+      "contentVersion": "m4-sc-v1",
+      "reviewer": null,
+      "fingerprint": "a0024252e92ad270a9b3b363958639b597a5062569cdb1eee9d4cf5813e3336e"
+    },
+    {
+      "itemId": "M4.S.A3.04",
+      "templateId": "plant-label-v1",
+      "generatedFrom": [
+        {
+          "doc": "S",
+          "where": "U1C/p4 (parts of a plant)"
+        }
+      ],
+      "sourceCardIds": [],
+      "factIds": [
+        "m4-a3-s4"
+      ],
+      "contentVersion": "m4-sc-v1",
+      "reviewer": null,
+      "fingerprint": "0dc3fc84d9a106240760a71c373cf5dc76529f8c427c88032ead953a0f16d434"
     },
     {
       "itemId": "M4.S.B1.01",
@@ -2243,6 +2893,40 @@
       "contentVersion": "m4-sc-v1",
       "reviewer": null,
       "fingerprint": "2d5888e38e5831e867d442f186cca541dca5e48077dbec676ef12cb535ee1a14"
+    },
+    {
+      "itemId": "M4.S.C3.01",
+      "templateId": "bend-twist-v1",
+      "generatedFrom": [
+        {
+          "doc": "S",
+          "where": "U3F/p15 · Changing shapes (Make a straw curve: bend)"
+        }
+      ],
+      "sourceCardIds": [],
+      "factIds": [
+        "m4-c3-s1"
+      ],
+      "contentVersion": "m4-sc-v1",
+      "reviewer": null,
+      "fingerprint": "3b452d2630f07ed22450cb23baa2be35701629e7242da19a8056e71637fe65cc"
+    },
+    {
+      "itemId": "M4.S.C3.02",
+      "templateId": "bend-twist-v1",
+      "generatedFrom": [
+        {
+          "doc": "S",
+          "where": "U3F/p15 · Changing shapes (Turn a towel at both ends: twist)"
+        }
+      ],
+      "sourceCardIds": [],
+      "factIds": [
+        "m4-c3-s2"
+      ],
+      "contentVersion": "m4-sc-v1",
+      "reviewer": null,
+      "fingerprint": "20dbdd2ddeb74c183ede7f11f046c8bcd79a9f6e41cd312d494239540fc17fe8"
     },
     {
       "itemId": "M4.O1",

@@ -387,58 +387,58 @@
     "english": {
       "L1": {
         "template": "listen-match-v1",
-        "image": null,
-        "audio": null,
-        "example": null,
-        "distractor": null,
+        "image": "m4-scene-1",
+        "audio": "m4-listen-1",
+        "example": "m4-l1-p6-name",
+        "distractor": "Tom",
         "slots": [
           {
             "slot": "next to the tractor",
-            "fact": null
+            "fact": "m4-l1-p1-name"
           },
           {
             "slot": "feeding the hens",
-            "fact": null
+            "fact": "m4-l1-p2-name"
           },
           {
             "slot": "next to the goat",
-            "fact": null
+            "fact": "m4-l1-p3-name"
           },
           {
             "slot": "wearing boots",
-            "fact": null
+            "fact": "m4-l1-p4-name"
           },
           {
             "slot": "next to the horse",
-            "fact": null
+            "fact": "m4-l1-p5-name"
           }
         ]
       },
       "L2": {
         "template": "listen-colour-v1",
-        "image": null,
-        "audio": null,
-        "example": null,
+        "image": "m4-scene-2",
+        "audio": "m4-listen-2",
+        "example": "m4-l2-t6",
         "slots": [
           {
             "slot": "hat – yellow",
-            "fact": null
+            "fact": "m4-l2-t1"
           },
           {
             "slot": "boots – brown",
-            "fact": null
+            "fact": "m4-l2-t2"
           },
           {
             "slot": "tractor – red",
-            "fact": null
+            "fact": "m4-l2-t3"
           },
           {
             "slot": "shirt – blue",
-            "fact": null
+            "fact": "m4-l2-t4"
           },
           {
             "slot": "box – green",
-            "fact": null
+            "fact": "m4-l2-t5"
           }
         ]
       },
@@ -471,23 +471,26 @@
         "slots": [
           {
             "slot": "animal",
-            "fact": null
+            "fact": "m4-r3-animal",
+            "false": "cat"
           },
           {
             "slot": "position next to",
-            "fact": null
+            "fact": "m4-r3-next"
           },
           {
             "slot": "wearing boots",
-            "fact": null
+            "fact": "m4-r3-boots",
+            "false": "a hat"
           },
           {
             "slot": "feeding",
-            "fact": null
+            "fact": "m4-r3-feed",
+            "false": "kicking a ball"
           },
           {
             "slot": "singular or plural",
-            "fact": null
+            "fact": "m4-r3-trees"
           }
         ]
       },
@@ -525,16 +528,16 @@
           },
           {
             "slot": "Let’s + verb",
-            "fact": null
+            "fact": "m4-r5-lets"
           },
           {
             "slot": "Can …?",
-            "fact": null
+            "fact": "m4-r5-can"
           }
         ],
         "example": {
           "slot": "example",
-          "fact": null
+          "fact": "m4-r5-ex"
         }
       },
       "R6": {
@@ -550,7 +553,7 @@
           },
           {
             "slot": "Where is",
-            "fact": null
+            "fact": "m4-r6-where"
           },
           {
             "slot": "What is he doing",
@@ -565,31 +568,32 @@
           "slot": "example",
           "bank": "E6-04"
         },
-        "matrix": null
+        "matrix": "m4-r6-matrix"
       },
       "R7": {
         "template": "shared-scene-yesno-v1",
-        "scene": null,
+        "scene": "m4-scene-3",
         "slots": [
           {
             "slot": "number of animals",
-            "fact": null
+            "fact": "m4-r7-cows"
           },
           {
-            "slot": "tractor position",
-            "fact": null
+            "slot": "tractor position (the cat on the tractor)",
+            "fact": "m4-r7-cat"
           },
           {
             "slot": "hat colour",
-            "fact": null
+            "fact": "m4-r7-hat"
           },
           {
-            "slot": "animal eating",
-            "fact": null
+            "slot": "animal under the tree (no eating in the sources)",
+            "fact": "m4-r7-goat"
           },
           {
             "slot": "child feeding",
-            "fact": null
+            "fact": "m4-r7-boy",
+            "false": "clapping"
           }
         ]
       }
@@ -612,23 +616,23 @@
       },
       "A3": {
         "template": "plant-label-v1",
-        "image": null,
+        "image": "m4-plant-1",
         "slots": [
           {
-            "slot": "Plant form B: flower",
-            "fact": null
+            "slot": "Plant form B: roots",
+            "fact": "m4-a3-s1"
           },
           {
             "slot": "Plant form B: leaf",
-            "fact": null
+            "fact": "m4-a3-s2"
           },
           {
             "slot": "Plant form B: stem",
-            "fact": null
+            "fact": "m4-a3-s3"
           },
           {
-            "slot": "Plant form B: roots",
-            "fact": null
+            "slot": "Plant form B: flower",
+            "fact": "m4-a3-s4"
           }
         ]
       },
@@ -677,11 +681,11 @@
         "slots": [
           {
             "slot": "Form B: bent",
-            "fact": null
+            "fact": "m4-c3-s1"
           },
           {
             "slot": "Form B: twisted",
-            "fact": null
+            "fact": "m4-c3-s2"
           }
         ]
       }
