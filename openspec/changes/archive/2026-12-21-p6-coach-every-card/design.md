@@ -66,7 +66,7 @@ Không dữ liệu mới. Rollback = revert commit, hoặc `enabled: false` tron
 - K7. Bundle: entry gzip 161.74 → 162.00 kB (+0.26 kB), CSS không đổi (15.96 kB); code Coach vẫn trong chunk lazy `Coach-*.js`. Mốc "+10 kB so với 6.0" đã vượt từ trước change này do Mock Tests 3–7 (177.70 kB trước, 177.96 kB sau, mốc 6.0 = 164.71 kB): ghi lại, không tách thêm.
 - K8. So ảnh (`p6-in-round-real`, `p6-in-round-check-real`, `p6-in-exam-real`, build scratch `VITE_COACH=1 VITE_COACH_FAKE=1` :4174): style giống prototype/chặng 7; chỉ khác bề rộng (main của màn play hẹp hơn 8 px), chữ tag, và `.option` cao ≥ 48 px (lệch có sẵn của `-real`).
 
-## Lệch so với design (cần owner duyệt)
+## Lệch so với design (owner đã duyệt cả 4, 21/12/2026)
 
 - Đổi yêu cầu đã duyệt U18 / mock-oral-assessment "Không micro": phần Speaking Mock Test 3–7 nay có thẻ Coach nghe trong bộ nhớ (owner 2026-12-21).
 - K2: vòng "Speak together" của deck Speaking không còn "Phase 3 không đổi" khi Coach bật: thẻ nói mở bằng thẻ Coach.
