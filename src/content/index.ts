@@ -2,7 +2,7 @@ import dg from './discovery-garden.json'
 import m1 from './mock-test-1.json'
 import m2 from './mock-test-2.json'
 import sci from './science-mini-test.json'
-import packList from './mock-tests/packs.json'
+import packList from 'virtual:mock-packs' // packs.json; a deploy build leaves out unreleased packs (mt37-release 1.4)
 import type { Content, OralExam } from './types.ts'
 
 // Shape is checked by content.test.ts, which runs before every build.

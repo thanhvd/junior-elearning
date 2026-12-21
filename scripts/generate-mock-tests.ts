@@ -9,13 +9,14 @@
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname } from 'node:path'
 import { runnerImport } from 'vite'
+import { mockPacks } from '../vite.config.ts'
 
 type Compiler = typeof import('../src/content/mock-tests/compile.ts')
 const args = process.argv.slice(2)
 const flag = (f: string) => args.includes(f)
 const pack = args[args.indexOf('--pack') + 1] && args.includes('--pack') ? args[args.indexOf('--pack') + 1] : undefined
 
-const { module: m } = await runnerImport<Compiler>('/src/content/mock-tests/compile.ts', { configFile: false, logLevel: 'silent', root: process.cwd() })
+const { module: m } = await runnerImport<Compiler>('/src/content/mock-tests/compile.ts', { configFile: false, logLevel: 'silent', root: process.cwd(), plugins: [mockPacks()] }) // mockPacks: the pack registry is a virtual module (mt37-release 1.4)
 const dir = 'content-authoring/mock-tests'
 const read = (f: string) => JSON.parse(readFileSync(`${dir}/${f}`, 'utf8'))
 const io = {

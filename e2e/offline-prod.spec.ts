@@ -83,73 +83,54 @@ test('deploy build: Save for offline use → offline reload → a practice card 
   }
 })
 
-// mt37-packs-4-7 4.1 (E12): every Mock Test 3–7 file is in the manifest's content group with its hash; after "Save for offline
-// use", Mock Test 5 English opens offline with every picture and both tracks play to their end. The deploy build hides a draft
-// pack, so its round is a saved draft opened from Today (the same Stage, files and service worker).
-test('E12: Mock Test 5 English offline after Save for offline use: every picture loads, both tracks play to the end', async ({ page, context }) => {
-  test.setTimeout(150_000)
-  const manifest = JSON.parse(readFileSync('dist/asset-manifest.json', 'utf8')) as Record<'shell' | 'content', { url: string; sha256: string }[]>
+// mt37-release 1.4: a deploy build carries only the packs the owner released (vite.config.ts `mockPacks`, build-offline.mjs);
+// release-check fails on a file, path or testId of the others (scripts/check-unreleased-packs.mjs). A device that holds rounds
+// of a pack this build lacks (a pack held back after a release) still opens Home, Practice Tests, My results, the round and the
+// Parent Hub; the round's main button goes back to My results instead of Try again (4.1), and its records stay as they were.
+// E12 (Mock Test 5 offline) runs on the VITE_MOCK_DRAFTS=1 build of the "offline" project (offline.spec.ts).
+test('deploy build: no pack that is not released; rounds of a held pack still open and stay on the device', async ({ page }) => {
+  const packs = JSON.parse(readFileSync('src/content/mock-tests/packs.json', 'utf8')) as { pack: string; english: string; science: string; oral: string; released: boolean }[]
+  const held = packs.filter((p) => !p.released)
   const walk = (dir: string): string[] => readdirSync(dir).flatMap((f) => (statSync(join(dir, f)).isDirectory() ? walk(join(dir, f)) : [join(dir, f)]))
-  const files = walk('dist/content/mock-tests/v1')
-  expect(files.length).toBeGreaterThan(0)
-  const content = new Map(manifest.content.map((e) => [e.url, e.sha256]))
-  for (const f of files) expect(content.get(f.slice('dist'.length)), f).toBe(createHash('sha256').update(readFileSync(f)).digest('hex'))
-  expect(manifest.shell.some((e) => e.url.startsWith('/content/'))).toBe(false) // never pre-cached with the app
-  const m5 = readFileSync('src/content/mock-tests/mock-test-5-english.json', 'utf8')
-  const used = [...new Set(m5.match(/\/content\/[^"]+\.(svg|png|jpg|webp|mp3)/g))]
-  expect(used.filter((u) => u.endsWith('.mp3')).sort()).toEqual(['/content/mock-tests/v1/m5/listen-1.mp3', '/content/mock-tests/v1/m5/listen-2.mp3', '/content/sound-check.mp3'])
+  const manifest = JSON.parse(readFileSync('dist/asset-manifest.json', 'utf8')) as Record<'shell' | 'content', { url: string; sha256: string }[]>
+  const urls = [...manifest.shell, ...manifest.content].map((e) => e.url)
+  const scripts = walk('dist/assets').filter((f) => f.endsWith('.js')).map((f) => readFileSync(f, 'utf8')).join('\n')
+  for (const p of held) {
+    expect(urls.filter((u) => u.startsWith(`/content/mock-tests/v1/${p.pack}/`)), p.pack).toEqual([])
+    expect([p.english, p.science, p.oral].filter((id) => scripts.includes(id)), p.pack).toEqual([])
+  }
+  for (const p of packs.filter((x) => x.released)) expect(scripts.includes(p.english), p.pack).toBe(true)
+  for (const e of manifest.content) expect(createHash('sha256').update(readFileSync(join('dist', e.url))).digest('hex'), e.url).toBe(e.sha256)
+  if (!held.some((p) => p.pack === 'm3')) return // the fixture holds Mock Test 3 rounds (made on a VITE_MOCK_DRAFTS=1 build)
 
-  await page.addInitScript(() => {
-    const play = HTMLMediaElement.prototype.play
-    HTMLMediaElement.prototype.play = function () {
-      ;(window as any).__el = this
-      return play.call(this)
-    }
-  })
+  const errors: string[] = []
+  page.on('pageerror', (e) => errors.push(e.message))
+  const saved = JSON.parse(readFileSync('e2e/fixtures/mt37-held-pack.json', 'utf8')) as Record<string, string>
   await page.goto('/')
-  await page.evaluate(() => navigator.serviceWorker.ready)
-  await expect.poll(() => page.evaluate(() => !!navigator.serviceWorker.controller)).toBe(true)
-  await newPlayer(page)
-  await page.evaluate((first) => {
-    const pid = JSON.parse(localStorage.getItem('hk1:v1:profiles')!).data[0].profileId
-    const now = Date.now()
-    const data = { mode: 'untimed', attemptId: 'e12-m5-en', profileId: pid, testId: 'mock-test-5-english', contentVersion: 'm5-en-v1', status: 'in-progress', startedAt: now, updatedAt: now, stageId: first, question: 0, answers: {} }
-    localStorage.setItem(`hk1:v1:${pid}:draft:mock-test-5-english`, JSON.stringify({ v: 1, rev: 1, data }))
-  }, JSON.parse(m5).groups[0].id)
+  await page.evaluate((ls) => Object.entries(ls).forEach(([k, v]) => localStorage.setItem(k, v)), saved)
   await page.reload()
   await page.getByRole('button', { name: 'Mây' }).click()
+  await expect(page.getByRole('heading', { name: 'Hello, Mây!' })).toBeVisible()
+  await expect(page.getByRole('region', { name: 'Today' })).not.toContainText('Mock Test 3')
+  await openTests(page)
+  await expect(page.locator('[data-pack]')).toHaveCount(0)
+  await page.getByRole('button', { name: 'My results' }).click()
+  await page.locator('.person.round').filter({ hasText: 'Mock Test 3 · Science' }).click()
+  await expect(page.locator('.score')).toHaveText('0/30')
+  await expect(page.getByRole('button', { name: 'Try again' })).toHaveCount(0)
+  await page.getByRole('button', { name: 'My results' }).last().click()
+  await expect(page.locator('.person.round').filter({ hasText: 'Mock Test 3 · Science' })).toBeVisible()
   await page.getByRole('button', { name: 'For parents' }).click()
   const [, a, b] = (await gate(page).getByText(/What is \d × \d\?/).innerText()).match(/(\d) × (\d)/)!
   await gate(page).getByRole('textbox').fill(String(Number(a) * Number(b)))
   await gate(page).getByRole('button', { name: 'Open Parent Hub' }).click()
-  await nav(page).getByRole('button', { name: 'Device check' }).click()
-  await page.getByRole('button', { name: 'Save for offline use' }).click()
-  await expect(offlineRow(page)).toContainText('Ready offline', { timeout: 120_000 })
-
-  await context.setOffline(true)
-  try {
-    await page.reload()
-    await page.getByRole('button', { name: 'Mây' }).click()
-    await expect(page.getByRole('region', { name: 'Today' })).toContainText('Mock Test 5 · English')
-    // Every picture and track of the part comes from this device.
-    const got = await page.evaluate(async (urls) => Promise.all(urls.map(async (u) => [u, (await fetch(u)).ok, (await (await fetch(u)).blob()).size] as const)), used)
-    for (const [u, ok, size] of got) expect([u, ok, size > 0]).toEqual([u, true, true])
-    await page.getByRole('region', { name: 'Today' }).getByRole('button', { name: /^Continue/ }).first().click()
-    const toEnd = async (track: string) => {
-      await page.getByRole('button', { name: 'Play', exact: true }).click()
-      await expect.poll(() => page.evaluate(() => (window as any).__el?.currentTime ?? 0), { timeout: 15_000 }).toBeGreaterThan(0.5)
-      expect(await page.evaluate(() => (window as any).__el.src)).toContain(track)
-      await page.evaluate(() => ((window as any).__el.currentTime = (window as any).__el.duration - 1.5)) // shortened: the last 1.5 s
-      await expect.poll(() => page.evaluate(() => (window as any).__el.ended), { timeout: 15_000 }).toBe(true)
-    }
-    await expect(page.getByRole('heading', { name: 'Listen and draw lines. There is one example.' })).toBeVisible()
-    await loaded(page.locator('main img[src*="/m5/scene-1"]').first())
-    await toEnd('/content/mock-tests/v1/m5/listen-1.mp3')
-    for (let k = 0; k < 10 && !(await page.getByRole('heading', { name: 'Listen and colour. There is one example.' }).isVisible()); k++)
-      await page.getByRole('button', { name: /^(Next|Next task)$/ }).click()
-    await loaded(page.locator('main img[src*="/m5/scene-2"]').first())
-    await toEnd('/content/mock-tests/v1/m5/listen-2.mp3')
-  } finally {
-    await context.setOffline(false)
+  for (const s of ['Overview', 'Results', 'Review plan', 'Practice progress', 'Device check']) {
+    await nav(page).getByRole('button', { name: s }).click()
+    await expect(page.locator('main h2').first()).toBeVisible()
   }
+  await expect(page.locator('.device-section details')).toHaveCount(packs.length - held.length)
+  await expect(page.getByText('Something went wrong.')).toHaveCount(0)
+  expect(errors).toEqual([])
+  const now = await page.evaluate((keys) => keys.map((k) => localStorage.getItem(k)), Object.keys(saved))
+  expect(now).toEqual(Object.values(saved)) // never removed or rewritten
 })

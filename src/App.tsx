@@ -369,6 +369,8 @@ export function App() {
   /** "Home" in a part, or the main button of its result: Practice Tests with the pack's panel open again (U14, U17). */
   const backToPack = (testId: string) => (setPack(packOf(testId)!.pack), setScreen('tests'))
   const packLabel = (testId: string) => `Back to Mock Test ${packOf(testId)!.n}`
+  /** A Mock Test 3–7 part this build does not carry (held back after a release, mt37-release 4.1): its rounds still open, never a new one. */
+  const heldPart = (testId: string) => /^mock-test-\d+-/.test(testId) && !packOf(testId)
   // Learn's "Continue" banner: practice rounds only, never a quest stage or a mock test Speaking part (mt37-pack3 verify).
   const latestPractice = Object.values(drafts)
     .filter((d) => d.practice && !d.quest && !packOf(d.testId))
@@ -795,10 +797,10 @@ export function App() {
             onSaveAgain={retryUnsaved}
             onHistory={() => setScreen('history')}
             onHome={() => setScreen(inHub ? hubAt : viewing.record.quest ? 'garden' : 'practice')}
-            onMain={() => (returnTo && returnTo !== 'pack' ? setScreen(returnTo) : packOf(viewing.record.testId) ? backToPack(viewing.record.testId) : viewing.record.quest ? setScreen('quest') : openRound(viewing.record.testId, viewing.record.attemptId))}
+            onMain={() => (returnTo && returnTo !== 'pack' ? setScreen(returnTo) : packOf(viewing.record.testId) ? backToPack(viewing.record.testId) : heldPart(viewing.record.testId) ? setScreen('history') : viewing.record.quest ? setScreen('quest') : openRound(viewing.record.testId, viewing.record.attemptId))}
             onScienceTalk={talk && (() => openLesson(talk))}
             seeded={(viewing.record.quest ? garden().seeded : progress().seededAttempts).has(viewing.record.attemptId)}
-            mainLabel={returnTo && returnTo !== 'pack' ? RETURN[returnTo] : packOf(viewing.record.testId) ? packLabel(viewing.record.testId) : undefined}
+            mainLabel={returnTo && returnTo !== 'pack' ? RETURN[returnTo] : packOf(viewing.record.testId) ? packLabel(viewing.record.testId) : heldPart(viewing.record.testId) ? 'My results' : undefined}
             onPractise={(id: string) => practiseFrom(lessons.find((l) => l.id === id))}
             onPractiseSpeaking={coachOn ? () => (setMenu(null), setScreen('coach')) : undefined}
           />
@@ -812,9 +814,9 @@ export function App() {
             onSaveAgain={retryUnsaved}
             onHistory={() => setScreen('history')}
             onHome={() => setScreen(inHub ? hubAt : viewing.record.quest ? 'garden' : areaOf(viewing.record.testId))}
-            onMain={() => (returnTo && returnTo !== 'pack' ? setScreen(returnTo) : packOf(viewing.record.testId) ? backToPack(viewing.record.testId) : viewing.record.quest ? setScreen('quest') : drafts[viewing.record.testId] ? openStage(viewing.record.testId) : tryAgain())}
+            onMain={() => (returnTo && returnTo !== 'pack' ? setScreen(returnTo) : packOf(viewing.record.testId) ? backToPack(viewing.record.testId) : heldPart(viewing.record.testId) ? setScreen('history') : viewing.record.quest ? setScreen('quest') : drafts[viewing.record.testId] ? openStage(viewing.record.testId) : tryAgain())}
             seeded={!!viewing.record.quest && garden().seeded.has(viewing.record.attemptId)}
-            mainLabel={returnTo && returnTo !== 'pack' ? RETURN[returnTo] : packOf(viewing.record.testId) ? packLabel(viewing.record.testId) : undefined}
+            mainLabel={returnTo && returnTo !== 'pack' ? RETURN[returnTo] : packOf(viewing.record.testId) ? packLabel(viewing.record.testId) : heldPart(viewing.record.testId) ? 'My results' : undefined}
             practised={listAttempts(store, player.profileId).filter((x) => x.record.sourceAttemptId === viewing.record.attemptId)}
             onOpen={showRound}
             onPractise={(id) => practiseFrom(lessons.find((l) => l.id === id))}

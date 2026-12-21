@@ -9,7 +9,8 @@ export default defineConfig({
     { command: 'npx vite --port 5173 --strictPort', url: 'http://localhost:5173', reuseExistingServer: true },
     {
       // The offline project runs a VITE_COACH=1 build (p6-local-inference 8.2) in its own folder: dist/ stays the deploy build.
-      command: 'node scripts/fetch-models.mjs && VITE_COACH=1 npx vite build --outDir dist-e2e && node scripts/build-offline.mjs dist-e2e && npx vite preview --outDir dist-e2e --port 4173 --strictPort --bypass-lock',
+      // VITE_MOCK_DRAFTS=1: it also carries the unreleased Mock Test 3–7 packs, for E12 (mt37-release 1.4).
+      command: 'node scripts/fetch-models.mjs && VITE_COACH=1 VITE_MOCK_DRAFTS=1 npx vite build --outDir dist-e2e && node scripts/build-offline.mjs dist-e2e && npx vite preview --outDir dist-e2e --port 4173 --strictPort --bypass-lock',
       url: 'http://localhost:4173',
       reuseExistingServer: false,
       timeout: 180_000,

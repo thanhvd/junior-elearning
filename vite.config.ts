@@ -1,5 +1,5 @@
 import { createReadStream, existsSync, readFileSync, statSync } from 'node:fs'
-import { extname, join } from 'node:path'
+import { extname, join, resolve } from 'node:path'
 import { defineConfig } from 'vitest/config'
 import { defaultClientConditions, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
@@ -59,8 +59,34 @@ const licences = (): Plugin => ({
   },
 })
 
+// mt37-release 1.4: a deploy build carries only the Mock Test 3–7 packs the owner released (`released` in packs.json): their
+// registry rows (`virtual:mock-packs`, in the entry) and parts (`virtual:mock-pack-parts`, the lazy pack chunk). The dev server,
+// Vitest and a VITE_MOCK_DRAFTS=1 build carry every pack. build-offline.mjs drops the pictures and MP3s of a pack left out.
+export const mockPacks = (): Plugin => {
+  let all = true
+  const registry = () => (JSON.parse(readFileSync('src/content/mock-tests/packs.json', 'utf8')) as { released: boolean; english: string; science: string; oral: string }[]).filter((p) => all || p.released)
+  const part = (id: string) => JSON.stringify(resolve(`src/content/mock-tests/${id}.json`))
+  return {
+    name: 'mock-packs',
+    configResolved: (c) => void (all = c.command === 'serve' || c.env.VITE_MOCK_DRAFTS === '1'),
+    resolveId: (id) => (id === 'virtual:mock-packs' || id === 'virtual:mock-pack-parts' ? '\0' + id : undefined),
+    load(id) {
+      if (id === '\0virtual:mock-packs') return `export default ${JSON.stringify(registry())}`
+      if (id !== '\0virtual:mock-pack-parts') return
+      const ps = registry()
+      const tests = ps.flatMap((p) => [p.english, p.science])
+      const orals = ps.map((p) => p.oral)
+      return [
+        ...[...tests, ...orals].map((t, i) => `import p${i} from ${part(t)}`),
+        `export const packTests = [${tests.map((_, i) => `p${i}`).join(', ')}]`,
+        `export const oralExams = [${orals.map((_, i) => `p${tests.length + i}`).join(', ')}]`,
+      ].join('\n')
+    },
+  }
+}
+
 export default defineConfig({
-  plugins: [react(), csp, models],
+  plugins: [react(), csp, models, mockPacks()],
   define: { __APP_VERSION__: JSON.stringify(pkg.version) },
   // p6-local-inference D3: the speech worker and everything it pulls in (Transformers.js, ONNX Runtime's JS) land in
   // assets/speaking/, fetched only when a grown-up turns the Coach on; nginx gives that folder the worker's own CSP (D5).

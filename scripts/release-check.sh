@@ -17,6 +17,8 @@ step "Mock Tests 3–7 (mt37-compiler): committed pack JSON and reports = the co
 npm run mock-tests -- --check
 [ -z "$(find dist -ipath '*content-authoring*')" ] && [ -z "$(grep -rl --exclude-dir=models 'content-authoring' dist)" ] || fail "dist/ has or names content-authoring/"
 pass "no content-authoring/ in dist/"
+# mt37-release 1.4: only packs with released: true reach the deploy build (vite.config.ts mockPacks + build-offline.mjs).
+node scripts/check-unreleased-packs.mjs dist || fail "dist/ carries a Mock Test 3–7 pack that is not released"
 
 step "dist/ holds only what the app uses"
 [ -z "$(find dist -name docs -o -iname '*.pdf' -o -iname '*.docx' -o -iname '*.doc')" ] || fail "dist/ has docs/, PDF or DOCX"
