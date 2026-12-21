@@ -133,3 +133,25 @@ Sinh một cảnh L1 lớp học Mock 3 (6 người: ví dụ vẫy tay, viết,
 ## Migration Plan
 
 Không đổi dữ liệu người dùng. Rollback = bỏ nhánh `mt37` (chưa vào main).
+
+## Verify (21/12/2026)
+
+Kiểm hoài nghi, không tin báo cáo apply.
+
+**Golden (C11):** sửa tạm một trường của từng tệp (`discovery-garden.json`, `mock-test-1.json`, `mock-test-2.json`, `science-mini-test.json`, `quest.json`) → đúng test của tệp đó fail và nêu tên tệp; đổi hằng số `rng` của `src/quest.ts` → ba snapshot seed 1–3 fail; đổi khoá các ý Mock 1 → tệp + ba snapshot fail. Hoàn lại, `git diff` sạch. Golden băm JSON chuẩn hoá (khoảng trắng, thứ tự khoá không tính): spec delta sửa "từng byte" thành "nội dung (JSON chuẩn hoá)" cho khớp. Golden không băm tệp tranh/MP3 của đề gốc (ghi chú cho `mt37-pack3`: tài sản mới chỉ nằm dưới `/content/mock-tests/v1/`).
+
+**Đầu dò hard rule:** fact thiếu nguồn, trùng id, sai reviewer/status, bank/asset không tồn tại → `checkRegistry` chặn, `runAll` không ghi gì; thiếu task → "m4 English: R5 missing"; thiếu phương án nhiễu R1 (id không có) → lỗi + 7/8 ý; nhiễu trùng khoá → `checkContent` + cân bằng 4/4 chặn; đáp án lộ ở tên tệp/alt/nhãn → chặn; `--strict` từ chối fact draft. CLAUDE.md diff đúng hai dòng (hard rule + bảng), giữ "Don't free-write".
+
+**Lỗi tìm thấy và sửa** (mỗi lỗi một test fail trên code cũ, qua sau khi sửa; `compile.test.ts` +7 test):
+1. `shortFits` đọc "can’t" thành động từ "ca" (regex lười `\w+?` trước `n't`), "won’t" thành "wo", và "Yes, I am." không hợp "Are you …?" → "No, I can’t." không được tính hợp câu "Can …?" khác, `matchings` đếm thiếu, nhóm R6 có hai cách ghép vẫn qua. Sửa: bảng `SHORT_VERB` (ca→can, wo→will, am→are).
+2. `agreement()` báo sai "The dress/glass/bus is …" (danh từ số ít tận cùng s) → chặn câu đúng; bỏ sót "I is", "I are", "The children is". Sửa: loại đuôi ss/us, thêm I và vài số nhiều bất quy tắc (vẫn là danh sách từ, `ponytail:`).
+3. Cùng một fact cho hai ô của một phần (hai câu R7 về cùng fact, hoặc R3 và R7) không bị chặn: một ý lộ đáp án ý kia, fingerprint khác nhau nên lọt. Sửa: `claimSlots` — mỗi fact (kể cả fact ví dụ L1/L2) chỉ một ô mỗi phần; `checkRegistry` chặn hai fact cùng entity + attribute.
+4. Lộ đáp án qua id vùng chạm (`data-spot` trong DOM, id lấy từ `entity`) và qua từ cùng gốc (`twist.svg` cho khoá "twisted", "root" cho "roots") không bị chặn. Sửa: kiểm cả id vùng chạm; từ ≥ 4 chữ là tiền tố của khoá hoặc ngược lại cũng tính.
+5. `--strict` và luật tự ghi bộ đề chỉ xét fact, bỏ qua tranh `status: draft`. Sửa: compiler ghi lại tài sản đã dùng (`Compiled.assets`); tranh draft bị strict từ chối và bộ đề không tự được ghi.
+6. reviewer chỉ có khoảng trắng được coi là đã duyệt. Sửa: `trim()`.
+
+**Đã kiểm, không phải lỗi:** xoá tệp cũ của CLI chỉ chạm `src/content/mock-tests/mock-test-N-{english,science,oral}.json` (thử với `mock-test-1.json`, `notes.json`, `.bak` trong thư mục đó: không bị chạm; `src/content/mock-test-1.json`/`-2.json` md5 không đổi; `--check` không xoá gì, báo tệp thừa và exit 1). Luật `runAll`: bộ được chọn = `--pack`, bộ đã có JSON commit, hoặc bộ sạch + mọi fact/tranh approved; bất kỳ lỗi nào ở bộ được chọn → không ghi gì. Tokeniser bỏ "yes"/"the" và từ ≤ 2 chữ: khoá R3/R7 là ✓/YES, khoá R6 còn lại động từ ("can"), khoá vị trí 2 chữ ("on", "in") chỉ xuất hiện trong câu R3/R7 có khoá ✓/✗ — không khoá thật nào lọt. Hai lần `npm run mock-tests` → `git status` không đổi; `--check` qua. Skeleton vẫn 85/130 (19/18/15/17/16).
+
+**App không đổi:** `src/content/index.ts` (`tests`) không đổi, không UI, `quest.ts` chỉ thêm `export`. Bundle và `dist/` kiểm trong release-check dưới.
+
+**release-check:** thêm bước `npm run mock-tests -- --check` (JSON bộ đề và báo cáo `out/` khớp compiler; test vitest chỉ so JSON, không so báo cáo) và chặn `content-authoring` trong `dist/`. Rẻ (< 1 s).

@@ -13,6 +13,11 @@ pass() { echo "PASS  $1"; }
 step "npm run build = npm test (Vitest) + tsc -b + vite build + asset manifest (fails on missing or unused content)"
 npm run build
 
+step "Mock Tests 3–7 (mt37-compiler): committed pack JSON and reports = the compiler; no authoring data in dist/"
+npm run mock-tests -- --check
+[ -z "$(find dist -ipath '*content-authoring*')" ] && [ -z "$(grep -rl --exclude-dir=models 'content-authoring' dist)" ] || fail "dist/ has or names content-authoring/"
+pass "no content-authoring/ in dist/"
+
 step "dist/ holds only what the app uses"
 [ -z "$(find dist -name docs -o -iname '*.pdf' -o -iname '*.docx' -o -iname '*.doc')" ] || fail "dist/ has docs/, PDF or DOCX"
 pass "no docs/, PDF or DOCX"

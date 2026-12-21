@@ -7,7 +7,7 @@ Dữ liệu biên soạn và trình biên dịch tất định cho các bộ đ�
 ## ADDED Requirements
 
 ### Requirement: Fact registry có nguồn và người duyệt
-Mỗi dữ kiện dùng để sinh ý mới SHALL nằm trong fact registry với id ổn định, entity, attribute, value, nguồn (mã E/P/S/M1/M2 + vị trí, hoặc id bank, hoặc id tranh tự dựng), trường reviewer và status draft/approved. Ý MUST NOT chứa câu hay dữ kiện viết tay không có fact hoặc bank entry; chỉ fact approved được dùng trong bộ đề đã freeze.
+Mỗi dữ kiện dùng để sinh ý mới SHALL nằm trong fact registry với id ổn định, entity, attribute, value, nguồn (mã E/P/S/M1/M2 + vị trí, hoặc id bank, hoặc id tranh tự dựng), trường reviewer và status draft/approved. Ý MUST NOT chứa câu hay dữ kiện viết tay không có fact hoặc bank entry; chỉ fact và tranh approved được dùng trong bộ đề đã freeze; hai fact không được cùng entity và attribute.
 
 #### Scenario: Ý thiếu nguồn
 - **WHEN** một ý R7 trỏ tới factId không có trong registry
@@ -16,6 +16,10 @@ Mỗi dữ kiện dùng để sinh ý mới SHALL nằm trong fact registry vớ
 #### Scenario: Fact chưa duyệt khi freeze
 - **WHEN** chạy compiler ở chế độ strict với một fact status draft
 - **THEN** kết quả báo fact đó và không ghi bộ đề
+
+#### Scenario: Tranh chưa duyệt
+- **WHEN** bộ đề dùng một tranh status draft
+- **THEN** chế độ strict báo tranh đó, và bộ đề không được tự động ghi
 
 ### Requirement: Compiler tất định
 Compiler SHALL sinh Content English, Science và bộ thẻ oral của mỗi bộ chỉ từ blueprint, bank, fact registry, asset registry, seed và templateVersion, không gọi model, không random ngoài seed. Cùng input MUST cho kết quả byte-identical; tệp đã commit khác kết quả biên dịch MUST làm test thất bại.
@@ -36,14 +40,18 @@ Mỗi phần English SHALL có 9 nhóm với số ý [5,5,8,5,5,5,5,5,5] theo th
 - **THEN** compiler báo "m4 English: R5 missing" và không ghi bộ đề
 
 ### Requirement: Khoá đáp án duy nhất
-Validator SHALL kiểm: choice có đúng một phương án là khoá; nhóm hỏi–đáp có đúng một cách ghép hoàn hảo theo ma trận tương thích 5×5; mask khớp từ; tiles chỉ ghép được một câu đúng; R3/R7 có truth value tính từ fact khớp khoá; R1 cân bằng vị trí khoá 4/4; R3, R7 mỗi nhóm 2/3 hoặc 3/2 đúng/sai.
+Validator SHALL kiểm: choice có đúng một phương án là khoá; nhóm hỏi–đáp có đúng một cách ghép hoàn hảo theo ma trận tương thích 5×5; mask khớp từ; tiles chỉ ghép được một câu đúng; R3/R7 có truth value tính từ fact khớp khoá; R1 cân bằng vị trí khoá 4/4; R3, R7 mỗi nhóm 2/3 hoặc 3/2 đúng/sai; một fact chỉ đứng sau một ý trong một phần. Câu trả lời ngắn Yes/No ("No, I can’t.") hợp mọi câu hỏi cùng động từ.
 
 #### Scenario: Hai cách ghép hỏi–đáp (C06)
 - **WHEN** ma trận tương thích cho phép "Yes, I can." trả lời hai câu hỏi trong cùng nhóm
 - **THEN** validator báo nhóm đó có nhiều hơn một cách ghép
 
+#### Scenario: Một fact cho hai ý
+- **WHEN** hai ô R7 trỏ cùng một fact
+- **THEN** compiler báo fact đó được dùng hai lần
+
 ### Requirement: Không lộ đáp án qua tệp và nhãn
-Tên tệp tranh/MP3, alt, nhãn vùng chạm, chữ trong SVG và live region SHALL không chứa khoá của ý nào trong cùng phần. Tệp SVG tự dựng MUST NOT có phần tử text, title, desc, script hay liên kết ngoài.
+Tên tệp tranh/MP3, alt, nhãn và id vùng chạm, chữ trong SVG và live region SHALL không chứa khoá của ý nào trong cùng phần (kể cả từ cùng gốc từ 4 chữ: `twist` ↔ `twisted`). Tệp SVG tự dựng MUST NOT có phần tử text, title, desc, script hay liên kết ngoài.
 
 #### Scenario: Tên tệp lộ màu
 - **WHEN** một tranh L2 tên `pencil-blue.svg`

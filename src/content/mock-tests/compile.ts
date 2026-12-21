@@ -108,6 +108,7 @@ export interface Compiled {
   cells: Cell[]
   errors: string[]
   facts: string[]
+  assets: string[]
   links: Record<string, string[]>
   /** Every group and card that compiled, also when its part still has a gap (for the review sheet and reports). */
   parts: { english: Group[]; science: Group[]; oral: OralCard[] }
@@ -202,6 +203,7 @@ export function checkRegistry(reg: Registry, b: Banks, io: Io): string[] {
   const assetIds = new Set(reg.assets.map((a) => a.id))
   const bank = new Set([...b.bankIds, ...b.lessons.flatMap((l) => l.cards.map((c) => c.id))])
   const seen = new Set<string>()
+  const what = new Map<string, string>()
   for (const f of reg.facts) {
     const at = `fact ${f.id}`
     if (!f.id) { errors.push('fact without id'); continue }
@@ -209,9 +211,12 @@ export function checkRegistry(reg: Registry, b: Banks, io: Io): string[] {
     seen.add(f.id)
     if (!KINDS.includes(f.kind)) errors.push(`${at}: unknown kind "${f.kind}"`)
     if (!f.entity || !f.attribute || f.value === undefined || f.value === '') errors.push(`${at}: needs entity, attribute and value`)
+    const ea = `${f.entity}|${f.attribute}`
+    if (what.has(ea)) errors.push(`${at}: same entity and attribute as fact ${what.get(ea)}`)
+    else what.set(ea, f.id)
     if (!('reviewer' in f) || (f.reviewer !== null && typeof f.reviewer !== 'string')) errors.push(`${at}: missing reviewer (null until reviewed)`)
     if (f.status !== 'draft' && f.status !== 'approved') errors.push(`${at}: status must be draft or approved`)
-    if (f.status === 'approved' && !f.reviewer) errors.push(`${at}: approved without a reviewer`)
+    if (f.status === 'approved' && !f.reviewer?.trim()) errors.push(`${at}: approved without a reviewer`)
     const s = f.source as Partial<{ doc: string; where: string; bank: string; asset: string }> | undefined
     if (!s) errors.push(`${at}: missing source`)
     else if (s.doc !== undefined) { if (!['E', 'P', 'S', 'M1', 'M2'].includes(s.doc) || !s.where?.trim()) errors.push(`${at}: source doc must be E, P, S, M1 or M2 with a place`) }
@@ -281,6 +286,9 @@ interface Ctx {
   P: string
   problems: string[]
   facts: Set<string>
+  assets: Set<string>
+  /** Part + fact id → the slot it fills: one fact backs one scored item of a part (else one item gives another away). */
+  slotOf: Map<string, string>
   prov: Provenance[]
 }
 
@@ -295,13 +303,25 @@ const asset = (c: Ctx, where: string, id: string | null | undefined, what = 'ass
   if (!id) { c.problems.push(`${where}: missing ${what}`); return null }
   const a = c.reg.assets.find((x) => x.id === id)
   if (!a) c.problems.push(`${where}: no asset ${id}`)
+  else c.assets.add(a.id)
   return a ?? null
 }
 /** The registry picture that shows a fact. */
 const pictureOf = (c: Ctx, where: string, f: Fact) => {
   const a = c.reg.assets.find((x) => x.facts.includes(f.id))
   if (!a) c.problems.push(`${where}: fact ${f.id} has no picture in the asset registry`)
+  else c.assets.add(a.id)
   return a ?? null
+}
+/** Marks the facts of a task's slots (and its example) as used in this part; a fact already used fails. */
+const claimSlots = (c: Ctx, part: string, gid: string, ids: (string | null | undefined)[]) => {
+  for (const id of ids) {
+    if (!id) continue
+    const prev = c.slotOf.get(`${part}|${id}`)
+    if (prev && prev !== gid) c.problems.push(`${gid}: fact ${id} is already used by ${prev}`)
+    else if (prev) c.problems.push(`${gid}: fact ${id} is used twice`)
+    else c.slotOf.set(`${part}|${id}`, gid)
+  }
 }
 const reviewerOf = (fs: Fact[]) => (fs.length && fs.every((f) => f.reviewer) ? [...new Set(fs.map((f) => f.reviewer))].join(', ') : null)
 function addProv(c: Ctx, itemId: string, templateId: string, p: { from?: FactSource[]; cards?: string[]; facts?: Fact[]; reuseReason?: string; contentVersion: string }) {
@@ -348,7 +368,8 @@ function statement(c: Ctx, where: string, f: Fact, truth: boolean, slot: FactSlo
 export function agreement(text: string): string | null {
   if (/\b(are|They’re|They're) (a|an|one)\b/i.test(text)) return `"${text}": are with one thing`
   if (/\bis (two|three|four|five|six|seven|eight|nine|ten)\b/i.test(text)) return `"${text}": is with many things`
-  if (/^(They|We|You|The \w+s) is\b/.test(text) || /^(He|She|It) are\b/.test(text)) return `"${text}": is/are does not agree`
+  // A plural noun ends in s, but not in ss or us (dress, glass, bus are one thing).
+  if (/^(They|We|You|The \w*[^\Wsu]s|The (children|people|men|women|mice|feet|teeth)) is\b/.test(text) || /^(I|He|She|It) are\b/.test(text) || /^I is\b/.test(text)) return `"${text}": is/are does not agree`
   return null
 }
 
@@ -364,10 +385,13 @@ export function matchings(ok: boolean[][], row = 0, used: boolean[] = []): numbe
   if (row === ok.length) return 1
   return ok[row].reduce((n, fits, j) => (fits && !used[j] ? n + matchings(ok, row + 1, Object.assign([...used], { [j]: true })) : n), 0)
 }
+/** Verb of a short answer → the first word of the questions it fits ("can't" → ca, "won't" → wo, "I am" ↔ "Are you"). */
+const SHORT_VERB: Record<string, string> = { ca: 'can', wo: 'will', am: 'are' }
 /** A short Yes/No answer fits every question with the same first word ("Yes, I can." ↔ "Can you …?"). */
-const shortFits = (q: string, a: string) => {
+export const shortFits = (q: string, a: string) => {
   const m = /^(?:yes|no), \w+ (\w+?)(?:n['’]t)?\.?$/i.exec(a.trim())
-  return !!m && q.trim().split(' ')[0].toLowerCase() === m[1].toLowerCase()
+  const verb = m?.[1].toLowerCase()
+  return !!verb && q.trim().split(' ')[0].toLowerCase() === (SHORT_VERB[verb] ?? verb)
 }
 const tilesOf = (texts: string[], r: () => number) => {
   let order = shuffle(texts.map((t, i) => ({ t, i })), r)
@@ -392,6 +416,7 @@ function englishPart(c: Ctx): { groups: Group[]; cells: Cell[] } {
     let g: Group | null = null
     if (!spec) { c.problems.push(`${bp.pack} English: ${task} missing`); cells.push({ part: 'English', task, template: '-', items: 0, problems: c.problems.slice(before) }); return }
     const slots = spec.slots ?? []
+    claimSlots(c, 'English', gid, [...slots.map((s) => s.fact), typeof spec.example === 'string' && !spec.template.startsWith('spell') ? spec.example : (spec.example as Ref | null | undefined)?.fact])
     const need = (list: unknown[] | undefined, what: string) => { if ((list?.length ?? 0) !== size) c.problems.push(`${gid}: needs ${size} ${what}, has ${list?.length ?? 0}`) }
     switch (spec.template) {
       case 'listen-match-v1':
@@ -642,6 +667,7 @@ function sciencePart(c: Ctx): { groups: Group[]; cells: Cell[] } {
     if (!spec) { c.problems.push(`${bp.pack} Science: ${task} missing`); cells.push({ part: 'Science', task, template: '-', items: 0, problems: c.problems.slice(before) }); return }
     const target = formatOf(b, task)
     let g: Group | null = null
+    claimSlots(c, 'Science', gid, (spec.slots ?? []).map((s) => s.fact))
     if (spec.template === 'science-bank-v1') {
       if ((spec.from?.length ?? 0) !== size) c.problems.push(`${gid}: needs ${size} items, has ${spec.from?.length ?? 0}`)
       const shell = target.type === 'write'
@@ -726,9 +752,9 @@ const fingerprintOf = (skill: string, templateId: string, facts: string[], s: Re
 /** One pack: the three parts, provenance, the cell list of the skeleton and every problem. Parts with a gap are null. */
 export function compilePack(bp: Blueprint, reg: Registry, io: Io, b: Banks = realBanks()): Compiled {
   const P = bp.pack.toUpperCase()
-  const c: Ctx = { bp, b, reg, io, P, problems: [], facts: new Set(), prov: [] }
+  const c: Ctx = { bp, b, reg, io, P, problems: [], facts: new Set(), assets: new Set(), slotOf: new Map(), prov: [] }
   const shape = checkBlueprint(bp)
-  if (shape.length) return { pack: bp.pack, english: null, science: null, oral: null, provenance: [], cells: [], errors: shape, facts: [], links: {}, parts: { english: [], science: [], oral: [] } }
+  if (shape.length) return { pack: bp.pack, english: null, science: null, oral: null, provenance: [], cells: [], errors: shape, facts: [], assets: [], links: {}, parts: { english: [], science: [], oral: [] } }
   const en = englishPart(c)
   const sc = sciencePart(c)
   const or = oralPart(c)
@@ -747,7 +773,7 @@ export function compilePack(bp: Blueprint, reg: Registry, io: Io, b: Banks = rea
   const links: Record<string, string[]> = {}
   for (const g of [...en.groups, ...sc.groups]) links[g.id] = bp.links?.[g.id.split('.').pop()!] ?? TASK_LINKS[g.id.split('.').pop()!]
   or.cards.forEach((card, k) => { links[card.id] = [...new Set(bp.oral[k].cards.map((id) => lessonOf(b, id)!))] })
-  return { pack: bp.pack, english: englishC, science: scienceC, oral: oralC, provenance: c.prov, cells: [...en.cells, ...sc.cells, ...or.cells], errors: c.problems, facts: [...c.facts].sort(), links, parts: { english: en.groups, science: sc.groups, oral: or.cards } }
+  return { pack: bp.pack, english: englishC, science: scienceC, oral: oralC, provenance: c.prov, cells: [...en.cells, ...sc.cells, ...or.cells], errors: c.problems, facts: [...c.facts].sort(), assets: [...c.assets].sort(), links, parts: { english: en.groups, science: sc.groups, oral: or.cards } }
 }
 
 // ---------- Validators on compiled packs (task 3.4) ----------
@@ -777,7 +803,9 @@ export function checkMockPacks(packs: Compiled[], originals: Content[], io: Io, 
         const leaks = (where: string, text: string | undefined) => {
           if (!text) return
           const ws = norm(text.replace(/[-_/]/g, ' ').replace(/\.\w+$/, '')).split(' ')
-          for (const w of ws) if (words.has(w)) errors.push(`${g.id}: ${where} "${text}" contains the key "${w}"`)
+          // Also a word that starts the key or that the key starts, from 4 letters: twist ↔ twisted, root ↔ roots.
+          const hit = (w: string) => [...words].find((k) => k === w || (Math.min(k.length, w.length) >= 4 && (k.startsWith(w) || w.startsWith(k))))
+          for (const w of ws) { const k = hit(w); if (k) errors.push(`${g.id}: ${where} "${text}" contains the key "${k}"`) }
         }
         for (const src of [g.image?.src, g.audio?.src, ...g.items.map((it) => (it as { image?: string }).image)]) {
           if (!src) continue
@@ -789,7 +817,7 @@ export function checkMockPacks(packs: Compiled[], originals: Content[], io: Io, 
           }
         }
         leaks('alt text', g.image?.alt)
-        for (const s of [...(g.type === 'match' ? g.people : []), ...(g.type === 'colour' ? g.targets : []), ...(g.type === 'label' ? g.slots : [])]) leaks('label', s.label)
+        for (const s of [...(g.type === 'match' ? g.people : []), ...(g.type === 'colour' ? g.targets : []), ...(g.type === 'label' ? g.slots : [])]) { leaks('label', s.label); leaks('hotspot id', s.id) }
         if (g.type === 'write') for (const it of g.items) if (it.prompt && !it.mask && norm(it.prompt).split(' ').includes(norm(it.key))) errors.push(`${it.id}: the prompt "${it.prompt}" shows the key`)
         if (g.id.endsWith('.R1')) {
           const first = g.items.filter((it) => (it as ChoiceItem).options?.[0] === (it as ChoiceItem).key).length
@@ -963,11 +991,15 @@ const json = (v: unknown) => `${JSON.stringify(v, null, 2)}\n`
 export function runAll(bps: Blueprint[], reg: Registry, io: Io, opts: { strict?: boolean; pack?: string; committed?: string[] } = {}, b: Banks = realBanks()): Run {
   const errors = [...checkRegistry(reg, b, io), ...checkPacks(bps, b)]
   const packs = bps.map((bp) => compilePack(bp, reg, io, b))
-  const approved = (p: Compiled) => p.facts.every((id) => reg.facts.find((f) => f.id === id)?.status === 'approved')
+  const drafts = (p: Compiled) => [
+    ...p.facts.filter((id) => reg.facts.find((f) => f.id === id)?.status !== 'approved').map((id) => `fact ${id}`),
+    ...p.assets.filter((id) => reg.assets.find((a) => a.id === id)?.status !== 'approved').map((id) => `asset ${id}`),
+  ]
+  const approved = (p: Compiled) => !drafts(p).length
   const chosen = packs.filter((p) => p.pack === opts.pack || (opts.committed ?? []).includes(p.pack) || (!p.errors.length && approved(p)))
   for (const p of chosen) {
     errors.push(...p.errors)
-    if (opts.strict) for (const id of p.facts) if (reg.facts.find((f) => f.id === id)?.status !== 'approved') errors.push(`${p.pack}: fact ${id} is draft (strict)`)
+    if (opts.strict) for (const d of drafts(p)) errors.push(`${p.pack}: ${d} is draft (strict)`)
   }
   errors.push(...checkMockPacks(chosen, b.originals, io, b))
   const files: Record<string, string> = {}

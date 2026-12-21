@@ -4,7 +4,7 @@ import { checkContent, keyAnswers } from '../check.ts'
 import { score } from '../../scoring.ts'
 import type { ChoiceGroup, ChoiceItem, Content, SpellGroup } from '../types.ts'
 import {
-  checkBlueprint, checkMockPacks, checkPacks, checkRegistry, compilePack, coverageReport, matchings, noveltyReport, OUT_DIR, realBanks, runAll, sha256,
+  agreement, checkBlueprint, checkMockPacks, checkPacks, checkRegistry, compilePack, coverageReport, matchings, noveltyReport, OUT_DIR, realBanks, runAll, sha256, shortFits,
   type AssetEntry, type Blueprint, type Compiled, type Fact, type Io, type Registry,
 } from './compile.ts'
 
@@ -216,6 +216,26 @@ describe('compile-time checks (negative cases)', () => {
     expect(matchings([[true, false], [true, true]])).toBe(1)
   })
 
+  it('"No, I can’t." also fits a second Can question: 2 ways to match (verify fix: can’t was read as "ca")', () => {
+    expect(errs((x) => {
+      x.reg.facts.push(fact('qa-swim', { kind: 'qa', attribute: 'pair', value: ['Can you swim?', 'No, I can’t.'] }))
+      x.bp.english.R6!.slots![0] = { slot: 'Can you', fact: 'qa-swim' }
+      ;(x.reg.facts.find((f) => f.id === 'r6-matrix')!.value as string[][]).push(['Can you swim?', 'No, I can’t.'])
+    })).toMatch(/M3\.R6: 2 ways to match/)
+    expect([shortFits('Can you swim?', "No, I can't."), shortFits('Will you come?', 'No, I won’t.'), shortFits('Are you happy?', 'Yes, I am.'), shortFits('Do you like it?', 'No, I don’t.')]).toEqual([true, true, true, true])
+    expect([shortFits('What can you do?', 'Yes, I can.'), shortFits('Is it red?', 'No, I can’t.')]).toEqual([false, false])
+  })
+
+  it('is/are: one dress, glass or bus is fine; "The children is", "I is" and "I are" fail (verify fix)', () => {
+    for (const ok of ['The dress is red.', 'The glass is on the table.', 'The bus is next to the tree.', 'The cats are here.']) expect(agreement(ok), ok).toBeNull()
+    for (const bad of ['The cats is red.', 'The buses is red.', 'The children is here.', 'I is happy.', 'I are happy.', 'There is two cats.']) expect(agreement(bad), bad).not.toBeNull()
+  })
+
+  it('one fact backs one item of a part: the same fact in two slots fails (verify fix)', () => {
+    expect(errs((x) => (x.bp.english.R7!.slots![1].fact = 'r7-1'))).toMatch(/M3\.R7: fact r7-1 is used twice/)
+    expect(errs((x) => { x.reg.assets.find((a) => a.id === 'a-r7')!.facts.push('r3-1'); x.bp.english.R7!.slots![0].fact = 'r3-1' })).toMatch(/M3\.R7: fact r3-1 is already used by M3\.R3/)
+  })
+
   it('tiles that make the key in more than one order fail', () => {
     expect(errs((x) => { x.reg.facts.find((f) => f.id === 'r5-3')!.value = ['He', 'is', 'big', 'and', 'he', 'is', 'happy', '.'] })).toMatch(/M3\.R5\.04: tiles make .* in 2 orders/)
   })
@@ -253,6 +273,8 @@ describe('registry checks (task 2.2)', () => {
   it('fact without a source', () => expect(regErrs((r) => delete (r.facts[0] as Partial<Fact>).source)).toMatch(/fact l1-0: missing source/))
   it('fact without a reviewer field', () => expect(regErrs((r) => delete (r.facts[0] as Partial<Fact>).reviewer)).toMatch(/fact l1-0: missing reviewer/))
   it('approved without a reviewer', () => expect(regErrs((r) => (r.facts[0].reviewer = null))).toMatch(/fact l1-0: approved without a reviewer/))
+  it('a blank reviewer is no reviewer (verify fix)', () => expect(regErrs((r) => (r.facts[0].reviewer = ' '))).toMatch(/fact l1-0: approved without a reviewer/))
+  it('two facts with the same entity and attribute (verify fix)', () => expect(regErrs((r) => r.facts.push({ ...r.facts[0], id: 'l1-0b' }))).toMatch(/fact l1-0b: same entity and attribute as fact l1-0/))
   it('unknown source doc', () => expect(regErrs((r) => (r.facts[0].source = { doc: 'X' as never, where: 'p1' }))).toMatch(/fact l1-0: source doc must be/))
   it('unknown bank entry', () => expect(regErrs((r) => (r.facts[0].source = { bank: 'EV9-99' }))).toMatch(/fact l1-0: no bank entry EV9-99/))
   it('unknown asset', () => expect(regErrs((r) => (r.facts[0].source = { asset: 'zz' }))).toMatch(/fact l1-0: no asset zz/))
@@ -278,6 +300,18 @@ describe('checkMockPacks (task 3.4): one negative case per rule', () => {
   it('alt text or a hotspot label that holds a key', () => {
     expect(check((x) => (grp<{ image: { alt: string } }>(x.english, 'L2').image.alt = 'A green ruler.'))).toMatch(/alt text "A green ruler\." contains the key "green"/)
     expect(check((x) => (grp<{ people: { label: string }[] }>(x.english, 'L1').people[0].label = 'Anna reading'))).toMatch(/label "Anna reading" contains the key "anna"/)
+  })
+  it('a hotspot id or a word that starts the key leaks too: box "flower", twist.svg for "twisted" (verify fix)', () => {
+    expect(check((x) => {
+      const g = x.science!.groups.find((y) => y.id.endsWith('.A3')) as unknown as { slots: { id: string }[]; key: Record<string, string>; items: { ref: string }[] }
+      const old = g.slots[0].id
+      g.slots[0].id = g.key[old]
+      g.key[g.key[old]] = g.key[old]
+      delete g.key[old]
+      g.items.find((i) => i.ref === old)!.ref = g.slots[0].id
+    })).toMatch(/M3\.S\.A3: hotspot id "flower" contains the key "flower"/)
+    const fake: Io = { exists: () => true, read: () => new TextEncoder().encode('<svg/>') }
+    expect(check((x) => (grp<{ items: { image: string }[] }>(x.science, 'C3').items[1].image = '/content/mock-tests/v1/m3/twist.svg'), fake)).toMatch(/file name "twist\.svg" contains the key "twisted"/)
   })
   it('an SVG with text or an outside link', () => {
     const svg = (s: string): Io => ({ exists: () => true, read: () => new TextEncoder().encode(s) })
@@ -325,6 +359,14 @@ describe('the five real blueprints', () => {
     expect(run.written).toEqual([])
     expect(Object.keys(run.files).filter((f) => f.includes('mock-test-3'))).toEqual([])
     expect(runAll([x.bp], x.reg, io, { pack: 'm3' }, b).written).toEqual(['m3'])
+  })
+
+  it('a draft picture is refused in strict mode and never auto-written (verify fix)', () => {
+    const x = fixture()
+    x.reg.assets.find((a) => a.id === 'a-r7')!.status = 'draft'
+    expect(runAll([x.bp], x.reg, io, { strict: true, pack: 'm3' }, b).errors).toContain('m3: asset a-r7 is draft (strict)')
+    expect(runAll([x.bp], x.reg, io, {}, b).written).toEqual([])
+    expect(runAll([x.bp], fixture().reg, io, {}, b).written).toEqual(['m3'])
   })
 
   it('the committed JSON in src/content/mock-tests is exactly what the compiler writes (C07)', () => {
