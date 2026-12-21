@@ -165,7 +165,7 @@ Instruction: Tap Yes or No.
 | M4.S.B1.04 | notebook · /content/practice/s2b-06.jpg | Yes / No | No | S · U2B/p7 | science-bank-v1 |
 | M4.S.B1.05 | rock · /content/practice/s1b-04.jpg | Yes / No | No | S · U2B/p7 | science-bank-v1 |
 | M4.S.B1.06 | cat · /content/practice/s1b-01.jpg | Yes / No | Yes | S · U2B/p7 | science-bank-v1 |
-| M4.S.B1.07 | /content/science-mini-test/television.jpg | Yes / No | Yes | S · Page 18 · Mini Test B · Task 1 · reuse: Pool of sound sources is narrow: the Mini Test item is reused as it is (plan §4.4). | science-bank-v1 |
+| M4.S.B1.07 | /content/science-mini-test/television.jpg | Yes / No | Yes | S · Page 18 · Mini Test B · Task 1 · reuse: Pool of sound sources is narrow: the booklet pictures and Mini Test items are shared between packs (plan §4.4). | science-bank-v1 |
 
 ### M4.S.B2 · Circle Loud or Quiet.
 

@@ -4,7 +4,7 @@ import { checkContent, keyAnswers } from '../check.ts'
 import { score } from '../../scoring.ts'
 import type { ChoiceGroup, ChoiceItem, Content, SpellGroup } from '../types.ts'
 import { headingOf,
-  agreement, checkBlueprint, checkMockPacks, checkPacks, checkRegistry, checkScripts, checkTracks, compilePack, coverageReport, matchings, noveltyReport, OUT_DIR, realBanks, runAll, sha256, shortFits,
+  agreement, checkBlueprint, checkMockPacks, checkPacks, checkRegistry, checkScripts, checkTracks, compilePack, coverageReport, crossPack, matchings, noveltyReport, OUT_DIR, realBanks, runAll, sha256, shortFits,
   reviewSheet, type AssetEntry, type Blueprint, type Compiled, type Fact, type Io, type Listening, type Registry,
 } from './compile.ts'
 
@@ -36,13 +36,13 @@ function fixture(): { bp: Blueprint; reg: Registry } {
   // L1: an example person, five scored people, a distractor name.
   const people = ['Anna', 'Ben', 'Kim', 'Pat', 'Tom'].map((name, i) => add(fact(`l1-${i}`, { entity: `m3-l1:p${i + 2}`, attribute: 'name', value: name, spot: spot(`Child ${i + 2}`, 0.1 + i * 0.15) })))
   const l1ex = add(fact('l1-ex', { entity: 'm3-l1:p1', attribute: 'name', value: 'Sam', spot: spot('Child 1', 0.05) }))
-  assets.push(assetOf('a-l1', '/content/mock-test-1/street.jpg', [l1ex, ...people]), assetOf('a-l1-audio', '/content/mock-test-1/task-1.mp3', []))
+  assets.push(assetOf('a-l1', '/content/mock-tests/v1/m3/scene-1.svg', [l1ex, ...people]), assetOf('a-l1-audio', '/content/mock-tests/v1/m3/listen-1.mp3', []))
   Object.assign(bp.english.L1!, { image: 'a-l1', audio: 'a-l1-audio', example: l1ex, distractor: 'May' })
   bp.english.L1!.slots!.forEach((s, i) => (s.fact = people[i]))
   // L2: five things to colour and a coloured example.
   const things = ['blue', 'pink', 'green', 'orange', 'purple'].map((c, i) => add(fact(`l2-${i}`, { entity: `m3-l2:t${i + 2}`, attribute: 'colour', value: c, spot: spot(`Thing ${i + 2}`, 0.1 + i * 0.15) })))
   const l2ex = add(fact('l2-ex', { entity: 'm3-l2:t1', attribute: 'colour', value: 'red', spot: spot('Thing 1', 0.05) }))
-  assets.push(assetOf('a-l2', '/content/mock-test-1/objects.jpg', [l2ex, ...things]), assetOf('a-l2-audio', '/content/mock-test-1/task-2.mp3', []))
+  assets.push(assetOf('a-l2', '/content/mock-tests/v1/m3/scene-2.svg', [l2ex, ...things]), assetOf('a-l2-audio', '/content/mock-tests/v1/m3/listen-2.mp3', []))
   Object.assign(bp.english.L2!, { image: 'a-l2', audio: 'a-l2-audio', example: l2ex })
   bp.english.L2!.slots!.forEach((s, i) => (s.fact = things[i]))
   // R3: five pictures, one fact each.
@@ -83,6 +83,8 @@ function fixture(): { bp: Blueprint; reg: Registry } {
   const bt = ['bent', 'twisted'].map((v) => add(fact(`c3-${v}`, { source: { doc: 'S', where: 'U3F/p15' }, attribute: 'shape change', value: v })))
   assets.push(assetOf('a-bent', '/content/science-mini-test/bent.jpg', [bt[0]]), assetOf('a-twisted', '/content/science-mini-test/twisted.jpg', [bt[1]]))
   bp.science.C3 = { template: 'bend-twist-v1', slots: bt.map((f) => ({ slot: f, fact: f })) }
+  // The fixture keeps the original test pictures and the bank pair E6-05, so these tasks repeat M1 / the Mini Test (C08).
+  bp.english.R6!.reuseReason = bp.science.A3.reuseReason = bp.science.C3.reuseReason = 'fixture: the original picture or pair'
   return { bp, reg: { facts, assets } }
 }
 
@@ -302,12 +304,60 @@ describe('registry checks (task 2.2)', () => {
   })
 })
 
+describe('across the five packs (mt37-packs-4-7 2.3, C08)', () => {
+  const bps = blueprints()
+  const run = runAll(bps, realRegistry(), io, { listening: listening() }, b)
+  it('390 scored items and 45 Speaking cards, no fingerprint twice within a part, every repeat with a reason', () => {
+    expect(run.errors).toEqual([])
+    expect(run.packs.map((p) => p.pack)).toEqual(['m3', 'm4', 'm5', 'm6', 'm7'])
+    const count = (c: Content | null) => c!.groups.reduce((n, g) => n + g.items.length, 0)
+    expect(run.packs.reduce((n, p) => n + count(p.english) + count(p.science), 0)).toBe(390)
+    expect(run.packs.reduce((n, p) => n + p.oral!.cards.length, 0)).toBe(45)
+    for (const p of run.packs)
+      for (const c of [p.english!, p.science!]) {
+        const ids = new Set(c.groups.flatMap((g) => g.items.map((it) => it.id)))
+        const fps = p.provenance.filter((x) => ids.has(x.itemId)).map((x) => x.fingerprint)
+        expect(fps.length).toBe(ids.size)
+        expect(new Set(fps).size, `${c.testId}: a fingerprint twice`).toBe(fps.length)
+      }
+    const cross = crossPack(run.packs, bps, b.originals, io)
+    expect(cross.errors).toEqual([])
+    expect(cross.repeats.length).toBeGreaterThan(0)
+    for (const row of cross.repeats) expect(row.split('|')[3].trim().length, row).toBeGreaterThan(20)
+    expect(run.files['content-authoring/mock-tests/out/novelty.md']).toContain('## Across packs')
+  })
+  it('10 different listening pictures and 10 different MP3s, none the same as an original track', () => {
+    const groups = run.packs.flatMap((p) => p.english!.groups.filter((g) => g.audio))
+    const hash = (src: string) => sha256(io.read(src)!)
+    const originals = b.originals.flatMap((t) => t.groups.filter((g) => g.audio))
+    expect(groups.length).toBe(10)
+    for (const pick of [(g: (typeof groups)[0]) => g.audio!.src, (g: (typeof groups)[0]) => g.image!.src]) {
+      const ours = groups.map((g) => hash(pick(g)))
+      expect(new Set(ours).size).toBe(10)
+      for (const g of originals) expect(ours).not.toContain(hash(pick(g)))
+    }
+  })
+})
+
 describe('checkMockPacks (task 3.4): one negative case per rule', () => {
   const p = compiled()
   const check = (edit: (x: Compiled) => void, theIo: Io = io) => { const x = structuredClone(p); edit(x); return checkMockPacks([x], b.originals, theIo, b).join('\n') }
   it('a group that is missing breaks the matrix', () => expect(check((x) => x.english!.groups.splice(4, 1))).toMatch(/mock-test-3-english: groups must be L1, L2, R1/))
   it('an item without provenance', () => expect(check((x) => (x.provenance = x.provenance.filter((v) => v.itemId !== 'M3.R1.01')))).toMatch(/M3\.R1\.01: missing provenance/))
   it('two items with the same fingerprint', () => expect(check((x) => (x.provenance.find((v) => v.itemId === 'M3.R1.02')!.fingerprint = x.provenance.find((v) => v.itemId === 'M3.R1.01')!.fingerprint))).toMatch(/M3\.R1\.02: same fingerprint as M3\.R1\.01/))
+  it('across packs: a repeat without a reuseReason, and a listening track with the same bytes as another pack (C08)', () => {
+    const again = structuredClone(p)
+    again.pack = 'm4'
+    const bp = { pack: 'm4', english: {}, science: {} } as unknown as Blueprint
+    expect(crossPack([p, again], [fixture().bp, bp], b.originals, io).errors.join('\n')).toMatch(/M3\.R1\.01: same prompt, picture and key as M3\.R1\.01 and no reuseReason/)
+    const why = { ...bp, english: Object.fromEntries(['L1', 'L2', 'R1', 'R2', 'R3', 'R4', 'R5', 'R6', 'R7'].map((t) => [t, { reuseReason: 'test' }])), science: Object.fromEntries(['A1', 'A2', 'A3', 'B1', 'B2', 'C1', 'C2', 'C3'].map((t) => [t, { reuseReason: 'test' }])) } as unknown as Blueprint
+    // The clone keeps Mock 3's own listening files.
+    const same = crossPack([p, again], [fixture().bp, why], b.originals, io).errors
+    expect(same.join('\n')).toMatch(/M3\.L1: \/content\/mock-tests\/v1\/m3\/listen-1\.mp3 is the same file \(sha256\) as \/content\/mock-tests\/v1\/m3\/listen-1\.mp3 of m3/)
+    expect(same.filter((x) => !x.includes('is the same file'))).toEqual([])
+    const bytes = new TextEncoder().encode('one track')
+    expect(crossPack([p], [fixture().bp], b.originals, { exists: () => true, read: () => bytes }).errors.join('\n')).toMatch(/M3\.L1: \S+ is the same file \(sha256\) as \S+ of the original tests/)
+  })
   it('a file name that holds a key: pencil-blue.svg', () => {
     const fake: Io = { exists: () => true, read: () => new TextEncoder().encode('<svg/>') }
     expect(check((x) => (grp<{ image: { src: string } }>(x.english, 'L2').image.src = '/content/mock-tests/v1/m3/pencil-blue.svg'), fake)).toMatch(/file name "pencil-blue\.svg" contains the key "blue"/)

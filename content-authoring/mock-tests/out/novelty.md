@@ -18,20 +18,93 @@ English R1–R7: an item is new when its (prompt, picture, key) is not in Mock 1
 ## m4
 
 - Science items compiled: 30/30; same as the Mini Test (prompt, picture, key): 1; unique facts: 33; unique pictures: 19
-- Reused source items: M4.S.B1.07 ← S.B1.01 (Pool of sound sources is narrow: the Mini Test item is reused as it is (plan §4.4).)
+- Reused source items: M4.S.B1.07 ← S.B1.01 (Pool of sound sources is narrow: the booklet pictures and Mini Test items are shared between packs (plan §4.4).)
 
 ## m5
 
 - Science items compiled: 30/30; same as the Mini Test (prompt, picture, key): 2; unique facts: 35; unique pictures: 22
-- Reused source items: M5.S.A1.01 ← S.A1.01 (Same booklet fact; a new picture shows it (plan §4.4).); M5.S.A1.02 ← S.A1.02 (Same booklet fact; a new picture shows it (plan §4.4).); M5.S.A1.03 ← S.A1.03 (Same booklet fact; a new picture shows it (plan §4.4).); M5.S.B1.06 ← S.B1.03 (Pool of sound sources is narrow: the Mini Test item is reused as it is (plan §4.4).); M5.S.B1.07 ← S.B1.05 (Pool of sound sources is narrow: the Mini Test item is reused as it is (plan §4.4).)
+- Reused source items: M5.S.A1.01 ← S.A1.01 (Same booklet fact; a new picture shows it (plan §4.4).); M5.S.A1.02 ← S.A1.02 (Same booklet fact; a new picture shows it (plan §4.4).); M5.S.A1.03 ← S.A1.03 (Same booklet fact; a new picture shows it (plan §4.4).); M5.S.B1.06 ← S.B1.03 (Pool of sound sources is narrow: the booklet pictures and Mini Test items are shared between packs (plan §4.4).); M5.S.B1.07 ← S.B1.05 (Pool of sound sources is narrow: the booklet pictures and Mini Test items are shared between packs (plan §4.4).)
 
 ## m6
 
 - Science items compiled: 30/30; same as the Mini Test (prompt, picture, key): 5; unique facts: 37; unique pictures: 21
-- Reused source items: M6.S.A2.01 ← S.A2.01 (Same booklet fact; a new picture shows it (plan §4.4).); M6.S.A2.02 ← S.A2.02 (Same booklet fact; a new picture shows it (plan §4.4).); M6.S.B1.07 ← S.B1.04 (Pool of sound sources is narrow: the Mini Test item is reused as it is (plan §4.4).); M6.S.B2.01 ← S.B2.01 (Loud/quiet pool is narrow: the Mini Test sounds are reused as they are (plan §4.4).); M6.S.B2.02 ← S.B2.02 (Loud/quiet pool is narrow: the Mini Test sounds are reused as they are (plan §4.4).); M6.S.B2.03 ← S.B2.03 (Loud/quiet pool is narrow: the Mini Test sounds are reused as they are (plan §4.4).); M6.S.B2.04 ← S.B2.04 (Loud/quiet pool is narrow: the Mini Test sounds are reused as they are (plan §4.4).)
+- Reused source items: M6.S.A2.01 ← S.A2.01 (Same booklet fact; a new picture shows it (plan §4.4).); M6.S.A2.02 ← S.A2.02 (Same booklet fact; a new picture shows it (plan §4.4).); M6.S.B1.07 ← S.B1.04 (Pool of sound sources is narrow: the booklet pictures and Mini Test items are shared between packs (plan §4.4).); M6.S.B2.01 ← S.B2.01 (Loud/quiet pool is narrow: the Mini Test sounds are reused as they are (plan §4.4).); M6.S.B2.02 ← S.B2.02 (Loud/quiet pool is narrow: the Mini Test sounds are reused as they are (plan §4.4).); M6.S.B2.03 ← S.B2.03 (Loud/quiet pool is narrow: the Mini Test sounds are reused as they are (plan §4.4).); M6.S.B2.04 ← S.B2.04 (Loud/quiet pool is narrow: the Mini Test sounds are reused as they are (plan §4.4).)
 
 ## m7
 
 - Science items compiled: 30/30; same as the Mini Test (prompt, picture, key): 2; unique facts: 37; unique pictures: 22
-- Reused source items: M7.S.B1.06 ← S.B1.01 (Pool of sound sources is narrow: the Mini Test item is reused as it is (plan §4.4).); M7.S.B1.07 ← S.B1.05 (Pool of sound sources is narrow: the Mini Test item is reused as it is (plan §4.4).); M7.S.C1.01 ← S.C1.01 (Same booklet fact; a new picture shows it (plan §4.4).); M7.S.C1.02 ← S.C1.02 (Same booklet fact; a new picture shows it (plan §4.4).); M7.S.C1.03 ← S.C1.03 (Same booklet fact; a new picture shows it (plan §4.4).); M7.S.C1.04 ← S.C1.04 (Same booklet fact; a new picture shows it (plan §4.4).); M7.S.C2.01 ← S.C2.01 (Same booklet fact; a new picture shows it (plan §4.4).); M7.S.C2.02 ← S.C2.02 (Same booklet fact; a new picture shows it (plan §4.4).); M7.S.C2.03 ← S.C2.03 (Same booklet fact; a new picture shows it (plan §4.4).); M7.S.C2.04 ← S.C2.04 (Same booklet fact; a new picture shows it (plan §4.4).)
+- Reused source items: M7.S.B1.06 ← S.B1.01 (Pool of sound sources is narrow: the booklet pictures and Mini Test items are shared between packs (plan §4.4).); M7.S.B1.07 ← S.B1.05 (Pool of sound sources is narrow: the booklet pictures and Mini Test items are shared between packs (plan §4.4).); M7.S.C1.01 ← S.C1.01 (Same booklet fact; a new picture shows it (plan §4.4).); M7.S.C1.02 ← S.C1.02 (Same booklet fact; a new picture shows it (plan §4.4).); M7.S.C1.03 ← S.C1.03 (Same booklet fact; a new picture shows it (plan §4.4).); M7.S.C1.04 ← S.C1.04 (Same booklet fact; a new picture shows it (plan §4.4).); M7.S.C2.01 ← S.C2.01 (Same booklet fact; a new picture shows it (plan §4.4).); M7.S.C2.02 ← S.C2.02 (Same booklet fact; a new picture shows it (plan §4.4).); M7.S.C2.03 ← S.C2.03 (Same booklet fact; a new picture shows it (plan §4.4).); M7.S.C2.04 ← S.C2.04 (Same booklet fact; a new picture shows it (plan §4.4).)
 
+
+## Across packs
+
+Items with the same (prompt, picture, key) as an original test or an earlier pack, and why they repeat. Listening pictures and tracks: all different (sha256).
+
+| Item | Same as | Reason |
+|---|---|---|
+| M4.S.B1.01 | M3.S.B1.01 | Pool of sound sources is narrow: the booklet pictures and Mini Test items are shared between packs (plan §4.4). |
+| M4.S.B1.02 | M3.S.B1.03 | Pool of sound sources is narrow: the booklet pictures and Mini Test items are shared between packs (plan §4.4). |
+| M4.S.B1.03 | M3.S.B1.04 | Pool of sound sources is narrow: the booklet pictures and Mini Test items are shared between packs (plan §4.4). |
+| M4.S.B1.04 | M3.S.B1.06 | Pool of sound sources is narrow: the booklet pictures and Mini Test items are shared between packs (plan §4.4). |
+| M4.S.B1.07 | S.B1.01 | Pool of sound sources is narrow: the booklet pictures and Mini Test items are shared between packs (plan §4.4). |
+| M4.S.B2.01 | M3.S.B2.01 | Loud or quiet: the booklet lists few sounds (S2C, S2D), so the packs share them (plan §4.4). |
+| M4.S.B2.02 | M3.S.B2.02 | Loud or quiet: the booklet lists few sounds (S2C, S2D), so the packs share them (plan §4.4). |
+| M4.S.C2.02 | M3.S.C2.02 | Properties: the booklet has few pictures with a property (S3C–S3E), so the packs share them (plan §4.4). |
+| M4.S.C2.04 | M3.S.C2.04 | Properties: the booklet has few pictures with a property (S3C–S3E), so the packs share them (plan §4.4). |
+| M5.R4.02 | M3.R4.04 | E has few short u/e words with a picture and each pack needs two or more (inventory R4), so a mask repeats from an earlier pack. |
+| M5.S.B1.01 | M3.S.B1.02 | Pool of sound sources is narrow: the booklet pictures and Mini Test items are shared between packs (plan §4.4). |
+| M5.S.B1.02 | M3.S.B1.04 | Pool of sound sources is narrow: the booklet pictures and Mini Test items are shared between packs (plan §4.4). |
+| M5.S.B1.03 | M3.S.B1.05 | Pool of sound sources is narrow: the booklet pictures and Mini Test items are shared between packs (plan §4.4). |
+| M5.S.B1.04 | M3.S.B1.06 | Pool of sound sources is narrow: the booklet pictures and Mini Test items are shared between packs (plan §4.4). |
+| M5.S.B1.05 | M3.S.B1.07 | Pool of sound sources is narrow: the booklet pictures and Mini Test items are shared between packs (plan §4.4). |
+| M5.S.B1.06 | S.B1.03 | Pool of sound sources is narrow: the booklet pictures and Mini Test items are shared between packs (plan §4.4). |
+| M5.S.B1.07 | S.B1.05 | Pool of sound sources is narrow: the booklet pictures and Mini Test items are shared between packs (plan §4.4). |
+| M5.S.B2.01 | M3.S.B2.03 | Loud or quiet: the booklet lists few sounds (S2C, S2D), so the packs share them (plan §4.4). |
+| M5.S.B2.02 | M3.S.B2.04 | Loud or quiet: the booklet lists few sounds (S2C, S2D), so the packs share them (plan §4.4). |
+| M5.S.B2.03 | M4.S.B2.03 | Loud or quiet: the booklet lists few sounds (S2C, S2D), so the packs share them (plan §4.4). |
+| M5.S.B2.04 | M4.S.B2.04 | Loud or quiet: the booklet lists few sounds (S2C, S2D), so the packs share them (plan §4.4). |
+| M5.S.C2.01 | M3.S.C2.01 | Properties: the booklet has few pictures with a property (S3C–S3E), so the packs share them (plan §4.4). |
+| M5.S.C2.02 | M3.S.C2.03 | Properties: the booklet has few pictures with a property (S3C–S3E), so the packs share them (plan §4.4). |
+| M6.R2.01 | M4.R1.06 | boots and nose were R1 word choices in Mock Tests 4 and 5 (pick the word); here the child spells them, another skill. |
+| M6.R2.04 | M5.R1.03 | boots and nose were R1 word choices in Mock Tests 4 and 5 (pick the word); here the child spells them, another skill. |
+| M6.S.A1.01 | M3.S.A1.02 | Living or non-living: the booklet has six pictures (S1B), so the packs share them (plan §4.4). |
+| M6.S.A1.02 | M3.S.A1.03 | Living or non-living: the booklet has six pictures (S1B), so the packs share them (plan §4.4). |
+| M6.S.A1.03 | M4.S.A1.02 | Living or non-living: the booklet has six pictures (S1B), so the packs share them (plan §4.4). |
+| M6.S.B1.01 | M3.S.B1.01 | Pool of sound sources is narrow: the booklet pictures and Mini Test items are shared between packs (plan §4.4). |
+| M6.S.B1.02 | M3.S.B1.02 | Pool of sound sources is narrow: the booklet pictures and Mini Test items are shared between packs (plan §4.4). |
+| M6.S.B1.03 | M3.S.B1.03 | Pool of sound sources is narrow: the booklet pictures and Mini Test items are shared between packs (plan §4.4). |
+| M6.S.B1.04 | M3.S.B1.05 | Pool of sound sources is narrow: the booklet pictures and Mini Test items are shared between packs (plan §4.4). |
+| M6.S.B1.05 | M4.S.B1.05 | Pool of sound sources is narrow: the booklet pictures and Mini Test items are shared between packs (plan §4.4). |
+| M6.S.B1.06 | M4.S.B1.06 | Pool of sound sources is narrow: the booklet pictures and Mini Test items are shared between packs (plan §4.4). |
+| M6.S.B1.07 | S.B1.04 | Pool of sound sources is narrow: the booklet pictures and Mini Test items are shared between packs (plan §4.4). |
+| M6.S.B2.01 | S.B2.01 | Loud/quiet pool is narrow: the Mini Test sounds are reused as they are (plan §4.4). |
+| M6.S.B2.02 | S.B2.02 | Loud/quiet pool is narrow: the Mini Test sounds are reused as they are (plan §4.4). |
+| M6.S.B2.03 | S.B2.03 | Loud/quiet pool is narrow: the Mini Test sounds are reused as they are (plan §4.4). |
+| M6.S.B2.04 | S.B2.04 | Loud/quiet pool is narrow: the Mini Test sounds are reused as they are (plan §4.4). |
+| M6.S.C1.01 | M3.S.C1.02 | Materials: the booklet has few pictures with a named material (S3B), so the packs share them (plan §4.4). |
+| M6.S.C1.02 | M3.S.C1.03 | Materials: the booklet has few pictures with a named material (S3B), so the packs share them (plan §4.4). |
+| M6.S.C1.03 | M4.S.C1.01 | Materials: the booklet has few pictures with a named material (S3B), so the packs share them (plan §4.4). |
+| M6.S.C1.04 | M4.S.C1.03 | Materials: the booklet has few pictures with a named material (S3B), so the packs share them (plan §4.4). |
+| M6.S.C2.01 | M4.S.C2.01 | Properties: the booklet has few pictures with a property (S3C–S3E), so the packs share them (plan §4.4). |
+| M6.S.C2.02 | M4.S.C2.03 | Properties: the booklet has few pictures with a property (S3C–S3E), so the packs share them (plan §4.4). |
+| M6.S.C2.03 | M3.S.C2.04 | Properties: the booklet has few pictures with a property (S3C–S3E), so the packs share them (plan §4.4). |
+| M6.S.C2.04 | M5.S.C2.03 | Properties: the booklet has few pictures with a property (S3C–S3E), so the packs share them (plan §4.4). |
+| M7.R4.03 | M4.R4.05 | E has few short u/e words with a picture and each pack needs two or more (inventory R4), so a mask repeats from an earlier pack. |
+| M7.R4.04 | M3.R4.05 | E has few short u/e words with a picture and each pack needs two or more (inventory R4), so a mask repeats from an earlier pack. |
+| M7.R4.05 | M5.R4.01 | E has few short u/e words with a picture and each pack needs two or more (inventory R4), so a mask repeats from an earlier pack. |
+| M7.S.A1.01 | M3.S.A1.01 | Living or non-living: the booklet has six pictures (S1B), so the packs share them (plan §4.4). |
+| M7.S.A1.02 | M4.S.A1.01 | Living or non-living: the booklet has six pictures (S1B), so the packs share them (plan §4.4). |
+| M7.S.A1.03 | M4.S.A1.03 | Living or non-living: the booklet has six pictures (S1B), so the packs share them (plan §4.4). |
+| M7.S.A2.01 | M4.S.A2.01 | Animal or plant: the booklet has few pictures (S1C), so the packs share them (plan §4.4). |
+| M7.S.A2.02 | M3.S.A2.02 | Animal or plant: the booklet has few pictures (S1C), so the packs share them (plan §4.4). |
+| M7.S.B1.01 | M3.S.B1.03 | Pool of sound sources is narrow: the booklet pictures and Mini Test items are shared between packs (plan §4.4). |
+| M7.S.B1.02 | M3.S.B1.04 | Pool of sound sources is narrow: the booklet pictures and Mini Test items are shared between packs (plan §4.4). |
+| M7.S.B1.03 | M3.S.B1.06 | Pool of sound sources is narrow: the booklet pictures and Mini Test items are shared between packs (plan §4.4). |
+| M7.S.B1.04 | M3.S.B1.07 | Pool of sound sources is narrow: the booklet pictures and Mini Test items are shared between packs (plan §4.4). |
+| M7.S.B1.05 | M4.S.B1.06 | Pool of sound sources is narrow: the booklet pictures and Mini Test items are shared between packs (plan §4.4). |
+| M7.S.B1.06 | S.B1.01 | Pool of sound sources is narrow: the booklet pictures and Mini Test items are shared between packs (plan §4.4). |
+| M7.S.B1.07 | S.B1.05 | Pool of sound sources is narrow: the booklet pictures and Mini Test items are shared between packs (plan §4.4). |
+| M7.S.B2.01 | M3.S.B2.01 | Loud or quiet: the booklet lists few sounds (S2C, S2D), so the packs share them (plan §4.4). |
+| M7.S.B2.02 | M3.S.B2.04 | Loud or quiet: the booklet lists few sounds (S2C, S2D), so the packs share them (plan §4.4). |
+| M7.S.B2.03 | M4.S.B2.03 | Loud or quiet: the booklet lists few sounds (S2C, S2D), so the packs share them (plan §4.4). |
+| M7.S.B2.04 | M4.S.B2.04 | Loud or quiet: the booklet lists few sounds (S2C, S2D), so the packs share them (plan §4.4). |

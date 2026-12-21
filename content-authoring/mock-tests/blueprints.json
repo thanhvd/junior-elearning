@@ -647,7 +647,7 @@
           "S2B-09",
           "S.B1.01"
         ],
-        "reuseReason": "Pool of sound sources is narrow: the Mini Test item is reused as it is (plan §4.4)."
+        "reuseReason": "Pool of sound sources is narrow: the booklet pictures and Mini Test items are shared between packs (plan §4.4)."
       },
       "B2": {
         "template": "science-bank-v1",
@@ -1037,7 +1037,7 @@
           "S.B1.03",
           "S.B1.05"
         ],
-        "reuseReason": "Pool of sound sources is narrow: the Mini Test item is reused as it is (plan §4.4)."
+        "reuseReason": "Pool of sound sources is narrow: the booklet pictures and Mini Test items are shared between packs (plan §4.4)."
       },
       "B2": {
         "template": "science-bank-v1",
@@ -1437,7 +1437,7 @@
           "S2B-09",
           "S.B1.04"
         ],
-        "reuseReason": "Pool of sound sources is narrow: the Mini Test item is reused as it is (plan §4.4)."
+        "reuseReason": "Pool of sound sources is narrow: the booklet pictures and Mini Test items are shared between packs (plan §4.4)."
       },
       "B2": {
         "template": "science-bank-v1",
@@ -1827,7 +1827,7 @@
           "S.B1.01",
           "S.B1.05"
         ],
-        "reuseReason": "Pool of sound sources is narrow: the Mini Test item is reused as it is (plan §4.4)."
+        "reuseReason": "Pool of sound sources is narrow: the booklet pictures and Mini Test items are shared between packs (plan §4.4)."
       },
       "B2": {
         "template": "science-bank-v1",
