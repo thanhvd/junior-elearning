@@ -4,6 +4,11 @@ import { applyRestore, canonical, checkBackup, checksum, copyName, ERRORS, expor
 import { fakeBackend } from './fake-backend.ts'
 import { NAME_MAX, type Profile } from './profiles.ts'
 import { createStore, PREFIX } from './storage.ts'
+import { buildRecord } from './attempts.ts'
+import { keyAnswers } from './content/check.ts'
+import { oralExams, packTests } from './content/packContent.ts'
+import type { Content, OralExam } from './content/types.ts'
+import { createDraft } from './session.ts'
 
 const T0 = Date.UTC(2026, 11, 19, 4)
 const profile = (profileId: string, displayName: string): Profile => ({ profileId, displayName, normalizedName: displayName.toLowerCase(), avatarId: 'fox', createdAt: T0, version: 1 })
@@ -492,5 +497,68 @@ describe('schemaVersion 2: Speaking records (p6-history-parent-hub C08, D6)', ()
     const v1 = (await import('../e2e/fixtures/p6-baseline-backup.json')).default
     expect(v1.schemaVersion).toBe(1)
     expect(await checkBackup(JSON.stringify(v1), [])).toHaveProperty('ok')
+  })
+})
+
+describe('Mock Test 3–7 parts (mt37-packs-4-7 4.2, E11)', () => {
+  const content = (id: string) => [...packTests, ...oralExams].find((c) => c.testId === id) as Content
+  /** Mây with a rated Mock Test 3 Speaking part, a Mock Test 3 English round and a Mock Test 4 Science part in progress, made the app's way. */
+  function packFamily() {
+    const { b, s } = family()
+    const oral = content('mock-test-3-oral') as unknown as OralExam
+    const od = createDraft(MAY, oral as unknown as Content, T0)
+    const log = Object.fromEntries(oral.cards.slice(0, 3).map((c, i) => [c.id, { level: (['own', 'help', 'practice'] as const)[i], rater: 'parent' as const }]))
+    const oralRec = buildRecord({ ...od, practice: { ...od.practice!, log } }, oral as unknown as Content, T0 + 1)
+    const en = content('mock-test-3-english')
+    const enRec = buildRecord({ ...createDraft(MAY, en, T0), answers: keyAnswers(en) }, en, T0 + 2)
+    const sc = content('mock-test-4-science')
+    const scDraft = { ...createDraft(MAY, sc, T0), answers: { [sc.groups[0].id]: keyAnswers(sc)[sc.groups[0].id] } }
+    s.write(`${MAY}:attempt:${oralRec.attemptId}`, oralRec)
+    s.write(`${MAY}:attempt:${enRec.attemptId}`, enRec)
+    s.write(`${MAY}:draft:mock-test-4-science`, scDraft)
+    s.write(`${MAY}:coach`, { enabled: true, modelId: 'Xenova/whisper-base.en', saveText: false, consentAt: '2026-12-19T04:00:00.000Z' })
+    return { b, s, oralRec, enRec, scDraft }
+  }
+  const under = (x: ReturnType<typeof fakeBackend>, pid: string) =>
+    [...x.data.entries()].filter(([k]) => k.startsWith(PREFIX + pid + ':') && !k.endsWith(':coach') && !k.includes('quarantine')).map(([k, v]) => [k, JSON.parse(v).data]).sort()
+
+  it('exports the parts with their contentVersion, the Speaking part rated by a grown-up with no audio, never :coach; restores on an empty device as it was', async () => {
+    const { b, s, oralRec, enRec } = packFamily()
+    const f = await exportBackup(s, 'player', [MAY], T0)
+    const r = f.profiles[0].records as Record<string, Record<string, unknown>>
+    expect(Object.keys(r)).toEqual(expect.arrayContaining([`attempt:${oralRec.attemptId}`, `attempt:${enRec.attemptId}`, 'draft:mock-test-4-science']))
+    expect(Object.keys(r).some((k) => k.includes('coach'))).toBe(false)
+    expect([r[`attempt:${oralRec.attemptId}`].contentVersion, r[`attempt:${enRec.attemptId}`].contentVersion, r['draft:mock-test-4-science'].contentVersion]).toEqual(['m3-or-v1', 'm3-en-v1', 'm4-sc-v1'])
+    expect((r[`attempt:${oralRec.attemptId}`].cards as { id: string; level?: string }[]).slice(0, 3).map((c) => c.id)).toEqual(oralRec.cards!.slice(0, 3).map((c) => c.id))
+    for (const bad of ['blob:', 'base64', 'data:audio', '.webm', 'safeTranscript']) expect(JSON.stringify(f)).not.toContain(bad)
+    const b2 = fakeBackend()
+    const s2 = createStore(b2)
+    expect(applyRestore(s2, await ok(JSON.stringify(f)))).toBe('ok')
+    expect(under(b2, MAY)).toEqual(under(b, MAY))
+  })
+
+  it('on a device that has Mây: a copy with new round ids, the same item ids and versions; Mây untouched; a file from before the packs still restores', async () => {
+    const { b, s, oralRec, enRec, scDraft } = packFamily()
+    const mine = under(b, MAY)
+    const plan = await ok(JSON.stringify(await exportBackup(s, 'player', [MAY], T0)), s.read<Profile[]>('profiles')!)
+    expect(plan.players[0].profile.displayName).toBe('Mây (copy)')
+    const r = plan.players[0].records as Record<string, Record<string, unknown>>
+    for (const id of [oralRec.attemptId, enRec.attemptId, scDraft.attemptId]) expect(JSON.stringify(r)).not.toContain(id)
+    const oral = Object.values(r).find((x) => x.testId === 'mock-test-3-oral')!
+    const en = Object.values(r).find((x) => x.testId === 'mock-test-3-english')!
+    const sc = r['draft:mock-test-4-science']
+    expect(r[`attempt:${oral.attemptId}`]).toBe(oral)
+    expect([oral.contentVersion, en.contentVersion, sc.contentVersion]).toEqual(['m3-or-v1', 'm3-en-v1', 'm4-sc-v1'])
+    expect((oral.cards as { id: string }[]).map((c) => c.id)).toEqual(oralRec.cards!.map((c) => c.id))
+    expect(Object.keys(en.answers as object)).toEqual(Object.keys(enRec.answers))
+    expect(en.score).toEqual(enRec.score)
+    expect(sc.answers).toEqual(scDraft.answers)
+    expect(applyRestore(s, plan)).toBe('ok')
+    expect(under(b, MAY)).toEqual(mine)
+    // A family file made before Mock Test 3–7 (p6 baseline, schemaVersion 1) restores next to them.
+    const old = (await import('../e2e/fixtures/p6-baseline-backup.json')).default
+    expect(applyRestore(s, await ok(JSON.stringify(old), s.read<Profile[]>('profiles')!))).toBe('ok')
+    expect(under(b, MAY)).toEqual(mine)
+    expect(s.read<Profile[]>('profiles')!.map((p) => p.displayName)).toEqual(['Mây', 'Nắng', 'Mây (copy)', 'Player A', 'Player B'])
   })
 })
