@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from 'react'
 import { AVATARS, type AvatarId } from '../profiles.ts'
-import { stopAudio } from '../audio.ts'
+import { audioSrc, audioState, speak, stopAudio, subscribeAudio } from '../audio.ts'
 import { avatarBg, avatarNames, avatarSvg, homeSkySvg, iconPaths, logoSvg, sceneSvg } from './art.ts'
 
 export type IconName = keyof typeof iconPaths
@@ -142,5 +142,26 @@ export function Toast({ text, at }: { text: string; at: number }) {
     <p className="status toast" role="status" aria-live="polite">
       {gone === at ? '' : text}
     </p>
+  )
+}
+
+/** Reads a text with the device voice; Stop while it plays. Used by practice cards and Word Garden. */
+export function SpeakButton({ text, label }: { text: string; label: string }) {
+  useSyncExternalStore(subscribeAudio, () => `${audioState()}:${audioSrc()}`) // redraw when another text starts too
+  const state = audioState()
+  const mine = audioSrc() === `speech:${text}`
+  const busy = mine && (state === 'playing' || state === 'loading')
+  return (
+    <div className="stack">
+      <button type="button" className="listen start" onClick={() => (busy ? stopAudio() : speak(text))}>
+        <Icon name={busy ? 'stop' : 'sound'} />
+        {busy ? 'Stop' : label}
+      </button>
+      {mine && state === 'error' && (
+        <p className="error" role="alert">
+          Ask a grown-up to read this with you.
+        </p>
+      )}
+    </div>
   )
 }

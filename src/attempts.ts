@@ -24,7 +24,7 @@ export interface AttemptRecord {
   startedAt: number
   submittedAt: number
   /** Since Phase 2. Older records have none: show them as no timer, finished. */
-  mode?: 'timed' | 'untimed' | 'practice' | 'quest' | 'speaking'
+  mode?: 'timed' | 'untimed' | 'practice' | 'quest' | 'speaking' | 'words'
   deadlineAt?: number
   reason?: SubmitReason
   /** A full-track recording failed at least once in this round. */
@@ -126,6 +126,8 @@ export function buildRecord(d: Draft, content: Content, now: number, reason: Sub
   const quest = content.quest
   // A mock test Speaking part (mt37-pack3 D4): rated cards like a practice round, but no lesson, no practice mode.
   const exam = 'pack' in content
+  // A Word Garden round (word-garden-science D3): practice cards, but its own mode, so Practice progress never reads it.
+  const words = !!round?.words
   return {
     attemptId: d.attemptId,
     profileId: d.profileId,
@@ -134,7 +136,7 @@ export function buildRecord(d: Draft, content: Content, now: number, reason: Sub
     ...(d.parentAttemptId ? { parentAttemptId: d.parentAttemptId } : {}),
     startedAt: d.startedAt,
     submittedAt: reason === 'time-up' && d.deadlineAt !== undefined ? d.deadlineAt : now,
-    mode: quest ? 'quest' : round && !exam ? 'practice' : (d.mode ?? 'untimed'),
+    mode: quest ? 'quest' : words ? 'words' : round && !exam ? 'practice' : (d.mode ?? 'untimed'),
     ...(d.deadlineAt !== undefined ? { deadlineAt: d.deadlineAt } : {}),
     reason,
     ...(Object.values(d.audio ?? {}).some((t) => t.errors) ? { audioIssue: true as const } : {}),
@@ -152,7 +154,8 @@ export function buildRecord(d: Draft, content: Content, now: number, reason: Sub
         return image ? { ...row, image } : row
       }),
     })),
-    ...(round && !quest && !exam && {
+    ...(words && { lessonId: round!.lessonId }),
+    ...(round && !quest && !exam && !words && {
       lessonId: round.lessonId,
       round: round.round,
       cardRange: cardRange(round),

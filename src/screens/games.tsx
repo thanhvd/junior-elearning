@@ -4,7 +4,7 @@ import { blanks, fillMask, joinTiles } from '../scoring.ts'
 import { audioDuration, audioEnded, audioSrc, audioState, audioTime, playClip, playTrack, stopAudio, subscribeAudio, trackLength } from '../audio.ts'
 import { lettersByX } from '../board.ts'
 import type { Action, Draft } from '../session.ts'
-import { Icon, Toast, ZoomPicture } from '../ui/index.tsx'
+import { Icon, SpeakButton, Toast, ZoomPicture } from '../ui/index.tsx'
 import { PictureBoard } from '../ui/PictureBoard.tsx'
 
 const RUBBER = 'rubber'
@@ -382,24 +382,26 @@ function Choice({ g, draft, act, locked, alt }: GameProps<ChoiceGroup>) {
           </div>
         )}
         {it.prompt && <p className="prompt">{it.prompt}</p>}
+        {/* Word Garden "Listen and find": the word is only spoken, never shown before the card is done. */}
+        {it.say && <SpeakButton text={it.say} label="Listen" />}
         {g.multi && <p>Choose {COUNT[it.key.split(' + ').length]}.</p>}
-        <div className="choices group" role="group" aria-label="Answers">
-          {(it.options ?? g.options ?? []).map((o) => {
+        <div className={`choices group${g.pictures ? ' pictures' : ''}`} role="group" aria-label="Answers">
+          {(it.options ?? g.options ?? []).map((o, n) => {
             const h = holder(o)
             const on = g.multi ? (map[it.id]?.split(' + ') ?? []).includes(o) : map[it.id] === o
             return (
-              <button key={o} type="button" className="chip choice answerOpt" aria-pressed={on} disabled={locked}
-                aria-label={name(o) && `${name(o)}${h >= 0 ? `, used in question ${h + 1}` : ''}`}
+              <button key={o} type="button" className={`chip choice answerOpt${g.pictures ? ' picture-opt' : ''}`} aria-pressed={on} disabled={locked}
+                aria-label={g.pictures ? `Picture ${n + 1}` : name(o) && `${name(o)}${h >= 0 ? `, used in question ${h + 1}` : ''}`}
                 onClick={() =>
                   g.multi
                     ? act({ type: 'toggle', groupId: g.id, key: it.id, value: o })
                     : h >= 0 ? (setTaken(h), setTip((n) => n + 1)) : (setTaken(-1), act({ type: 'set', groupId: g.id, key: it.id, value: o }))
                 }>
                 {on && <Icon name="check" />}
-                <span>
+                {g.pictures ? <img src={g.pictures[o]} alt="" /> : <span>
                   {o}
                   {h >= 0 && <small>Used in question {h + 1}</small>}
-                </span>
+                </span>}
               </button>
             )
           })}

@@ -35,6 +35,7 @@ const appArea = async (page, tile) => {
   await page.getByRole('button', { name: new RegExp(`^${tile}`) }).click()
   await page.waitForTimeout(200)
 }
+const appWords = async (page) => (await appArea(page, 'Learn'), await page.locator('.discovery-banner').filter({ hasText: 'Word Garden' }).click(), await page.waitForTimeout(200))
 const appDiscovery = async (page) => {
   await appArea(page, 'Learn')
   await page.getByRole('button', { name: /^Discovery Garden/ }).click()
@@ -569,6 +570,35 @@ Object.assign(SCREENS, {
       steps: async (p) => {
         await appSpeak(p)
         for (let k = 0; k < 6; k++) await p.getByRole('button', { name: 'On my own', exact: true }).click()
+        await p.getByRole('button', { name: /See my results/ }).click()
+      },
+    },
+    probe: RESULT_PROBE,
+  },
+  // Word Garden (word-garden-science D8): no prototype of its own; each screen sits beside the PHASE-3 screen it is built from.
+  'wg-banner': { proto: { n: 3, steps: protoLogin }, app: { steps: (p) => appArea(p, 'Learn') }, probe: [['banner', '.discovery-banner', '.discovery-banner', BUTTON]] },
+  'wg-lessons': {
+    proto: { n: 3, steps: protoLogin },
+    app: { steps: async (p) => (await appWords(p)) },
+    probe: [['h2', '.top h2', '.top h2'], ['book', '.book', '.word-lesson'], ['play', '.book', '.word-lesson .secondary', BUTTON]],
+  },
+  'wg-learn': {
+    proto: { n: 3, steps: protoSpeak },
+    app: { steps: async (p) => (await appWords(p), await p.getByRole('button', { name: 'Learn: Materials' }).click()) },
+    probe: CARD_PROBE,
+  },
+  'wg-play-picture': {
+    proto: { n: 3, steps: async (p) => (await protoLogin(p), await tap(p, '[data-do="tab:1"]'), await tap(p, '[data-do="open:40"]'), await tap(p, '[data-do="round:0"]')) },
+    app: { steps: async (p) => (await appWords(p), await p.getByRole('button', { name: 'Play: Materials' }).click(), await p.locator('dialog .round').filter({ hasText: 'Listen and find' }).click()) },
+    probe: [...CARD_PROBE, ['option', '.chip', '.picture-opt', BUTTON]],
+  },
+  'wg-results': {
+    proto: { n: 3, steps: async (p) => { await protoSpeak(p); for (let k = 0; k < 6; k++) { await tryTap(p, '[data-do="reveal"]', 'reveal'); await tryTap(p, '[data-do="rate:0"]', 'rate') } } },
+    app: {
+      steps: async (p) => {
+        await appWords(p)
+        await p.getByRole('button', { name: 'Check: Recycling' }).click()
+        for (let k = 0; k < 3; k++) await p.getByRole('button', { name: 'Skip', exact: true }).click()
         await p.getByRole('button', { name: /See my results/ }).click()
       },
     },

@@ -1,0 +1,579 @@
+{
+ "contentVersion": "words-science-v1",
+ "words": [
+  {
+   "id": "U1A-living",
+   "image": "/content/words/science/v1/w01.svg",
+   "vi": "sống",
+   "source": "S/U1A/p2",
+   "reviewer": "Claude",
+   "status": "approved",
+   "alt": "A bird in a tree.",
+   "alsoShows": [
+    "U1A-animal",
+    "U1A-plant"
+   ]
+  },
+  {
+   "id": "U1A-non-living",
+   "image": "/content/words/science/v1/w02.svg",
+   "vi": "không sống",
+   "source": "S/U1A/p2",
+   "reviewer": "Claude",
+   "status": "approved",
+   "alt": "A rock, a chair and a cup.",
+   "alsoShows": []
+  },
+  {
+   "id": "U1A-animal",
+   "image": "/content/words/science/v1/w03.svg",
+   "vi": "động vật",
+   "source": "S/U1A/p2",
+   "reviewer": "Claude",
+   "status": "approved",
+   "alt": "A fish.",
+   "alsoShows": [
+    "U1A-living"
+   ]
+  },
+  {
+   "id": "U1A-plant",
+   "image": "/content/words/science/v1/w04.svg",
+   "vi": "thực vật",
+   "source": "S/U1A/p2",
+   "reviewer": "Claude",
+   "status": "approved",
+   "alt": "A tree.",
+   "alsoShows": [
+    "U1A-living"
+   ]
+  },
+  {
+   "id": "U1A-grow",
+   "image": "/content/words/science/v1/w05.svg",
+   "vi": "lớn lên",
+   "source": "S/U1A/p2",
+   "reviewer": "Claude",
+   "status": "approved",
+   "alt": "A small plant and a big plant.",
+   "alsoShows": [
+    "U1A-plant",
+    "U1A-living"
+   ]
+  },
+  {
+   "id": "U1C-roots",
+   "image": "/content/words/science/v1/w06.svg",
+   "vi": "rễ",
+   "source": "S/U1C/p4",
+   "reviewer": "Claude",
+   "status": "approved",
+   "alt": "A plant. The roots are coloured.",
+   "alsoShows": [],
+   "group": "plant part"
+  },
+  {
+   "id": "U1C-stem",
+   "image": "/content/words/science/v1/w07.svg",
+   "vi": "thân",
+   "source": "S/U1C/p4",
+   "reviewer": "Claude",
+   "status": "approved",
+   "alt": "A plant. The stem is coloured.",
+   "alsoShows": [],
+   "group": "plant part"
+  },
+  {
+   "id": "U1C-leaf",
+   "image": "/content/words/science/v1/w08.svg",
+   "vi": "lá",
+   "source": "S/U1C/p4",
+   "reviewer": "Claude",
+   "status": "approved",
+   "alt": "A plant. A leaf is coloured.",
+   "alsoShows": [],
+   "group": "plant part"
+  },
+  {
+   "id": "U1C-flower",
+   "image": "/content/words/science/v1/w09.svg",
+   "vi": "hoa",
+   "source": "S/U1C/p4",
+   "reviewer": "Claude",
+   "status": "approved",
+   "alt": "A plant. The flower is coloured.",
+   "alsoShows": [],
+   "group": "plant part"
+  },
+  {
+   "id": "U1D-light",
+   "image": "/content/words/science/v1/w10.svg",
+   "vi": "ánh sáng",
+   "source": "S/U1D/p5",
+   "reviewer": "Claude",
+   "status": "approved",
+   "alt": "The sun.",
+   "alsoShows": []
+  },
+  {
+   "id": "U1D-water",
+   "image": "/content/words/science/v1/w11.svg",
+   "vi": "nước",
+   "source": "S/U1D/p5",
+   "reviewer": "Claude",
+   "status": "approved",
+   "alt": "A watering can and water drops.",
+   "alsoShows": []
+  },
+  {
+   "id": "U2A-sound",
+   "image": "/content/words/science/v1/w12.svg",
+   "vi": "âm thanh",
+   "source": "S/U2A/p6",
+   "reviewer": "Claude",
+   "status": "approved",
+   "alt": "Music notes in the air.",
+   "alsoShows": []
+  },
+  {
+   "id": "U2A-sound-source",
+   "image": "/content/words/science/v1/w13.svg",
+   "vi": "nguồn âm",
+   "source": "S/U2A/p6",
+   "reviewer": "Claude",
+   "status": "approved",
+   "alt": "A drum with sound lines.",
+   "alsoShows": [
+    "U2A-sound"
+   ]
+  },
+  {
+   "id": "U2A-hear",
+   "image": "/content/words/science/v1/w14.svg",
+   "vi": "nghe",
+   "source": "S/U2A/p6",
+   "reviewer": "Claude",
+   "status": "approved",
+   "alt": "An ear and sound lines.",
+   "alsoShows": [
+    "U2A-sound"
+   ]
+  },
+  {
+   "id": "U2A-loud",
+   "image": "/content/words/science/v1/w15.svg",
+   "vi": "to",
+   "source": "S/U2A/p6",
+   "reviewer": "Claude",
+   "status": "approved",
+   "alt": "A child covers their ears. Big sound lines.",
+   "alsoShows": [
+    "U2A-sound",
+    "U2A-sound-source",
+    "U2A-hear"
+   ]
+  },
+  {
+   "id": "U2A-quiet",
+   "image": "/content/words/science/v1/w16.svg",
+   "vi": "nhỏ",
+   "source": "S/U2A/p6",
+   "reviewer": "Claude",
+   "status": "approved",
+   "alt": "A child with a finger on their lips.",
+   "alsoShows": [
+    "U2A-sound"
+   ]
+  },
+  {
+   "id": "U2A-near",
+   "image": "/content/words/science/v1/w17.svg",
+   "vi": "gần",
+   "source": "S/U2A/p6",
+   "reviewer": "Claude",
+   "status": "approved",
+   "alt": "A child next to a ball.",
+   "alsoShows": []
+  },
+  {
+   "id": "U2A-far-away",
+   "image": "/content/words/science/v1/w18.svg",
+   "vi": "xa",
+   "source": "S/U2A/p6",
+   "reviewer": "Claude",
+   "status": "approved",
+   "alt": "A child and a ball a long way off.",
+   "alsoShows": []
+  },
+  {
+   "id": "U3A-wood",
+   "image": "/content/words/science/v1/w19.svg",
+   "vi": "gỗ",
+   "source": "S/U3A/p10",
+   "reviewer": "Claude",
+   "status": "approved",
+   "alt": "A wooden block.",
+   "alsoShows": [],
+   "group": "material"
+  },
+  {
+   "id": "U3A-plastic",
+   "image": "/content/words/science/v1/w20.svg",
+   "vi": "nhựa",
+   "source": "S/U3A/p10",
+   "reviewer": "Claude",
+   "status": "approved",
+   "alt": "A plastic bottle.",
+   "alsoShows": [],
+   "group": "material"
+  },
+  {
+   "id": "U3A-metal",
+   "image": "/content/words/science/v1/w21.svg",
+   "vi": "kim loại",
+   "source": "S/U3A/p10",
+   "reviewer": "Claude",
+   "status": "approved",
+   "alt": "A metal spoon.",
+   "alsoShows": [],
+   "group": "material"
+  },
+  {
+   "id": "U3A-paper",
+   "image": "/content/words/science/v1/w22.svg",
+   "vi": "giấy",
+   "source": "S/U3A/p10",
+   "reviewer": "Claude",
+   "status": "approved",
+   "alt": "A sheet of paper.",
+   "alsoShows": [],
+   "group": "material"
+  },
+  {
+   "id": "U3A-glass",
+   "image": "/content/words/science/v1/w23.svg",
+   "vi": "thủy tinh",
+   "source": "S/U3A/p10",
+   "reviewer": "Claude",
+   "status": "approved",
+   "alt": "A glass cup.",
+   "alsoShows": [],
+   "group": "material"
+  },
+  {
+   "id": "U3A-fabric",
+   "image": "/content/words/science/v1/w24.svg",
+   "vi": "vải",
+   "source": "S/U3A/p10",
+   "reviewer": "Claude",
+   "status": "approved",
+   "alt": "A cloth.",
+   "alsoShows": [],
+   "group": "material"
+  },
+  {
+   "id": "U3A-rubber",
+   "image": "/content/words/science/v1/w25.svg",
+   "vi": "cao su",
+   "source": "S/U3A/p10",
+   "reviewer": "Claude",
+   "status": "approved",
+   "alt": "A rubber ball.",
+   "alsoShows": [],
+   "group": "material"
+  },
+  {
+   "id": "U3A-stone",
+   "image": "/content/words/science/v1/w26.svg",
+   "vi": "đá",
+   "source": "S/U3A/p10",
+   "reviewer": "Claude",
+   "status": "approved",
+   "alt": "A rock.",
+   "alsoShows": [],
+   "group": "material"
+  },
+  {
+   "id": "U3C-hard",
+   "image": "/content/words/science/v1/w27.svg",
+   "vi": "cứng",
+   "source": "S/U3C/p12",
+   "reviewer": "Claude",
+   "status": "approved",
+   "alt": "A rock.",
+   "alsoShows": [
+    "U3C-rough",
+    "U3C-dull"
+   ]
+  },
+  {
+   "id": "U3C-soft",
+   "image": "/content/words/science/v1/w28.svg",
+   "vi": "mềm",
+   "source": "S/U3C/p12",
+   "reviewer": "Claude",
+   "status": "approved",
+   "alt": "Cotton.",
+   "alsoShows": [
+    "U3C-dull"
+   ]
+  },
+  {
+   "id": "U3C-rough",
+   "image": "/content/words/science/v1/w29.svg",
+   "vi": "thô ráp",
+   "source": "S/U3C/p12",
+   "reviewer": "Claude",
+   "status": "approved",
+   "alt": "A rough cloth.",
+   "alsoShows": [
+    "U3C-soft",
+    "U3C-dull"
+   ]
+  },
+  {
+   "id": "U3C-smooth",
+   "image": "/content/words/science/v1/w30.svg",
+   "vi": "nhẵn",
+   "source": "S/U3C/p12",
+   "reviewer": "Claude",
+   "status": "approved",
+   "alt": "A smooth cloth.",
+   "alsoShows": [
+    "U3C-soft",
+    "U3C-shiny"
+   ]
+  },
+  {
+   "id": "U3C-shiny",
+   "image": "/content/words/science/v1/w31.svg",
+   "vi": "sáng bóng",
+   "source": "S/U3C/p12",
+   "reviewer": "Claude",
+   "status": "approved",
+   "alt": "A shiny spoon.",
+   "alsoShows": [
+    "U3C-hard",
+    "U3C-smooth"
+   ]
+  },
+  {
+   "id": "U3C-dull",
+   "image": "/content/words/science/v1/w32.svg",
+   "vi": "không bóng",
+   "source": "S/U3C/p12",
+   "reviewer": "Claude",
+   "status": "approved",
+   "alt": "A sheet of paper.",
+   "alsoShows": [
+    "U3C-smooth"
+   ]
+  },
+  {
+   "id": "U3D-flexible",
+   "image": "/content/words/science/v1/w33.svg",
+   "vi": "dễ uốn",
+   "source": "S/U3D/p13",
+   "reviewer": "Claude",
+   "status": "approved",
+   "alt": "A bent band.",
+   "alsoShows": []
+  },
+  {
+   "id": "U3D-rigid",
+   "image": "/content/words/science/v1/w34.svg",
+   "vi": "khó uốn",
+   "source": "S/U3D/p13",
+   "reviewer": "Claude",
+   "status": "approved",
+   "alt": "A brick.",
+   "alsoShows": [
+    "U3D-strong"
+   ]
+  },
+  {
+   "id": "U3D-strong",
+   "image": "/content/words/science/v1/w35.svg",
+   "vi": "chắc",
+   "source": "S/U3D/p13",
+   "reviewer": "Claude",
+   "status": "approved",
+   "alt": "A rope holds a heavy box.",
+   "alsoShows": [
+    "U3D-flexible"
+   ]
+  },
+  {
+   "id": "U3D-weak",
+   "image": "/content/words/science/v1/w36.svg",
+   "vi": "yếu",
+   "source": "S/U3D/p13",
+   "reviewer": "Claude",
+   "status": "approved",
+   "alt": "Torn paper.",
+   "alsoShows": [
+    "U3D-flexible"
+   ]
+  },
+  {
+   "id": "U3D-transparent",
+   "image": "/content/words/science/v1/w37.svg",
+   "vi": "trong suốt",
+   "source": "S/U3D/p13",
+   "reviewer": "Claude",
+   "status": "approved",
+   "alt": "A clear glass with a ball behind it.",
+   "alsoShows": [
+    "U3D-rigid"
+   ]
+  },
+  {
+   "id": "U3D-waterproof",
+   "image": "/content/words/science/v1/w38.svg",
+   "vi": "chống thấm",
+   "source": "S/U3D/p13",
+   "reviewer": "Claude",
+   "status": "approved",
+   "alt": "An umbrella in the rain.",
+   "alsoShows": []
+  },
+  {
+   "id": "U3D-absorbent",
+   "image": "/content/words/science/v1/w39.svg",
+   "vi": "thấm hút",
+   "source": "S/U3D/p13",
+   "reviewer": "Claude",
+   "status": "approved",
+   "alt": "A sponge soaks up water.",
+   "alsoShows": [
+    "U3D-flexible"
+   ]
+  },
+  {
+   "id": "U3F-bend",
+   "image": "/content/words/science/v1/w40.svg",
+   "vi": "uốn cong",
+   "source": "S/U3F/p15",
+   "reviewer": "Claude",
+   "status": "approved",
+   "alt": "A bent straw.",
+   "alsoShows": []
+  },
+  {
+   "id": "U3F-twist",
+   "image": "/content/words/science/v1/w41.svg",
+   "vi": "xoắn",
+   "source": "S/U3F/p15",
+   "reviewer": "Claude",
+   "status": "approved",
+   "alt": "A twisted cloth.",
+   "alsoShows": []
+  },
+  {
+   "id": "U3F-stretch",
+   "image": "/content/words/science/v1/w42.svg",
+   "vi": "kéo giãn",
+   "source": "S/U3F/p15",
+   "reviewer": "Claude",
+   "status": "approved",
+   "alt": "Hands pull a band longer.",
+   "alsoShows": [
+    "U3F-elastic"
+   ]
+  },
+  {
+   "id": "U3F-compress",
+   "image": "/content/words/science/v1/w43.svg",
+   "vi": "nén / ép",
+   "source": "S/U3F/p15",
+   "reviewer": "Claude",
+   "status": "approved",
+   "alt": "Hands push a sponge smaller.",
+   "alsoShows": []
+  },
+  {
+   "id": "U3F-elastic",
+   "image": "/content/words/science/v1/w44.svg",
+   "vi": "đàn hồi",
+   "source": "S/U3F/p15",
+   "reviewer": "Claude",
+   "status": "approved",
+   "alt": "A band pulled long, then back.",
+   "alsoShows": [
+    "U3F-stretch"
+   ]
+  },
+  {
+   "id": "U3G-litter",
+   "image": "/content/words/science/v1/w45.svg",
+   "vi": "rác vứt bừa bãi",
+   "source": "S/U3G/p16",
+   "reviewer": "Claude",
+   "status": "approved",
+   "alt": "Rubbish on the grass next to a bin.",
+   "alsoShows": []
+  },
+  {
+   "id": "U3G-reuse",
+   "image": "/content/words/science/v1/w46.svg",
+   "vi": "tái sử dụng",
+   "source": "S/U3G/p16",
+   "reviewer": "Claude",
+   "status": "approved",
+   "alt": "A bottle used as a plant pot.",
+   "alsoShows": []
+  },
+  {
+   "id": "U3G-recycle",
+   "image": "/content/words/science/v1/w47.svg",
+   "vi": "tái chế",
+   "source": "S/U3G/p16",
+   "reviewer": "Claude",
+   "status": "approved",
+   "alt": "A bin with the recycling arrows.",
+   "alsoShows": []
+  }
+ ],
+ "opposites": [
+  {
+   "a": "U1A-living",
+   "b": "U1A-non-living",
+   "source": "S/U1A/p2"
+  },
+  {
+   "a": "U2A-loud",
+   "b": "U2A-quiet",
+   "source": "S/U2C/p8"
+  },
+  {
+   "a": "U2A-near",
+   "b": "U2A-far-away",
+   "source": "S/U2D/p9"
+  },
+  {
+   "a": "U3C-hard",
+   "b": "U3C-soft",
+   "source": "S/U3C/p12"
+  },
+  {
+   "a": "U3C-rough",
+   "b": "U3C-smooth",
+   "source": "S/U3C/p12"
+  },
+  {
+   "a": "U3C-shiny",
+   "b": "U3C-dull",
+   "source": "S/U3C/p12"
+  },
+  {
+   "a": "U3D-flexible",
+   "b": "U3D-rigid",
+   "source": "S/U3D/p13"
+  },
+  {
+   "a": "U3D-strong",
+   "b": "U3D-weak",
+   "source": "S/U3D/p13"
+  }
+ ]
+}

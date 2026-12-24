@@ -76,6 +76,8 @@ export interface ChoiceItem extends Item {
   image?: string
   /** Overrides the group's options. */
   options?: string[]
+  /** Word Garden "Listen and find": read aloud by the device voice behind a Listen button; never shown before the card is done. */
+  say?: string
   key: string
 }
 
@@ -91,6 +93,8 @@ export interface ChoiceGroup extends GroupBase {
   multi?: true
   /** A reading text shared by the group, one sentence per entry (E9). */
   passage?: string[]
+  /** Picture options (Word Garden): option -> picture path. The button reads "Picture n", never the option. */
+  pictures?: Record<string, string>
   items: ChoiceItem[]
 }
 
@@ -208,6 +212,8 @@ export interface PracticeRound extends Content {
   lessonId: string
   round: number
   cards: PracticeCard[]
+  /** A Word Garden round (word-garden-science D3): its record has mode 'words', outside Practice progress. */
+  words?: true
 }
 
 /** Garden Quest blueprint slot (p4-quest-generator D1). One of: bundle (whole groups by odd/even quest), pick (a task by odd/even, then take items), from (take items from tasks, lessons or cards), fixed (a whole test). */

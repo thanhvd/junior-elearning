@@ -16,7 +16,8 @@
     "compare": "node scripts/compare-screens.mjs",
     "extract-art": "node scripts/extract-art.mjs",
     "release-check": "bash scripts/release-check.sh",
-    "mock-tests": "node scripts/generate-mock-tests.ts"
+    "mock-tests": "node scripts/generate-mock-tests.ts",
+    "word-art": "node scripts/word-art.ts"
   },
   "dependencies": {
     "@huggingface/transformers": "4.3.2",

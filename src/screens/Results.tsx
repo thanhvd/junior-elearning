@@ -251,7 +251,8 @@ const PACK_FILTERS = shownPacks.map((p) => `Mock Test ${p.n}`)
 /** "Other tries" on the pack results (design D5): one part's rounds ("Mock Test 3 · English"); its chip shows only then. */
 const PART_FILTERS = new Map(packs.flatMap((p) => [p.english, p.science, p.oral]).map((id) => [partTitle(id), id]))
 type Filter = (typeof FILTERS)[number] | string
-const area = (r: AttemptRecord) => lessons.find((l) => l.id === r.lessonId)?.area
+// A Word Garden round (word-garden-science) shows under Science.
+const area = (r: AttemptRecord) => (r.mode === 'words' ? 'science' : lessons.find((l) => l.id === r.lessonId)?.area)
 const showsKind = (f: Filter, r: AttemptRecord) => {
   const pack = packOf(r.testId)
   if (PART_FILTERS.has(f)) return r.testId === PART_FILTERS.get(f)
@@ -317,6 +318,18 @@ export function History(props: { list: Listed[]; onOpen: (i: number) => void; on
                 ? `${record.cards.filter((c) => RATED.includes(c.outcome)).length}/${record.cards.length} rated`
                 : `${record.score.correct}/${record.score.total}`}
             </b>
+            <Icon name="arr" />
+          </button>
+        ) : record.mode === 'words' && record.cards ? (
+          // A Word Garden round: "Word Garden · Materials · Check", the outcomes of its cards, never a score.
+          <button key={record.attemptId} type="button" className="person round" onClick={() => props.onOpen(i)}>
+            <span>
+              Word Garden · {record.title}
+              <br />
+              <small>{when(record.submittedAt)}</small>
+              <br />
+              <small>{tallyText(record.cards)}</small>
+            </span>
             <Icon name="arr" />
           </button>
         ) : record.cards && !record.lessonId ? (

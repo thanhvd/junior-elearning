@@ -907,7 +907,7 @@ dialog .checklist .round { min-height: 58px; }
 .say-head { display: flex; align-items: center; gap: 8px; color: #4f6880; font-size: 16px; font-weight: 800; }
 .say-head .avatar { width: 40px; height: 40px; }
 .say .prompt, .closed-card .prompt { font-size: clamp(26px, 3vw, 34px); font-weight: 900; line-height: 1.15; letter-spacing: -0.01em; }
-.say .listen, .practice-card > .stack > .listen, .closed-card .listen { background: #e7f3ff; color: #164a78; box-shadow: none; border: 2px solid #cfe5fa; min-height: 48px; border-radius: 16px; padding: 0 18px; }
+.say .listen, .practice-card > .stack > .listen, .closed-card .listen, .learn-word .listen { background: #e7f3ff; color: #164a78; box-shadow: none; border: 2px solid #cfe5fa; min-height: 48px; border-radius: 16px; padding: 0 18px; }
 .say .listen:hover, .practice-card .listen:hover { background: #d8ebff; }
 .say .stack { justify-items: center; }
 .show-example { display: grid; justify-items: center; gap: 8px; }
@@ -1269,4 +1269,25 @@ header .coach-nav .nav { margin: 0; flex-wrap: nowrap; }
   .pack-part > div:first-child { flex-basis: 100%; }
   .device-row.pack-part .state { margin-left: 0; }
   .pack-part > .row > button { flex: 1 1 100%; }
+}
+
+/* Word Garden picture options (word-garden-science D6): the same chip, a picture instead of a word. */
+.choices.group.pictures { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; width: 100%; }
+.chip.answerOpt.picture-opt { position: relative; padding: 8px; min-width: 0; background: #fff; }
+.chip.answerOpt.picture-opt img { display: block; width: 100%; aspect-ratio: 4 / 3; border-radius: 12px; }
+.chip.answerOpt.picture-opt[aria-pressed="true"] { background: #224a78; }
+.chip.answerOpt.picture-opt > .ic { position: absolute; top: 12px; left: 12px; width: 32px; height: 32px; padding: 4px; background: #224a78; color: #fff; border-radius: 50%; }
+
+/* Word Garden lessons and Learn card (word-garden-science D4, D5): PHASE-3 lesson cards with three buttons; the Learn card
+   is a practice card with the picture beside the word. */
+.word-lesson { display: flex; align-items: center; flex-wrap: wrap; cursor: default; }
+.word-lesson .word-actions { flex-basis: 100%; gap: 8px; }
+.word-lesson .word-actions button { flex: 1 1 0; min-height: 48px; padding-inline: 10px; justify-content: center; }
+.learn-word { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; }
+.learn-word .item-picture img { width: 100%; max-height: 42vh; object-fit: contain; border-radius: 18px; }
+.learn-word .learn-text { justify-items: center; gap: 10px; }
+.learn-word .big { margin: 0; font-size: clamp(40px, 7vw, 64px); }
+.learn-word .vi { margin: 0; color: var(--soft); font-size: 20px; font-weight: 700; }
+@media (max-width: 700px) {
+  .learn-word { grid-template-columns: minmax(0, 1fr); }
 }

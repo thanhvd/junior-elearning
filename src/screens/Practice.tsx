@@ -1,12 +1,12 @@
 // Practice Garden: lessons by area and topic, the rounds of a lesson, one card per screen, and the result of a round.
-import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from 'react'
-import { audioSrc, audioState, speak, stopAudio, subscribeAudio } from '../audio.ts'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { stopAudio } from '../audio.ts'
 import type { AttemptRecord, CardRow } from '../attempts.ts'
 import { cardRange, coverOf, lessonRounds, lessons, testLinks } from '../content/practice.ts'
 import type { Lesson, OralCard, OralExam, PracticeRound, QuestRound } from '../content/types.ts'
 import { itemStatus } from '../scoring.ts'
 import { outcome, type Action, type AiResult, type ClosedLog, type Draft, type Level, type OralLog, type Outcome } from '../session.ts'
-import { Art, Avatar, Dialog, Icon, ZoomPicture } from '../ui/index.tsx'
+import { Art, Avatar, Dialog, Icon, SpeakButton, ZoomPicture } from '../ui/index.tsx'
 import { gameArt, seedIcon } from '../ui/art.ts'
 import { Game } from './games.tsx'
 import { sourceText, type Progress, type ProgressRow, type Ratio } from '../progress.ts'
@@ -89,6 +89,10 @@ export function PracticeGarden(props: {
   discovery: number
   discoveryTotal: number
   onDiscovery: () => void
+  /** Word Garden (word-garden-science): words learned, out of `wordsTotal`. */
+  words: number
+  wordsTotal: number
+  onWords: () => void
 }) {
   const topics = [...new Set(lessons.filter((l) => l.area === props.area).map((l) => l.topic))]
   const [target, setTarget] = useState<{ topic: string; at: number } | null>(null)
@@ -144,6 +148,16 @@ export function PracticeGarden(props: {
             <b>Discovery Garden</b>
             <small>
               Four games · {props.discovery}/{props.discoveryTotal}
+            </small>
+          </span>
+          <Icon name="arr" />
+        </button>
+        <button type="button" className="banner discovery-banner" onClick={props.onWords}>
+          <Art svg={gameArt[3]} className="banner-art" />
+          <span>
+            <b>Word Garden</b>
+            <small>
+              Science words · {props.words}/{props.wordsTotal}
             </small>
           </span>
           <Icon name="arr" />
@@ -635,26 +649,6 @@ export function Spoken(props: {
 }
 
 /** Reads a card's text with the device's voice. The text is never put in the page (no label, no attribute). */
-function SpeakButton({ text, label }: { text: string; label: string }) {
-  useSyncExternalStore(subscribeAudio, () => `${audioState()}:${audioSrc()}`) // redraw when another text starts too
-  const state = audioState()
-  const mine = audioSrc() === `speech:${text}`
-  const busy = mine && (state === 'playing' || state === 'loading')
-  return (
-    <div className="stack">
-      <button type="button" className="listen start" onClick={() => (busy ? stopAudio() : speak(text))}>
-        <Icon name={busy ? 'stop' : 'sound'} />
-        {busy ? 'Stop' : label}
-      </button>
-      {mine && state === 'error' && (
-        <p className="error" role="alert">
-          Ask a grown-up to read this with you.
-        </p>
-      )}
-    </div>
-  )
-}
-
 /** Counts by outcome and every card as it was saved. Never a score. */
 export function PracticeResults(props: {
   record: AttemptRecord
@@ -696,7 +690,7 @@ export function PracticeResults(props: {
       <div className="between">
         <div>
           <p className="kicker">
-            {quest ? `Garden Quest ${quest.questNo} · ${r.title}` : exam ? `${r.title} · Round ${props.round}` : `${r.title} · ${rangeText(r.cardRange!)} · Round ${props.round}`} · {when(r.submittedAt)}
+            {quest ? `Garden Quest ${quest.questNo} · ${r.title}` : r.mode === 'words' ? `Word Garden · ${r.title}` : exam ? `${r.title} · Round ${props.round}` : `${r.title} · ${rangeText(r.cardRange!)} · Round ${props.round}`} · {when(r.submittedAt)}
           </p>
           <h2>{quest ? 'You finished the stage!' : exam ? 'You finished Speaking!' : 'You finished the round!'}</h2>
         </div>

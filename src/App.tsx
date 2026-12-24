@@ -31,6 +31,8 @@ import { todayOf, type Step } from './today.ts'
 import { Today } from './screens/Today.tsx'
 import { About, Gate, HubShell, Overview, ReviewPlan, SettingsScreen, type Section } from './screens/ParentHub.tsx'
 import { cardRange } from './content/practice.ts'
+import { isWordRound, learnedWords, wordRound, wordsTotal } from './content/words.ts'
+import { WordGarden } from './screens/Words.tsx'
 import { BackupScreen, saveFamily } from './screens/Backup.tsx'
 import { DeviceCheck } from './screens/DeviceCheck.tsx'
 import { defaultModel, readCoach } from './speaking/coachSettings.ts'
@@ -57,7 +59,7 @@ const PackResults = lazy(() => import('./screens/MockPack.tsx').then((m) => ({ d
 const coachWork = (f: (m: typeof import('./speaking/asr/asrClient.ts')) => void) => void import('./speaking/asr/asrClient.ts').then(f)
 const rounds = new Map(allRounds().map((r) => [r.testId, r]))
 /** 'garden' is Home (app-shell); 'discovery', 'tests', 'practice' and 'quest' are the area screens it opens. */
-type Screen = 'welcome' | 'players' | 'garden' | 'discovery' | 'tests' | 'stage' | 'results' | 'history' | 'practice' | 'play' | 'progress' | 'quest' | 'review' | 'my-garden' | 'report' | 'pack-results'
+type Screen = 'welcome' | 'players' | 'garden' | 'discovery' | 'words' | 'tests' | 'stage' | 'results' | 'history' | 'practice' | 'play' | 'progress' | 'quest' | 'review' | 'my-garden' | 'report' | 'pack-results'
   | 'overview' | 'plan' | 'backup' | 'device' | 'settings' | 'about' | 'coach-setup' | 'coach' | 'coach-preview' | 'speaking-report'
 type Menu = null | 'player' | 'edit' | 'gate' | 'check' | 'rounds' | 'updated'
 /** Where a result opened from goes back to with its main button (quest stages), and that button's words. */
@@ -66,7 +68,7 @@ const RETURN = { review: 'Back to my list', report: 'Back to report', overview: 
 type ReturnTo = keyof typeof RETURN | 'pack' | null
 /** The area screen a round belongs to: where its "Home" button goes (design D7). */
 const areaOf = (testId: string): Screen =>
-  testId === discoveryGarden.testId ? 'discovery' : testId.startsWith('quest-s') ? 'quest' : testId.startsWith('practice-') ? 'practice' : 'tests'
+  testId === discoveryGarden.testId ? 'discovery' : testId.startsWith('quest-s') ? 'quest' : testId.startsWith('practice-') ? 'practice' : isWordRound(testId) ? 'words' : 'tests'
 const SECTION: Record<Section, Screen> = {
   Overview: 'overview', Results: 'history', 'Practice progress': 'progress', 'Local Speaking Coach': 'coach-setup', 'Speaking report': 'speaking-report', 'Quest report': 'report', 'Review plan': 'plan', Backup: 'backup', 'Device check': 'device', Settings: 'settings', About: 'about',
 }
@@ -94,7 +96,7 @@ export function App() {
    */
   const contentOf = (id: string): Content => {
     if (packOf(id)) return packContent(id, draftsRef.current[id]?.contentVersion) as Content
-    if (!id.startsWith('quest-s')) return tests.find((t) => t.testId === id) ?? rounds.get(id)!
+    if (!id.startsWith('quest-s')) return tests.find((t) => t.testId === id) ?? rounds.get(id) ?? wordRound(id)!
     const c = questRef.current && questStage(questRef.current, Number(id.slice(7)))
     return c && !('error' in c) ? c : discoveryGarden
   }
@@ -259,9 +261,10 @@ export function App() {
     const { found, gone } = testDrafts(p, [...allTests, ...oralExams])
     setOutdated(gone)
     // Practice rounds: one draft per round. A draft whose cards are no longer in its round stays on the device, unopened (design D6).
-    for (const k of store.keys(`${p.profileId}:draft:practice-`)) {
+    // Word Garden rounds (word-garden-science) the same way: one draft per round.
+    for (const k of [...store.keys(`${p.profileId}:draft:practice-`), ...store.keys(`${p.profileId}:draft:words-`)]) {
       const saved = store.read<Draft>(k)
-      const r = saved && rounds.get(saved.testId)
+      const r = saved && (rounds.get(saved.testId) ?? wordRound(saved.testId))
       const fits = r && saved.practice && saved.practice.card < r.cards.length && Object.keys(saved.practice.log).every((id) => r.cards.some((c) => c.id === id))
       if (fits && saved.status === 'in-progress' && saved.profileId === p.profileId && !isSubmitted(store, saved)) found[saved.testId] = saved
     }
@@ -520,7 +523,7 @@ export function App() {
   function describe(d: Draft) {
     const c = contentOf(d.testId)
     const round = rounds.get(d.testId)
-    const title = d.quest ? `Garden Quest ${quest?.snapshot.questNo} · ${stageLabel(d.quest.stage)}` : round ? `${round.title} · ${rangeText(cardRange(round))}` : c.title
+    const title = d.quest ? `Garden Quest ${quest?.snapshot.questNo} · ${stageLabel(d.quest.stage)}` : round ? `${round.title} · ${rangeText(cardRange(round))}` : isWordRound(d.testId) ? `Word Garden · ${c.title}` : c.title
     const cards = 'cards' in c ? (c as PracticeRound).cards : null
     const progress = cards ? `${cards.filter((x) => outcome(x, d.practice?.log[x.id])).length}/${cards.length} done` : `${totalProgress(c, d)}/${totalItems(c)} answered`
     return { title, progress }
@@ -762,6 +765,9 @@ export function App() {
             discovery={totalProgress(discoveryGarden, drafts[discoveryGarden.testId] ?? null)}
             discoveryTotal={totalItems(discoveryGarden)}
             onDiscovery={() => setScreen('discovery')}
+            words={learnedWords(records()).size}
+            wordsTotal={wordsTotal}
+            onWords={() => setScreen('words')}
             drafts={drafts}
             submitted={submitted()}
             area={area}
@@ -773,13 +779,16 @@ export function App() {
             onProgress={() => setScreen('progress')}
           />
         )}
+        {screen === 'words' && player && (
+          <WordGarden learned={learnedWords(records())} total={wordsTotal} drafts={drafts} submitted={submitted()} onRound={openRound} onHome={() => setScreen('practice')} />
+        )}
         {screen === 'progress' && player && !hubSection && <ProgressScreen progress={progress()} onLesson={openLesson} onBack={() => setScreen('practice')} />}
         {screen === 'play' && player && draft?.practice && (
           <PracticeCard
             round={contentOf(testId) as PracticeRound}
             draft={draft}
             act={act}
-            onHome={() => (packOf(testId) ? backToPack(testId) : setScreen(draft.quest ? 'quest' : 'practice'))}
+            onHome={() => (packOf(testId) ? backToPack(testId) : setScreen(draft.quest ? 'quest' : isWordRound(testId) ? 'words' : 'practice'))}
             onFinish={finish}
             coach={coachOn ? stageCoach(draft.attemptId) : undefined}
           />
@@ -795,7 +804,7 @@ export function App() {
             hasDraft={!!drafts[viewing.record.testId]}
             onSaveAgain={retryUnsaved}
             onHistory={() => setScreen('history')}
-            onHome={() => setScreen(inHub ? hubAt : viewing.record.quest ? 'garden' : 'practice')}
+            onHome={() => setScreen(inHub ? hubAt : viewing.record.quest ? 'garden' : isWordRound(viewing.record.testId) ? 'words' : 'practice')}
             onMain={() => (returnTo && returnTo !== 'pack' ? setScreen(returnTo) : packOf(viewing.record.testId) ? backToPack(viewing.record.testId) : heldPart(viewing.record.testId) ? setScreen('history') : viewing.record.quest ? setScreen('quest') : openRound(viewing.record.testId, viewing.record.attemptId))}
             onScienceTalk={talk && (() => openLesson(talk))}
             seeded={(viewing.record.quest ? garden().seeded : progress().seededAttempts).has(viewing.record.attemptId)}

@@ -6,7 +6,7 @@ import { norm } from '../speaking/assessment/normalize.ts'
 
 /** Every file a content set uses: group pictures, item pictures, audio, sound check, and the pictures of a practice round's speaking cards. */
 export function contentFiles(c: Content | PracticeRound): string[] {
-  const files = c.groups.flatMap((g) => [g.image?.src, g.audio?.src, ...g.items.map((it) => (it as { image?: string }).image)])
+  const files = c.groups.flatMap((g) => [g.image?.src, g.audio?.src, ...g.items.map((it) => (it as { image?: string }).image), ...Object.values((g as { pictures?: Record<string, string> }).pictures ?? {})])
   const oral = 'cards' in c ? c.cards.flatMap((card) => (card.kind === 'oral' ? [card.image ?? []].flat() : [])) : []
   return [...files, ...oral, c.soundCheck].filter((f): f is string => !!f)
 }
@@ -72,7 +72,7 @@ export function checkContent(c: Content, fileExists: (src: string) => boolean): 
 
   for (const g of c.groups) {
     unique(g.id, g.id)
-    for (const src of [g.image?.src, g.audio?.src]) if (src && !fileExists(src)) fail(g.id, `missing file ${src}`)
+    for (const src of [g.image?.src, g.audio?.src, ...Object.values((g as { pictures?: Record<string, string> }).pictures ?? {})]) if (src && !fileExists(src)) fail(g.id, `missing file ${src}`)
     for (const it of g.items) {
       unique(g.id, it.id)
       if (it.clip && !(it.clip.start >= 0 && it.clip.start < it.clip.end)) fail(it.id, 'clip start must be before end')
@@ -144,6 +144,10 @@ function checkKey(g: Group, spot: (where: string, s: Spot) => void): string[] {
         if (parts.length < 2 || parts.some((k) => !opts.includes(k))) errors.push(`${it.id}: key "${it.key}" must be two or more options`)
         else if (pickMany(opts, parts) !== it.key) errors.push(`${it.id}: key "${it.key}" must list each option once, in option order`)
       }
+      if (g.pictures)
+        for (const o of new Set(g.items.flatMap((it) => it.options ?? g.options ?? []))) {
+          if (!g.pictures[o]) errors.push(`option "${o}" has no picture`)
+        }
       const keys = g.items.map((it) => it.key)
       if (g.unique) for (const k of new Set(keys)) if (keys.filter((x) => x === k).length > 1) errors.push(`two items share the key "${k}"`)
       break
@@ -438,3 +442,40 @@ export const keyWords = (g: Group): string[] =>
     const word = (g as { labels?: { id: string; word: string }[] }).labels?.find((l) => l.id === k)?.word ?? k
     return word && word.length > 1 && !/^[pts]\d+$/.test(word) ? [word.toLowerCase().trim()] : []
   })
+
+/**
+ * Word Garden registry (word-garden-science): one approved row per `science.remember` entry with its picture, Vietnamese
+ * meaning, booklet source and reviewer; what a picture also shows must be words of the bank; each opposite pair has a
+ * source, two words of one lesson (same unit) and no word in two pairs; every picture file exists.
+ */
+export function checkWords(
+  reg: { words: { id: string; image: string; vi: string; source: string; reviewer: string | null; status: string; alsoShows: string[] }[]; opposites: { a: string; b: string; source: string }[] },
+  fileExists: (src: string) => boolean,
+  bank: { id: string; where: string }[],
+): string[] {
+  const errors: string[] = []
+  const ids = new Set(bank.map((r) => r.id))
+  const rows = new Map(reg.words.map((w) => [w.id, w]))
+  for (const r of bank) {
+    const w = rows.get(r.id)
+    if (!w) { errors.push(`${r.id}: no Word Garden row`); continue }
+    if (!w.vi) errors.push(`${r.id}: no Vietnamese meaning`)
+    if (w.source !== `S/${r.where}`) errors.push(`${r.id}: source "${w.source}" is not S/${r.where}`)
+    if (!w.reviewer || w.status !== 'approved') errors.push(`${r.id}: picture not approved`)
+    if (!w.image || !fileExists(w.image)) errors.push(`${r.id}: missing file ${w.image}`)
+    for (const x of w.alsoShows) if (!ids.has(x) || x === r.id) errors.push(`${r.id}: alsoShows "${x}" is not another bank word`)
+  }
+  for (const w of reg.words) if (!ids.has(w.id)) errors.push(`${w.id}: row without a bank word`)
+  if (new Set(reg.words.map((w) => w.image)).size !== reg.words.length) errors.push('two words share a picture')
+  const paired = new Set<string>()
+  for (const o of reg.opposites) {
+    const name = `${o.a}/${o.b}`
+    if (!o.source) errors.push(`${name}: pair without a source`)
+    if (!ids.has(o.a) || !ids.has(o.b) || o.a.split('-')[0] !== o.b.split('-')[0]) errors.push(`${name}: not two words of one lesson`)
+    for (const x of [o.a, o.b]) {
+      if (paired.has(x)) errors.push(`${x}: in two pairs`)
+      paired.add(x)
+    }
+  }
+  return errors
+}

@@ -3,6 +3,7 @@ import { describe, expect, it, vi } from 'vitest'
 import { allTests, discoveryGarden, loadPacks, mockTest1, mockTest2, oralExams, packContent, packOf, packs, packsLoaded, packTests, partTitle, scienceMiniTest, tests, versionOf } from './index.ts'
 import { checkContent, checkQuest, checkSpeakingRubrics, contentFiles, keyAnswers, keyWords, spoil } from './check.ts'
 import { allRounds, covers, coverOf, lessons } from './practice.ts'
+import { allWords, wordRounds } from './words.ts'
 import type { ChoiceGroup, Content, Group, QuestBlueprint, SpellGroup, WriteGroup } from './types.ts'
 import m3English from './mock-tests/mock-test-3-english.json'
 import m3Science from './mock-tests/mock-test-3-science.json'
@@ -400,7 +401,7 @@ describe('content files', () => {
   })
 
   it('ships only files some content or practice round uses', () => {
-    const used = new Set([...[...allTests, ...oralExams, ...allRounds()].flatMap(contentFiles), ...Object.values(covers)]) // oral cards: the Mock Test 5 O6 picture (mt37-packs-4-7)
+    const used = new Set([...[...allTests, ...oralExams, ...allRounds(), ...wordRounds].flatMap(contentFiles), ...Object.values(covers), ...allWords.map((w) => w.image)]) // oral cards: the Mock Test 5 O6 picture (mt37-packs-4-7)
     const all = readdirSync('public/content', { recursive: true, withFileTypes: true })
       .filter((f) => f.isFile())
       .map((f) => `${f.parentPath.slice('public'.length)}/${f.name}`)

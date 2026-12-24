@@ -55,6 +55,8 @@ export function itemEvents(records: AttemptRecord[], tests: Content[], reviews: 
     if (r.cards) {
       // A mock test Speaking part (mt37-pack3 D4) is an exam rated by a grown-up: never practice evidence.
       if (/^mock-test-\d+-oral$/.test(r.testId)) continue
+      // A Word Garden round (word-garden-science D3) is its own practice: never item evidence.
+      if (r.mode === 'words') continue
       // Practice round: the cards hold every outcome (closed cards are also rows; count them once).
       for (const c of r.cards) for (const id of c.id.split('+')) push(id, byOutcome[c.outcome])
       continue
