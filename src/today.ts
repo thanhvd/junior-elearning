@@ -52,7 +52,9 @@ const reviewStep = (row: QueueRow, reason: string): Step => ({
 })
 
 // ponytail: rebuilt on every render of the Garden (reviewQueue + progressOf over a few hundred records, a few ms). Cache by record count if it ever shows.
-export function todayOf(i: TodayInput): Today {
+export function todayOf(input: TodayInput): Today {
+  // Word Garden rounds (mode 'words', drafts words-…) stay out of Today: no Continue step, no plan, no "done today" (word-garden-science).
+  const i = { ...input, drafts: input.drafts.filter((d) => !d.testId.startsWith('words-')), records: input.records.filter((r) => r.mode !== 'words') }
   const rounds = i.drafts.map((d): [number, Step] => {
     const { title, progress } = i.describe(d)
     if (d.deadlineAt === undefined || d.deadlineAt <= i.now) return [d.updatedAt, { kind: 'continue', testId: d.testId, label: title, reason: progress }]

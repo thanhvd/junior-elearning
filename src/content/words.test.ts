@@ -2,7 +2,8 @@ import { existsSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { allWords, checkCards, GAMES, learnedWords, maskOf, wordCard, wordLessonRounds, wordLessons, wordRegistry, wordRound, wordRounds, type Game } from './words.ts'
 import type { ChoiceGroup, ChoiceItem, ClosedCard, WriteItem } from './types.ts'
-import { applyAction, createDraft, type Action } from '../session.ts'
+import { applyAction, createDraft, type Action, type Draft } from '../session.ts'
+import { todayOf } from '../today.ts'
 import { buildRecord, type AttemptRecord } from '../attempts.ts'
 import { itemEvents } from '../evidence.ts'
 import { progressOf } from '../progress.ts'
@@ -153,5 +154,12 @@ describe('Word Garden records', () => {
     expect(itemEvents([r], [])).toEqual([])
     expect(progressOf([r] as AttemptRecord[], lessons)).toEqual(progressOf([], lessons))
     expect(gardenOf([r], [])).toEqual(gardenOf([], []))
+  })
+
+  it('stays out of Today: no Continue step, same plan, not "done today"', () => {
+    const r = play('words-science-plants-check', () => true, 10)
+    const base = { reviews: [], lessons, describe: (d: Draft) => ({ title: d.testId, progress: '1 answered' }), now: 20, together: false }
+    const draft = createDraft('p1', wordRound('words-science-sound-check')!, 15)
+    expect(todayOf({ ...base, drafts: [draft], records: [r] })).toEqual(todayOf({ ...base, drafts: [], records: [] }))
   })
 })
