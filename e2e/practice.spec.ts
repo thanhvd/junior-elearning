@@ -487,6 +487,8 @@ async function fakeSpeech(page: Page, voices: Voices = 'gb') {
 }
 const speech = (page: Page) =>
   page.evaluate(() => (window as unknown as { __speech: { spoken: { text: string; lang: string }[]; cancels: number; overlap: number; mic: number } }).__speech)
+/** Speech starts up to 0.4 s after the tap while the sound output wakes (src/audio.ts wakeOutput): wait for the n-th sentence. */
+const heard = (page: Page, n: number) => expect.poll(async () => (await speech(page)).spoken.length).toBe(n)
 const slowSpeech = (page: Page) => page.evaluate(() => ((window as unknown as { __speech: { delay: number } }).__speech.delay = 60_000))
 const NO_VOICE = 'Ask a grown-up to read this with you.'
 
@@ -516,11 +518,15 @@ test.describe('Read aloud', () => {
     await open(page, 'Speaking', 'Describe the Picture')
     await button(page, 'Listen to the question').click()
     await expect(button(page, 'Stop')).toBeVisible()
+    await heard(page, 1)
     await button(page, 'Show an example').click()
     await button(page, 'Listen').click()
+    await heard(page, 2)
     await button(page, 'Listen to the question').click()
+    await heard(page, 3)
     await button(page, 'Stop').click()
     await button(page, 'Listen').click()
+    await heard(page, 4)
     const s = await speech(page)
     expect(s.overlap).toBe(0)
     expect(s.spoken.map((x) => x.text)).toEqual(['Girl, horse', 'She’s riding a horse. The horse is brown.', 'Girl, horse', 'She’s riding a horse. The horse is brown.'])
@@ -534,6 +540,7 @@ test.describe('Read aloud', () => {
     await expect(button(page, 'Listen')).toHaveCount(0)
     await button(page, 'Check').click()
     await button(page, 'Listen').click()
+    await heard(page, 1)
     expect((await speech(page)).spoken.map((x) => x.text)).toEqual(['The children are playing.'])
   })
 
@@ -564,6 +571,7 @@ test.describe('Read aloud', () => {
     await slowSpeech(page)
     await open(page, 'Speaking', 'Animals', 'Cards 1–6')
     await button(page, 'Listen to the question').click()
+    await heard(page, 1)
     let cancels = (await speech(page)).cancels
     await rate(page, 'On my own')
     await expect(kicker(page)).toHaveText('Animals · Card 2/6')
@@ -572,6 +580,7 @@ test.describe('Read aloud', () => {
 
     await button(page, 'Show an example').click()
     await button(page, 'Listen').click()
+    await heard(page, 2)
     cancels = (await speech(page)).cancels
     await switchTo(page, 'Mây')
     expect((await speech(page)).cancels).toBeGreaterThan(cancels)

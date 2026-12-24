@@ -79,7 +79,7 @@ test('U02: switching player while a recording or the read-aloud voice plays stop
   await page.getByRole('tab', { name: 'Speaking' }).click()
   await page.locator('.practice-lesson').filter({ has: page.getByText('Describe the Picture', { exact: true }) }).click()
   await button(page, 'Listen to the question').click()
-  expect(await page.evaluate(() => speechSynthesis.speaking)).toBe(true)
+  await expect.poll(() => page.evaluate(() => speechSynthesis.speaking)).toBe(true) // after the sound output wakes (≤ 0.4 s)
   await switchTo(page, 'Mây')
   expect(await page.evaluate(() => speechSynthesis.speaking)).toBe(false)
 

@@ -88,3 +88,43 @@ test('"A. / B." is read as two sentences; a blank is a pause', () => {
   speak('Girl • horse')
   expect(said[2].text).toBe('Girl, horse')
 })
+
+// Last in the file: the output context lives on in the module once made.
+test('a sleeping output is woken first: speech waits 0.4 s, then speaks at once while it is awake', () => {
+  vi.useFakeTimers()
+  const states: string[] = []
+  class FakeContext {
+    state = 'suspended'
+    resume() {
+      states.push('resume')
+      this.state = 'running'
+      return Promise.resolve()
+    }
+    suspend() {
+      states.push('suspend')
+      this.state = 'suspended'
+      return Promise.resolve()
+    }
+  }
+  vi.stubGlobal('AudioContext', FakeContext)
+  const { said } = fakeSpeech([local('en-GB')])
+  speak('wood')
+  expect(states).toEqual(['resume'])
+  expect(said).toHaveLength(0)
+  expect(audioState()).toBe('loading')
+  vi.advanceTimersByTime(400)
+  expect(said.map((u) => u.text)).toEqual(['wood'])
+  said[0].onend?.(new Event("end") as SpeechSynthesisEvent)
+  vi.advanceTimersByTime(5_000)
+  speak('glass') // still awake: no wait
+  expect(said.map((u) => u.text)).toEqual(['wood', 'glass'])
+  said[1].onend?.(new Event("end") as SpeechSynthesisEvent)
+  vi.advanceTimersByTime(10_000)
+  expect(states).toEqual(['resume', 'suspend'])
+  stopAudio()
+  speak('stone') // asleep again: Stop during the wait says nothing
+  stopAudio()
+  vi.advanceTimersByTime(400)
+  expect(said.map((u) => u.text)).toEqual(['wood', 'glass'])
+  vi.useRealTimers()
+})

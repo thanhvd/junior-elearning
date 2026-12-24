@@ -41,6 +41,7 @@ class FakeRecorder {
 }
 const contexts: { close: ReturnType<typeof vi.fn> }[] = []
 class FakeAudioContext {
+  state = 'running' // src/audio.ts wakeOutput: an open context needs no wait
   close = vi.fn(async () => {})
   resume = async () => {}
   constructor() {
@@ -219,6 +220,7 @@ test.each(['pagehide', 'visibilitychange'])('A10 / G18: %s stops the microphone,
 test('speech-prompts: read-aloud playing, then Tap to speak → it stops before the microphone is asked for', async () => {
   const { speak } = await import('../../audio.ts')
   speak('What colour is it?')
+  await new Promise((r) => setTimeout(r, 450)) // the first read-aloud waits 0.4 s for the sound output to wake (audio.ts)
   expect(synth.speak).toHaveBeenCalled()
   calls.length = 0
   void cap.startCapture(ctx())

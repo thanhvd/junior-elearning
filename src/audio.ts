@@ -115,6 +115,36 @@ const pickVoice = (list: SpeechSynthesisVoice[]) => {
   return en.find((v) => /^en[-_]GB/i.test(v.lang)) ?? en[0]
 }
 
+/**
+ * Speakers and Bluetooth headphones sleep after a few seconds of quiet and clip the first sound that wakes them: a short
+ * word was heard in part or not at all until the second tap. A silent Web Audio context, resumed inside the tap, wakes the
+ * output; speech waits for it when it was asleep, and it stays on 10 s after the last sentence. It never makes a sound.
+ */
+let ctx: AudioContext | undefined
+let sleep: ReturnType<typeof setTimeout> | undefined
+const WAKE_MS = 400
+function wakeOutput(): number {
+  clearTimeout(sleep)
+  const AC = globalThis.AudioContext ?? (globalThis as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext
+  if (!AC) return 0
+  if (!ctx) {
+    try {
+      ctx = new AC() // made inside a tap it may say 'running' at once, but the output only starts waking now
+    } catch {
+      return 0
+    }
+    ctx.resume().catch(() => {})
+    return WAKE_MS
+  }
+  if (ctx.state === 'running') return 0
+  ctx.resume().catch(() => {})
+  return WAKE_MS
+}
+function sleepOutput() {
+  clearTimeout(sleep)
+  sleep = setTimeout(() => void ctx?.suspend().catch(() => {}), 10_000)
+}
+
 /** Reads a card's text aloud. Call from a tap handler (iOS). Never pass the player's name. `rate`: .86 on Coach cards (inventory B06). */
 export function speak(text: string, rate = 0.85) {
   if (micOn) return
@@ -124,6 +154,7 @@ export function speak(text: string, rate = 0.85) {
   endedSrc = null
   const synth = globalThis.speechSynthesis
   if (!synth) return set('error')
+  const wait = wakeOutput()
   const go = (voice: SpeechSynthesisVoice | undefined) => {
     if (id !== turn) return
     if (!voice) return set('error')
@@ -131,17 +162,28 @@ export function speak(text: string, rate = 0.85) {
     u.voice = voice
     u.lang = voice.lang
     u.rate = rate
-    u.onend = () => id === turn && set('idle')
+    u.onend = () => {
+      if (id !== turn) return
+      set('idle')
+      sleepOutput()
+    }
     u.onerror = () => {
       if (id !== turn) return
       turn++
       synth.cancel()
       set('error')
+      sleepOutput()
     }
     synth.speak(u)
     set('playing')
   }
-  if (synth.getVoices().length || waited) return go(pickVoice(synth.getVoices()))
+  if (synth.getVoices().length || waited) {
+    const voice = pickVoice(synth.getVoices())
+    if (!wait || !voice) return go(voice)
+    set('loading') // the output wakes up: Stop already cuts it off
+    setTimeout(() => go(voice), wait)
+    return
+  }
   // The list can be empty until the browser has loaded it: wait for it once, at most 1 s.
   set('loading')
   const done = () => {
