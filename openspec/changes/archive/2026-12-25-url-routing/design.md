@@ -33,7 +33,7 @@ See proposal.md — Why. Today `App.tsx` holds the whole navigation in `useState
 | `#/quest`, `#/review`, `#/my-garden`, `#/report`, `#/history` | those screens |
 | `#/coach` | Speaking Coach home (`openCoach` with no source) |
 | `#/parent/{section-slug}` | Parent Hub section (`overview`, `results`, `backup`, `device-check`…) |
-| `#/parent/results/{attemptId}` | a result opened inside the Hub |
+| `#/parent/results/{attemptId}` | a result opened inside the Hub: opens that result while the Hub is open (Back/Forward); with the Hub closed (reload, link) the check opens, then the Results section |
 
 Alternative: a router library. Rejected: no runtime dependency beyond React (stack rule), and the table is small.
 

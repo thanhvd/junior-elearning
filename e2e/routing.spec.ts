@@ -234,3 +234,12 @@ test('a reload on the first-visit screen asks who is playing once there are play
   await expect(page.getByRole('heading', { name: 'Who’s playing today?' })).toBeVisible()
   expect(await hash(page)).toBe('#/players')
 })
+
+test('a tab whose player is no longer on this device asks who is playing', async ({ page }) => {
+  await page.goto('/')
+  await newPlayer(page)
+  await page.evaluate(() => sessionStorage.setItem('hk1:v1:active', 'not-a-player-here'))
+  await page.reload()
+  await expect(page.getByRole('heading', { name: 'Who’s playing today?' })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Little Explorer home' })).toHaveCount(0)
+})
