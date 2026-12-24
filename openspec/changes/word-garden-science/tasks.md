@@ -40,7 +40,7 @@ Làm trên `main` (owner yêu cầu push vào nhánh chính sau verify; mỗi pu
 - [x] 7.2 E2E bảo vệ: quét mọi thẻ Play/Check của cả 8 bài không có ký tự tiếng Việt có dấu; Practice progress, Today và số hạt không đổi sau một Check; restore backup có lượt Word Garden hiện trong My results (bộ lọc Science, không ở Tests). Xác nhận: `npx playwright test --project=chromium e2e/word-garden.spec.ts` và `--project=webkit` qua
 - [x] 7.3 CLAUDE.md: Status (Word Garden), bảng "Where things are" (`src/content/words/`, `scripts/word-art.ts`), Hard rules ngoại lệ tiếng Việt (design D9), Privacy re-check (47 SVG tự vẽ, không ảnh `docs/`, không MP3; kích thước `dist/content`). Xác nhận: đọc lại diff CLAUDE.md
 - [x] 7.4 Gate đầy đủ: `npm test`, `npx tsc -b`, `npx playwright test` (chromium, webkit, offline), `npm run release-check`. Xác nhận: tất cả qua; ghi kết quả vào `acceptance.md`
-- [ ] 7.5 Commit, `git pull --rebase origin main`, push `main`; chờ auto-deploy rồi mở https://junior-elearning.thanhvu.work kiểm banner Word Garden và một thẻ Learn. Xác nhận: trang live có banner, `asset-manifest.json` chứa 47 tệp `content/words/science/v1/`
+- [x] 7.5 Commit, `git pull --rebase origin main`, push `main`; chờ auto-deploy rồi mở https://junior-elearning.thanhvu.work kiểm banner Word Garden và một thẻ Learn. Xác nhận: trang live có banner, `asset-manifest.json` chứa 47 tệp `content/words/science/v1/`
 
 ## Workflow follow-up
 
