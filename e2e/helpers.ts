@@ -1,6 +1,20 @@
 // Shared navigation for the app shell (p5-visual-shell): Home → Learn / Garden Quest / Practice Tests, and Learn →
 // Discovery Garden. Steps only: each spec keeps its own assertions.
-import type { Page } from '@playwright/test'
+import { test as base, type Page } from '@playwright/test'
+
+/**
+ * For specs written before url-routing: every load (and reload) opens like a new visit at `/`, "Who’s playing today?", as a
+ * new tab would: no tab player, no page address. A reload that keeps the place is e2e/routing.spec.ts's to test.
+ */
+export const test = base.extend({
+  page: async ({ page }, use) => {
+    await page.addInitScript(() => {
+      sessionStorage.removeItem('hk1:v1:active')
+      if (location.hash) history.replaceState(null, '', location.pathname + location.search)
+    })
+    await use(page)
+  },
+})
 
 const tile = (page: Page, name: string) => page.getByRole('region', { name: 'What shall we do?' }).getByRole('button', { name: new RegExp(`^${name}`) })
 

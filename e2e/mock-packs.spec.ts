@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs'
-import { expect, test, type Page } from '@playwright/test'
+import { expect, type Page } from '@playwright/test'
+import { test } from './helpers.ts'
 import { keyAnswers, keyWords, spoil } from '../src/content/check.ts'
 import type { Content } from '../src/content/types.ts'
 import { goHome, newPlayer, openLearn, openTests } from './helpers.ts'

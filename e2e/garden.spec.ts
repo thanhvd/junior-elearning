@@ -1,7 +1,8 @@
 // p4-garden-report: My garden (seeds, flowers, stickers worked out from records), the parent Report, layout at 360–1024 px
 // and a damaged quest draft. Nothing about rewards is ever saved.
 import { readFileSync } from 'node:fs'
-import { expect, test, type Page } from '@playwright/test'
+import { expect, type Page } from '@playwright/test'
+import { test } from './helpers.ts'
 import { openQuest } from './helpers.ts'
 
 const sci = JSON.parse(readFileSync('src/content/science-mini-test.json', 'utf8'))

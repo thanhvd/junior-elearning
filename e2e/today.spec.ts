@@ -1,7 +1,8 @@
 // p5-today-parent-hub: the Today block at the top of the Garden — one main button, See all, Today's plan, On my own /
 // With a grown-up, and nothing opened or played by itself.
 import { readFileSync } from 'node:fs'
-import { expect, test, type Page } from '@playwright/test'
+import { expect, type Page } from '@playwright/test'
+import { test } from './helpers.ts'
 import { goHome, openDiscovery, openQuest, openTests } from './helpers.ts'
 
 const sci = JSON.parse(readFileSync('src/content/science-mini-test.json', 'utf8'))

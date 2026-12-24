@@ -1,7 +1,8 @@
 // word-garden-science: the Word Garden banner in Learn, its lessons, Learn cards, Play and Check rounds, results, the
 // learned count, and that it never touches Practice progress or seeds. Card keys come from the app's own content module.
 import { readFileSync } from 'node:fs'
-import { expect, test, type Download, type Page } from '@playwright/test'
+import { expect, type Download, type Page } from '@playwright/test'
+import { test } from './helpers.ts'
 import { myResults, newPlayer, openLearn } from './helpers.ts'
 
 const button = (page: Page, name: string) => page.getByRole('button', { name, exact: true })

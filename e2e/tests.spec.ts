@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs'
-import { expect, test, type Page } from '@playwright/test'
+import { expect, type Page } from '@playwright/test'
+import { test } from './helpers.ts'
 import { openTests } from './helpers.ts'
 
 // Keys come straight from the content files; the taps are worked out here, not by app code.

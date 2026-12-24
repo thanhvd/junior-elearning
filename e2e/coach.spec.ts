@@ -6,7 +6,7 @@
 // Synthetic signals and fake recognition never stand in for a real child on a real device (task 10.1).
 import { expect, test, type Page } from '@playwright/test'
 import { button, desktop, gate, keys, openCoach, speak, status, stubCoach } from './coach-helpers.ts'
-import { goHome, openLearn, openQuest } from './helpers.ts'
+import { goHome, newPlayer, openLearn, openQuest } from './helpers.ts'
 
 test.beforeEach(({ page }) => stubCoach(page))
 
@@ -386,4 +386,18 @@ test('9.3 reduced motion (the device, or the app’s Motion setting): the wave a
   await page.evaluate(() => (document.documentElement.dataset.motion = 'reduce'))
   await button(page, 'Tap to speak').click()
   await expect(page.locator('.wave i').first()).toHaveCSS('animation-name', 'none')
+})
+
+test('url-routing: a reload on #/coach opens Speaking home and asks for no microphone; without consent it opens Learn', async ({ page }) => {
+  await openCoach(page)
+  expect(await page.evaluate(() => location.hash)).toBe('#/coach')
+  await page.reload()
+  await expect(page.getByRole('heading', { name: 'Let’s talk, Mây!' })).toBeVisible()
+  expect(await page.evaluate(() => (window as unknown as { __mic: number }).__mic)).toBe(0)
+  await page.getByRole('button', { name: 'Mây', exact: true }).click()
+  await page.getByRole('button', { name: 'Add a player' }).click()
+  await newPlayer(page, 'Na')
+  await page.evaluate(() => (location.hash = '#/coach'))
+  await expect(page.getByRole('tab', { name: 'Speaking' })).toHaveAttribute('aria-selected', 'true')
+  expect(await page.evaluate(() => location.hash)).toBe('#/learn/speaking')
 })

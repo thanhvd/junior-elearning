@@ -1,6 +1,7 @@
 // p3-progress-links: progress rebuilt from records, seeds, My results filters, and links from test results to practice.
 import { readFileSync } from 'node:fs'
-import { expect, test, type Page } from '@playwright/test'
+import { expect, type Page } from '@playwright/test'
+import { test } from './helpers.ts'
 import { myResults, openLearn, openTests } from './helpers.ts'
 
 const load = (f: string) => JSON.parse(readFileSync(`src/content/${f}.json`, 'utf8'))

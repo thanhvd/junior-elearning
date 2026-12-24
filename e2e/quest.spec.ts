@@ -2,7 +2,8 @@
 // The seed is random, so tests read the snapshot from localStorage. Keys of the listening and Science stages come from
 // the content files; keys of the mixed stages 2–4 (built from test and practice banks) come from keyAnswers on the dev server.
 import { readFileSync } from 'node:fs'
-import { expect, test, type Page } from '@playwright/test'
+import { expect, type Page } from '@playwright/test'
+import { test } from './helpers.ts'
 import { myResults, openLearn, openQuest } from './helpers.ts'
 
 const load = (f: string) => JSON.parse(readFileSync(`src/content/${f}.json`, 'utf8'))

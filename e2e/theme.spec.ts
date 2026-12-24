@@ -1,4 +1,5 @@
-import { expect, test, type Locator, type Page } from '@playwright/test'
+import { expect, type Locator, type Page } from '@playwright/test'
+import { test } from './helpers.ts'
 import { goHome, newPlayer, openDiscovery, openLearn, openQuest, openTests } from './helpers.ts'
 
 // p5-visual-theme: interaction states, toast, backdrop and reduced motion, measured as computed styles (Chromium).

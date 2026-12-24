@@ -1,7 +1,8 @@
 // p5-backup-restore: export from Parent Hub · Backup, check and preview a file, restore without overwriting, and the
 // "Save a backup file" button when the browser can't save.
 import { readFileSync } from 'node:fs'
-import { expect, test, type Download, type Page } from '@playwright/test'
+import { expect, type Download, type Page } from '@playwright/test'
+import { test } from './helpers.ts'
 import { myResults, newPlayer, openDiscovery } from './helpers.ts'
 import { openCoach, speak, stubCoach } from './coach-helpers.ts'
 

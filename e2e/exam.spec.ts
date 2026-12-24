@@ -1,4 +1,5 @@
-import { expect, test, type Page } from '@playwright/test'
+import { expect, type Page } from '@playwright/test'
+import { test } from './helpers.ts'
 import { openTests } from './helpers.ts'
 
 // Exam conditions: Get ready, the 40-minute clock (driven by page.clock) and the full-track player.

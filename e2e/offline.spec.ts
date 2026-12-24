@@ -3,7 +3,8 @@
 import { createHash } from 'node:crypto'
 import { readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { expect, test, type Page } from '@playwright/test'
+import { expect, type Page } from '@playwright/test'
+import { test } from './helpers.ts'
 import { goHome, newPlayer, openDiscovery, openLearn, openQuest, openTests } from './helpers.ts'
 import { hasSay, havePack, itsRedPcm, tiny } from './voice.ts'
 

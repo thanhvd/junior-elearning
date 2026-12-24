@@ -1,6 +1,7 @@
 // p5-visual-shell: the header, Home (Today, My garden, three activities), the area screens and where "Home" goes.
 import { readFileSync } from 'node:fs'
-import { expect, test, type Page } from '@playwright/test'
+import { expect, type Page } from '@playwright/test'
+import { test } from './helpers.ts'
 import { goHome, newPlayer, openDiscovery, openLearn, openQuest, openTests } from './helpers.ts'
 
 const sci = JSON.parse(readFileSync('src/content/science-mini-test.json', 'utf8'))

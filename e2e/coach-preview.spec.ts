@@ -4,7 +4,8 @@
 // and leaves localStorage as it was.
 import { existsSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
-import { expect, test, type Page } from '@playwright/test'
+import { expect, type Page } from '@playwright/test'
+import { test } from './helpers.ts'
 
 const PROTO = 'docs/PHASE-6.html'
 const button = (page: Page, name: string) => page.getByRole('button', { name, exact: true })

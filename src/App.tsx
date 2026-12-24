@@ -41,6 +41,7 @@ import { useCoachOn } from './speaking/coachOn.ts'
 import { storeAdapter } from './speaking/speakingAdapter.ts'
 import type { CoachOpen } from './screens/Coach.tsx'
 import { setLogScreen } from './log.ts'
+import { parseHash, SECTION, toHash, type Route, type Screen } from './route.ts'
 
 const store = createStore(browserBackend())
 // Speaking Coach (p6-local-inference D3): its code, model list and worker load only when the flag is on and a grown-up opens it.
@@ -58,9 +59,6 @@ const PackPanel = lazy(() => Promise.all([import('./screens/MockPack.tsx'), load
 const PackResults = lazy(() => import('./screens/MockPack.tsx').then((m) => ({ default: m.PackResults })))
 const coachWork = (f: (m: typeof import('./speaking/asr/asrClient.ts')) => void) => void import('./speaking/asr/asrClient.ts').then(f)
 const rounds = new Map(allRounds().map((r) => [r.testId, r]))
-/** 'garden' is Home (app-shell); 'discovery', 'tests', 'practice' and 'quest' are the area screens it opens. */
-type Screen = 'welcome' | 'players' | 'garden' | 'discovery' | 'words' | 'tests' | 'stage' | 'results' | 'history' | 'practice' | 'play' | 'progress' | 'quest' | 'review' | 'my-garden' | 'report' | 'pack-results'
-  | 'overview' | 'plan' | 'backup' | 'device' | 'settings' | 'about' | 'coach-setup' | 'coach' | 'coach-preview' | 'speaking-report'
 type Menu = null | 'player' | 'edit' | 'gate' | 'check' | 'rounds' | 'updated'
 /** Where a result opened from goes back to with its main button (quest stages), and that button's words. */
 const RETURN = { review: 'Back to my list', report: 'Back to report', overview: 'Back to Overview', plan: 'Back to Review plan', history: 'Back to Results' } as const
@@ -69,8 +67,14 @@ type ReturnTo = keyof typeof RETURN | 'pack' | null
 /** The area screen a round belongs to: where its "Home" button goes (design D7). */
 const areaOf = (testId: string): Screen =>
   testId === discoveryGarden.testId ? 'discovery' : testId.startsWith('quest-s') ? 'quest' : testId.startsWith('practice-') ? 'practice' : isWordRound(testId) ? 'words' : 'tests'
-const SECTION: Record<Section, Screen> = {
-  Overview: 'overview', Results: 'history', 'Practice progress': 'progress', 'Local Speaking Coach': 'coach-setup', 'Speaking report': 'speaking-report', 'Quest report': 'report', 'Review plan': 'plan', Backup: 'backup', 'Device check': 'device', Settings: 'settings', About: 'about',
+/** The tab's player (url-routing D5): kept for a reload of this tab only, so a new visit still asks who is playing. */
+const ACTIVE = 'hk1:v1:active'
+const tabPlayer = (id?: string) => {
+  try {
+    if (id === undefined) return sessionStorage.getItem(ACTIVE)
+    sessionStorage.setItem(ACTIVE, id)
+  } catch {} // no session storage: a reload asks who is playing, as before
+  return null
 }
 
 export function App() {
@@ -277,6 +281,7 @@ export function App() {
     }
     setQuest(q)
     setQuestError(null)
+    tabPlayer(p.profileId)
     setPlayer(p)
     setDrafts(found)
     setScreen('garden')
@@ -508,6 +513,7 @@ export function App() {
     stopAudio()
     setMenu(null)
     setReady(null)
+    tabPlayer('')
     setPlayer(null)
     setOutdated([])
     setQuest(null)
@@ -581,6 +587,96 @@ export function App() {
         }
       : null
   const hubBack = () => setScreen(player ? 'garden' : profiles.length ? 'players' : 'welcome')
+
+  // Page addresses (url-routing): state → URL in one effect (D3), URL → state through the openers a tap uses (D4).
+  /** An address waiting for a player: the one this page loaded with, or a link opened before a player was chosen (D5). */
+  const pending = useRef<Route | null>(parseHash(location.hash))
+  /** The next URL write replaces instead of pushing: the address came from the URL itself (load, Back/Forward, a redirect). */
+  const replaceNext = useRef(true)
+  const place = toHash({ screen, area, pack, testId, attemptId: viewing?.record.attemptId, inHub, section: hubSection })
+  useEffect(() => {
+    // The gate keeps the Hub address it opened for (D7); a pending address keeps its place until a player is in.
+    if (menu === 'gate' || pending.current) return
+    if (location.hash !== place) history[replaceNext.current ? 'replaceState' : 'pushState'](null, '', place)
+    replaceNext.current = false
+  })
+  /** Opens an address as the matching tap would (D4); one that can't open goes to its area screen (D6). */
+  function go(r: Route) {
+    replaceNext.current = true
+    pending.current = null
+    stopAudio()
+    setMenu(null)
+    setReady(null)
+    rerender()
+    if (r.to === 'parent' || (r.to === 'result' && r.hub)) return openHub(r.to === 'parent' ? r.section : 'Results', r.to === 'result' ? r.attemptId : undefined)
+    if (r.to === 'screen' && (r.screen === 'players' || r.screen === 'welcome')) {
+      // No player (a load): "Who’s playing today?" whenever there are players, as before; with one, Back leaves to that screen.
+      return player ? leavePlayer(r.screen) : setScreen(profiles.length ? 'players' : 'welcome')
+    }
+    if (!player) return void (pending.current = r.to === 'home' || r.to === 'unknown' ? null : r)
+    switch (r.to) {
+      case 'learn':
+        return (setArea(r.area), setScreen('practice'))
+      case 'screen':
+        if (r.screen === 'coach' && !(coachEnabled() && readCoach(store, player.profileId).enabled)) return (setArea('speaking'), setScreen('practice'))
+        return setScreen(r.screen)
+      case 'pack':
+        if (!packs.some((p) => p.pack === r.pack)) return setScreen('tests')
+        setPack(r.pack)
+        return setScreen(r.results ? 'pack-results' : 'tests')
+      case 'result':
+        if (!listAttempts(store, player.profileId).some((x) => x.record.attemptId === r.attemptId)) return setScreen('history')
+        return showRound(r.attemptId)
+      case 'play':
+        return openAddress(r.testId)
+      default:
+        return setScreen('garden')
+    }
+  }
+  /** `#/play/{testId}`: the round in progress, Get ready, or a new practice round, as a tap opens them. */
+  function openAddress(id: string) {
+    if (id.startsWith('quest-s')) {
+      const k = Number(id.slice(7))
+      setScreen('quest')
+      const now = questNow()
+      return void (now && !now.complete && k >= 1 && k <= 7 && openQuestStage(k))
+    }
+    const part = packOf(id)
+    if (part) {
+      if (!packsLoaded()) return void loadPacks().then(() => goLatest.current({ to: 'play', testId: id }), () => setScreen('tests'))
+      setPack(part.pack)
+      setScreen('tests')
+      return openPart(id)
+    }
+    if (tests.some((t) => t.testId === id)) return (setScreen(areaOf(id)), openStage(id))
+    if (rounds.has(id) || wordRound(id)) return openRound(id)
+    setScreen(heldPart(id) ? 'tests' : 'garden')
+  }
+  /** A Hub address: straight there inside an open Hub, else through the grown-up check (D7). */
+  function openHub(s: Section, attemptId?: string) {
+    const coach = s === 'Local Speaking Coach' || s === 'Speaking report'
+    const ok = coach ? coachEnabled() && (!!player || s === 'Local Speaking Coach') : !!player || ['Backup', 'Device check', 'Settings', 'About'].includes(s)
+    const to = ok ? s : player ? 'Overview' : 'Settings'
+    // Open only while a Hub screen shows: `inHub` itself is cleared by an effect, which Back can outrun.
+    if (!inHub || screen === 'garden' || screen === 'welcome' || screen === 'players') return openGate(to)
+    if (attemptId && listAttempts(store, player!.profileId).some((x) => x.record.attemptId === attemptId)) return showRound(attemptId, 'history')
+    openSection(to)
+  }
+  const goLatest = useRef(go)
+  goLatest.current = go
+  useEffect(() => {
+    const p = profiles.find((x) => x.profileId === tabPlayer())
+    if (p) return enter(p)
+    if (pending.current) goLatest.current(pending.current) // no player: a Hub address opens the check, the rest waits for a player
+  }, [])
+  useEffect(() => {
+    if (player && pending.current) goLatest.current(pending.current)
+  }, [player])
+  useEffect(() => {
+    const onPop = () => goLatest.current(parseHash(location.hash))
+    window.addEventListener('popstate', onPop)
+    return () => window.removeEventListener('popstate', onPop)
+  }, [])
 
   const quarantinedPlayers = status.quarantined.includes('profiles')
   const viewedRound = viewing && rounds.get(viewing.record.testId)

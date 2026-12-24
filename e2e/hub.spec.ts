@@ -1,7 +1,8 @@
 // p5-today-parent-hub: the grown-up check, Parent Hub sections (Overview, Results with the day filter, Review plan,
 // Settings, About), display settings applied to the whole app, and the shorter quest map.
 import { readFileSync } from 'node:fs'
-import { expect, test, type Page } from '@playwright/test'
+import { expect, type Page } from '@playwright/test'
+import { test } from './helpers.ts'
 import { openDiscovery, openLearn, openQuest, openTests } from './helpers.ts'
 
 const sci = JSON.parse(readFileSync('src/content/science-mini-test.json', 'utf8'))

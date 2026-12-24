@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs'
-import { expect, test, type Page } from '@playwright/test'
+import { expect, type Page } from '@playwright/test'
+import { test } from './helpers.ts'
 import { myResults, openLearn } from './helpers.ts'
 
 const english = JSON.parse(readFileSync('src/content/practice/english.json', 'utf8'))

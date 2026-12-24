@@ -84,3 +84,11 @@ test('flag Off: the five screens are as before Phase 6, no speaking keys, no mic
   expect(all.filter((k) => k.includes(':speak:') || k.includes(':speak-') || k.includes(':coach'))).toEqual([])
   expect(await micCalls(page)).toBe(0)
 })
+
+test('url-routing: flag Off, #/coach opens Learn and asks for no microphone', async ({ page }) => {
+  await newPlayer(page)
+  await page.evaluate(() => (location.hash = '#/coach'))
+  await expect(page.getByRole('tab', { name: 'Speaking' })).toHaveAttribute('aria-selected', 'true')
+  expect(await page.evaluate(() => location.hash)).toBe('#/learn/speaking')
+  expect(await micCalls(page)).toBe(0)
+})

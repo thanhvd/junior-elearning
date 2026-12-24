@@ -2,7 +2,8 @@
 // live site serves, flag On since 1.1.0-rc.1 with consent Off for every player — still works offline end to end, and nothing
 // asks for the microphone before a tap. The "offline" project runs the VITE_COACH=1 copy (dist-e2e/); this one
 // runs `vite build` as deployed, served by `vite preview` on :4175. Cheap on purpose: one walk.
-import { expect, test, type Page } from '@playwright/test'
+import { expect, type Page } from '@playwright/test'
+import { test } from './helpers.ts'
 import { createHash } from 'node:crypto'
 import { readdirSync, readFileSync, statSync } from 'node:fs'
 import { join } from 'node:path'

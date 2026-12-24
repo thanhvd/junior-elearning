@@ -1,7 +1,8 @@
 // p5-release-gate D5: the release cases not covered elsewhere — U02 (switching player while sound plays), U04 (keyboard
 // only, start to finish), U03 (360 px + Extra large, and 640×400 ≈ 1280×800 at 200% zoom) and the data contract a
 // rollback depends on. Chromium and WebKit, dev server.
-import { expect, test, type Locator, type Page } from '@playwright/test'
+import { expect, type Locator, type Page } from '@playwright/test'
+import { test } from './helpers.ts'
 import { newPlayer, openTests } from './helpers.ts'
 
 const button = (page: Page, name: string) => page.getByRole('button', { name, exact: true })
